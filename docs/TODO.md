@@ -160,9 +160,8 @@ Lusin/Gross and knows no variant codes.
       `node tools/manual_pdf.mjs`. Screenshots: `tools/manual_gambar.mjs` (one recipe per id), all 133 taken
       2026-11-28 into `docs/manual/gambar/` (gitignored for now, like the PDFs) and the PDFs rebuilt. Next: Abel reads
       the PDFs; then fix labels the shots show differently. One bench: never alongside a recording.
-- [ ] Abel to decide: the Company form's logo field is hidden by ERPNext v16, so Admin cannot upload a logo (the A1
-      video and the Admin manual say IT sets it), yet the Settings home card says "Company details and logo". Unhide
-      the field (a Property Setter in `setup.TATA_FORM`) or change the card's text.
+- [x] The Company form's logo field is hidden by ERPNext v16 (IT sets the logo), so the Settings home card now says
+      "Company details" ("Data perusahaan"), no longer "... and logo" (Abel 2026-11-29: change the text, keep the field hidden).
 
 ## Next: one-command setup with questions, wizard automatic or by hand (Abel, 2026-11-03)
 - [x] Spec `docs/superpowers/specs/2026-11-03-setup-tanya-jawab-design.md` (builder check done, Abel's answers in).
