@@ -569,7 +569,7 @@ KETERANGAN = {
 	"Holiday List": "Days off",
 	"Leave Allocation": "Leave days given",
 	"User": "Accounts and roles",
-	"Company": "Company details and logo",
+	"Company": "Company details",
 	"Stock Reconciliation": "Opening stock and stock counts",
 	"Stock Settings": "Stock options",
 	"Selling Settings": "Selling options",

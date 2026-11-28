@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-11-29 night, Company card text (uncommitted)
+- Abel: keep the Company logo field hidden and change the card instead. `tampilan.KETERANGAN["Company"]` is now
+  "Company details" ("Data perusahaan"), no longer "... and logo"; TODO question closed.
+- Manual shots `adm-06-beranda-pengaturan` and `adm-86-sa-pengaturan` retaken, `admin.pdf` rebuilt. The A1 video
+  still shows the old line (a short zoom; not re-recorded).
+- Tests: `test_tampilan` 28 OK, `test_bahasa` 6 OK (the first try hit a one-off `tabSingles` deadlock with a bench
+  worker; the rerun passed). Not run: the full suite, `cek_layar` (text only).
+
 ## 2026-11-28 early morning, manual book screenshots (uncommitted)
 - New `tools/manual_gambar.mjs`: one recipe per `shotlist.json` id (`RESEP`), logged in as the shot's sample user
   (operator@/superadmin@ when user@/developer@ no longer log in), Indonesian UI unless the recipe says English; drafts
