@@ -21,7 +21,7 @@ Harus berurutan, karena yang belakang menunjuk yang depan:
 3. **Save**, lalu unggah file CSV di **Import File**.
 4. Cek pratinjau dan peringatan di bawahnya. Kalau bersih, jalankan impornya dari tombol di bawah form.
 
-> Belum dicek di situs: v16.53 menampilkan Data Import sebagai wizard bertahap, jadi nama tombolnya (misalnya
+> Belum dicek di situs: v16.61 menampilkan Data Import sebagai wizard bertahap, jadi nama tombolnya (misalnya
 > **Start Import**, **Export Errored Rows**) dan judul kolom template dicocokkan lagi dengan **Download Template**
 > begitu `erp.localhost` jadi.
 

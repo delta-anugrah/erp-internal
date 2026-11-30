@@ -2,7 +2,12 @@
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-11-27, after the no-email mode): 398 tests (13 unit + 385 integration), all OK.
+Last full run (2026-11-30, pins raised to frappe/erpnext v16.61.0, hrms v16.60.1): 391 integration + 13 unit
+tests, all OK; `cek_layar` 3 users OK; `tools/e2e_samuel.mjs` 15/15. The first run on the new pins failed 22:
+Produksi's submit (v16.61 checks BOM read on the session user, fixed by `production_entry._baca_sumber`), HRMS
+dropped Daily Work Summary (out of `DOCTYPE_MATI`), and v16.61 refuses Admin linking an Employee to a Super Admin
+(test updated).
+Before that (2026-11-27, after the no-email mode): 398 tests (13 unit + 385 integration), all OK.
 Before that (after the Seal Cap packing prices): 385 tests, all OK.
 Before that (2026-11-24, after the Seal Cap material commit 2033cab, run by the controller): 383 tests (13 unit + 370 integration), all OK; `lantai.mjs` all OK after Mesin 14 became active. Before that the same 383 with `test_mesin_barang.test_jumlah` failing (Mesin 14 now has a row), fixed. Before that (Task 16 review fixes): 380 tests, all OK; `cek_layar` 3 users
 OK. Before that (Task 15 missing data notices): 364 tests (13 unit + 351 integration), all OK; `cek_layar`
@@ -36,7 +41,7 @@ Lusin/Gross and knows no variant codes.
       history of a year or more, pigment list, packing list) and get a sample of each, as he uses it.
 - [ ] Abel: decide whether Admin gets Data Import (risk: "Update Existing Records" overwrites many records, no undo)
       or it stays Super Admin only.
-- [ ] Then: design per file (Data Import vs custom import), check the v16.53 Data Import wizard in the browser and
+- [ ] Then: design per file (Data Import vs custom import), check the v16.61 Data Import wizard in the browser and
       drop the "Belum dicek di situs" note in `docs/impor.md`.
 
 ## Next: Samuel's requests of 2026-11-23 (decisions in `docs/menunggu-samuel.md`, 2026-11-23 table)

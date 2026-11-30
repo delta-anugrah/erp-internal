@@ -13,6 +13,8 @@ Submit moves the stock through two Stock Entries, made by the system (Produksi h
 Cancel cancels both. Submit is all or nothing: a failing Repack undoes the Manufacture (savepoint).
 """
 
+from contextlib import contextmanager
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -24,6 +26,23 @@ from erp_internal.setup import jam_shift
 STATUS_TERBUKA = ("Not Started", "In Process")  # Work Order statuses that take output
 # Set on a Stock Entry's flags by Production Entry: its own Manufacture or Repack entry.
 FLAG_HASIL = "erp_hasil_produksi"
+
+
+@contextmanager
+def _baca_sumber():
+	"""Run as Administrator while ERPNext builds the Manufacture entry's lines.
+
+	Since v16.61 `StockEntry.get_items` checks the session user's read on the Work Order and its BOM, even with
+	permissions ignored, and Produksi reads no BOM. Only `session.user` changes (not `frappe.set_user`, which
+	would reset the request's session); the lines stay on the server, and the entry is inserted afterwards, so
+	its owner is still the real user.
+	"""
+	user = frappe.session.user
+	frappe.session.user = "Administrator"
+	try:
+		yield
+	finally:
+		frappe.session.user = user
 
 
 class ProductionEntry(Document):
@@ -120,7 +139,8 @@ class ProductionEntry(Document):
 		self.db_set({"manufacture_entry": None, "reject_entry": None})
 		try:
 			if flt(self.good_qty) > 0:
-				se = frappe.get_doc(make_stock_entry(self.work_order, "Manufacture", flt(self.good_qty)))
+				with _baca_sumber():
+					se = frappe.get_doc(make_stock_entry(self.work_order, "Manufacture", flt(self.good_qty)))
 				self.db_set("manufacture_entry", self._ajukan(se).name)
 			if flt(self.reject_qty) > 0:
 				self.db_set("reject_entry", self._ajukan(self._entri_reject()).name)

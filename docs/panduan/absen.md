@@ -60,7 +60,9 @@ cuti bersama sering tidak ada di sana.
 
 ### Karyawan baru
 1. **HR → Employee → + Add Employee**, isi nama, jenis kelamin, tanggal lahir, tanggal masuk,
-   perusahaan, dan **User ID**-nya.
+   perusahaan, dan **User ID**-nya. Untuk akun Super Admin, Employee-nya dibuat (dan statusnya diubah,
+   misalnya Left) oleh Super Admin; Admin ditolak sejak ERPNext v16.61. Admin tetap bisa mengubah data lain di
+   Employee itu.
 2. **HR → Shift Assignment → + Add Shift Assignment**: karyawannya, **Shift Type** `Kantor`, **Start Date** hari
    pertamanya. **Submit**.
 3. **HR → Leave Allocation**: **Cuti Tahunan** 12 hari, 1 Januari sampai 31 Desember. **Submit**.

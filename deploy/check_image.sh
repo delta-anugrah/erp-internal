@@ -8,7 +8,7 @@ set -euo pipefail
 
 IMAGE="${1:?usage: $0 <image>}"
 VERSI="$(cd "$(dirname "$0")/.." && pwd)/versi.json"
-# "frappe v16.53.0 erpnext v16.52.1 hrms v16.52.0", read on the host, so the image is checked against this repo.
+# "frappe v16.61.0 erpnext v16.61.0 hrms v16.60.1", read on the host, so the image is checked against this repo.
 HARAP=$(python3 -c 'import json, sys; print(" ".join(f"{a} {t}" for a, t in json.load(open(sys.argv[1])).items()))' "$VERSI")
 
 docker run --rm -e HARAP="$HARAP" --entrypoint bash "$IMAGE" -c '
@@ -50,7 +50,8 @@ docker run --rm -e HARAP="$HARAP" --entrypoint bash "$IMAGE" -c '
 	env/bin/python -c "import weasyprint; weasyprint.HTML(string=\"<p>x</p>\").write_pdf()" || gagal "weasyprint"
 
 	# File names only, never the match itself: a real token must not reach the CI log.
-	kena=$(grep -rlE "x-access-token:|gh[po]_[A-Za-z0-9]{20}|sk-ant-[A-Za-z0-9]" apps sites BUILD_INFO 2>/dev/null || true)
+	# A real Anthropic key is sk-ant-api03- (or admin01-) plus ~90 characters; the tests of Frappe v16.61 hold short fakes.
+	kena=$(grep -rlE "x-access-token:|gh[po]_[A-Za-z0-9]{20}|sk-ant-[a-z]+[0-9]{2}-[A-Za-z0-9_-]{40}" apps sites BUILD_INFO 2>/dev/null || true)
 	[ -z "$kena" ] || gagal "credentials in the image? $(echo "$kena" | head -20 | tr "\n" " ")"
 	echo "OK: $(tr "\n" " " < BUILD_INFO)"
 '

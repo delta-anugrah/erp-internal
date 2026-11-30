@@ -339,7 +339,7 @@ line saying what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.
 | Settings (Admin) | Users, Company, Opening Stock & Stock Count (Stock Reconciliation), Reject Reason, Missing Data; Super Admin also Stock, Selling, Buying, Manufacturing, Accounts, Projects and HR Settings (`tampilan.KHUSUS_SUPER_ADMIN`: setup rewrites several of their fields on every update), and Download Backups with the PC Backup Installer (`docs/cadangan-pc.md`) |
 
 The menu folds to a rail of module icons and opens again with the 32 px arrow at the panel's bottom edge; the browser
-remembers the choice (`erp_internal/public/css/erp_internal.css` keeps the arrow visible). On a phone it is Frappe's drawer.
+remembers the choice (`erp_internal/public/css/erp_internal.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).
 
 The table is Admin's view. A Produksi user's menu has only Manufacturing (`IKON`, `MODUL_BOLEH`); within them they see only what their roles read. A direct URL to another permitted
 doctype or report still opens. Unused modules (`tampilan.MODUL_MATI`) and HR's unused DocTypes (`tampilan.DOCTYPE_MATI`:

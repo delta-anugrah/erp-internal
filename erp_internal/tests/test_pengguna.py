@@ -188,24 +188,30 @@ class TestPengguna(IntegrationTestCase):
 		self.assertEqual(frappe.db.get_value("User", self.dev, "enabled"), 1)
 
 	def test_karyawan_developer_tetap_bisa_disimpan(self):
-		# HR (Admin) links an Employee to a Developer: ERPNext's sync saves the User, which must pass.
+		# Since ERPNext v16.61 only a System Manager links an Employee to a Super Admin (Admin is refused, as
+		# pengguna.py refuses it too); HR (Admin) then edits that Employee: ERPNext's sync saves the User,
+		# which must pass.
 		from erp_internal.tests.utils import buat_perusahaan
 
 		frappe.set_user("Administrator")
 		company = buat_perusahaan("_Uji Pabrik", "_UP")
+		data = {
+			"doctype": "Employee",
+			"first_name": "_Uji Dev",
+			"company": company,
+			"gender": "Male",
+			"date_of_birth": "1990-01-01",
+			"date_of_joining": "2024-01-01",
+			"status": "Active",
+			"user_id": self.dev,
+		}
 		frappe.set_user(self.admin)
-		emp = frappe.get_doc(
-			{
-				"doctype": "Employee",
-				"first_name": "_Uji Dev",
-				"company": company,
-				"gender": "Male",
-				"date_of_birth": "1990-01-01",
-				"date_of_joining": "2024-01-01",
-				"status": "Active",
-				"user_id": self.dev,
-			}
-		).insert()
+		with self.assertRaises(frappe.PermissionError):
+			frappe.get_doc(data).insert()
+		frappe.set_user("Administrator")
+		emp = frappe.get_doc(data).insert()
+		frappe.set_user(self.admin)
+		emp = frappe.get_doc("Employee", emp.name)
 		emp.first_name = "_Uji Dev Baru"
 		emp.save()
 		self.assertIn("System Manager", peran(self.dev))
