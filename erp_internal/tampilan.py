@@ -253,6 +253,8 @@ MODUL_MATI = (
 	"Expenses",
 	"Tenure",
 	"Tax and Benefits",
+	# Frappe v16.61's AI agents (Abel 2026-11-30): unused, and a connected provider would send our data out
+	"Flow",
 )
 # HR's unused DocTypes (Abel, 2026-11-04), locked like MODUL_MATI's. The office uses attendance, check-ins, shifts,
 # leave and holidays only; overtime goes with Payroll. Remove one here and migrate to unlock it.

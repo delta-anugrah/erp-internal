@@ -2,6 +2,17 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-11-30 evening, v0.0.4 deployed; Flow locked (v0.0.5)
+- v0.0.4 deployed 16:15 (backup `20261130_161206` incl. R2, migrate, ping 200, login `v0.0.4`, `bench version`
+  16.61.0/16.61.0/16.60.1, popup flag 1). Abel tested Daily Input locally on v16.61: fine.
+- On prod Abel saw "Flow ⌘I" in the sidebar (Frappe v16.61's AI agents: providers, sessions, a guest chat API) and an
+  empty-looking row. Flow joins `MODUL_MATI`; its row shows only to who reads Flow Session, so the lock removes it for
+  everyone (checked as Administrator and Super Admin). The "empty row" was the menu scrolled under the sticky
+  Search/Notification band: the Flow row made the menu taller than a 900 px screen; without it the menu fits. No
+  Flow Agent or Provider exists on the dev site. Version 0.0.5.
+- Tests: `test_modul_mati` 11 OK, `test_tampilan` 28 OK (after migrating erp-test). Not run: the full suite (one
+  table entry; CI runs it).
+
 ## 2026-11-30, v0.0.3 deployed; pins raised to v16.61 for v0.0.4
 - v0.0.3 (PR #21, tag, release) deployed to `erp-delta.usaha.ai` at 11:10: backup (also to R2), `ERP_IMAGE`,
   pull, up, migrate, ping 200, login shows v0.0.3.

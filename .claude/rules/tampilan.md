@@ -158,7 +158,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   dashboards whose module is locked. Bulk Transaction stays open (list bulk actions log there). HR's DocTypes are all module "HR", mixed: the
   unused ones are named in `DOCTYPE_MATI` (Abel 2026-11-04) and locked the same way; `_matikan_laporan` also disables reports
   whose `ref_doctype` is one of them, plus `LAPORAN_MATI` (Vehicle Expenses reads Vehicle Log). The menu-only HRMS modules
-  Recruitment, Performance, Expenses, Tenure and Tax and Benefits are in `MODUL_MATI`. `test_nama_doctype_ada` catches a typo. The Employee form asks HRMS's
+  Recruitment, Performance, Expenses, Tenure and Tax and Benefits are in `MODUL_MATI`, and Frappe v16.61's Flow (AI agents; its sidebar row shows only to who reads Flow Session, so the lock removes it, and the menu fits again, Abel 2026-11-30). `test_nama_doctype_ada` catches a typo. The Employee form asks HRMS's
   `get_assignable_masters` for Salary Structure (Payroll, locked), which raised a Permission Error popup:
   `hooks.override_whitelisted_methods` routes it to `tampilan.master_karyawan` (same filters, an unreadable master is
   False; `test_master_karyawan`). `test_modul_mati`; `cek_layar` checks the boot, the menu, `/desk/lead`, `/api/resource/Lead` and `/api/resource/Expense Claim` (403), and Attendance still 200 where the profile has HR.
