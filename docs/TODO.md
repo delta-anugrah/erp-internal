@@ -79,6 +79,14 @@ Lusin/Gross and knows no variant codes.
 - [x] `v0.0.2` (Abel 2026-11-27): PR #18 (password in the New User dialog, `make akun`, no-email mode `surel.py`,
       `./cadangan` owner, the 2026-11-27 work) merged, tagged, image in GHCR, deployed on the server 2026-11-27
       (backup, pull, migrate, ping OK; the login page shows `v0.0.2` and the ask-an-Admin line at 390 and 768 px).
+- [x] `v0.0.3` (Abel 2026-11-30): PC backup installer, manual books, Company card text (PRs #19-#21); deployed
+      2026-11-30 11:10 (backup incl. R2, pull, migrate, ping 200, login shows `v0.0.3`).
+- [x] `v0.0.4` (Abel 2026-11-30): pins raised to frappe/erpnext v16.61.0, hrms v16.60.1 (Frappe email security
+      fix), update popup hidden, Produksi submit fix `_baca_sumber` (PR #22); deployed 2026-11-30 16:15 (backup
+      `20261130_161206` incl. R2, pull, migrate, ping 200, login `v0.0.4`, `bench version` 16.61.0/16.61.0/16.60.1,
+      popup flag 1). Rollback = `.env.v0.0.3` on the server and restoring that backup (the schema moved).
+- [ ] Pins: check Frappe/ERPNext security advisories monthly (the popup is hidden now); raise them through a PR
+      with the full run, as on 2026-11-30.
 - [x] Server `~/erp` files from the tag `v0.0.2` (2026-11-27): `Makefile`, `setup.sh`, `akun.sh`, `README.md`,
       `pemeliharaan.html` copied (the old ones in `~/erp/lama-v0.0.1/`); `make check` OK, `make akun` listed.
 - [x] nginx serves `pemeliharaan.html` on 502/503/504: `/var/www/erp/pemeliharaan.html` (same sha256 as `v0.0.2`)
