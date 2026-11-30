@@ -128,7 +128,8 @@ Lusin/Gross and knows no variant codes.
   - [x] 2026-11-28 morning: the first 02:00 run reached R2 (an `OK` line and a `20261128_02…` set; checked 2026-11-30: nightly `OK`):
         `ssh erpdeltaprod 'tail -5 ~/erp/cadangan.log && rclone ls r2:erp-delta-anugrah-backup/erp'`.
   - [x] The rclone/R2 note in `deploy/server/README.md` "First install" (committed, PR #19).
-  - [ ] First restore drill from R2 on a scratch stack, never on production (runbook "Monthly restore drill").
+  - [x] First restore drill from R2 on a scratch stack, never on production (runbook "Monthly restore drill"):
+        2026-12-01 on Abel's Mac with the v0.0.5 image, counts equal (runbook "Restore drills").
   - [ ] Admin PC copy (`docs/cadangan-pc.md`, built 2026-11-27, merged to `main` in PR #19, db39925):
     - [ ] R2 token: Create Account API token, Object Read only, only bucket `erp-delta-anugrah-backup`, TTL
           Forever, no IP filter (never the server's key). Endpoint, Access Key ID, Secret to Bitwarden "Delta Anugrah
