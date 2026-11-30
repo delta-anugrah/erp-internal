@@ -27,7 +27,7 @@ from erp_internal.tests import utils
 TANDA = "DATA CONTOH"
 
 # The sample user of each Role Profile (`tools/cek_layar.mjs` uses the same logins); unchanged by the rename.
-SUREL = {SUPER_ADMIN: "developer@example.com", ADMIN: "admin@example.com", PRODUKSI: "user@example.com"}
+SUREL = {SUPER_ADMIN: "superadmin@example.com", ADMIN: "admin@example.com", PRODUKSI: "operator@example.com"}
 
 # The one company, factory and office together (Samuel, 2026-10-28), under its real name so the Production Floor
 # shows it; abbreviation CPL kept from the earlier sample name PT Contoh Plastik (renamed on erp.localhost 2026-10-29).

@@ -5,7 +5,7 @@
 //   ERP_SANDI=<password> node tools/panduan_gambar.mjs produksi-1   # only the named pictures
 //
 // Each picture is taken as the sample Admin, Produksi's own screen (Daily Input) as the sample Produksi user
-// (`user@`), at 1440x900. A screen with a sample record opens that
+// (`operator@`), at 1440x900. A screen with a sample record opens that
 // record; one without (no Purchase Order or Purchase Receipt in the sample data, no Material Transfer) opens a new
 // form and fills it in the browser without saving, so nothing is written. Exit code 1 on an error dialog or a
 // console error.
@@ -86,7 +86,7 @@ const GAMBAR_LIST = {
 				.then(() => p.waitForSelector("section[data-wo]"))
 				.then(() => p.getByRole("button", { name: "Previous week" }).click())
 				.then(() => p.waitForTimeout(2500)),
-		"user@example.com",
+		"operator@example.com",
 	],
 	"admin-1": ["Buying", (p) => laporan(p, "Monthly Expenses")],
 	"admin-2": ["Stock", (p) => laporan(p, "Missing Documents")],

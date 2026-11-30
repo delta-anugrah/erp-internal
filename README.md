@@ -238,7 +238,7 @@ bench --site erp-test.localhost run-tests --app erp_internal
 bench --site erp-test.localhost run-tests --module erp_internal.tests.test_situs   # one file
 ```
 
-Browser check of each role's screens (needs `bench start` and the sample users `developer@`, `admin@`, `user@example.com` of `contoh.py`):
+Browser check of each role's screens (needs `bench start` and the sample users `superadmin@`, `admin@`, `operator@example.com` of `contoh.py`):
 `cd tools && npm install && npx playwright install chromium`, then `ERP_SANDI=<password> node tools/cek_layar.mjs`
 (the password is `SAMPLE_PASSWORD` in the bench's `.env`). It also checks the app version under the login card (as a guest) and at the foot of each role's Settings dialog. Screenshots land in `tools/hasil/` (not committed). The user guides' pictures (`docs/panduan/gambar/`) are retaken the same way with `tools/panduan_gambar.mjs` (name a picture to retake only it: `produksi-1`; Admin's screens as `admin@`, `gudang-2`/`gudang-3` too, since Produksi records production only).
 `tools/lantai.mjs` checks the Production Floor page (`/desk/production-floor`, Manufacturing's first link) the same
@@ -378,7 +378,7 @@ prices, customers, suppliers, 6 months of Sales History, open orders, 10 Machine
 included), 4 open Work Orders (plus one older order without a machine) with 7 days of output ending yesterday (Shift 1
 with rejects, technician Yudi; Shift 2 typed through Daily Input, technician Fadli), a transfer to Gudang Pluit and a
 delivery note from it, four expenses (operator wage per machine shift, fixed salaries every month, electricity and
-fuel once), employees on the shift, one project, and one user per role (`developer@`, `admin@`, `user@example.com`):
+fuel once), employees on the shift, one project, and one user per role (`superadmin@`, `admin@`, `operator@example.com`):
 
 ```bash
 bench --site erp.localhost set-config erp_sandi_contoh <password>

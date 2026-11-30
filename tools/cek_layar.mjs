@@ -1,5 +1,5 @@
 // Browser check of the screens each role gets (plan Task 4b). Needs `bench start`, the sample users of
-// `erp_internal.contoh.buat_contoh` (one per Role Profile: developer@, admin@, user@example.com) and their
+// `erp_internal.contoh.buat_contoh` (one per Role Profile: superadmin@, admin@, operator@example.com) and their
 // shared password.
 //
 //   cd tools && npm install && npx playwright install chromium
@@ -48,7 +48,7 @@ const APLIKASI = ["erpnext", "hrms"]; // the apps whose rails tampilan.py arrang
 const LABEL = { "Shift & Attendance": "HR", Setup: "Settings" };
 
 // The sample logins keep their old names (contoh.SUREL).
-const SUREL = { "Super Admin": "developer@example.com", Admin: "admin@example.com", Produksi: "user@example.com" };
+const SUREL = { "Super Admin": "superadmin@example.com", Admin: "admin@example.com", Produksi: "operator@example.com" };
 const surel = (profil) => SUREL[profil];
 // frappe.router.shell_slug: lower case, "&" spelled out, spaces to dashes
 const slug = (shell) => shell.toLowerCase().replace(/&/g, " and ").trim().replace(/\s+/g, "-");

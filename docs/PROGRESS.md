@@ -2,6 +2,15 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-11-30 night, v0.0.5 deployed; sample users renamed
+- v0.0.5 deployed 20:45 (PR #24 merged, tag CI green; backup `20261130_204110` incl. R2, migrate, ping 200, login
+  `v0.0.5`, Flow Session's only Custom DocPerm is Administrator). Nightly R2 runs checked: `OK` on 11-29 and 11-30.
+- Sample users `developer@` → `superadmin@`, `user@` → `operator@example.com` (Abel 2026-11-26): `contoh.py`
+  `SUREL`, `test_contoh`, the browser tools (`manual_gambar` drops its old-name fallback), shot list, video scripts,
+  CLAUDE.md, README. On erp.localhost through `frappe.rename_doc` (their records follow); another dev site keeps
+  its old users until renamed the same way. Videos showing the old login (ringkas-operator, P1, P2, S1) need a retake.
+- Tests: `test_contoh` 9 OK, `cek_layar` 3 users OK. Not run: ruff (not installed here; CI runs it), full suite.
+
 ## 2026-11-30 evening, v0.0.4 deployed; Flow locked (v0.0.5)
 - v0.0.4 deployed 16:15 (backup `20261130_161206` incl. R2, migrate, ping 200, login `v0.0.4`, `bench version`
   16.61.0/16.61.0/16.60.1, popup flag 1). Abel tested Daily Input locally on v16.61: fine.

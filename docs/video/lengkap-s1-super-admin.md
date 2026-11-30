@@ -2,7 +2,7 @@
 
 - **Untuk siapa:** tim IT yang memegang akun Super Admin. Isi: fitur yang hanya tersedia bagi Super Admin, dan cara memberikan peran yang tepat kepada pengguna.
 - **Durasi target:** sekitar 4 menit 30 detik.
-- **Login:** `developer@example.com` (peran Super Admin), sandi akun contoh.
+- **Login:** `superadmin@example.com` (peran Super Admin), sandi akun contoh.
 - **Data yang harus ada sebelum rekam:**
   - Data contoh di `erp.localhost` (`buat_contoh`), sehingga tersedia perintah produksi yang sudah dikirim dan sedang berjalan.
   - Satu alamat email untuk pengguna baru di baris 16 (misalnya `operator.baru@example.com`).

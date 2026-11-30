@@ -2,7 +2,7 @@
 
 - **Untuk siapa:** operator pabrik dengan akun Produksi yang baru pertama kali menggunakan aplikasi.
 - **Durasi target:** sekitar 4 menit.
-- **Login:** `user@example.com` (Citra Wulandari), sandi contoh `erp_sandi_contoh`.
+- **Login:** `operator@example.com` (Citra Wulandari), sandi contoh `erp_sandi_contoh`.
 - **Data yang harus ada sebelum rekam:** data contoh di `erp.localhost` (`erp_internal.contoh.buat_contoh`): Work Order terbuka di Mesin 02 dan 03, hasil Shift 1 dan Shift 2 selama tujuh hari terakhir, serta minimal satu angka bergaris bawah (hasil yang memiliki reject).
 - **Bahasa tampilan:** Indonesia.
 - **Bab (daftar isi):** Menu (baris 3), Lantai Produksi (baris 4), Input Harian (baris 7), Reject (baris 13), Cetak dan laporan (baris 15).

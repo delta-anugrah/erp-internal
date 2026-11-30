@@ -143,7 +143,7 @@ class TestContoh(IntegrationTestCase):
 			self.assertEqual(rp, [profil])
 		self.assertEqual(
 			[surel(p) for p in PROFIL_PERAN],
-			["developer@example.com", "admin@example.com", "user@example.com"],
+			["superadmin@example.com", "admin@example.com", "operator@example.com"],
 		)
 
 	def test_satu_perusahaan(self):
