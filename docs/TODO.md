@@ -131,7 +131,7 @@ Lusin/Gross and knows no variant codes.
   - [x] First restore drill from R2 on a scratch stack, never on production (runbook "Monthly restore drill"):
         2026-12-01 on Abel's Mac with the v0.0.5 image, counts equal (runbook "Restore drills").
   - [ ] Admin PC copy (`docs/cadangan-pc.md`, built 2026-11-27, merged to `main` in PR #19, db39925):
-    - [ ] R2 token: Create Account API token, Object Read only, only bucket `erp-delta-anugrah-backup`, TTL
+    - [x] R2 token (made and saved by Abel 2026-12-01): Create Account API token, Object Read only, only bucket `erp-delta-anugrah-backup`, TTL
           Forever, no IP filter (never the server's key). Endpoint, Access Key ID, Secret to Bitwarden "Delta Anugrah
           ERP Prod R2 backup (read-only)".
     - [ ] Test on Abel's Windows laptop with `~/Desktop/pasang-cadangan-pc.cmd` (CRLF copy): expect "Akses baca OK",
