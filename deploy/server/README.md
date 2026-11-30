@@ -2,7 +2,7 @@
 
 Runbook for the production stack. Hosting is decided (DigitalOcean, Samuel 2026-11-23; backups to the admin's PC
 and Cloudflare R2: `docs/menunggu-samuel.md`, 2026-11-23 table, item 8). The server is being built (2026-11-27):
-droplet in SGP1, address `erp-delta.usaha.ai` (Cloudflare A record, DNS only), image `v0.0.3` (deployed 2026-11-29; `v0.0.2` on 2026-11-27, `v0.0.1` on 2026-11-26), abbreviation `DA`.
+droplet in SGP1, address `erp-delta.usaha.ai` (Cloudflare A record, DNS only), image `v0.0.4` (deployed 2026-11-30, Frappe/ERPNext v16.61; `v0.0.3` the same morning, `v0.0.2` on 2026-11-27, `v0.0.1` on 2026-11-26), abbreviation `DA`.
 Nothing here is shared with BPT or the sawit server.
 
 | File | What |

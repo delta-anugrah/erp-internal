@@ -163,6 +163,10 @@ class TestHasilProduksi(IntegrationTestCase):
 		self.assertEqual(pe.docstatus, 1)
 		for se in (pe.manufacture_entry, pe.reject_entry):
 			self.assertEqual(frappe.db.get_value("Stock Entry", se, "docstatus"), 1)
+			# _baca_sumber runs ERPNext's line building as Administrator; the entry stays the real user's.
+			self.assertEqual(frappe.db.get_value("Stock Entry", se, "owner"), "_uji.pe@example.com")
+		self.assertEqual(frappe.session.user, "_uji.pe@example.com")
+		self.assertFalse(frappe.has_permission("BOM", "read"))
 		pe.cancel()
 		self.assertEqual(frappe.db.get_value("Stock Entry", pe.manufacture_entry, "docstatus"), 2)
 

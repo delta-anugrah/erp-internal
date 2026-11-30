@@ -218,7 +218,7 @@ Samuel's answers are in `docs/menunggu-samuel.md` ("Answers").
 
 ## Global Constraints
 
-- Versions are pinned in `versi.json`: frappe `v16.53.0`, erpnext `v16.52.1`, hrms `v16.52.0`. Never a develop
+- Versions are pinned in `versi.json`: frappe `v16.53.0`, erpnext `v16.52.1`, hrms `v16.52.0` (2026-11-30: raised to v16.61.0, v16.61.0, v16.60.1 for Frappe's email security fix; `versi.json` is the source). Never a develop
   branch. Change a pin only on purpose, with the full test run.
 - Python 3.14, Node ≥ 24, MariaDB 11.8.9.
 - Every customisation lives in `erp_internal`. Nothing is set by hand on a site unless `bench migrate` would set it
@@ -401,7 +401,7 @@ class TestSitus(IntegrationTestCase):
 Values to set:
 - `PENGATURAN_SISTEM` (System Settings): `{"language": "id", "time_zone": "Asia/Jakarta", "country": "Indonesia",
   "date_format": "dd-mm-yyyy", "number_format": "#.###,##", "first_day_of_the_week": "Monday",
-  "allow_error_traceback": 0, "enable_password_policy": 1, "minimum_password_score": "2"}`.
+  "allow_error_traceback": 0, "enable_password_policy": 1, "minimum_password_score": "2"}` (2026-11-30: plus `disable_system_update_notification: 1`, no update popup).
 - Website Settings `disable_signup` = 1. OAuth Settings `enable_dynamic_client_registration` = 0, saved on its own.
   Global Defaults `default_currency` = "IDR" and `country` = "Indonesia".
 - Custom Field `Company.erp_jenis`: Select, label "Jenis", options `"\nPabrik\nKantor"`, inserted after `abbr`.

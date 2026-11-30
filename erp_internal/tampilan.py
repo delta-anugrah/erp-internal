@@ -308,8 +308,7 @@ DOCTYPE_MATI = (
 	"Vehicle Service Item",
 	"Skill",
 	"Employee Skill Map",
-	"Daily Work Summary",
-	"Daily Work Summary Group",
+	# Daily Work Summary and its Group: removed by HRMS v16.60
 	"Employee Health Insurance",
 	"Overtime Type",
 	"Overtime Slip",

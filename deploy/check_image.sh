@@ -8,7 +8,7 @@ set -euo pipefail
 
 IMAGE="${1:?usage: $0 <image>}"
 VERSI="$(cd "$(dirname "$0")/.." && pwd)/versi.json"
-# "frappe v16.53.0 erpnext v16.52.1 hrms v16.52.0", read on the host, so the image is checked against this repo.
+# "frappe v16.61.0 erpnext v16.61.0 hrms v16.60.1", read on the host, so the image is checked against this repo.
 HARAP=$(python3 -c 'import json, sys; print(" ".join(f"{a} {t}" for a, t in json.load(open(sys.argv[1])).items()))' "$VERSI")
 
 docker run --rm -e HARAP="$HARAP" --entrypoint bash "$IMAGE" -c '

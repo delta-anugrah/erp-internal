@@ -26,6 +26,8 @@ PENGATURAN_SISTEM = {
 	"enable_password_policy": 1,
 	"minimum_password_score": "2",
 	"app_name": "Delta Anugrah",
+	# Frappe's "New updates are available" popup: versions are pinned in versi.json and raised on purpose.
+	"disable_system_update_notification": 1,
 }
 GLOBAL_DEFAULTS = {"default_currency": "IDR", "country": "Indonesia"}
 

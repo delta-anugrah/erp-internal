@@ -2,6 +2,24 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-11-30, v0.0.3 deployed; pins raised to v16.61 for v0.0.4
+- v0.0.3 (PR #21, tag, release) deployed to `erp-delta.usaha.ai` at 11:10: backup (also to R2), `ERP_IMAGE`,
+  pull, up, migrate, ping 200, login shows v0.0.3.
+- Frappe's "New updates are available" popup (System Managers) listed v16.61 with a security fix (Frappe
+  advisory: unauthorised email sending, patched 16.60.1). Abel: hide the popup and raise the pins.
+  `setup.PENGATURAN_SISTEM` `disable_system_update_notification` 1; `versi.json` frappe v16.61.0, erpnext
+  v16.61.0, hrms v16.60.1; `deploy/Containerfile` build/base v16.61.0 by digest; version 0.0.4.
+- The bench was moved to the new tags (dev site backed up first, `bench setup requirements`, migrate, build). The
+  first full run failed 22 tests, three causes: v16.61's `StockEntry.get_items` checks Work Order/BOM read on the
+  session user even with permissions ignored, so Produksi could not record output (fix: `_baca_sumber` runs
+  `make_stock_entry` with `session.user` Administrator; the entry's owner stays the real user, asserted in
+  `test_produksi_bisa_ajukan`); HRMS v16.60 removed Daily Work Summary (+ Group), out of `DOCTYPE_MATI`; v16.61
+  refuses a non-System Manager linking an Employee to a Super Admin (matches `pengguna.py`; test updated, HR guide
+  notes it). v16.61's phone menu is a bottom sheet opened by the page title: `cek_layar` taps it.
+- Tests: `run-tests --app erp_internal` 391 + 13 unit OK (19 min); ruff check + format OK; `cek_layar` 3 users OK;
+  `e2e_samuel.mjs` 15/15. Not run: `lantai.mjs` (Production Floor untouched), the bench's background workers were
+  not restarted (its `bench start` belongs to another terminal; the web process reloaded itself).
+
 ## 2026-11-29 night, docs after PR #19 (PR #20)
 - docs-sync after db39925/3f099eb: PROGRESS headings name their commits instead of "(uncommitted)"; TODO's PC backup,
   rclone note and recorder commit marked done; Admin manual A.1 adds Unduh Backup / Installer Backup PC (shot

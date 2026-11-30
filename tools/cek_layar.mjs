@@ -479,7 +479,7 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 	}
 	await context.close();
 
-	// Phone width: Frappe's drawer shows the same menu and shuts after a link click.
+	// Phone width: Frappe's menu sheet (v16.61: opened by tapping the page title) shows the same menu and shuts after a link click.
 	const hp = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, storageState: undefined });
 	const ph = await hp.newPage();
 	await ph.request.post(`${URL}/api/method/login`, { form: { usr: surel(profil), pwd: SANDI } });
@@ -487,7 +487,7 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 	const mm = modul_menu(harap);
 	await ph.goto(`${URL}/desk/${slug(mm)}/${MENU[mm].tanpa_link}`);
 	await ph.waitForLoadState("networkidle");
-	await ph.locator(".sidebar-toggle-btn").first().click();
+	await ph.locator(".page-head button.es-breadcrumbs__item").last().click(); // v16.61: the title opens the menu sheet
 	await ph.waitForTimeout(600);
 	cek(
 		await ph.locator(`.section-item[data-id="${mm}"] > .nested-container:not(.hidden) .item-anchor`).first().isVisible(),
@@ -495,7 +495,7 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 	);
 	await ph.goto(`${URL}/desk/${slug(mm)}/${MENU[mm].awal}`);
 	await ph.waitForLoadState("networkidle");
-	await ph.locator(".sidebar-toggle-btn").first().click();
+	await ph.locator(".page-head button.es-breadcrumbs__item").last().click(); // v16.61: the title opens the menu sheet
 	await ph.waitForTimeout(600);
 	const n_hp = await ph.locator(".section-item .section-break:visible").count();
 	cek(n_hp === harap.modul.length, `phone drawer menu headers: ${n_hp}`);
@@ -505,7 +505,9 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 	const tujuan = `/desk/${slug(mm)}/${slug(MENU[mm].link)}`;
 	await ph.waitForURL((u) => u.pathname.startsWith(tujuan), { timeout: 5000 }).catch(() => {});
 	cek(ph.url().includes(tujuan), `phone link opened ${ph.url()}`);
-	cek(!(await ph.locator(".body-sidebar-container.expanded").count()), "phone drawer still open after a link");
+	// The sheet closes on the route change and leaves the page after its exit animation.
+	await ph.locator(".es-bottom-sheet-root").waitFor({ state: "detached", timeout: 3000 }).catch(() => {});
+	cek(!(await ph.locator(".es-bottom-sheet-root").count()), "phone menu sheet still open after a link");
 	// The Production Floor on a phone: its back button and the output card stay on screen, no sideways scroll.
 	await ph.goto(`${URL}/desk/manufacturing/production-floor`);
 	await ph.waitForLoadState("networkidle");
