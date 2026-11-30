@@ -19,6 +19,8 @@ Newest first. One entry per working session: what changed, test results as run, 
 - Tests: `run-tests --app erp_internal` 391 + 13 unit OK (19 min); ruff check + format OK; `cek_layar` 3 users OK;
   `e2e_samuel.mjs` 15/15. Not run: `lantai.mjs` (Production Floor untouched), the bench's background workers were
   not restarted (its `bench start` belongs to another terminal; the web process reloaded itself).
+- CI on PR #22: the image built, but `check_image.sh` flagged Frappe v16.61's own test files (fake
+  `sk-ant-good-key-000…` strings); the Anthropic key pattern now needs the real shape (`sk-ant-api03-` + 40).
 
 ## 2026-11-29 night, docs after PR #19 (PR #20)
 - docs-sync after db39925/3f099eb: PROGRESS headings name their commits instead of "(uncommitted)"; TODO's PC backup,
