@@ -72,6 +72,12 @@ function alat(page, jejak) {
 		await tenang(600);
 	};
 	const form = async (doctype, nama) => {
+		// v16.61 sends a User form opened elsewhere into Frappe's own Users shell by a full reload, which kills the
+		// evaluate below; from the Settings list it stays under Settings, as the manual shows it.
+		if (doctype === "User") {
+			await page.goto(`${URL}/desk/setup/user`);
+			await page.waitForFunction(() => window.cur_list?.doctype === "User", null, { timeout: 30000 });
+		}
 		await page.evaluate(([d, n]) => frappe.set_route("Form", d, n), [doctype, nama]);
 		if (!nama) throw new Error(`no ${doctype} found`);
 		await page.waitForFunction(([d, n]) => cur_frm?.doctype === d && cur_frm.docname === n, [doctype, nama], { timeout: 30000 });

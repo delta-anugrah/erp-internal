@@ -7,8 +7,9 @@ Newest first. One entry per working session: what changed, test results as run, 
   set `20261130_204110`, sha256 equal R2 → server → Mac; Item 156, Customer 1, SLE 0, User 4, Work Order 0 equal
   production; ping `pong`. Scratch stack and every copy removed. Abel checked Bitwarden's encryption key against the
   server (length 44, last 6) and made the R2 read-only key for the admin PC (in Bitwarden).
-- Manual screenshots retaken after the user rename: 128/133; five still old (TODO), PDFs not rebuilt yet. Paused at
-  01:20 because the other session records the guide videos on erp.localhost until about 04:00 (one bench).
+- Manual screenshots retaken after the user rename: all 133 (128 by 01:20, then a pause while the other session
+  recorded the guide videos on the one bench; the last five at 04:55 once `manual_gambar` opens a User form through
+  `/desk/setup/user`). Both manual PDFs rebuilt.
 - Found: on v16.61 a User form opened by `set_route` lands in Frappe's Users shell (TODO).
 
 ## 2026-11-30 night, v0.0.5 deployed; sample users renamed

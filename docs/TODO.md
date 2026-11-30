@@ -169,10 +169,9 @@ Lusin/Gross and knows no variant codes.
       2026-11-28 into `docs/manual/gambar/` (gitignored for now, like the PDFs) and the PDFs rebuilt. Next: Abel reads
       the PDFs; then fix labels the shots show differently. One bench: never alongside a recording.
       2026-12-01 after the sample user rename (every shot shows the login's email bottom left, and the old ones
-      `v0.0.2`): 128 of 133 retaken; still old: `op-05-pengaturan-profil`, `op-06-ubah-sandi`, `adm-03-ubah-sandi`
-      (the Settings dialog's password step times out), `adm-08-profil-modul`, `adm-09-sandi-diaktifkan` (on v16.61
-      `frappe.set_route("Form", "User", …)` reloads into Frappe's own Users shell, which kills the page script;
-      through `/desk/setup/user` first it stays under Settings). Then rebuild both PDFs (`node tools/manual_pdf.mjs`).
+      `v0.0.2`): all 133 retaken (the last five at 04:55; `manual_gambar` opens a User form through
+      `/desk/setup/user` first, since on v16.61 `set_route("Form", "User", …)` reloads into Frappe's Users shell) and
+      both PDFs rebuilt. Next: Abel reads `docs/manual/pdf/operator.pdf` and `admin.pdf`.
 - [ ] v16.61: a User form opened by link (not from Settings > Users) lands in Frappe's Users shell with the System
       rail, also for Admin. Consider `tampilan.SHELL_DOKUMEN` User → Setup, then check as Admin (found 2026-12-01).
 - [x] The Company form's logo field is hidden by ERPNext v16 (IT sets the logo), so the Settings home card now says
