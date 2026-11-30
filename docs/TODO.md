@@ -137,6 +137,9 @@ Lusin/Gross and knows no variant codes.
     - [ ] Test on Abel's Windows laptop with `~/Desktop/pasang-cadangan-pc.cmd` (CRLF copy): expect "Akses baca OK",
           "Jadwal dipasang", "SELESAI". A failure: photo of the screen to the session. Afterwards remove the task
           "ERP Delta Anugrah - tarik backup" and `C:\CadanganERP` from the laptop.
+          No Windows laptop at hand (Abel 2026-12-01): a Windows 11 ARM virtual machine on the Mac (UTM, free;
+          about an hour to set up, ~30 GB disk). The installer's rclone is `windows-amd64`, which Windows 11 ARM runs
+          under emulation, so a pass there is close to, not the same as, the factory PC.
     - [x] Committed and merged (PR #19) before the Windows test; a fix the test needs goes in a new PR. It reaches
           production with the next tag.
     - [ ] At the factory: the admin PC's Windows account has a password (BitLocker if Pro), then Settings > Download
