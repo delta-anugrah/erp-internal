@@ -468,7 +468,7 @@ async function selesaiRekam() {
 
 // --- the videos ----------------------------------------------------------------------------------------------------
 async function produksi() {
-	const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: "user@example.com", pwd: SANDI } });
+	const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: "operator@example.com", pwd: SANDI } });
 	if (!r.ok()) throw new Error(`login ${r.status()}`);
 	await page.goto(`${URL}/desk`);
 	await tunggu();
@@ -648,7 +648,7 @@ async function produksi() {
 
 // A 15 s sample in the style of docs/video/ringkas-operator.md (rows 2, 6 and 9): the menu, Daily Input, Shift 1.
 async function contoh() {
-	const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: "user@example.com", pwd: SANDI } });
+	const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: "operator@example.com", pwd: SANDI } });
 	if (!r.ok()) throw new Error(`login ${r.status()}`);
 	await page.goto(`${URL}/desk`);
 	await tunggu();
@@ -986,7 +986,7 @@ async function bacaBaris(pola) {
 // docs/video/ringkas-operator.md: an operator's day (about 4 minutes). Row numbers below are the script's; each
 // `lalu()` starts the row's next sentence right before the action it describes.
 async function ringkasOperator() {
-	return ambil("user@example.com", ["Mesin 02"], async ({ hari }) => {
+	return ambil("operator@example.com", ["Mesin 02"], async ({ hari }) => {
 		await page.goto(`${URL}/desk/manufacturing/daily-input`);
 		await bukaInputHarian();
 		const WO = await blokKosong(hari);
@@ -1565,7 +1565,7 @@ async function ringkasAdmin() {
 // docs/video/lengkap-p1-operator-mulai.md: an operator's first steps (about 4 minutes). It starts signed out, on the
 // login page, in English; row 8 really changes the password, so the end puts the sample password back.
 async function lengkapP1() {
-	const user = "user@example.com";
+	const user = "operator@example.com";
 	const SANDI_BARU = "PabrikDelta#2026";
 	const masuk = async (sandi) => (await page.request.post(`${URL}/api/method/login`, { form: { usr: user, pwd: sandi } })).ok();
 	if (!(await masuk(SANDI))) throw new Error(`login ${user}`);
@@ -1812,7 +1812,7 @@ async function klikMesinLantai(nama) {
 // docs/video/lengkap-p2-operator-kerja-harian.md: every Produksi feature (about 8 minutes). Row numbers below are
 // the script's. Mesin 05 is set Idle for the take (the attention card needs an active machine), and put back.
 async function lengkapP2() {
-	return ambil("user@example.com", ["Mesin 02", "Mesin 05"], async ({ hari }) => {
+	return ambil("operator@example.com", ["Mesin 02", "Mesin 05"], async ({ hari }) => {
 		await api("erp_internal.production_floor.set_status", { machine: "Mesin 05", status: "Idle" });
 		const kemarin = await page.evaluate(() => frappe.datetime.add_days(frappe.datetime.get_today(), -1));
 		await page.goto(`${URL}/desk/manufacturing/daily-input`);
@@ -2519,7 +2519,7 @@ async function lengkapA1() {
 // A party (Supplier, Customer) a take made, with the take's cancelled documents that still name it (ERPNext
 // refuses to delete a party any document links, cancelled or not): deleted as the Super Admin.
 async function hapusPihak(doctype, name, field, dokumen) {
-	await hapusSebagaiSuperAdmin(doctype, "__none__"); // signs in as developer@
+	await hapusSebagaiSuperAdmin(doctype, "__none__"); // signs in as superadmin@
 	for (const dt of dokumen) {
 		const f = dt === "Payment Entry" ? "party" : field;
 		const r = (await api("frappe.client.get_list", { doctype: dt, filters: { [f]: name, docstatus: 2 }, fields: ["name"], limit_page_length: 50 })).x || [];
@@ -2539,11 +2539,11 @@ async function hapusPihak(doctype, name, field, dokumen) {
 		console.log(`${doctype} ${name} renamed to ${lama} and disabled`);
 	}
 }
-// An Admin may not delete a User: the sample Super Admin (developer@) deletes what a take made. Leaves the page
-// signed in as developer@.
+// An Admin may not delete a User: the sample Super Admin (superadmin@) deletes what a take made. Leaves the page
+// signed in as superadmin@.
 async function hapusSebagaiSuperAdmin(doctype, name) {
-	const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: "developer@example.com", pwd: SANDI } });
-	if (!r.ok()) return console.error(`could not sign in as developer@ to delete ${doctype} ${name}`);
+	const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: "superadmin@example.com", pwd: SANDI } });
+	if (!r.ok()) return console.error(`could not sign in as superadmin@ to delete ${doctype} ${name}`);
 	await page.goto(`${URL}/desk/home`);
 	await tunggu();
 	if (!(await api("frappe.client.get_count", { doctype, filters: { name } })).x) return;
@@ -5083,7 +5083,7 @@ async function lengkapH1() {
 async function lengkapS1() {
 	const BARU = "operator.baru@example.com";
 	try {
-		return await ambil("developer@example.com", [], async () => {
+		return await ambil("superadmin@example.com", [], async () => {
 			if ((await api("frappe.client.get_count", { doctype: "User", filters: { name: BARU } })).x) throw new Error(`${BARU} exists: delete it first.`);
 			const wo = (await api("frappe.client.get_list", { doctype: "Work Order", filters: { docstatus: 1, status: ["in", ["Not Started", "In Process"]] }, fields: ["name"], limit_page_length: 1 })).x?.[0]?.name;
 			if (!wo) throw new Error("No open Work Order (run contoh.buat_contoh).");

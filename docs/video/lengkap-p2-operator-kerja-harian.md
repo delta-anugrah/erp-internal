@@ -2,7 +2,7 @@
 
 - **Untuk siapa:** operator pabrik dengan akun Produksi yang sudah menonton P1. Isi: seluruh fitur Produksi, dari Lantai Produksi hingga laporan.
 - **Durasi target:** sekitar 6 menit.
-- **Login:** `user@example.com` (Citra Wulandari, peran Produksi), sandi akun contoh.
+- **Login:** `operator@example.com` (Citra Wulandari, peran Produksi), sandi akun contoh.
 - **Data yang harus ada sebelum rekam:**
   - Data contoh di `erp.localhost` (`buat_contoh`): perintah produksi terbuka di Mesin 02 dan 03, hasil Shift 1 dan Shift 2 selama tujuh hari terakhir, serta minimal satu angka bergaris bawah (hasil yang memiliki reject).
   - Minimal satu mesin aktif berstatus selain Produksi (misalnya Menganggur), agar kartu **Perlu perhatian** berisi mesin aktif selain mesin yang mati.

@@ -2,7 +2,7 @@
 
 - **Untuk siapa:** operator pabrik dengan akun Produksi yang memulai dari awal. Isi: masuk, mengganti bahasa, mengganti sandi, tiga menu utama, dan bagian yang tidak dapat dibuka.
 - **Durasi target:** sekitar 3 menit 30 detik.
-- **Login:** `user@example.com` (Citra Wulandari, peran Produksi), sandi akun contoh.
+- **Login:** `operator@example.com` (Citra Wulandari, peran Produksi), sandi akun contoh.
 - **Data yang harus ada sebelum rekam:**
   - Data contoh di `erp.localhost` (`buat_contoh`), sehingga menu Produksi sudah berisi Lantai Produksi, Input Harian, dan Perintah Produksi.
   - Akun Citra masih berbahasa Inggris (agar proses penggantian bahasa terlihat di video).
@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 1 | 0 | Halaman masuk aplikasi: logo Delta Anugrah, kotak email dan sandi, versi di bawah kotak. | Memulai penggunaan aplikasi pabrik | Selamat datang. Video ini menjelaskan langkah awal bagi operator produksi: cara masuk, mengatur akun, dan mengenal menu. |
 | 2 | 12 | Kartu daftar isi: judul tiap bagian dengan menit mulainya (dibuat otomatis setelah rekam). | Daftar isi | Berikut daftar isi video ini. Anda dapat langsung melompat ke bagian yang Anda perlukan. |
-| 3 | 20 | Ketik email `user@example.com` dan sandi. Zoom ke tulisan versi di bawah kotak masuk (misalnya `v0.0.2`). Klik **Continue**. | Masuk dengan email dan sandi | Ketik email dan sandi yang diberikan oleh Admin. Tulisan kecil di bawah kotak masuk adalah versi aplikasi, sebutkan versi tersebut saat Anda melaporkan masalah. Lalu klik Continue. |
+| 3 | 20 | Ketik email `operator@example.com` dan sandi. Zoom ke tulisan versi di bawah kotak masuk (misalnya `v0.0.2`). Klik **Continue**. | Masuk dengan email dan sandi | Ketik email dan sandi yang diberikan oleh Admin. Tulisan kecil di bawah kotak masuk adalah versi aplikasi, sebutkan versi tersebut saat Anda melaporkan masalah. Lalu klik Continue. |
 | 4 | 38 | Layar aplikasi setelah masuk, berbahasa Inggris: dua ikon, **ERP** dan **Production Floor**. Klik **ERP**. Halaman Manufacturing terbuka. Kursor menunjuk judul menu **Manufacturing** di pojok kiri atas. | Tampilan awal berbahasa Inggris | Tampilan awal menggunakan bahasa Inggris. Klik ERP untuk membuka menu kerja Anda. Untuk mengganti bahasa, klik judul menu di pojok kiri atas. |
 | 5 | 50 | Menu judul terbuka. Klik **Bahasa Indonesia**. Halaman memuat ulang dalam bahasa Indonesia. | Ganti bahasa: klik judul menu, pilih Bahasa Indonesia | Pilih Bahasa Indonesia. Halaman akan dimuat ulang, dan menu serta tombol kini berbahasa Indonesia. |
 | 6 | 64 | Buka lagi menu judul **Produksi**. Zoom ke pilihan **English** yang sekarang muncul di tempat yang sama. | Kembali ke bahasa Inggris: pilih English | Untuk kembali ke bahasa Inggris, caranya sama. Pilihan tersebut kini bertuliskan English. |

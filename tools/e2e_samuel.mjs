@@ -177,7 +177,7 @@ async function selesai(sesi, nama) {
 
 // --- Produksi: a day in Daily Input -------------------------------------------------------------------------
 async function produksi() {
-	const s = await masuk("user@example.com");
+	const s = await masuk("operator@example.com");
 	const { page } = s;
 	await page.evaluate(() => frappe.set_route("daily-input"));
 	await page.waitForSelector("section[data-wo]", { timeout: 20000 });
@@ -335,7 +335,7 @@ async function admin() {
 
 // --- Super Admin: the PO print ------------------------------------------------------------------------------
 async function superAdmin() {
-	const s = await masuk("developer@example.com");
+	const s = await masuk("superadmin@example.com");
 	const { page } = s;
 	const besok = await page.evaluate(() => frappe.datetime.add_days(frappe.datetime.get_today(), 7));
 	await isiForm(page, "Purchase Order", { supplier: PEMASOK, schedule_date: besok }, [

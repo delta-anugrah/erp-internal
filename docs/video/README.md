@@ -76,9 +76,9 @@ Projects (proyek dan timesheet) tidak dibuat videonya: belum dipakai di pabrik.
 |---|---|---|
 | `ringkas-operator` | ada (narasi per kalimat, daftar isi) | disetujui Abel 2026-11-27; rekam lagi setelah akun contoh jadi `operator@` |
 | `ringkas-admin` | ada (narasi per kalimat, daftar isi) | rekam ulang 2026-11-27 setelah merge ke `main` (Beranda, form rapi), menunggu penilaian Abel |
-| `lengkap-p1-operator-mulai` | ada (narasi per kalimat, daftar isi; mengganti sandi lalu mengembalikannya) | direkam 2026-11-27 (4:10), menunggu penilaian Abel |
-| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam 2026-11-27 (8:24), menunggu penilaian Abel |
-| `lengkap-a1-admin-mulai` | ada (mengganti sandi admin@ lalu mengembalikannya; budi@ dihapus di akhir lewat developer@) | direkam 2026-11-27 (5:21), menunggu penilaian Abel |
+| `lengkap-p1-operator-mulai` | ada (narasi per kalimat, daftar isi; mengganti sandi lalu mengembalikannya) | direkam 2026-11-27 (4:10), menunggu penilaian Abel; rekam lagi setelah akun contoh jadi `operator@` |
+| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam 2026-11-27 (8:24), menunggu penilaian Abel; rekam lagi setelah akun contoh jadi `operator@` |
+| `lengkap-a1-admin-mulai` | ada (mengganti sandi admin@ lalu mengembalikannya; budi@ dihapus di akhir lewat superadmin@) | direkam 2026-11-27 (5:21), menunggu penilaian Abel |
 | `lengkap-a2-data-barang` | ada (membuat varian pigmen untuk warna tanpa pigmen, lalu menonaktifkannya) | direkam 2026-11-27 (4:56), menunggu penilaian Abel |
 | `lengkap-a3-mesin-dan-resep` | ada (impor CSV yang semua barisnya Tidak berubah; draf Perintah Produksi dihapus) | direkam 2026-11-27 (5:05), menunggu penilaian Abel |
 | `lengkap-a4-stok-awal` | ada (memilih bahan, kemasan, produk yang belum punya transaksi; stok awal dibatalkan di akhir) | direkam 2026-11-28 (5:42), menunggu penilaian Abel |
@@ -89,7 +89,7 @@ Projects (proyek dan timesheet) tidak dibuat videonya: belum dipakai di pabrik.
 | `lengkap-a9-biaya` | ada (biaya Bensin dibatalkan, draf Gaji Operator dihapus) | direkam 2026-11-28 (4:57), menunggu penilaian Abel |
 | `lengkap-a10-cek-data-dan-rencana` | ada (tombol Buat MPS; perkiraan, jadwal, dan lama produksi uji dibersihkan) | direkam 2026-11-28 (7:29), menunggu penilaian Abel |
 | `lengkap-h1-hr` | ada (Fajar, jadwal, jatah, absen, cuti uji dibersihkan; baris libur Idul Fitri dihapus) | direkam 2026-11-28 (8:12), menunggu penilaian Abel |
-| `lengkap-s1-super-admin` | ada (pengguna operator.baru@ dihapus di akhir) | direkam 2026-11-28 (4:40), menunggu penilaian Abel |
+| `lengkap-s1-super-admin` | ada (pengguna operator.baru@ dihapus di akhir) | direkam 2026-11-28 (4:40), menunggu penilaian Abel; rekam lagi setelah akun contoh jadi `superadmin@` |
 
 Penolong form di `rekam_demo.mjs` (`menu`, `baru`, `isiLink`, `isiKolom`, `isiSel`, `simpan`, `ajukan`,
 `lampirkan`, `cetak`, `bukuStok`, `selLaporan`, `bacaBaris`, `siapkanDokumen`, `bukaForm`, `menuGrup`, `buatDari`,

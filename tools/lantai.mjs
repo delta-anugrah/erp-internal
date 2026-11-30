@@ -46,7 +46,7 @@
 //   strip        back to the floor from a Work Order form (sidebar link, browser back): host left edge = page body's
 //                left edge (no empty strip), no dialog
 //   hidden       page left / tab hidden: no get_data on a nudge; on return the change shows within 3 s
-//   id           user@example.com in Indonesian: "Lantai Produksi" and the status names (switched back after)
+//   id           operator@example.com in Indonesian: "Lantai Produksi" and the status names (switched back after)
 //   hud          the info bar: company name, a ticking clock, 14 machines, status chips and KPIs equal to get_data(),
 //                a table row selects like a scene click, nothing covers the panel, camera +/−, the table's fold is
 //                remembered; at 390 px two compact rows, the table collapsed, the bottom sheet on top
@@ -128,7 +128,7 @@ const galat = [];
 page.on("console", (m) => m.type() === "error" && galat.push(m.text()));
 page.on("pageerror", (e) => galat.push(String(e)));
 
-const masuk = await page.request.post(`${URL}/api/method/login`, { form: { usr: "user@example.com", pwd: SANDI } });
+const masuk = await page.request.post(`${URL}/api/method/login`, { form: { usr: "operator@example.com", pwd: SANDI } });
 if (!masuk.ok()) {
 	console.error(`login failed (${masuk.status()})`);
 	process.exit(1);
@@ -283,7 +283,7 @@ async function bukaLantai(ctx, { tunggu = true } = {}) {
 }
 async function konteksMasuk(b, opsi = {}) {
 	const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, ...opsi });
-	const r = await ctx.request.post(`${URL}/api/method/login`, { form: { usr: "user@example.com", pwd: SANDI } });
+	const r = await ctx.request.post(`${URL}/api/method/login`, { form: { usr: "operator@example.com", pwd: SANDI } });
 	if (!r.ok()) throw new Error(`login failed (${r.status()})`);
 	return ctx;
 }
@@ -1256,10 +1256,10 @@ if (jalankan("id")) await kasus("id", async () => {
 		gagal.push(`id: ${e.message}`);
 	} finally {
 		try {
-			setNilai("User", "user@example.com", "language", "en");
-			bench("execute", "frappe.clear_cache", "--kwargs", JSON.stringify({ user: "user@example.com" }));
+			setNilai("User", "operator@example.com", "language", "en");
+			bench("execute", "frappe.clear_cache", "--kwargs", JSON.stringify({ user: "operator@example.com" }));
 		} catch (e) {
-			gagal.push(`id: could not switch user@example.com back to English: ${e.message.slice(0, 200)}`);
+			gagal.push(`id: could not switch operator@example.com back to English: ${e.message.slice(0, 200)}`);
 		}
 	}
 	await ctx.close();
@@ -1516,10 +1516,10 @@ if (jalankan("zona")) await kasus("zona", async () => {
 		cek(!p.__galat.length, `zona: console errors: ${p.__galat.slice(0, 3).join(" | ").slice(0, 300)}`);
 	} finally {
 		try {
-			setNilai("User", "user@example.com", "language", "en");
-			bench("execute", "frappe.clear_cache", "--kwargs", JSON.stringify({ user: "user@example.com" }));
+			setNilai("User", "operator@example.com", "language", "en");
+			bench("execute", "frappe.clear_cache", "--kwargs", JSON.stringify({ user: "operator@example.com" }));
 		} catch (e) {
-			gagal.push(`zona: could not switch user@example.com back to English: ${e.message.slice(0, 200)}`);
+			gagal.push(`zona: could not switch operator@example.com back to English: ${e.message.slice(0, 200)}`);
 		}
 		await ctx.close();
 	}

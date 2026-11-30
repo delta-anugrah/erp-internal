@@ -85,6 +85,9 @@ Lusin/Gross and knows no variant codes.
       fix), update popup hidden, Produksi submit fix `_baca_sumber` (PR #22); deployed 2026-11-30 16:15 (backup
       `20261130_161206` incl. R2, pull, migrate, ping 200, login `v0.0.4`, `bench version` 16.61.0/16.61.0/16.60.1,
       popup flag 1). Rollback = `.env.v0.0.3` on the server and restoring that backup (the schema moved).
+- [x] `v0.0.5` (Abel 2026-11-30): Frappe's Flow AI agents locked (`MODUL_MATI`, PR #24); deployed 2026-11-30 20:45
+      (backup `20261130_204110` incl. R2, pull, migrate, ping 200, login `v0.0.5`, Flow Session locked to
+      Administrator). Rollback = `.env.v0.0.4` on the server (no schema change).
 - [ ] Pins: check Frappe/ERPNext security advisories monthly (the popup is hidden now); raise them through a PR
       with the full run, as on 2026-11-30.
 - [x] Server `~/erp` files from the tag `v0.0.2` (2026-11-27): `Makefile`, `setup.sh`, `akun.sh`, `README.md`,
@@ -122,7 +125,7 @@ Lusin/Gross and knows no variant codes.
 - [ ] Server, Abel's to-dos (deploy session, 2026-11-28). R2 is live since 2026-11-27 18:15: bucket
       `erp-delta-anugrah-backup` in the usaha.ai Cloudflare account, official rclone v1.76.0 on the server, Bucket lock
       `retain-13-days` (tested: a delete is refused with 409).
-  - [ ] 2026-11-28 morning: the first 02:00 run reached R2 (an `OK` line and a `20261128_02…` set):
+  - [x] 2026-11-28 morning: the first 02:00 run reached R2 (an `OK` line and a `20261128_02…` set; checked 2026-11-30: nightly `OK`):
         `ssh erpdeltaprod 'tail -5 ~/erp/cadangan.log && rclone ls r2:erp-delta-anugrah-backup/erp'`.
   - [x] The rclone/R2 note in `deploy/server/README.md` "First install" (committed, PR #19).
   - [ ] First restore drill from R2 on a scratch stack, never on production (runbook "Monthly restore drill").
@@ -147,26 +150,14 @@ Lusin/Gross and knows no variant codes.
         `curl -fsS https://downloads.rclone.org/version.txt` against `rclone version`).
   - [ ] After 2026-12-10: `rclone deletefile r2:erp-delta-anugrah-backup/tes/lock.txt` (the lock test file).
   - [ ] Decide: encrypt the sets before upload (rclone crypt; the key must live in Bitwarden or the sets are lost).
-- [ ] Test everything together, then demo videos (Produksi, Admin) and the new admin's onboarding.
-      2026-11-26 evening: both Ringkas videos re-recorded with Abel's feedback (narration per sentence on its action,
-      "Kirim" not "Submit", "Purchase Order (PO)" captions, a Daftar isi card with chapter minutes, status waits for
-      the server); all 16 scripts follow those rules (`docs/video/README.md` "Aturan naskah"). Waiting for Abel's
-      verdict on the two new takes.
-      2026-11-27: Operator approved. Admin round 2 (whole numbers without ",000", "Cari…" filter row, a sample
-      purchase, Stock Ledger shown after each stock change) re-recorded. Round 3 (Abel: "ampir perfect"): a cut header shows its full text on hover (`judul_penuh.js`),
-      `ketik` waits 1 s, row 3 points at Proyek, SDM, Pengaturan; re-recorded. Then "Beranda" for Home, Order Readiness stock colours,
-      `TATA_FORM` (Sales Order and 13 more forms, guide pictures retaken),
-      Abel 2026-11-27: re-record the Admin video and the 14 Lengkap ones only after this is merged to `main` (more UI changes coming first).
-      After the merge (PR #18): Admin re-recorded (10:54), waiting for Abel's verdict. Lengkap P1 scenario written and
-      recorded (the language switch is in the sidebar header's menu since Frappe v16.53, guides fixed; the change
-      password dialog keeps the current session, so the operator logs out). 2026-11-28: all 14 Lengkap videos recorded with
-      voice in `~/Desktop/video-panduan/` (lengths in `docs/video/README.md`), all waiting for Abel's verdict.
-      2026-11-26: 16 scripts in `docs/video/`; recorder `tools/rekam_demo.mjs` (run under `caffeinate`); done:
-      `ringkas-operator`. Left: 15 scenarios, the Production Entry form opening under "Bangun" (done: `tampilan.SHELL_DOKUMEN`),
-      voice-over (done: `edge-tts` Ardi at -10 %, read per sentence through `teks` + `lalu()`), commit of the tool and scripts (done: fdd9646, 3f099eb). Abel 2026-11-26: rename the sample users to
-      `superadmin@`, `admin@`, `operator@example.com` (was `developer@`, `admin@`, `user@`) in `contoh.py`,
-      tests, tools and docs, after the deploy/akun session commits (shared files); remove the old users on
-      erp.localhost; then re-record `ringkas-operator` (captions changed 2026-11-26).
+- [ ] Guide videos: all 16 recorded with voice in `~/Desktop/video-panduan/` (lengths and status per video in
+      `docs/video/README.md`; tool and scripts committed in fdd9646, 3f099eb). Ringkas Operator approved by Abel
+      2026-11-27; Ringkas Admin (10:54, after PR #18) and the 14 Lengkap (2026-11-27/28) wait for his verdict.
+      A UI change after a take means that video is recorded again (rules: `docs/video/README.md` "Aturan naskah").
+- [x] Abel 2026-11-26: sample users renamed to `superadmin@`, `admin@`, `operator@example.com` (2026-11-30:
+      `contoh.py` `SUREL`, tests, tools, docs; on erp.localhost through `frappe.rename_doc`, so their records follow).
+- [ ] Re-record the videos that show the old login: `ringkas-operator`, P1, P2 (`user@`), S1 (`developer@`).
+- [ ] The new admin's onboarding (test everything together first).
 - [ ] Abel 2026-11-27: all guide videos (done 2026-11-28, waiting for his verdict), then a professional manual book
       PDF for Admin and one for Operator, in Indonesian, with real screenshots. Drafts: `docs/manual/operator.md`,
       `admin.md`, `shotlist.json` (133 shots, paths checked against the menus 2026-11-28); PDFs built by
@@ -296,7 +287,7 @@ run on several machines (Pot Bunga on 2, 4 and 6). Sheet "Bahan Baku" keeps cycl
 - [x] Take the `docs/panduan/` screenshots (`docs/panduan/gambar/*.png`, 6 for penjualan, pembelian, gudang, plus `produksi-1`;
       retake with `ERP_SANDI=<password> node tools/panduan_gambar.mjs`). `absen.md` and `proyek.md`
       reference no picture yet; `produksi.md` has `produksi-1.png` (the Production Floor).
-- [ ] Deferred (Samuel 2026-10-31: the office uses fingerprint, HR not a priority; location needs https, so test on the server): try the phone check-in (`/hrms`, Add to Home Screen) as `user@example.com` on a real phone. The sample
+- [ ] Deferred (Samuel 2026-10-31: the office uses fingerprint, HR not a priority; location needs https, so test on the server): try the phone check-in (`/hrms`, Add to Home Screen) as `operator@example.com` on a real phone. The sample
       password is `SAMPLE_PASSWORD` in `~/Desktop/Projects/erp-internal-bench/.env`.
 - [x] Sign in as `user@` and `admin@example.com`: User has no Settings, Admin does; full width. `cek_layar` 3 users OK 2026-10-31.
 - [x] As `admin@`: create a user with Role Profile User, then try to give it Developer (must be refused). Playwright/API 2026-10-31: Developer refused (403, "You cannot give these roles").

@@ -4,8 +4,8 @@
 //   ERP_SANDI=<password> node tools/manual_gambar.mjs              # every picture; ERP_URL defaults to erp.localhost:8002
 //   ERP_SANDI=<password> node tools/manual_gambar.mjs op-10 adm-26  # only the named ones (a prefix works too: op-)
 //
-// One fresh browser per picture, 1440x900, logged in as the shot list's user (operator@/superadmin@ when the old
-// user@/developer@ no longer log in), Indonesian UI unless the recipe says English. A recipe (RESEP) prepares the
+// One fresh browser per picture, 1440x900, logged in as the shot list's user,
+// Indonesian UI unless the recipe says English. A recipe (RESEP) prepares the
 // screen and may crop to an element (shot at 2x so the crop stays sharp). Drafts a recipe makes are deleted, things
 // it submits cancelled, machine statuses and each user's language put back. A picture that fails is reported and
 // left out (the PDF prints a grey box); exit code 1 when any failed.
@@ -21,7 +21,6 @@ const SANDI = process.env.ERP_SANDI;
 const AKAR = join(dirname(fileURLToPath(import.meta.url)), "..", "docs", "manual");
 const GAMBAR = join(AKAR, "gambar");
 const SHOTS = JSON.parse(readFileSync(join(AKAR, "shotlist.json"), "utf8"));
-const NAMA_BARU = { "user@example.com": "operator@example.com", "developer@example.com": "superadmin@example.com" };
 
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 // A local date (the site runs on Asia/Jakarta, like this laptop): toISOString would give yesterday before 07:00.
@@ -460,20 +459,20 @@ const RESEP = {
 	},
 	"adm-08-profil-modul": {
 		ke: async (h) => {
-			await h.form("User", h.akun["user@example.com"]);
+			await h.form("User", h.akun["operator@example.com"]);
 			await h.page.locator('[data-fieldname="module_profile"]').first().scrollIntoViewIfNeeded().catch(() => {});
 			await tidur(800);
 		},
 	},
 	"adm-09-sandi-diaktifkan": {
 		ke: async (h) => {
-			await h.form("User", h.akun["user@example.com"]);
+			await h.form("User", h.akun["operator@example.com"]);
 			await kartuPengaturan(h);
 		},
 	},
 	"adm-10-tolak-peran": {
 		ke: async (h) => {
-			await h.form("User", h.akun["user@example.com"]);
+			await h.form("User", h.akun["operator@example.com"]);
 			await h.page.evaluate(async () => {
 				if (cur_frm.fields_dict.role_profiles) {
 					cur_frm.add_child("role_profiles", { role_profile: "Super Admin" });
@@ -962,7 +961,7 @@ const bahasaAsli = {}; // user → language before the run
 const akun = {}; // shot-list user → the account that logs in
 
 async function masuk(context, user) {
-	for (const u of [akun[user], user, NAMA_BARU[user]].filter(Boolean)) {
+	for (const u of [akun[user], user].filter(Boolean)) {
 		const r = await context.request.post(`${URL}/api/method/login`, { form: { usr: u, pwd: SANDI } });
 		if (r.ok()) {
 			akun[user] = u;
