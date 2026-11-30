@@ -2,6 +2,15 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-12-01 early, restore drill from R2; manual shots retaken
+- First restore drill from R2 passed on Abel's Mac (production v0.0.5 image, scratch project `erp-pulih` on 8081):
+  set `20261130_204110`, sha256 equal R2 → server → Mac; Item 156, Customer 1, SLE 0, User 4, Work Order 0 equal
+  production; ping `pong`. Scratch stack and every copy removed. Abel checked Bitwarden's encryption key against the
+  server (length 44, last 6) and made the R2 read-only key for the admin PC (in Bitwarden).
+- Manual screenshots retaken after the user rename: 128/133; five still old (TODO), PDFs not rebuilt yet. Paused at
+  01:20 because the other session records the guide videos on erp.localhost until about 04:00 (one bench).
+- Found: on v16.61 a User form opened by `set_route` lands in Frappe's Users shell (TODO).
+
 ## 2026-11-30 night, v0.0.5 deployed; sample users renamed
 - v0.0.5 deployed 20:45 (PR #24 merged, tag CI green; backup `20261130_204110` incl. R2, migrate, ping 200, login
   `v0.0.5`, Flow Session's only Custom DocPerm is Administrator). Nightly R2 runs checked: `OK` on 11-29 and 11-30.
