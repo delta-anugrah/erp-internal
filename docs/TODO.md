@@ -111,17 +111,17 @@ Lusin/Gross and knows no variant codes.
       `retain-13-days` (tested: a delete is refused with 409).
   - [ ] 2026-11-28 morning: the first 02:00 run reached R2 (an `OK` line and a `20261128_02…` set):
         `ssh erpdeltaprod 'tail -5 ~/erp/cadangan.log && rclone ls r2:erp-delta-anugrah-backup/erp'`.
-  - [ ] Commit the rclone/R2 note in `deploy/server/README.md` "First install" with the next docs PR.
+  - [x] The rclone/R2 note in `deploy/server/README.md` "First install" (committed, PR #19).
   - [ ] First restore drill from R2 on a scratch stack, never on production (runbook "Monthly restore drill").
-  - [ ] Admin PC copy (`docs/cadangan-pc.md`, built 2026-11-27, uncommitted on `feat/lokal`):
+  - [ ] Admin PC copy (`docs/cadangan-pc.md`, built 2026-11-27, merged to `main` in PR #19, db39925):
     - [ ] R2 token: Create Account API token, Object Read only, only bucket `erp-delta-anugrah-backup`, TTL
           Forever, no IP filter (never the server's key). Endpoint, Access Key ID, Secret to Bitwarden "Delta Anugrah
           ERP Prod R2 backup (read-only)".
     - [ ] Test on Abel's Windows laptop with `~/Desktop/pasang-cadangan-pc.cmd` (CRLF copy): expect "Akses baca OK",
           "Jadwal dipasang", "SELESAI". A failure: photo of the screen to the session. Afterwards remove the task
           "ERP Delta Anugrah - tarik backup" and `C:\CadanganERP` from the laptop.
-    - [ ] After a passing test: `/run-checks` (full suite, `cek_layar`), commit only this change's files (another
-          session's edits are in the same tree), PR, merge; it reaches production with the next tag.
+    - [x] Committed and merged (PR #19) before the Windows test; a fix the test needs goes in a new PR. It reaches
+          production with the next tag.
     - [ ] At the factory: the admin PC's Windows account has a password (BitLocker if Pro), then Settings > Download
           Backups > PC Backup Installer as Super Admin, run it, check `C:\CadanganERP\log.txt` the next morning.
   - [ ] Repo `delta-anugrah/erp-internal` back to Private (it holds Samuel's prices and customers); raise the
@@ -150,7 +150,7 @@ Lusin/Gross and knows no variant codes.
       voice in `~/Desktop/video-panduan/` (lengths in `docs/video/README.md`), all waiting for Abel's verdict.
       2026-11-26: 16 scripts in `docs/video/`; recorder `tools/rekam_demo.mjs` (run under `caffeinate`); done:
       `ringkas-operator`. Left: 15 scenarios, the Production Entry form opening under "Bangun" (done: `tampilan.SHELL_DOKUMEN`),
-      voice-over (done: `edge-tts` Ardi at -10 %, read per sentence through `teks` + `lalu()`), commit of the tool and scripts. Abel 2026-11-26: rename the sample users to
+      voice-over (done: `edge-tts` Ardi at -10 %, read per sentence through `teks` + `lalu()`), commit of the tool and scripts (done: fdd9646, 3f099eb). Abel 2026-11-26: rename the sample users to
       `superadmin@`, `admin@`, `operator@example.com` (was `developer@`, `admin@`, `user@`) in `contoh.py`,
       tests, tools and docs, after the deploy/akun session commits (shared files); remove the old users on
       erp.localhost; then re-record `ringkas-operator` (captions changed 2026-11-26).

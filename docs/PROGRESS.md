@@ -2,7 +2,18 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
-## 2026-11-29 night, Company card text (uncommitted)
+## 2026-11-29 night, docs after PR #19 (PR #20)
+- docs-sync after db39925/3f099eb: PROGRESS headings name their commits instead of "(uncommitted)"; TODO's PC backup,
+  rclone note and recorder commit marked done; Admin manual A.1 adds Unduh Backup / Installer Backup PC (shot
+  `adm-86` retaken, `admin.pdf` rebuilt); `menunggu-samuel.md` row 8 (R2 live, PC installer built); A1 script note
+  on the changed Company card line; CLAUDE.md test count.
+- Tests: the first full run (00:50) had 391 tests, 1 failure in `test_bahasa`: the Company card text changed in
+  another session mid-run (`test_bahasa` rerun 6 OK). Full rerun (01:40): 391 tests, 6 failures and 5 errors, all in
+  `test_kelengkapan` after one `tabSingles` "Record has changed" lock with a bench worker; that module rerun 15 OK.
+  Ruff check + format OK. Not run: `cek_layar` (docs only).
+- Lesson: a wait loop `until ! pgrep -f "<pattern>"` matches its own shell and never ends; match the node process.
+
+## 2026-11-29 night, Company card text (c10a2ad, PR #20)
 - Abel: keep the Company logo field hidden and change the card instead. `tampilan.KETERANGAN["Company"]` is now
   "Company details" ("Data perusahaan"), no longer "... and logo"; TODO question closed.
 - Manual shots `adm-06-beranda-pengaturan` and `adm-86-sa-pengaturan` retaken, `admin.pdf` rebuilt. The A1 video
@@ -10,7 +21,7 @@ Newest first. One entry per working session: what changed, test results as run, 
 - Tests: `test_tampilan` 28 OK, `test_bahasa` 6 OK (the first try hit a one-off `tabSingles` deadlock with a bench
   worker; the rerun passed). Not run: the full suite, `cek_layar` (text only).
 
-## 2026-11-28 early morning, manual book screenshots (uncommitted)
+## 2026-11-28 early morning, manual book screenshots (3f099eb, PR #19)
 - New `tools/manual_gambar.mjs`: one recipe per `shotlist.json` id (`RESEP`), logged in as the shot's sample user
   (operator@/superadmin@ when user@/developer@ no longer log in), Indonesian UI unless the recipe says English; drafts
   it saves are deleted, Production Entries it submits through Daily Input cancelled, machine statuses and languages put
@@ -23,7 +34,7 @@ Newest first. One entry per working session: what changed, test results as run, 
   OK, `cek_layar` 3 users OK, no co-authored lines. Not run: `lantai.mjs`, `e2e_samuel.mjs` (nothing of theirs changed).
 - Next: Abel reads both PDFs; commit the tool with the next docs PR; decide whether the pictures are committed.
 
-## 2026-11-27 night, backup copy on the admin PC (uncommitted)
+## 2026-11-27 night, backup copy on the admin PC (db39925, PR #19)
 - Frappe's Download Backups page (`backups`) in Settings for Super Admin only (`KHUSUS_SUPER_ADMIN`, home 13
   shortcuts, `cek_layar` cap raised to 13); its emailed "Download Files Backup" removed (`public/js/backups.js`,
   `page_js`), "PC Backup Installer" added: `cadangan_pc.unduh` serves `data/pasang-cadangan-pc.cmd` (CRLF).
@@ -35,7 +46,7 @@ Newest first. One entry per working session: what changed, test results as run, 
   (pwsh 7 in Docker); the page checked as Super Admin (button, download 200) and Admin (no entry, 403).
   Not run: the full suite, `cek_layar`, the installer on Windows (Abel tests it on his laptop).
 
-## 2026-11-27 night to 11-28 morning, all Lengkap guide videos recorded (uncommitted)
+## 2026-11-27 night to 11-28 morning, all Lengkap guide videos recorded (3f099eb, PR #19)
 - Abel's answers: reject form teaches Jumlah Bagus 0 (good pieces always typed in Daily Input; P2 rows 28-29, operator
   manual section 6, `docs/panduan/produksi.md`); contact blanks left empty ("....."); shift hours written as they are.
 - `tools/rekam_demo.mjs`: 13 new scenarios (P2, A1-A10, H1, S1) and helpers (`bukaForm`, `menuGrup`, `buatDari`,
@@ -60,7 +71,7 @@ Newest first. One entry per working session: what changed, test results as run, 
 - Tests: only the dry runs and takes above; `run-tests` not run (no app code changed by this session).
 - Next: screenshots of `shotlist.json`, fix manual labels, rebuild the PDFs; Abel's verdict on the videos.
 
-## 2026-11-27 evening, guide videos after the merge of PR #18 (uncommitted)
+## 2026-11-27 evening, guide videos after the merge of PR #18 (3f099eb, PR #19)
 - Admin video re-recorded on `main`'s UI (Beranda, tidier forms): 10:54, framing OK, waiting for Abel's verdict.
 - Found while scripting Lengkap P1: Frappe v16.53 shows our language rows (`standard_navbar_items`) in the sidebar
   header's menu (the module name, top left), not in the user menu at the sidebar's foot (Settings, Manage Dock,
@@ -150,7 +161,7 @@ Newest first. One entry per working session: what changed, test results as run, 
 - A form no sidebar lists opened under Frappe's `canonical_shell` guess (Production Entry under Build for Produksi):
   `tampilan.SHELL_DOKUMEN` overrides it in `menu_samping` (asserts in `test_tampilan`, not run in this session).
 
-## 2026-11-26 evening, guide videos: Abel's feedback on the two Ringkas takes (uncommitted)
+## 2026-11-26 evening, guide videos: Abel's feedback on the two Ringkas takes (fdd9646, PR #18)
 - Lag on the Production Floor: the laptop was swapped out (13.3 of 14 GB swap, load 73); the recorder also drew at
   2x though headless Chromium's screencast always sends 1440x810 frames, so it now draws at 1x. Stopped the unused
   `erp-local` stack and `ujigo-cpns-qa-db` containers and the Music app for the takes.
@@ -167,7 +178,7 @@ Newest first. One entry per working session: what changed, test results as run, 
 - Takes: `ringkas-operator` 268.8 s and `ringkas-admin` 612.1 s, both exit 0, "every zoomed or pointed element in
   frame". Next: Abel's verdict, then the 14 Lengkap scenarios.
 
-## 2026-11-26, guide video scripts and the recorder (uncommitted)
+## 2026-11-26, guide video scripts and the recorder (fdd9646, PR #18)
 - `docs/video/`: index plus 16 scripts (2 Ringkas, 14 Lengkap: P1, P2, A1-A10, H1, S1; Projects left out), Indonesian,
   formal wording (Abel), no person's name; each a table of scene, caption and ElevenLabs voice-over text.
 - `tools/rekam_demo.mjs`: drawn cursor, typed keys, CSS zoom that keeps the element in frame above the caption bar

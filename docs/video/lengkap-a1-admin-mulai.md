@@ -38,6 +38,7 @@
 
 - Durasi narasi sekitar 5 menit 40 detik apabila dibaca perlahan.
 - Baris 5: sandi benar-benar diganti di jendela Pengaturan, jadi perekam mengembalikan sandi akun contoh setelah rekaman. Sesi yang sedang dipakai tetap masuk; centang "Keluar dari semua perangkat" hanya mengeluarkan perangkat lain.
+- Baris 10: rekaman 2026-11-28 masih menunjukkan baris kartu Perusahaan "Data dan logo perusahaan"; sejak 2026-11-29 tertulis "Data perusahaan" (PR #20). Ikut berubah saat A1 direkam ulang.
 - Baris 15: tabel peran ditambahkan saat penyuntingan video (Produksi: mencatat hasil dan status mesin; Admin: pesanan, gudang, barang, pengguna; Super Admin: seluruhnya, termasuk pengaturan usaha).
 - Baris 16: jangan sampai tersimpan dengan peran lain; sistem memang menolaknya.
 - Baris 19: ERPNext v16 menyembunyikan kolom logo di form Company, jadi logo tidak dipasang lewat video ini (logo contoh dipasang oleh `contoh.py`).

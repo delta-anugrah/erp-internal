@@ -1195,9 +1195,11 @@ Super Admin punya seluruh akses Admin, ditambah fitur di bawah. Berikan peran in
 ### A.1 Halaman pengaturan usaha
 
 Menu **Pengaturan** Super Admin memuat tujuh halaman: **Pengaturan Stok**, **Pengaturan Penjualan**, **Pengaturan
-Pembelian**, **Pengaturan Manufaktur**, **Pengaturan Akun**, **Pengaturan Proyek**, dan **Pengaturan SDM**.
+Pembelian**, **Pengaturan Manufaktur**, **Pengaturan Akun**, **Pengaturan Proyek**, dan **Pengaturan SDM**. Ada juga
+**Unduh Backup**: unduh backup terbaru, dan tombol **Installer Backup PC** untuk memasang salinan backup harian di
+PC admin (cara pasangnya ada di `docs/cadangan-pc.md`, dikerjakan tim IT).
 
-![Beranda Pengaturan Super Admin dengan tujuh halaman pengaturan](gambar/adm-86-sa-pengaturan.png)
+![Beranda Pengaturan Super Admin dengan tujuh halaman pengaturan dan Unduh Backup](gambar/adm-86-sa-pengaturan.png)
 
 Setelan yang sudah dipasang:
 
