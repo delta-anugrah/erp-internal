@@ -146,7 +146,7 @@ Lusin/Gross and knows no variant codes.
           Backups > PC Backup Installer as Super Admin, run it, check `C:\CadanganERP\log.txt` the next morning.
   - [ ] Repo `delta-anugrah/erp-internal` back to Private (it holds Samuel's prices and customers); raise the
         Actions spending limit if minutes were the reason.
-  - [ ] Delete the old sslip.io certificate: `sudo certbot delete --cert-name 165-22-249-172.sslip.io`.
+  - [x] Delete the old sslip.io certificate (Abel 2026-12-01; `erp-delta.usaha.ai` still answers 200 over HTTPS).
   - [ ] Tell Samuel the off-site backups sit in Nexio's (usaha.ai) Cloudflare account.
   - [ ] Clean up tokens: delete the broad "Linux Token" on `marcoabelz`, old tokens on `supportusahaai`; save the
         GitHub recovery codes in Bitwarden.
