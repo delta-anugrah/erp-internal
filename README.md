@@ -330,13 +330,17 @@ line saying what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.
 | Menu header | Home and links |
 |---|---|
 | Stock | Stock Entry, Delivery Note, Item, Brand, Warehouse, Stock Balance, Stock Ledger, Missing Documents |
-| Selling | Customer, Open Sales Orders (Sales Order), Delivery Note, Unpaid Sales Invoices (Sales Invoice), Payment Entry, Sales History |
-| Buying | Supplier, Pending Material Requests (Material Request), Purchase Order, Purchase Receipt, Purchase Invoice, Expense Entry, Monthly Expenses |
+| Selling | Customer, Open Sales Orders (Sales Order), Delivery Note, Sales History; Super Admin also Unpaid Sales Invoices (Sales Invoice), Payment Entry |
+| Buying | Supplier, Purchase Order, Purchase Receipt, Expense Entry, Monthly Expenses; Super Admin also Pending Material Requests (Material Request), Purchase Invoice |
 | Production Floor, Daily Input (own menu entries, first) | the floor page; the Daily Input page |
-| Manufacturing | Production Floor (home shortcut only), Work Orders in Process (Work Order), Daily Input (page; also an own menu entry), Plan vs Actual, Machine Capacity, then Admin only: Sales History, Master Production Schedule, MRP, Order Readiness, BOM, Sales Forecast, Item Lead Time |
+| Manufacturing | Production Floor (home shortcut only), Work Orders in Process (Work Order), Daily Input (page; also an own menu entry), Plan vs Actual, Machine Capacity, then Admin only: Workstation ("Mesin", `tampilan.KHUSUS_ADMIN`), Master Production Schedule, Order Readiness, BOM, Sales Forecast, Item Lead Time; Super Admin also MRP |
 | Projects | Open Projects (Project), My Open Tasks (Task), New Timesheet |
-| HR (HR app; its home is our Workspace "HR") | Employee, Employee Checkin, Today's Attendance (Attendance), New Leave Application, Shift Type, Shift Assignment, Holiday List, Leave Allocation |
-| Settings (Admin) | Users, Company, Opening Stock & Stock Count (Stock Reconciliation), Reject Reason, Missing Data; Super Admin also Stock, Selling, Buying, Manufacturing, Accounts, Projects and HR Settings (`tampilan.KHUSUS_SUPER_ADMIN`: setup rewrites several of their fields on every update), and Download Backups with the PC Backup Installer (`docs/cadangan-pc.md`) |
+| HR (HR app; its home is our Workspace "HR") | Employee, Today's Attendance (Attendance), New Leave Application, Shift Assignment, Holiday List, Leave Allocation; Super Admin also Employee Checkin, Shift Type |
+| Settings (Admin) | Users, Company, Opening Stock & Stock Count (Stock Reconciliation), Reject Reason, Missing Data; Super Admin also Stock, Selling, Buying, Manufacturing, Accounts, Projects and HR Settings (setup rewrites several of their fields on every update), and Download Backups with the PC Backup Installer (`docs/cadangan-pc.md`) |
+
+The "Super Admin also" links are `tampilan.KHUSUS_SUPER_ADMIN`: the business settings, and what Samuel did not ask for
+(no invoices or payments for now, no material requests or MRP, attendance by fingerprint; Abel 2026-12-01). They
+still open by URL and from other forms' Create buttons.
 
 The menu folds to a rail of module icons and opens again with the 32 px arrow at the panel's bottom edge; the browser
 remembers the choice (`erp_internal/public/css/erp_internal.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).
@@ -356,7 +360,10 @@ Three Role Profiles (`erp_internal/tampilan.py` `PROFIL_PERAN`), all in the one 
 - **Admin**: the manager roles (Work Orders, items, suppliers, BOMs, stock, delivery notes, raw material in, stock
   reconciliation, selling, buying, projects, HR), users and the business
   settings (menu header Settings). `erp_internal/pengguna.py` lets an Admin give only the Admin and Produksi roles and
-  never change a Super Admin's account. Admin only views Production Entries; a Manufacture straight from a Work
+  never change a Super Admin's account; its User lists and link searches leave out Administrator and Super Admin
+  accounts, and its Role/Module Profile choices show only Admin and Produksi (`daftar_user`, `daftar_profil_peran`,
+  `daftar_profil_modul`); the Module Profile follows the Role Profile on save (`pengguna.profil_modul`), and an
+  Admin sees only Role Profiles on the User form's Roles & Permissions tab. Admin only views Production Entries; a Manufacture straight from a Work
   Order (its Finish button) is refused, so all output goes through a Production Entry. Guide: `docs/panduan/admin.md`.
 - **Super Admin** (was Developer): Admin plus System Manager (Build, System Settings, the Work Order's Finish, and
   Production Entries).

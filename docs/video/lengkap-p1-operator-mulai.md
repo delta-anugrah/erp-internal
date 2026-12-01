@@ -33,7 +33,7 @@
 ## Catatan rekam
 
 - Baris 1 sampai 4 direkam dengan akun yang masih berbahasa Inggris. Halaman masuk mengikuti bahasa situs (Inggris), jadi tombolnya **Continue**. Apabila akun Citra sudah berbahasa Indonesia, pilih **English** terlebih dahulu sebelum rekaman.
-- Pilihan bahasa ada di menu judul pojok kiri atas (nama bagian yang terbuka), bukan di menu nama: Frappe v16.53 memindahkannya ke sana. Menu nama di kiri bawah berisi Pengaturan, Manage Dock, Muat ulang, dan Keluar.
+- Pilihan bahasa ada di menu judul pojok kiri atas (nama bagian yang terbuka), bukan di menu nama: Frappe v16.53 memindahkannya ke sana. Menu nama di kiri bawah berisi Pengaturan, Atur Dock, Muat ulang, dan Keluar.
 - Tombol di jendela Pengaturan mengikuti terjemahan bawaan Frappe (Profil, Ubah Kata sandi, Atur Kata Sandi Baru, Keluar dari semua perangkat setelah mengubah kata sandi).
 - Baris 8: setelah rekaman, kembalikan sandi Citra ke sandi akun contoh (Admin dapat melakukannya melalui **Pengaturan → Pengguna**, atau jalankan ulang `buat_contoh`), karena `cek_layar` dan skrip rekam lain menggunakan sandi tersebut.
 - Baris 9: halaman masuk sesudah keluar dapat tampil dalam bahasa Inggris; tombolnya tidak disebut di narasi.

@@ -11,13 +11,16 @@ holders are not limited. Every path is checked on the server:
   edit): `cek_user_awal`, `cek_user`;
 - Has Role `before_insert`/`validate` (a role row written on its own): `cek_peran`;
 - User `has_permission` for any change, which also covers rename: `boleh_ubah`.
+
+Lists and link searches hide those accounts, and the Super Admin profiles, from a limited user
+(`permission_query_conditions`: `daftar_user`, `daftar_profil_peran`, `daftar_profil_modul`).
 """
 
 import frappe
 from frappe import _
 from frappe.permissions import ADMIN_ROLE, AUTOMATIC_ROLES
 
-from erp_internal.tampilan import PERAN_BOLEH_ADMIN
+from erp_internal.tampilan import ADMIN, PERAN_BOLEH_ADMIN, PRODUKSI, PROFIL_PERAN
 
 # Guest, All and Desk User need no grant. Administrator is in Frappe's AUTOMATIC_ROLES too, so it is taken out.
 OTOMATIS = set(AUTOMATIC_ROLES) - {ADMIN_ROLE}
@@ -103,6 +106,44 @@ def cek_peran(doc, method=None) -> None:
 
 
 UBAH = ("write", "create", "delete", "share", "rename")  # the rights boleh_ubah withholds
+
+
+def daftar_user(user=None) -> str:
+	"""User permission_query_conditions: a limited user's lists and link searches leave out the protected
+	accounts (Administrator, Super Admins), as `dilindungi` (Abel 2026-11-30: users must not know of them)."""
+	if bebas(user):
+		return ""
+	standar = ", ".join(frappe.db.escape(u) for u in frappe.STANDARD_USERS)
+	boleh = ", ".join(frappe.db.escape(r) for r in sorted(PERAN_BOLEH_ADMIN | OTOMATIS))
+	return (
+		f"`tabUser`.name not in ({standar}) and not exists (select 1 from `tabHas Role` hr"
+		f" where hr.parenttype = 'User' and hr.parent = `tabUser`.name and hr.role not in ({boleh}))"
+	)
+
+
+def _profil_boleh(doctype: str, user) -> str:
+	# ERPNext and HRMS bring profiles of their own (Accounts, Sales, HR, ...): nobody picks those (Abel 2026-12-01).
+	nama = PROFIL_PERAN if bebas(user) else (ADMIN, PRODUKSI)
+	return f"`tab{doctype}`.name in ({', '.join(frappe.db.escape(n) for n in nama)})"
+
+
+def profil_modul(doc, method=None) -> None:
+	"""User before_validate: a user of one of our Role Profiles gets the Module Profile of the same name, so nobody
+	sets it by hand (`tampilan._modul_pengguna` does the same for every user at migrate)."""
+	nama = {r.role_profile for r in doc.get("role_profiles") or []} or {doc.role_profile_name} - {None, ""}
+	if len(nama) == 1 and (p := next(iter(nama))) in PROFIL_PERAN and doc.name not in frappe.STANDARD_USERS:
+		doc.module_profile = p
+
+
+def daftar_profil_peran(user=None) -> str:
+	"""Role Profile permission_query_conditions: our three profiles only, and a limited user only Admin or
+	Produksi."""
+	return _profil_boleh("Role Profile", user)
+
+
+def daftar_profil_modul(user=None) -> str:
+	"""Module Profile permission_query_conditions: as `daftar_profil_peran`."""
+	return _profil_boleh("Module Profile", user)
 
 
 def boleh_ubah(doc, ptype=None, user=None, debug=False) -> bool:

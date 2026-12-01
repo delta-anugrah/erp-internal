@@ -175,3 +175,4 @@ the date and the counts at the end of this file. Then `docker compose -p erp-pul
 | Date | Source counts (Item / Customer / SLE) | Restored counts | By |
 |---|---|---|---|
 | 2026-10-31 | local rehearsal, image `erp-internal:v0.0.1`, Samuel's catalog and sales loaded: Item 127, Item Price 164, Sales History 513, Workstation 14 (no customers or stock yet) | the same | Claude (Abel's Mac, not production) |
+| 2026-12-01 | production `erp-delta.usaha.ai` v0.0.5, set `20261130_204110` pulled from R2 (sha256 checked server to Mac): Item 156, Customer 1, SLE 0, User 4, Work Order 0, last Version 2026-11-30 16:20 | the same, ping `pong`, migrate clean; image `ghcr.io/delta-anugrah/erp-internal:v0.0.5`, compose project `erp-pulih` on port 8081; no encrypted secret stored yet, so the encryption key was set but not exercised | Claude (Abel's Mac, not production) |

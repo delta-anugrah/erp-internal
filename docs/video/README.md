@@ -18,6 +18,11 @@ Kalimat menunggu kalimat sebelumnya selesai. Jumlah `lalu()` per baris harus sam
 (sisa kalimat dibacakan sebelum teks layar berikutnya). Ganti lewat `ERP_SUARA`, `ERP_TEMPO`; `ERP_TANPA_SUARA=1`
 merekam tanpa suara (dry run cepat). Hasil: `~/Desktop/video-panduan/<naskah>.mp4`.
 
+Istilah Inggris dibaca cara Inggris (Abel 2026-12-01): tabel `LAFAL` di `rekam_demo.mjs` mengeja ulang kata untuk
+suara saja (Tim IT jadi "ai-ti", Seal Cap "sil kep", template "templet", Purchase Order, Excel, reject, shift, item,
+tab, dan lainnya); teks layar tetap. Tambah kata ke tabel itu kalau rekaman masih membacanya cara Indonesia. Kalimat
+yang kena tabel dibuat ulang suaranya (kunci cache berubah).
+
 Aturan naskah (Abel 2026-11-26):
 
 - Nama tombol ditulis seperti di layar bahasa Indonesia: Simpan, Kirim (bukan Submit), Buat, Batalkan, Ya, ikon printer.
@@ -33,6 +38,12 @@ Aturan naskah (Abel 2026-11-26):
   untuk siap: huruf yang diketik lebih cepat dari itu hilang ("10-12-2026" jadi "12-2026", lalu "Invalid date"),
   jadi `isiSel` selalu jeda dulu sebelum mengetik.
 - Setiap ketikan (`ketik`) jeda 1 detik setelah kolom diklik, seperti orang melihat kolomnya dulu (Abel 2026-11-27).
+- Kolom pilihan dipilih dari daftarnya, tidak diketik (Abel 2026-11-30): `pilihDariDaftar` membuka daftar dulu dan
+  mengetik hanya kalau pilihannya tidak ada di daftar pertama (daftar panjang seperti barang). Yang diketik adalah nama
+  datanya, bukan terjemahannya: Jenis Kelamin dicari "Male", tampil "Laki-laki".
+- Video Admin dan Produksi tidak menampilkan akun atau peran Super Admin (aplikasi menyembunyikannya dari Admin), dan
+  suara serta teks video menyebut peran itu "Tim IT" (Abel 2026-11-30). Label di layar video S1 tetap "Super Admin".
+- Absen tidak dibahas: kantor memakai mesin sidik jari (Abel 2026-11-30).
 
 Dry run juga wajib lewat `caffeinate -i` (2026-11-27: laptop tidur satu jam di tengah dry run A4).
 Laptop harus longgar saat rekam: memori penuh (swap hampir habis) membuat Lantai Produksi butuh 60 detik untuk tampil
@@ -65,31 +76,43 @@ caffeinate -i node --env-file=../erp-internal-bench/.env tools/rekam_demo.mjs ri
 | A8 | Gudang dan kirim | Admin | [lengkap-a8-gudang-dan-kirim.md](lengkap-a8-gudang-dan-kirim.md) |
 | A9 | Biaya | Admin | [lengkap-a9-biaya.md](lengkap-a9-biaya.md) |
 | A10 | Cek data dan rencana | Admin | [lengkap-a10-cek-data-dan-rencana.md](lengkap-a10-cek-data-dan-rencana.md) |
-| H1 | HR: karyawan, absen, cuti | Admin | [lengkap-h1-hr.md](lengkap-h1-hr.md) |
-| S1 | Super Admin | Super Admin | [lengkap-s1-super-admin.md](lengkap-s1-super-admin.md) |
+| H1 | HR: karyawan, shift, cuti | Admin | [lengkap-h1-hr.md](lengkap-h1-hr.md) |
+| S1 | Tim IT (peran Super Admin) | Tim IT | [lengkap-s1-super-admin.md](lengkap-s1-super-admin.md) |
 
 Projects (proyek dan timesheet) tidak dibuat videonya: belum dipakai di pabrik.
 
 ## Status rekaman
 
+Semua rekaman di bawah perlu direkam ulang (Abel 2026-11-30): kolom pilihan dipilih dari daftar, Super Admin
+tidak tampil di video Admin, sebutan "Tim IT", H1 tanpa absen. Rekam ulang 2026-12-01 dini hari ke
+`~/Desktop/video-panduan/ulang-2026-12-01/`: 16 dari 16 jadi (framing OK), menunggu penilaian Abel. A4 baru jadi
+setelah `bench start` di-restart: worker lama dari sebelum Frappe v16.61 (`ImportError`) membuat laporan Saldo Stok
+tetap Queued.
+
+Menu dipangkas 2026-12-01 (Admin dan Produksi hanya melihat yang diminta Mas Samuel): naskah A3 (kartu **Mesin**),
+A5 (tanpa Permintaan Barang, Faktur Pembelian, Pembayaran), A6 (tanpa Faktur Penjualan dan Pembayaran), A10 (tanpa
+MRP) dan H1 (tanpa Jenis Shift) sudah diubah, jadi rekaman 2026-12-01 kelima video itu perlu direkam ulang, begitu juga A1 dan S1 (sandi di dialog Pengguna
+Baru, tanpa langkah Profil Modul). Skenarionya
+di `rekam_demo.mjs` sudah ikut naskah baru; rekam setelah Abel bilang "rekam".
+
 | Video | Skenario di `rekam_demo.mjs` | Rekaman |
 |---|---|---|
-| `ringkas-operator` | ada (narasi per kalimat, daftar isi) | disetujui Abel 2026-11-27; rekam lagi setelah akun contoh jadi `operator@` |
-| `ringkas-admin` | ada (narasi per kalimat, daftar isi) | rekam ulang 2026-11-27 setelah merge ke `main` (Beranda, form rapi), menunggu penilaian Abel |
-| `lengkap-p1-operator-mulai` | ada (narasi per kalimat, daftar isi; mengganti sandi lalu mengembalikannya) | direkam 2026-11-27 (4:10), menunggu penilaian Abel; rekam lagi setelah akun contoh jadi `operator@` |
-| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam 2026-11-27 (8:24), menunggu penilaian Abel; rekam lagi setelah akun contoh jadi `operator@` |
-| `lengkap-a1-admin-mulai` | ada (mengganti sandi admin@ lalu mengembalikannya; budi@ dihapus di akhir lewat superadmin@) | direkam 2026-11-27 (5:21), menunggu penilaian Abel |
-| `lengkap-a2-data-barang` | ada (membuat varian pigmen untuk warna tanpa pigmen, lalu menonaktifkannya) | direkam 2026-11-27 (4:56), menunggu penilaian Abel |
-| `lengkap-a3-mesin-dan-resep` | ada (impor CSV yang semua barisnya Tidak berubah; draf Perintah Produksi dihapus) | direkam 2026-11-27 (5:05), menunggu penilaian Abel |
-| `lengkap-a4-stok-awal` | ada (memilih bahan, kemasan, produk yang belum punya transaksi; stok awal dibatalkan di akhir) | direkam 2026-11-28 (5:42), menunggu penilaian Abel |
-| `lengkap-a5-pembelian` | ada (Permintaan Barang dibuat dulu; rantai dibatalkan; pemasok uji diganti nama dan dinonaktifkan) | direkam 2026-11-28 (8:44), menunggu penilaian Abel |
-| `lengkap-a6-penjualan` | ada (harga satu produk berstok dibuat untuk rekaman; pelanggan uji diganti nama dan dinonaktifkan) | direkam 2026-11-28 (8:48), menunggu penilaian Abel |
-| `lengkap-a7-produksi` | ada (Pesanan Seal Cap dibuat lewat API dengan lampiran; perintah produksi uji dihentikan dan ditutup) | direkam 2026-11-28 (6:05), menunggu penilaian Abel |
-| `lengkap-a8-gudang-dan-kirim` | ada (dokumen dibatalkan di akhir; foto yang dilampirkan ke dokumen contoh dihapus lagi) | direkam 2026-11-28 (7:06), menunggu penilaian Abel |
-| `lengkap-a9-biaya` | ada (biaya Bensin dibatalkan, draf Gaji Operator dihapus) | direkam 2026-11-28 (4:57), menunggu penilaian Abel |
-| `lengkap-a10-cek-data-dan-rencana` | ada (tombol Buat MPS; perkiraan, jadwal, dan lama produksi uji dibersihkan) | direkam 2026-11-28 (7:29), menunggu penilaian Abel |
-| `lengkap-h1-hr` | ada (Fajar, jadwal, jatah, absen, cuti uji dibersihkan; baris libur Idul Fitri dihapus) | direkam 2026-11-28 (8:12), menunggu penilaian Abel |
-| `lengkap-s1-super-admin` | ada (pengguna operator.baru@ dihapus di akhir) | direkam 2026-11-28 (4:40), menunggu penilaian Abel; rekam lagi setelah akun contoh jadi `superadmin@` |
+| `ringkas-operator` | ada (narasi per kalimat, daftar isi) | direkam ulang 2026-12-01 (4:35), menunggu penilaian Abel |
+| `ringkas-admin` | ada (narasi per kalimat, daftar isi) | direkam ulang 2026-12-01 (10:45), menunggu penilaian Abel |
+| `lengkap-p1-operator-mulai` | ada (narasi per kalimat, daftar isi; mengganti sandi lalu mengembalikannya) | direkam ulang 2026-12-01 (4:15), menunggu penilaian Abel |
+| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam ulang 2026-12-01 (8:58), menunggu penilaian Abel |
+| `lengkap-a1-admin-mulai` | ada (mengganti sandi admin@ lalu mengembalikannya; budi@ dihapus di akhir lewat superadmin@) | direkam ulang 2026-12-01 (4:55); naskah diubah sesudahnya (sandi di dialog Pengguna Baru, tanpa langkah Profil Modul), perlu rekam ulang |
+| `lengkap-a2-data-barang` | ada (membuat varian pigmen untuk warna tanpa pigmen, lalu menonaktifkannya) | direkam ulang 2026-12-01 (5:05), menunggu penilaian Abel |
+| `lengkap-a3-mesin-dan-resep` | ada (impor CSV yang semua barisnya Tidak berubah; draf Perintah Produksi dihapus) | direkam ulang 2026-12-01 (5:12); naskah diubah sesudahnya, perlu rekam ulang |
+| `lengkap-a4-stok-awal` | ada (memilih bahan, kemasan, produk yang belum punya transaksi; stok awal dibatalkan di akhir) | direkam ulang 2026-12-01 (5:37), menunggu penilaian Abel |
+| `lengkap-a5-pembelian` | ada (pesanan pembelian langsung, tanpa Permintaan Barang; rantai dibatalkan; pemasok uji diganti nama dan dinonaktifkan) | direkam ulang 2026-12-01 (6:25); naskah dipangkas sesudahnya, perlu rekam ulang |
+| `lengkap-a6-penjualan` | ada (harga satu produk berstok dibuat untuk rekaman; pelanggan uji diganti nama dan dinonaktifkan) | direkam ulang 2026-12-01 (8:27); naskah diubah sesudahnya, perlu rekam ulang |
+| `lengkap-a7-produksi` | ada (Pesanan Seal Cap dibuat lewat API dengan lampiran; perintah produksi uji dihentikan dan ditutup) | direkam ulang 2026-12-01 (6:11), menunggu penilaian Abel |
+| `lengkap-a8-gudang-dan-kirim` | ada (dokumen dibatalkan di akhir; foto yang dilampirkan ke dokumen contoh dihapus lagi) | direkam ulang 2026-12-01 (9:45), menunggu penilaian Abel |
+| `lengkap-a9-biaya` | ada (biaya Bensin dibatalkan, draf Gaji Operator dihapus) | direkam ulang 2026-12-01 (4:47), menunggu penilaian Abel |
+| `lengkap-a10-cek-data-dan-rencana` | ada (tombol Buat MPS; perkiraan, jadwal, dan lama produksi uji dibersihkan) | direkam ulang 2026-12-01 (7:16); naskah diubah sesudahnya, perlu rekam ulang |
+| `lengkap-h1-hr` | ada (Fajar, jadwal, jatah, cuti uji dibersihkan; baris libur Idul Fitri dihapus; tanpa absen sejak 2026-11-30) | direkam ulang 2026-12-01 (5:53); naskah diubah sesudahnya, perlu rekam ulang |
+| `lengkap-s1-super-admin` | ada (pengguna operator.baru@ dihapus di akhir) | direkam ulang 2026-12-01 (4:41); naskah diubah sesudahnya (sandi di dialog Pengguna Baru, tanpa langkah Profil Modul), perlu rekam ulang |
 
 Penolong form di `rekam_demo.mjs` (`menu`, `baru`, `isiLink`, `isiKolom`, `isiSel`, `simpan`, `ajukan`,
 `lampirkan`, `cetak`, `bukuStok`, `selLaporan`, `bacaBaris`, `siapkanDokumen`, `bukaForm`, `menuGrup`, `buatDari`,

@@ -3,7 +3,9 @@
 > **Dipakai Admin sejak 2026-11-23** (Mas Samuel: PO dan Sales Order, cetak format PO Samuel). Surat jalan boleh
 > tetap langsung tanpa Sales Order (`gudang.md`). Cuma **Admin** yang bisa membuka menu Selling.
 
-Untuk **Admin**. Urutannya: **Sales Order → Delivery Note → Sales Invoice → Payment Entry**.
+Untuk **Admin**. Urutannya: **Sales Order → Delivery Note**. Menu **Selling** Admin berisi Customer, Sales Order,
+Delivery Note dan Sales History. Faktur (**Sales Invoice**) dan pembayaran (**Payment Entry**) belum dipakai (Mas
+Samuel belum minta), jadi cuma ada di menu Super Admin.
 
 Tampilan aslinya bahasa Inggris. Mau bahasa Indonesia: klik judul menu di pojok kiri atas menu samping (nama bagian yang
 terbuka, misalnya **Selling**), pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampilan bahasa Inggris.
@@ -47,7 +49,9 @@ Stok tidak cukup? Sistem menolak Submit. Cek stoknya dulu; stok tidak boleh minu
 
 ![Delivery Note](gambar/penjualan-2.png)
 
-## 3. Tagih pelanggan (Sales Invoice)
+## 3. Tagih pelanggan (Sales Invoice, belum dipakai)
+
+Belum dipakai dan tidak ada di menu Admin. Kalau nanti perlu, langkahnya:
 
 1. Di Delivery Note yang sudah Submit: **Create → Sales Invoice**.
 2. Faktur cuma untuk mencatat (perusahaan tidak PKP): **Sales Taxes and Charges Template** dibiarkan kosong.
@@ -56,7 +60,7 @@ Stok tidak cukup? Sistem menolak Submit. Cek stoknya dulu; stok tidak boleh minu
 
 ![Sales Invoice](gambar/penjualan-3.png)
 
-## 4. Catat pembayaran (Payment Entry)
+## 4. Catat pembayaran (Payment Entry, belum dipakai)
 
 1. Di Sales Invoice: **Create → Payment**.
 2. Isi tanggal dan jumlah yang diterima, pilih rekening atau kas. **Save**, **Attach** bukti pembayarannya (foto atau scan), lalu **Submit**.

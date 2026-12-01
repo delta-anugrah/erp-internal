@@ -282,7 +282,37 @@ let sisaKalimat = []; // the current row's sentences not yet spoken
 const TANPA_SUARA = process.env.ERP_TANPA_SUARA === "1";
 // Splits at ". ", "? ", "! " (a number like 1.250 has no space after its dot).
 const kalimat = (s) => s.split(/(?<=[.?!])\s+/).filter(Boolean);
-function suaraUntuk(ucapan, tembolok) {
+// English terms spelled the way the Indonesian voice then says them in English (Abel 2026-12-01: "Tim IT" as
+// "tim ai-ti", Seal Cap, template). Only the spoken text changes; the captions keep the real words. Add a word here
+// when a take says it the Indonesian way.
+const LAFAL = [
+	[/\bIT\b/g, "ai-ti"],
+	[/\bSeal Cap\b/gi, "sil kep"],
+	[/\btemplate/gi, "templet"],
+	[/\bPurchase Order\b/g, "percis order"],
+	[/\bExcel\b/g, "eksel"],
+	[/\breject/gi, "rijek"],
+	[/\bShort Shot\b/g, "syort syot"],
+	[/\bshift/gi, "syif"],
+	[/\bPacking\b/g, "peking"],
+	[/\bPieces\b/g, "pisis"],
+	[/\bemail/gi, "imel"],
+	[/\btab\b/gi, "teb"],
+	[/\bWhatsApp\b/g, "wotsap"],
+	[/\bPDF\b/g, "pi di ef"],
+	[/\bMPS\b/g, "em pi es"],
+	[/\bERP\b/g, "i ar pi"],
+	[/\bitem/gi, "aitem"],
+	[/\bSystem Settings\b/g, "sistem setings"],
+	[/\bMaterial Requirements Planning\b/g, "metirial rikwairmens plening"],
+	[/\bBuild\b/g, "bild"],
+	[/\bCustomer Relationship Management\b/g, "kastemer rileisyensyip menejmen"],
+	[/\brunner\b/g, "raner"],
+	[/\bfile\b/g, "fail"],
+	[/\blogin\b/gi, "log in"],
+];
+function suaraUntuk(teksAsli, tembolok) {
+	const ucapan = LAFAL.reduce((s, [pola, ganti]) => s.replace(pola, ganti), teksAsli);
 	const kunci = createHash("sha1").update(`${SUARA}|${TEMPO}|${ucapan}`).digest("hex").slice(0, 16);
 	const berkas = join(tembolok, `${kunci}.mp3`);
 	if (!existsSync(berkas)) {
@@ -797,10 +827,21 @@ async function baru() {
 	await page.waitForFunction(() => window.cur_frm?.doc?.__islocal, null, { timeout: 30000 });
 	await tunggu(1000);
 }
+// A person picks from the list the field opens; typing only when the choice is not in it (Abel 2026-11-30). `cari`
+// is matched against the record's name, so for a translated record (Gender "Male", shown "Laki-laki") it is the name.
 async function pilihDariDaftar(cari, pilih) {
-	await ketik(cari);
 	const opsi = pilihan().filter({ hasText: pilih || cari }).first();
-	await opsi.waitFor({ state: "visible", timeout: 15000 });
+	const sudahAda = await opsi
+		.waitFor({ state: "visible", timeout: 2500 })
+		.then(() => true)
+		.catch(() => false);
+	if (!sudahAda) {
+		await ketik(cari);
+		await opsi.waitFor({ state: "visible", timeout: 15000 });
+	}
+	// The list scrolls inside a short box: an option below its edge still counts as visible, and a click on its spot
+	// lands on the form under the list (the field stays empty). Scroll it in first, as a person would.
+	await opsi.evaluate((e) => e.scrollIntoView({ block: "nearest" }));
 	await tidur(500);
 	await klik(opsi);
 	await tunggu(700);
@@ -2371,7 +2412,7 @@ async function lengkapA1() {
 			}
 		}
 		// 11
-		await teks("Pengaturan usaha hanya untuk Super Admin");
+		await teks("Pengaturan usaha dipegang Tim IT");
 		await gerak(800, 400);
 		await lalu();
 		await tungguSuara();
@@ -2385,7 +2426,7 @@ async function lengkapA1() {
 		await page.locator('.modal.show [data-fieldname="email"] input').first().waitFor({ state: "visible", timeout: 30000 });
 		await tunggu(1000);
 		// 13: the New User dialog (quick entry)
-		await teks("Isi email, nama, dan peran Produksi");
+		await teks("Isi email, nama, peran Produksi, dan sandi");
 		const dlg = (f) => page.locator(`.modal.show .frappe-control[data-fieldname="${f}"]`).first();
 		await klik(dlg("email").locator("input"));
 		await ketik(BUDI);
@@ -2397,6 +2438,9 @@ async function lengkapA1() {
 		// A Table MultiSelect keeps its list open over the dialog's button: a click on the title closes it.
 		await klik(page.locator(".modal.show .modal-title").first());
 		await tidur(500);
+		// The first password goes in the dialog itself (Abel 2026-12-01).
+		await klik(dlg("new_password").locator("input"));
+		await ketik(SANDI_BARU);
 		await lalu();
 		await klik(page.locator(".modal.show .btn-modal-primary").first());
 		// The dialog saves and stays on the list: open the new row.
@@ -2407,40 +2451,25 @@ async function lengkapA1() {
 		await page.waitForFunction((b) => window.cur_frm?.doc?.name === b, BUDI, { timeout: 30000 });
 		await tunggu(1500);
 		// 14
-		await teks("Isi Profil Modul sesuai perannya");
+		// The Module Profile follows the Role Profile (pengguna.profil_modul); an Admin sees the Role Profiles only.
+		await teks("Hak akses mengikuti perannya");
 		const tab = (i) => page.locator(".form-tabs:visible .nav-link").nth(i); // 0 User Details, 1 Roles & Permissions
 		await klik(tab(1));
 		await tidur(800);
-		await isiLink("module_profile", "Produksi", "Produksi");
 		await lalu();
-		await simpan();
+		await ke(page.locator('.frappe-control[data-fieldname="role_profiles"]:visible').first());
+		await tungguSuara();
 		// 15
 		await teks("Produksi hanya mencatat hasil produksi");
-		await kartuLayar("Tiga peran", [
+		// Only the two roles an Admin hands out: Admin and Produksi videos never show the Super Admin (Abel 2026-11-30).
+		await kartuLayar("Peran", [
 			["Produksi", "Mencatat hasil produksi dan status mesin"],
 			["Admin", "Pesanan, gudang, barang, dan pengguna"],
-			["Super Admin", "Seluruhnya, termasuk pengaturan usaha"],
 		]);
 		await lalu();
 		await tungguSuara();
 		await tutupKartu();
-		// 16: Super Admin added to Role Profiles and saved: the server refuses (pengguna.py), the form reloads clean
-		await teks("Admin hanya memberi peran Produksi atau Admin");
-		await klik(kolom("role_profiles").locator("input").first());
-		await pilihDariDaftar("Super", "Super Admin");
-		await klik(page.locator(".page-actions .primary-action:visible").first());
-		const tolak = page.locator(".modal.show .modal-content").filter({ hasText: /peran|roles/ }).first();
-		await tolak.waitFor({ state: "visible", timeout: 30000 });
-		await tidur(800);
-		await zoom(tolak, 1.4);
-		await lalu();
-		await tungguSuara();
-		await zoom(null);
-		await page.keyboard.press("Escape");
-		await tidur(600);
-		await muatUlangForm();
-		await tunggu(1500);
-		// 17
+		// 16
 		await teks("Sandi terlupa atau karyawan berhenti bekerja");
 		const labelSandi = await page.evaluate(() => encodeURIComponent(__("Password")));
 		await klik(page.locator(`.page-actions .inner-group-button[data-label="${labelSandi}"] button`).first());
@@ -2863,7 +2892,10 @@ async function lengkapA3() {
 		// 3
 		bab("Data mesin");
 		await teks("14 mesin: Mesin 01 sampai 14");
-		await page.goto(`${URL}/desk/workstation`);
+		// The Mesin card (Workstation, Admin and Super Admin only since 2026-12-01) on Manufacturing's home; the
+		// anchored pattern skips "Kapasitas Mesin", the card text starting with its title.
+		await menu("/desk/manufacturing");
+		await klik(page.locator(".widget.shortcut-widget-box").filter({ hasText: /^\s*Mesin\b/ }).first());
 		await page.waitForSelector(".list-row-container:visible", { timeout: 30000 });
 		await tunggu(1500);
 		await ke(page.locator(".list-row-container").first());
@@ -3269,11 +3301,12 @@ async function simpanLampirKirim(berkas) {
 	await ajukan();
 }
 
-// docs/video/lengkap-a5-pembelian.md: supplier to payment (about 7 minutes). Makes a Material Request first; every
-// document of the chain is cancelled at the end, newest first, and the supplier deleted.
+// docs/video/lengkap-a5-pembelian.md: supplier to goods received (about 5 minutes). Every document of the chain is
+// cancelled at the end, newest first, and the supplier deleted.
 async function lengkapA5() {
 	const PEMASOK = "PT Biji Plastik Nusantara";
-	const dibersihkan = ["Payment Entry", "Purchase Invoice", "Purchase Receipt", "Purchase Order", "Material Request"];
+	const dibersihkan = ["Purchase Receipt", "Purchase Order"];
+	// Invoices and payments: what older takes left on the supplier.
 	await hapusPihak("Supplier", PEMASOK, "supplier", ["Payment Entry", "Purchase Invoice", "Purchase Receipt", "Purchase Order"]);
 	try {
 		return await ambil("admin@example.com", [], async ({ hari }) => {
@@ -3281,10 +3314,7 @@ async function lengkapA5() {
 			if ((await api("frappe.client.get_count", { doctype: "Supplier", filters: { name: PEMASOK } })).x) throw new Error(`Supplier ${PEMASOK} exists: delete it first.`);
 			const abbr = await page.evaluate(async () => (await frappe.db.get_value("Company", frappe.defaults.get_user_default("Company"), "abbr")).message.abbr);
 			const minggu = await page.evaluate((h) => frappe.datetime.add_days(h, 7), hari);
-			const mr = await api("frappe.client.insert", { doc: { doctype: "Material Request", material_request_type: "Purchase", schedule_date: minggu, items: [{ item_code: "BB-SEAL-CAP", qty: 500, schedule_date: minggu, warehouse: `Gudang Bahan Baku - ${abbr}` }] } });
-			if (!mr.ok) throw new Error(`Material Request: ${mr.e}`);
-			const kirimMr = await api("frappe.client.submit", { doc: mr.x });
-			if (!kirimMr.ok) throw new Error(`Material Request submit: ${kirimMr.e}`);
+			const mingguLayar = await page.evaluate((d) => frappe.datetime.str_to_user(d), minggu);
 			await page.goto(`${URL}/desk/home`);
 			await tunggu(1500);
 			await mulaiRekam();
@@ -3292,16 +3322,23 @@ async function lengkapA5() {
 			const kartu = (pola) => page.locator(".widget.shortcut-widget-box").filter({ hasText: pola }).first();
 
 			// 1-2
-			await teks("Pembelian: dari pesanan hingga pembayaran");
+			await teks("Pembelian: dari pesanan hingga barang diterima");
 			await menu("/desk/buying");
 			await lalu();
 			await daftarIsi();
 			// 3
-			await teks("Urutan: pesanan, penerimaan, faktur, pembayaran");
+			await teks("Urutan: pesanan, lalu penerimaan");
 			await zoom(page.locator(".widget.shortcut-widget-box").first(), 1.3);
 			await zoom(null);
 			await lalu();
-			for (const k of [/Pemasok/, /Permintaan Barang/, /Pesanan Pembelian/, /Penerimaan Barang/, /Faktur Pembelian/]) {
+			for (const k of [/Pemasok/, /Pesanan Pembelian/, /Penerimaan Barang/]) {
+				if (await kartu(k).isVisible().catch(() => false)) {
+					await ke(kartu(k));
+					await tidur(400);
+				}
+			}
+			await lalu();
+			for (const k of [/Catatan Biaya/, /Biaya Bulanan/]) {
 				if (await kartu(k).isVisible().catch(() => false)) {
 					await ke(kartu(k));
 					await tidur(400);
@@ -3326,35 +3363,32 @@ async function lengkapA5() {
 			await lalu();
 			await simpan();
 			// 5
-			bab("Permintaan Barang");
-			await teks("Permintaan Barang: daftar bahan yang perlu dibeli");
-			await menu("/desk/buying/material-request");
-			await page.waitForSelector(".list-row-container:visible", { timeout: 30000 });
+			bab("Pesanan Pembelian");
+			await teks("Pesanan Pembelian (PO) dibuat langsung");
+			await menu("/desk/buying");
+			await klik(kartu(/^\s*Pesanan Pembelian/)); // anchored: another card's line may name it
+			await page.waitForSelector(".list-row-container:visible, .no-result:visible", { timeout: 30000 }).catch(() => {});
 			await tunggu(1200);
 			await lalu();
-			await klik(page.locator(".list-row-container").filter({ hasText: mr.x.name }).locator(".list-subject a").first());
-			await page.waitForFunction(() => window.cur_frm?.doctype === "Material Request", null, { timeout: 30000 });
-			await tunggu(1500);
+			await baru();
 			// 6
-			bab("Pesanan Pembelian");
-			await teks("Buat pesanan dari permintaan");
-			await buatDari("Purchase Order", "Purchase Order");
-			await lalu();
-			await ke(kolom("items"));
-			await tungguSuara();
-			// 7
 			await teks("Isi pemasok dan tanggal kedatangan barang");
 			await isiLink("supplier", "Biji Plastik", PEMASOK);
-			await ke(kolom("schedule_date"));
+			await isiKolom("schedule_date", mingguLayar);
 			await tungguSuara();
-			// 8
+			// 7
 			await teks("Harga terisi dari Harga Bahan Baku");
-			await ke(sel("items", 1, "qty"));
+			await isiSel("items", 1, "item_code", "BB-SEAL-CAP", "BB-SEAL-CAP");
+			await isiSel("items", 1, "qty", "500");
+			await tidur(1200);
+			// The line's warehouse came from the Material Request before; fill it only when nothing set it.
+			if (!(await page.evaluate(() => cur_frm.doc.items[0]?.warehouse))) await isiSel("items", 1, "warehouse", "Bahan Baku", `Gudang Bahan Baku - ${abbr}`);
 			await zoom(sel("items", 1, "rate"), 1.8);
 			await lalu();
+			await ke(sel("items", 1, "warehouse"));
 			await tungguSuara();
 			await zoom(null);
-			// 9
+			// 8
 			await teks("Pigmen dipesan dalam satuan kilogram");
 			await isiSel("items", 2, "item_code", "PIGMEN-HJU", "PIGMEN-HJU");
 			await isiSel("items", 2, "qty", "2");
@@ -3363,12 +3397,12 @@ async function lengkapA5() {
 			await zoom(sel("items", 2, "rate"), 1.8);
 			await tungguSuara();
 			await zoom(null);
-			// 10
+			// 9
 			await teks("Kolom pajak dibiarkan kosong");
 			await bukaBagian("taxes_and_charges");
 			if (await kolom("taxes_and_charges").isVisible().catch(() => false)) await ke(kolom("taxes_and_charges"));
 			await tungguSuara();
-			// 11
+			// 10
 			bab("Lampiran dan cetak");
 			await teks("Tanpa foto, pengiriman ditolak");
 			await page.evaluate((t) => { for (const r of cur_frm.doc.items) if (!r.schedule_date) frappe.model.set_value(r.doctype, r.name, "schedule_date", t); }, minggu);
@@ -3389,7 +3423,7 @@ async function lengkapA5() {
 			await zoom(null);
 			await page.keyboard.press("Escape");
 			await tidur(600);
-			// 12
+			// 11
 			await teks("Lampirkan foto Purchase Order (PO), lalu kirim");
 			await muatUlangForm();
 			await tunggu(1500);
@@ -3398,7 +3432,7 @@ async function lengkapA5() {
 			await lalu();
 			await ajukan();
 			const po = await page.evaluate(() => cur_frm.doc.name);
-			// 13
+			// 12
 			await teks("Hasil cetak memakai format Purchase Order (PO)");
 			await cetak();
 			await lalu();
@@ -3406,7 +3440,7 @@ async function lengkapA5() {
 			if (await tgl.isVisible().catch(() => false)) await zoom(tgl, 1.8);
 			await tungguSuara();
 			await zoom(null);
-			// 14
+			// 13
 			await teks("Cetak atau simpan PDF, lalu kirim ke pemasok");
 			await page.goto(`${URL}/desk/buying/purchase-order/${po}`);
 			await page.waitForFunction(() => window.cur_frm?.doctype === "Purchase Order", null, { timeout: 30000 });
@@ -3414,25 +3448,25 @@ async function lengkapA5() {
 			await ke(page.locator(".title-area").first());
 			await lalu();
 			await tungguSuara();
-			// 15
+			// 14
 			bab("Penerimaan Barang");
 			await teks("Barang tiba: buat Penerimaan Barang");
 			await buatDari("Purchase Receipt", "Purchase Receipt");
 			await lalu();
 			await tungguSuara();
-			// 16
+			// 15
 			await teks("Isi jumlah yang benar-benar diterima");
 			await isiSel("items", 1, "qty", "480");
 			await lalu();
 			await ke((await sel("items", 1, "rejected_qty").count()) ? sel("items", 1, "rejected_qty") : kolom("items"));
 			await tungguSuara();
-			// 17
+			// 16
 			await teks("Pembelian 2 kilogram (Kg) menambah stok 2.000 gram");
 			await zoom(page.locator('.frappe-control[data-fieldname="items"]:visible .grid-row[data-idx="2"]').first(), 1.4);
 			await lalu();
 			await tungguSuara();
 			await zoom(null);
-			// 18
+			// 17
 			await teks("Lampirkan surat jalan pemasok");
 			await simpan();
 			await lalu();
@@ -3440,7 +3474,7 @@ async function lengkapA5() {
 			await lalu();
 			await ajukan();
 			const pr = await page.evaluate(() => cur_frm.doc.name);
-			// 19
+			// 18
 			await teks("Stok gudang langsung bertambah");
 			await bukuStok();
 			await lalu();
@@ -3451,37 +3485,7 @@ async function lengkapA5() {
 			await page.goto(`${URL}/desk/buying/purchase-receipt/${pr}`);
 			await page.waitForFunction(() => window.cur_frm?.doctype === "Purchase Receipt", null, { timeout: 30000 });
 			await tunggu(1500);
-			// 20
-			bab("Faktur dan pembayaran");
-			await teks("Samakan Faktur Pembelian dengan faktur pemasok");
-			await buatDari("Purchase Invoice", "Purchase Invoice");
-			await lalu();
-			await isiKolom("bill_no", "INV-BPN-0981");
-			await ke(kolom("bill_date"));
-			await tungguSuara();
-			// 21
-			await teks("Faktur juga wajib memiliki foto");
-			await simpan();
-			await lalu();
-			await lampirkan(dokumen["faktur-pemasok"]);
-			await lalu();
-			await ajukan();
-			// 22
-			await teks("Catat uang keluar melalui Pembayaran");
-			await buatDari("Payment", "Payment Entry");
-			await lalu();
-			for (const f of ["posting_date", "paid_amount", "paid_from"]) if (await kolom(f).isVisible().catch(() => false)) await ke(kolom(f));
-			if (await kolom("reference_no").isVisible().catch(() => false)) await isiKolom("reference_no", "TRF-0981");
-			await tungguSuara();
-			// 23
-			await teks("Lampirkan bukti pembayaran, lalu kirim");
-			await simpan();
-			await lalu();
-			await lampirkan(dokumen["bukti-transfer"]);
-			await lalu();
-			await ajukan();
-			await tungguSuara();
-			// 24
+			// 19
 			bab("Dokumen Tanpa Lampiran");
 			await teks("Periksa dokumen yang belum memiliki foto");
 			await menu("/desk/stock/query-report/Missing Documents");
@@ -3491,7 +3495,7 @@ async function lengkapA5() {
 			const b0 = page.locator(".dt-row:visible").first();
 			if (await b0.count()) await ke(b0.locator(".dt-cell").nth(1));
 			await tungguSuara();
-			// 25
+			// 20
 			await teks("Terdapat kesalahan? Batalkan, lalu Amendemen");
 			await menu("/desk/buying");
 			await lalu();
@@ -3506,12 +3510,12 @@ async function lengkapA5() {
 	}
 }
 
-// docs/video/lengkap-a6-penjualan.md: customer to payment, Seal Cap's price by machine (about 8 minutes). Every
+// docs/video/lengkap-a6-penjualan.md: customer to delivery note, Seal Cap's price by machine (about 6 minutes). Every
 // document is cancelled at the end, newest first, the new Item Price deleted and the customer deleted.
 async function lengkapA6() {
 	const PELANGGAN = "Toko Maju Jaya";
-	const dibersihkan = ["Payment Entry", "Sales Invoice", "Delivery Note", "Sales Order", "Item Price"];
-	await hapusPihak("Customer", PELANGGAN, "customer", ["Payment Entry", "Sales Invoice", "Delivery Note", "Sales Order"]);
+	const dibersihkan = ["Delivery Note", "Sales Order", "Item Price"];
+	await hapusPihak("Customer", PELANGGAN, "customer", ["Payment Entry", "Sales Invoice", "Delivery Note", "Sales Order"]); // invoices and payments: older takes
 	try {
 		return await ambil("admin@example.com", ["Mesin 04"], async ({ hari }) => {
 			await siapkanDokumen();
@@ -3549,14 +3553,14 @@ async function lengkapA6() {
 			const kartu = (pola) => page.locator(".widget.shortcut-widget-box").filter({ hasText: pola }).first();
 
 			// 1-2
-			await teks("Penjualan: dari pesanan hingga pembayaran diterima");
+			await teks("Penjualan: dari pesanan hingga barang dikirim");
 			await menu("/desk/selling");
 			await lalu();
 			await daftarIsi();
 			// 3
-			await teks("Urutan: pesanan, surat jalan, faktur, pembayaran");
+			await teks("Urutan: pesanan, lalu surat jalan");
 			await lalu();
-			for (const k of [/Pelanggan/, /Pesanan Penjualan/, /Faktur Penjualan/, /Pembayaran/, /Riwayat Penjualan/]) {
+			for (const k of [/Pelanggan/, /Pesanan Penjualan/, /Surat Jalan/, /Riwayat Penjualan/]) {
 				if (await kartu(k).isVisible().catch(() => false)) {
 					await ke(kartu(k));
 					await tidur(400);
@@ -3777,7 +3781,7 @@ async function lengkapA6() {
 			await tungguSuara();
 			await zoom(null);
 			// 20
-			bab("Surat jalan, faktur, dan pembayaran");
+			bab("Surat jalan");
 			await teks("Barang dikirim melalui Surat Jalan");
 			await page.goto(`${URL}/desk/selling/sales-order/${so1}`);
 			await page.waitForFunction(() => window.cur_frm?.doctype === "Sales Order", null, { timeout: 30000 });
@@ -3788,35 +3792,6 @@ async function lengkapA6() {
 			await simpan();
 			await ajukan();
 			// 21
-			await teks("Faktur Penjualan: kolom pajak dibiarkan kosong");
-			await buatDari("Sales Invoice", "Sales Invoice");
-			await lalu();
-			await bukaBagian("taxes_and_charges");
-			if (await kolom("taxes_and_charges").isVisible().catch(() => false)) await ke(kolom("taxes_and_charges"));
-			await tungguSuara();
-			// 22
-			await teks("Faktur juga wajib memiliki foto");
-			await simpan();
-			await lalu();
-			await lampirkan(dokumen["faktur-penjualan"]);
-			await lalu();
-			await ajukan();
-			// 23
-			await teks("Catat uang masuk melalui Pembayaran");
-			await buatDari("Payment", "Payment Entry");
-			await lalu();
-			for (const f of ["posting_date", "paid_amount", "paid_to"]) if (await kolom(f).isVisible().catch(() => false)) await ke(kolom(f));
-			if (await kolom("reference_no").isVisible().catch(() => false)) await isiKolom("reference_no", "TRF-MJ-01");
-			await tungguSuara();
-			// 24
-			await teks("Lampirkan bukti pembayaran, lalu kirim");
-			await simpan();
-			await lalu();
-			await lampirkan(dokumen["bukti-transfer"]);
-			await lalu();
-			await ajukan();
-			await tungguSuara();
-			// 25
 			bab("Riwayat Penjualan");
 			await teks("Riwayat Penjualan: jumlah terjual per bulan");
 			await menu("/desk/selling/sales-history");
@@ -3828,7 +3803,7 @@ async function lengkapA6() {
 			await klik(page.locator(".list-row-container .list-subject a:visible").first());
 			await tunggu(2000);
 			await tungguSuara();
-			// 26
+			// 22
 			await teks("Terdapat kesalahan? Batalkan, lalu Amendemen");
 			await menu("/desk/selling");
 			await lalu();
@@ -3840,7 +3815,7 @@ async function lengkapA6() {
 			return await selesaiRekam();
 		}, dibersihkan);
 	} finally {
-		await hapusPihak("Customer", PELANGGAN, "customer", ["Payment Entry", "Sales Invoice", "Delivery Note", "Sales Order"]);
+		await hapusPihak("Customer", PELANGGAN, "customer", ["Payment Entry", "Sales Invoice", "Delivery Note", "Sales Order"]); // invoices and payments: older takes
 	}
 }
 
@@ -4570,8 +4545,8 @@ async function lengkapA9() {
 	}, ["Expense Entry"]);
 }
 
-// docs/video/lengkap-a10-cek-data-dan-rencana.md: Missing Data, Order Readiness, forecast, MPS, MRP, lead times
-// (about 7 minutes). The forecast and schedule it makes are cancelled or deleted at the end, the lead time deleted.
+// docs/video/lengkap-a10-cek-data-dan-rencana.md: Missing Data, Order Readiness, forecast, MPS, lead times; no MRP
+// (Super Admin's menu only since 2026-12-01) (about 6 minutes). The forecast and schedule it makes are cancelled or deleted at the end, the lead time deleted.
 async function lengkapA10() {
 	const dibersihkan = ["Master Production Schedule", "Sales Forecast", "Item Lead Time", "Item Price"];
 	return ambil("admin@example.com", [], async ({ hari }) => {
@@ -4730,25 +4705,7 @@ async function lengkapA10() {
 		for (const f of ["get_sales_orders", "get_actual_demand"]) if (await kolom(f).isVisible().catch(() => false)) await ke(kolom(f));
 		await lalu();
 		if (await page.evaluate(() => cur_frm.is_new() || cur_frm.is_dirty())) await simpan();
-		const mps = await page.evaluate(() => cur_frm.doc.name);
 		// 18
-		bab("Kebutuhan bahan");
-		await teks("Material Requirements Planning (MRP): kebutuhan bahan untuk rencana");
-		await bukaLaporan("/desk/manufacturing/query-report/Material Requirements Planning Report");
-		await saringLaporan("mps", mps);
-		if (induk) await saringLaporan("warehouse", induk);
-		await tunggu(3000);
-		await lalu();
-		await tungguSuara();
-		// 19
-		await teks("Centang, lalu buat pesanan atau perintah");
-		await ke(page.locator(".dt-row:visible").first().locator(".dt-cell").nth(1));
-		await lalu();
-		await zoom(null);
-		const tombolMrp = page.locator(".page-actions button:visible, .page-head button:visible").filter({ hasText: /Pembelian|Purchase|Work Order|Perintah/ }).first();
-		if (await tombolMrp.count()) await ke(tombolMrp);
-		await tungguSuara();
-		// 20
 		bab("Lama Produksi Barang");
 		await teks("Lama Produksi Barang: waktu pembuatan produk");
 		await menu("/desk/manufacturing/item-lead-time");
@@ -4756,7 +4713,7 @@ async function lengkapA10() {
 		await isiLink("item_code", tanpaLama, tanpaLama);
 		await lalu();
 		await tungguSuara();
-		// 21
+		// 19
 		await teks("Kapasitas harian dan hari cadangan");
 		const tabMasak = page.locator(".form-tabs:visible .nav-link").filter({ hasText: /Manufactur|Produksi|Pembuatan/ }).first();
 		if (!(await kolom("capacity_per_day").isVisible().catch(() => false)) && (await tabMasak.count())) {
@@ -4773,14 +4730,14 @@ async function lengkapA10() {
 		}
 		await isiKolom("buffer_time", "1");
 		await simpan();
-		// 22
+		// 20
 		await teks("Siap Order kini menampilkan tanggal mulai");
 		await bukaLaporan("/desk/manufacturing/query-report/Order Readiness");
 		await lalu();
 		await bacaBaris(new RegExp(tanpaLama));
 		await tungguSuara();
-		// 23
-		await teks("Riwayat, perkiraan, jadwal, Material Requirements Planning (MRP), perintah");
+		// 21
+		await teks("Riwayat, perkiraan, jadwal, perintah");
 		await page.goto(`${URL}/desk/home`);
 		await tunggu(1500);
 		await lalu();
@@ -4792,23 +4749,19 @@ async function lengkapA10() {
 	}, dibersihkan);
 }
 
-// docs/video/lengkap-h1-hr.md: employees, shifts, leave, check-ins, holidays (about 6 minutes). Everything the take
+// docs/video/lengkap-h1-hr.md: employees, shifts, holidays, leave; no attendance (Abel 2026-11-30: the office clocks in
+// on a fingerprint machine) (about 5 minutes). Everything the take
 // makes is cancelled and deleted at the end (Fajar too), and the holiday row it adds is removed again.
 async function lengkapH1() {
 	const HR = "/desk/shift-and-attendance";
 	let libur = null;
-	const dibersihkan = ["Leave Application", "Leave Allocation", "Shift Assignment", "Employee Checkin", "Attendance"];
+	const dibersihkan = ["Leave Application", "Leave Allocation", "Shift Assignment", "Attendance"];
 	try {
 		return await ambil("admin@example.com", [], async ({ hari }) => {
 			const tahun = hari.slice(0, 4);
 			libur = (await api("frappe.client.get_list", { doctype: "Holiday List", filters: { name: ["like", `%${tahun}%`] }, fields: ["name"], limit_page_length: 1 })).x?.[0]?.name;
 			if (!libur) throw new Error(`No Holiday List for ${tahun}`);
 			const u = (iso) => page.evaluate((d) => frappe.datetime.str_to_user(d), iso);
-			const kemarinPagi = await page.evaluate((h) => {
-				let d = frappe.datetime.add_days(h, -1);
-				while ([0, 6].includes(new Date(d).getDay())) d = frappe.datetime.add_days(d, -1);
-				return frappe.datetime.str_to_user(d) + " 08:05:00";
-			}, hari);
 			const mingguDepan = await page.evaluate((h) => { let d = frappe.datetime.add_days(h, 7); while (new Date(d).getDay() !== 1) d = frappe.datetime.add_days(d, 1); return d; }, hari);
 			const tglLibur = await page.evaluate((h) => frappe.datetime.add_days(h, 30), hari);
 			await page.goto(`${URL}/desk/home`);
@@ -4821,14 +4774,14 @@ async function lengkapH1() {
 			};
 
 			// 1-2
-			await teks("Sumber Daya Manusia (SDM): karyawan, absen, dan cuti");
+			await teks("Sumber Daya Manusia (SDM): karyawan, shift, dan cuti");
 			await keHR();
 			await lalu();
 			await daftarIsi();
 			// 3
 			bab("Kartu halaman SDM");
-			await teks("Terdapat 8 kartu utama");
-			for (const k of [/Karyawan/, /Absen/, /Kehadiran/, /Cuti Baru|Pengajuan Cuti/, /Jenis Shift/, /Jadwal Shift/, /Hari Libur/, /Jatah Cuti/]) {
+			await teks("Kartu yang dibahas di video ini");
+			for (const k of [/Karyawan/, /Cuti Baru|Pengajuan Cuti/, /Jadwal Shift/, /Hari Libur/, /Jatah Cuti/]) {
 				if (await kartu(k).isVisible().catch(() => false)) {
 					await ke(kartu(k));
 					await tidur(250);
@@ -4852,55 +4805,31 @@ async function lengkapH1() {
 			// 5
 			await teks("Nama, jenis kelamin, tanggal lahir, tanggal masuk");
 			await isiKolom("first_name", "Fajar");
-			await isiLink("gender", "Laki", "Laki-laki").catch(async () => isiLink("gender", "Male", "Male"));
+			await isiLink("gender", "Male", "Laki-laki");
 			await isiKolom("date_of_birth", await u(`${Number(tahun) - 25}-03-14`));
 			await lalu();
 			await isiKolom("date_of_joining", await u(hari));
 			await ke(kolom("company"));
-			await tungguSuara();
-			// 6
-			await teks("ID Pengguna: akun aplikasi karyawan");
-			await bukaBagian("user_id");
-			if (await kolom("user_id").isVisible().catch(() => false)) await zoom(kolom("user_id"), 1.6);
 			await lalu();
-			await tungguSuara();
-			await zoom(null);
 			await simpan();
 			const fajar = await page.evaluate(() => cur_frm.doc.name);
-			// 7
-			bab("Jenis Shift dan jam kerja");
-			await teks("Shift Kantor: pukul 08.00 sampai 17.00");
-			await bukaForm(`${HR}/shift-type/Kantor`, "Shift Type");
-			await ke(kolom("start_time"));
-			await ke(kolom("end_time"));
-			await lalu();
-			await bukaBagian("enable_auto_attendance");
-			if (await kolom("enable_auto_attendance").isVisible().catch(() => false)) await ke(kolom("enable_auto_attendance"));
-			await tungguSuara();
-			// 8
-			await teks("Telat setelah 08.10, pulang cepat sebelum 16.50");
-			await bukaBagian("late_entry_grace_period");
-			for (const f of ["late_entry_grace_period", "early_exit_grace_period"]) if (await kolom(f).isVisible().catch(() => false)) await ke(kolom(f));
-			await lalu();
-			await tungguSuara();
-			// 9
-			await teks("Jam shift Kantor tidak diubah manual");
-			await ke(kolom("start_time"));
-			await ke(kolom("end_time"));
-			await jeda();
-			// 10
+			// 6
 			bab("Jadwal Shift");
-			await teks("Jadwal Shift menentukan shift karyawan");
+			await teks("Jadwal Shift: shift Kantor pukul 08.00 sampai 17.00");
 			await menu(`${HR}/shift-assignment`);
 			await baru();
 			await lalu();
 			await isiLink("employee", "Fajar", "Fajar");
 			await isiLink("shift_type", "Kantor", "Kantor");
+			// The shift's hours are said here: Shift Type is in the Super Admin's menu only (2026-12-01).
+			await ke(kolom("shift_type"));
+			await lalu();
+			await lalu();
 			await isiKolom("start_date", await u(hari));
 			await lalu();
 			await simpan();
 			await ajukan();
-			// 11
+			// 7
 			bab("Jatah Cuti");
 			await teks("Jatah Cuti Tahunan: 12 hari per tahun");
 			await menu(`${HR}/leave-allocation`);
@@ -4914,71 +4843,14 @@ async function lengkapH1() {
 			await lalu();
 			await simpan();
 			await ajukan();
-			// 12
-			bab("Absen dan kehadiran");
-			await teks("Absen dari ponsel tercatat di sini");
-			await menu(`${HR}/employee-checkin`);
-			await page.waitForSelector(".list-row-container:visible", { timeout: 30000 }).catch(() => {});
-			await tunggu(1200);
-			await lalu();
-			await tungguSuara();
-			// 13
-			await teks("Absen terlewat dapat ditambahkan petugas Sumber Daya Manusia (SDM)");
-			// The primary button checks in the user; another employee's check-in has its own button.
-			await klik(page.locator(".page-actions button:visible").filter({ hasText: /Another Employee|Karyawan Lain/ }).first());
-			await tunggu(1500);
-			if (await page.locator(".modal.show").isVisible().catch(() => false)) {
-				const d = (f) => page.locator(`.modal.show .frappe-control[data-fieldname="${f}"]`).first();
-				await klik(d("employee").locator("input"));
-				await pilihDariDaftar("Fajar", "Fajar");
-				if (await d("log_type").locator("select").count()) await d("log_type").locator("select").selectOption("IN");
-				await lalu();
-				if (await d("time").count()) {
-					await klik(d("time").locator("input"));
-					await page.keyboard.press("ControlOrMeta+A");
-					await ketik(kemarinPagi);
-					await page.keyboard.press("Escape");
-				}
-				await klik(page.locator(".modal.show .btn-modal-primary").first());
-				await page.waitForFunction(() => !document.querySelector(".modal.show"), null, { timeout: 30000 }).catch(() => {});
-				await tunggu(1500);
-			} else {
-				await page.waitForFunction(() => window.cur_frm?.doctype === "Employee Checkin" && cur_frm.doc.__islocal, null, { timeout: 30000 });
-				await isiLink("employee", "Fajar", "Fajar");
-				await pilihSelect("log_type", "IN");
-				await lalu();
-				await isiKolom("time", kemarinPagi);
-				// HR asks for a location on every check-in: the office's, as the phone would send it.
-				await page.evaluate(() => cur_frm.set_value({ latitude: -6.12, longitude: 106.79 }));
-				await simpan();
-			}
-			// 14
-			await teks("Kehadiran dibuat otomatis setiap jam");
-			await menu(`${HR}/attendance`);
-			await page.waitForSelector(".list-row-container:visible", { timeout: 30000 }).catch(() => {});
-			await tunggu(1500);
-			await lalu();
-			await tungguSuara();
-			// 15
-			await teks("Terlambat dan pulang cepat diberi tanda");
-			const telat = page.locator(".list-row-container:visible").filter({ hasText: /HR-ATT/ }).first();
-			if (await telat.isVisible().catch(() => false)) {
-				await klik(telat.locator(".list-subject").first());
-				await page.waitForFunction(() => window.cur_frm?.doctype === "Attendance", null, { timeout: 30000 });
-				await tunggu(1500);
-				if (await kolom("late_entry").isVisible().catch(() => false)) await zoom(kolom("late_entry"), 1.8);
-			}
-			await lalu();
-			await tungguSuara();
-			await zoom(null);
-			// 16
+			// 8
 			bab("Hari libur");
 			await teks("Sabtu dan Minggu sudah terdaftar");
 			await bukaForm(`${HR}/holiday-list/${encodeURIComponent(libur)}`, "Holiday List");
 			await ke(page.locator('.frappe-control[data-fieldname="holidays"]:visible .grid-body .grid-row').first());
 			await lalu();
 			await tungguSuara();
-			// 17
+			// 9
 			await teks("Tambahkan libur nasional sesuai Surat Keputusan Bersama (SKB)");
 			// The table holds a year of weekends over several pages: the new row is added with the table's button and
 			// filled in the form's data, then shown on the last page.
@@ -4996,14 +4868,14 @@ async function lengkapH1() {
 			if (await barisLibur.isVisible().catch(() => false)) await ke(barisLibur);
 			await lalu();
 			await simpan();
-			// 18
+			// 10
 			await teks("Get Local Holidays: tetap cocokkan dengan Surat Keputusan Bersama (SKB)");
 			const lokal = page.locator('.frappe-control[data-fieldname="get_local_holidays"] button, button:visible').filter({ hasText: /Get Local Holidays|Libur Lokal/ }).first();
 			if (await lokal.count()) await zoom(lokal, 1.8);
 			await lalu();
 			await tungguSuara();
 			await zoom(null);
-			// 19
+			// 11
 			bab("Pengajuan cuti");
 			await teks("Pengajuan cuti: jenis, tanggal, alasan");
 			await menu(`${HR}/leave-application`);
@@ -5014,13 +4886,13 @@ async function lengkapH1() {
 			await isiKolom("from_date", await u(mingguDepan));
 			await isiKolom("to_date", await u(await page.evaluate((d) => frappe.datetime.add_days(d, 1), mingguDepan)));
 			await isiKolom("description", "Acara keluarga");
-			// 20
+			// 12
 			await teks("Cuti Tahunan, Sakit, dan Izin");
 			await zoom(kolom("leave_type"), 1.6);
 			await lalu();
 			await tungguSuara();
 			await zoom(null);
-			// 21
+			// 13
 			await teks("Setujui, lalu kirim");
 			await simpan();
 			await lalu();
@@ -5031,7 +4903,7 @@ async function lengkapH1() {
 			if (await kolom("leave_balance").isVisible().catch(() => false)) await zoom(kolom("leave_balance"), 1.8);
 			await tungguSuara();
 			await zoom(null);
-			// 22
+			// 14
 			await teks("Jatah tidak cukup, pengajuan ditolak");
 			await page.goto(`${URL}${HR}/leave-application/new`, { waitUntil: "domcontentloaded" });
 			await page.waitForFunction(() => window.cur_frm?.doctype === "Leave Application" && cur_frm.doc.__islocal, null, { timeout: 30000 });
@@ -5050,13 +4922,11 @@ async function lengkapH1() {
 			await zoom(null);
 			await page.keyboard.press("Escape");
 			await tidur(600);
-			// 23
-			await teks("Periksa Kehadiran Hari Ini setiap pagi");
+			// 15
+			await teks("Karyawan, shift, libur, dan cuti ada di SDM");
 			await keHR();
-			await zoom(kartu(/Kehadiran/), 1.8);
 			await lalu();
 			await tungguSuara();
-			await zoom(null);
 			await tidur(800);
 			await teks("");
 			await tidur(700);
@@ -5078,7 +4948,7 @@ async function lengkapH1() {
 	}
 }
 
-// docs/video/lengkap-s1-super-admin.md: the Super Admin's extras (about 5 minutes). Saves no setting; the new user
+// docs/video/lengkap-s1-super-admin.md: the Super Admin's extras, spoken of as "Tim IT" (Abel 2026-11-30) (about 5 minutes). Saves no setting; the new user
 // it makes is deleted at the end.
 async function lengkapS1() {
 	const BARU = "operator.baru@example.com";
@@ -5095,7 +4965,7 @@ async function lengkapS1() {
 			const judul = (t) => page.locator(".body-sidebar .section-break").filter({ hasText: t }).first();
 
 			// 1-2
-			await teks("Super Admin: seluruh akses Admin dan fitur khusus");
+			await teks("Tim IT: seluruh akses Admin dan fitur khusus");
 			await ke(sisi("production-floor"));
 			await ke(sisi("daily-input"));
 			await lalu();
@@ -5108,11 +4978,11 @@ async function lengkapS1() {
 			await daftarIsi();
 			// 3
 			bab("Tiga peran");
-			await teks("Terdapat 3 peran: Produksi, Admin, Super Admin");
+			await teks("Terdapat 3 peran: Produksi, Admin, Tim IT");
 			await kartuLayar("Tiga peran", [
 				["Produksi", "Mencatat hasil produksi dan status mesin"],
 				["Admin", "Pesanan, gudang, barang, dan pengguna"],
-				["Super Admin", "Seluruhnya, termasuk pengaturan usaha"],
+				["Tim IT", "Seluruhnya, termasuk pengaturan usaha"],
 			]);
 			await lalu();
 			await tungguSuara();
@@ -5159,7 +5029,7 @@ async function lengkapS1() {
 			await jeda();
 			// 9
 			bab("Tombol Selesai");
-			await teks("Tombol Selesai hanya untuk Super Admin");
+			await teks("Tombol Selesai hanya untuk Tim IT");
 			await bukaForm(`/desk/manufacturing/work-order/${wo}`, "Work Order");
 			const selesai = page.locator(".page-actions button:visible").filter({ hasText: /^\s*(Selesai|Finish)\s*$/ }).first();
 			if (await selesai.count()) await zoom(selesai, 1.8);
@@ -5174,7 +5044,7 @@ async function lengkapS1() {
 			await tutupKartu();
 			// 11
 			bab("Kotak Sistem");
-			await teks("Kotak Sistem hanya untuk Super Admin");
+			await teks("Kotak Sistem hanya untuk Tim IT");
 			await page.goto(`${URL}/desk`);
 			await tunggu(2500);
 			const sistem = page.getByText(/^(Sistem|System)$/).locator("visible=true").first();
@@ -5229,6 +5099,8 @@ async function lengkapS1() {
 			await pilihDariDaftar("Produksi", "Produksi");
 			await klik(page.locator(".modal.show .modal-title").first());
 			await tidur(500);
+			await klik(dlg("new_password").locator("input"));
+			await ketik("PabrikDelta#2026");
 			await lalu();
 			await klik(page.locator(".modal.show .btn-modal-primary").first());
 			const baris = page.locator(".list-row-container").filter({ hasText: BARU }).locator(".list-subject a").first();
@@ -5238,16 +5110,16 @@ async function lengkapS1() {
 			await page.waitForFunction((b) => window.cur_frm?.doc?.name === b, BARU, { timeout: 30000 });
 			await tunggu(1500);
 			// 17
-			await teks("Profil Modul sama dengan perannya");
+			// Filled on save from the Role Profile (pengguna.profil_modul).
+			await teks("Profil Modul ikut perannya");
 			await klik(tabForm(1));
 			await tidur(800);
-			await isiLink("module_profile", "Produksi", "Produksi");
+			await ke(kolom("module_profile"));
 			await lalu();
-			await simpan();
 			await ke(kolom("roles_html").locator("input[type=checkbox]:checked").first());
 			await tungguSuara();
 			// 18
-			await teks("Admin untuk pimpinan, Super Admin untuk Teknologi Informasi (IT)");
+			await teks("Admin untuk pimpinan, peran terakhir untuk Tim IT");
 			await klik(kolom("role_profiles").locator("input").first());
 			await pilihan().first().waitFor({ state: "visible", timeout: 15000 });
 			await tidur(600);
@@ -5259,8 +5131,8 @@ async function lengkapS1() {
 			await muatUlangForm();
 			await tunggu(1200);
 			// 19
-			await teks("Hanya Super Admin dapat memberikan Super Admin");
-			await kartuLayar("Akun Admin", [["Anda tidak bisa memberi peran ini", ""], ["Hanya Super Admin yang bisa mengubah akun ini", ""]]);
+			await teks("Akun Tim IT hanya diatur oleh Tim IT");
+			await kartuLayar("Bagi Admin", [["Peran yang tampil", "Produksi dan Admin saja"], ["Akun Tim IT", "tidak ditampilkan"]]);
 			await jeda();
 			await tutupKartu();
 			// 20

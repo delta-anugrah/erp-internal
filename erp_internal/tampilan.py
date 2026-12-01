@@ -96,18 +96,18 @@ SIDEBAR = {
 		"Customer",
 		"Sales Order",
 		"Delivery Note",
-		"Sales Invoice",
-		"Payment Entry",
 		"Sales History",
+		"Sales Invoice",  # Super Admin only from here (KHUSUS_SUPER_ADMIN): no invoices for now (Samuel)
+		"Payment Entry",
 	],
 	"Buying": [
 		"Supplier",
-		"Material Request",
 		"Purchase Order",
 		"Purchase Receipt",
-		"Purchase Invoice",
 		"Expense Entry",  # Admin and Super Admin only (Planning, ours)
 		"Monthly Expenses",
+		"Material Request",  # Super Admin only from here (KHUSUS_SUPER_ADMIN)
+		"Purchase Invoice",
 	],
 	"Manufacturing": [
 		"production-floor",
@@ -115,41 +115,42 @@ SIDEBAR = {
 		"daily-input",  # in place of the Production Entry list, which stays reachable by URL
 		"Plan vs Actual",
 		"Machine Capacity",
-		"Sales History",  # Admin only from here: last, so a Produksi user's home has no gap
+		"Workstation",  # Admin only from here (KHUSUS_ADMIN): last, so a Produksi user's home has no gap
 		"Master Production Schedule",
-		"Material Requirements Planning Report",
 		"Order Readiness",
 		"BOM",
 		"Sales Forecast",
 		"Item Lead Time",
+		"Material Requirements Planning Report",  # Super Admin only (KHUSUS_SUPER_ADMIN)
 	],
 	"Accounts": ["Sales Invoice", "Purchase Invoice", "Payment Entry"],
 	"Projects": ["Project", "Task", "Timesheet"],
 	"Shift & Attendance": [
 		"Employee",
-		"Employee Checkin",
 		"Attendance",
 		"Leave Application",
-		"Shift Type",
 		"Shift Assignment",
-		"Holiday List",  # Admin only from here: last, so a Produksi user's home has no gap
+		"Holiday List",
 		"Leave Allocation",
+		"Employee Checkin",  # Super Admin only from here (KHUSUS_SUPER_ADMIN): attendance is by fingerprint
+		"Shift Type",
 	],
 	"Leaves": ["Leave Application", "Leave Allocation", "Holiday List"],
 	"Setup": [
 		"User",
 		"Company",
 		"Stock Reconciliation",
+		"Reject Reason",
+		"Missing Data",  # Admin and Super Admin only (the report's roles)
+		# Super Admin only from here (KHUSUS_SUPER_ADMIN): last, so an Admin's home has no gap (Abel 2026-12-01)
 		"Stock Settings",
 		"Selling Settings",
 		"Buying Settings",
 		"Manufacturing Settings",
-		"Reject Reason",
 		"Accounts Settings",
 		"Projects Settings",
 		"HR Settings",
-		"backups",  # Frappe's Download Backups page, Super Admin only (System Manager; KHUSUS_SUPER_ADMIN)
-		"Missing Data",  # Admin and Super Admin only (the report's roles): last
+		"backups",  # Frappe's Download Backups page (System Manager)
 	],
 }
 
@@ -178,6 +179,7 @@ IKON_LINK = {
 	"Expense Entry": "wallet",
 	"Monthly Expenses": "chart-column",
 	"Machine Capacity": "cog",
+	"Workstation": "server-cog",
 	"Item Lead Time": "hourglass",
 	"Item": "package",
 	"Brand": "award",
@@ -401,6 +403,7 @@ PINTASAN = {
 			color="Blue",
 		),
 		_p("Delivery Note"),
+		_p("Sales History"),
 		_p(
 			"Sales Invoice",
 			"Unpaid Sales Invoices",
@@ -409,10 +412,13 @@ PINTASAN = {
 			color="Orange",
 		),
 		_p("Payment Entry"),
-		_p("Sales History"),
 	),
 	"Buying": (
 		_p("Supplier"),
+		_p("Purchase Order"),
+		_p("Purchase Receipt"),
+		_p("Expense Entry"),
+		_p("Monthly Expenses", jenis="Report"),
 		_p(
 			"Material Request",
 			"Pending Material Requests",
@@ -421,11 +427,7 @@ PINTASAN = {
 			format="{} Pending",
 			color="Orange",
 		),
-		_p("Purchase Order"),
-		_p("Purchase Receipt"),
 		_p("Purchase Invoice"),
-		_p("Expense Entry"),
-		_p("Monthly Expenses", jenis="Report"),
 	),
 	"Manufacturing": (
 		_p("production-floor", "Production Floor", "Page"),
@@ -439,13 +441,13 @@ PINTASAN = {
 		_p("daily-input", "Daily Input", "Page"),
 		_p("Plan vs Actual", jenis="Report"),
 		_p("Machine Capacity"),
-		_p("Sales History"),  # Admin only from here (SIDEBAR's order)
+		_p("Workstation"),  # Admin only from here (SIDEBAR's order)
 		_p("Master Production Schedule"),
-		_p("Material Requirements Planning Report", "MRP", "Report"),
 		_p("Order Readiness", jenis="Report"),
 		_p("BOM"),
 		_p("Sales Forecast"),
 		_p("Item Lead Time"),
+		_p("Material Requirements Planning Report", "MRP", "Report"),
 	),
 	"Accounting": (_p("Sales Invoice"), _p("Purchase Invoice"), _p("Payment Entry")),
 	"Projects": (
@@ -467,7 +469,6 @@ PINTASAN = {
 	),
 	"HR": (
 		_p("Employee"),
-		_p("Employee Checkin"),
 		_p(
 			"Attendance",
 			"Today's Attendance",
@@ -477,10 +478,11 @@ PINTASAN = {
 			color="Green",
 		),
 		_p("Leave Application", "New Leave Application", doc_view="New"),
-		_p("Shift Type"),
 		_p("Shift Assignment"),
 		_p("Holiday List"),
 		_p("Leave Allocation"),
+		_p("Employee Checkin"),
+		_p("Shift Type"),
 	),
 	"Leaves": (
 		_p("Leave Application", "New Leave Application", doc_view="New"),
@@ -491,16 +493,16 @@ PINTASAN = {
 		_p("User", "Users"),
 		_p("Company"),
 		_p("Stock Reconciliation", "Opening Stock & Stock Count"),
+		_p("Reject Reason"),
+		_p("Missing Data", jenis="Report"),
 		_p("Stock Settings", doc_view=""),
 		_p("Selling Settings", doc_view=""),
 		_p("Buying Settings", doc_view=""),
 		_p("Manufacturing Settings", doc_view=""),
-		_p("Reject Reason"),
 		_p("Accounts Settings", doc_view=""),
 		_p("Projects Settings", doc_view=""),
 		_p("HR Settings", doc_view=""),
 		_p("backups", "Download Backups", "Page"),
-		_p("Missing Data", jenis="Report"),
 	),
 }
 # Sidebar → our own Workspace that replaces its home. A standard Workspace keeps its app-owned title (the page
@@ -523,7 +525,20 @@ KHUSUS_SUPER_ADMIN = (
 	"Projects Settings",
 	"HR Settings",
 	"backups",  # the whole database to download; its Page roles already limit it to System Manager
+	# What Samuel did not ask for (Abel 2026-12-01: Admin and Produksi see only what was asked, Super Admin the
+	# rest): no invoices or payments for now, no material requests or MRP, attendance by fingerprint (no check-ins
+	# or shift types typed in). Still open by URL and from other forms.
+	"Sales Invoice",
+	"Payment Entry",
+	"Purchase Invoice",
+	"Material Request",
+	"Material Requirements Planning Report",
+	"Employee Checkin",
+	"Shift Type",
 )
+# Links only Admin and Super Admin see (Abel 2026-12-01): the machines' own records, which Produksi reads for the
+# Production Floor but has no use for in its menu.
+KHUSUS_ADMIN = ("Workstation",)
 # Shortcut target → the one line under its title on the module homes (Abel 2026-11-25: bigger cards with an icon
 # and a short explanation). Sent in `erp_pintasan` with the link's sidebar icon; `public/js/pintasan.js` draws them.
 KETERANGAN = {
@@ -552,6 +567,7 @@ KETERANGAN = {
 	"daily-input": "Output per shift, like the Excel sheet",
 	"Plan vs Actual": "Target against output",
 	"Machine Capacity": "Speed and material per machine",
+	"Workstation": "The machines and their details",
 	"Master Production Schedule": "Production plan per month",
 	"Material Requirements Planning Report": "Materials the plan needs",
 	"Order Readiness": "Can each order ship on time",
@@ -784,7 +800,10 @@ def menu_samping(bootinfo) -> None:
 	user's boot (blocked, or nothing they can open) is skipped. Boot must never fail."""
 	try:
 		sidebars = bootinfo.get("module_sidebars") or {}
-		sembunyi = () if "System Manager" in frappe.get_roles() else KHUSUS_SUPER_ADMIN
+		peran = set(frappe.get_roles())
+		sembunyi = () if "System Manager" in peran else KHUSUS_SUPER_ADMIN
+		if not peran & {PERAN_ADMIN, "System Manager"}:
+			sembunyi = (*sembunyi, *KHUSUS_ADMIN)
 		bootinfo.erp_sembunyi = list(sembunyi)
 		for s in sidebars.values():
 			if s and s.get("items") and sembunyi:

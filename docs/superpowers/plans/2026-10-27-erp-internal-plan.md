@@ -43,14 +43,18 @@ Samuel's answers are in `docs/menunggu-samuel.md` ("Answers").
 2. **Three roles instead of seven bagian** (`tampilan.PROFIL_PERAN`): **User** (daily work in every used module),
    **Admin** (manager roles, users and business settings under the Setup rail entry shown as "Settings"; role
    `ERP Admin`; deviation, Abel 2026-11-25: the business settings pages, `tampilan.KHUSUS_SUPER_ADMIN`, show in
-   Super Admin's menu and Settings home only; DocPerms unchanged, `test_pengaturan_khusus_super_admin`), **Developer** (Admin plus System Manager: Build, System Settings). Module Profiles: Admin and User;
+   Super Admin's menu and Settings home only; DocPerms unchanged, `test_pengaturan_khusus_super_admin`; Abel 2026-12-01: the same table also hides Sales/Purchase Invoice, Payment
+   Entry, Material Request, MRP, Employee Checkin and Shift Type, `KHUSUS_ADMIN` adds Workstation for Admin only,
+   Sales History in Selling only; Abel 2026-11-30/12-01: `pengguna.py`'s `daftar_user`, `daftar_profil_peran`,
+   `daftar_profil_modul` hide Super Admin accounts and other profiles, `profil_modul` sets the Module Profile), **Developer** (Admin plus System Manager: Build, System Settings). Module Profiles: Admin and User;
    Developer has none (deviation, Abel 2026-11-04: Developer has one too, blocking only `tampilan.MODUL_MATI`, whose
    DocTypes get one Custom DocPerm for the Administrator role; HR's unused DocTypes by name in `tampilan.DOCTYPE_MATI`, the same lock, their reports and `LAPORAN_MATI` disabled; Recruitment, Performance, Expenses, Tenure, Tax and Benefits added to `MODUL_MATI`; `test_modul_mati`). `erp_internal/pengguna.py` keeps an Admin from giving any role outside Admin and User (also to
    itself) and from touching a Developer's or Administrator's account (User `before_validate`/`validate`/
    `has_permission`, Has Role `before_insert`/`validate`); `tests/test_pengguna.py` tries the form save, a direct Has
    Role insert, `frappe.client`, rename and password change. `proyek.PERAN_ATASAN`: Admin and Developer submit
    anyone's timesheet, a User only their own. Sample users: `developer@`, `admin@`, `user@example.com`.
-3. **Invoices** stay on screen for recording only; the company is not PKP, the PPN templates are never default.
+3. **Invoices** stay on screen for recording only (deviation, Abel 2026-12-01: Super Admin's menu only,
+   `KHUSUS_SUPER_ADMIN`); the company is not PKP, the PPN templates are never default.
 4. Tests, `tools/cek_layar.mjs` (3 users) and `tools/panduan_gambar.mjs` (as `user@`) follow; the staff guides say
    which role does what, and `docs/panduan/admin.md` covers users and settings. Wherever a task below says bagian,
    Pabrik or Kantor, read Admin/User and the one company.

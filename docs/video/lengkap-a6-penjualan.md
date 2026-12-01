@@ -1,21 +1,21 @@
 # Video Lengkap A6: Penjualan
 
-- **Untuk siapa:** Admin baru yang belum pernah memakai sistem. Isi: seluruh fitur penjualan, mulai dari pelanggan hingga pembayaran.
+- **Untuk siapa:** Admin baru yang belum pernah memakai sistem. Isi: seluruh fitur penjualan, mulai dari pelanggan hingga surat jalan. Faktur Penjualan dan Pembayaran belum dipakai (hanya di menu Super Admin, sejak 2026-12-01), jadi tidak dibahas.
 - **Durasi target:** sekitar 5 menit 30 detik.
 - **Login:** `admin@example.com` (Ayu Lestari, peran Admin), sandi akun contoh.
 - **Data yang harus tersedia sebelum perekaman:**
   - Data contoh (`buat_contoh`) dan data barang asli (`master.muat`, `penjualan.muat`, `mesin_barang.muat`) sudah dimuat, sehingga tersedia barang Seal Cap, pelanggan "PT. Empat Putra Pangestu", dan daftar harga `Harga Pola 2026`.
   - Satu barang produk yang belum memiliki harga jual (laporan Data Belum Lengkap menyebut sekitar 20 barang tanpa harga; pilih salah satunya).
-  - Dua file foto di komputer: foto PO dari pelanggan dan foto bukti transfer.
+  - Satu file foto di komputer: foto PO dari pelanggan.
   - Stok barang yang akan dijual tersedia di Gudang Barang Jadi (untuk Surat Jalan di pertengahan video).
 - **Bahasa tampilan:** Indonesia.
-- **Bab (daftar isi):** Pelanggan (baris 4), Pesanan Penjualan (baris 6), Barang tanpa harga (baris 9), Harga Seal Cap per mesin (baris 11), Lampiran dan kirim (baris 15), Cetak pesanan (baris 18), Surat jalan, faktur, dan pembayaran (baris 20), Riwayat Penjualan (baris 25).
+- **Bab (daftar isi):** Pelanggan (baris 4), Pesanan Penjualan (baris 6), Barang tanpa harga (baris 9), Harga Seal Cap per mesin (baris 11), Lampiran dan kirim (baris 15), Cetak pesanan (baris 18), Surat jalan (baris 20), Riwayat Penjualan (baris 21).
 
 | No | Detik | Di layar | Teks layar | Narasi |
 |---|---|---|---|---|
-| 1 | 0 | Halaman depan sudah login sebagai Ayu. Kursor menunjuk menu kiri **Penjualan**, lalu klik. | Penjualan: dari pesanan hingga pembayaran diterima | Dalam video ini, Anda akan mempelajari seluruh langkah penjualan. Langkahnya dimulai dari pencatatan pelanggan hingga pembayaran dari pelanggan diterima. |
+| 1 | 0 | Halaman depan sudah login sebagai Ayu. Kursor menunjuk menu kiri **Penjualan**, lalu klik. | Penjualan: dari pesanan hingga barang dikirim | Dalam video ini, Anda akan mempelajari seluruh langkah penjualan. Langkahnya dimulai dari pencatatan pelanggan hingga barang dikirim. |
 | 2 | 15 | Kartu daftar isi: judul tiap bagian dengan menit mulainya (dibuat otomatis setelah rekam). | Daftar isi | Berikut daftar isi video ini. Anda dapat langsung melompat ke bagian yang Anda perlukan. |
-| 3 | 23 | Zoom ke kartu-kartu di halaman Penjualan: **Pelanggan**, **Pesanan Penjualan**, **Faktur Penjualan**, **Pembayaran**, **Riwayat Penjualan**. | Urutan: pesanan, surat jalan, faktur, pembayaran | Urutan penjualan selalu sama. Dimulai dari pesanan, kemudian surat jalan, faktur, dan terakhir pembayaran. |
+| 3 | 23 | Zoom ke kartu-kartu di halaman Penjualan: **Pelanggan**, **Pesanan Penjualan**, **Surat Jalan**, **Riwayat Penjualan**. | Urutan: pesanan, lalu surat jalan | Urutan penjualan selalu sama. Dimulai dari pesanan, kemudian surat jalan. |
 | 4 | 38 | Klik kartu **Pelanggan**. Daftar pelanggan terbuka. Klik **+ Tambah Pelanggan** di kanan atas. | Pelanggan cukup dicatat satu kali | Pelanggan cukup dicatat satu kali. Selanjutnya, pelanggan tersebut tinggal dipilih pada setiap pesanan. |
 | 5 | 50 | Ketik **Nama Pelanggan** "Toko Maju Jaya". Tunjuk **Tipe Pelanggan** dan **Kelompok Pelanggan** (biarkan bawaan). Klik **Simpan**. | Isi nama, lalu simpan | Ketik nama pelanggan. Kolom lainnya dapat dibiarkan sesuai bawaan. Kemudian klik Simpan. |
 | 6 | 66 | Kembali ke **Penjualan**, klik **Pesanan Penjualan**, lalu **+ Tambah Pesanan Penjualan**. Form pesanan baru terbuka. | Pesanan Penjualan mencatat pesanan pelanggan | Selanjutnya, catat pesanan pelanggan. Buka Pesanan Penjualan, lalu klik Tambah Pesanan Penjualan. |
@@ -33,17 +33,13 @@
 | 18 | 276 | Klik ikon printer. Tampilan cetak terbuka dengan format cetak PO. Zoom ke tabel (NO., ORDER, QTY, SATUAN, TGL KIRIM, HARGA) dan kotak TOTAL merah. | Hasil cetak memakai format Purchase Order (PO) | Klik ikon printer, dan hasilnya langsung memakai format cetak Purchase Order. Format ini dilengkapi kotak total berwarna merah. |
 | 19 | 294 | Zoom ke baris Seal Cap: tulisan merah " - Mesin 14" setelah nama barang. Lalu zoom ke nomor di atas. | Mesin Seal Cap tercetak dengan warna merah | Untuk Seal Cap, nama mesinnya tercetak dengan warna merah. Nomor di bagian atas adalah nomor Purchase Order pelanggan apabila diisi. |
 | 20 | 312 | Kembali ke pesanan pertama (Toko Maju Jaya) yang sudah dikirim. Klik **Buat** lalu **Surat Jalan**. Tunjuk **Tetapkan Gudang Sumber**, klik **Simpan**, lalu **Kirim** dan **Ya**. | Barang dikirim melalui Surat Jalan | Barang dikirim melalui Surat Jalan, jadi klik Buat lalu Surat Jalan. Langkah lengkapnya dibahas dalam video gudang, sehingga di sini surat jalan langsung disimpan dan dikirim. |
-| 21 | 330 | Di Surat Jalan yang sudah dikirim, klik **Buat** lalu **Faktur Penjualan**. Zoom ke **Templat Pajak dan Biaya Penjualan** yang dibiarkan kosong. | Faktur Penjualan: kolom pajak dibiarkan kosong | Dari surat jalan, klik Buat, lalu Faktur Penjualan. Kolom pajak dibiarkan kosong karena perusahaan tidak memungut Pajak Pertambahan Nilai. |
-| 22 | 348 | Klik **Simpan**. Lampirkan foto faktur lewat **+** di samping **Lampiran**. Klik **Kirim**, lalu **Ya**. | Faktur juga wajib memiliki foto | Klik Simpan. Faktur juga wajib dilengkapi foto, jadi lampirkan fotonya. Klik Kirim, lalu Ya. |
-| 23 | 364 | Di faktur, klik **Buat** lalu **Pembayaran**. Isi tanggal, jumlah yang diterima, pilih rekening atau kas. | Catat uang masuk melalui Pembayaran | Setelah pelanggan membayar, klik Buat, lalu Pembayaran. Isi tanggal, jumlah uang, dan rekening tujuan. |
-| 24 | 380 | Klik **Simpan**. Lampirkan foto bukti transfer lewat **+** di samping **Lampiran**. Klik **Kirim**, lalu **Ya**. Status faktur berubah jadi lunas. | Lampirkan bukti pembayaran, lalu kirim | Klik Simpan. Lampirkan foto bukti transfer. Klik Kirim, lalu Ya, dan faktur otomatis tercatat lunas. |
-| 25 | 398 | Kembali ke **Penjualan**, klik **Riwayat Penjualan**. Zoom ke daftar: barang, bulan, jumlah. Buka satu baris. | Riwayat Penjualan: jumlah terjual per bulan | Riwayat Penjualan berisi jumlah barang terjual setiap bulan berdasarkan catatan sebelumnya. Data ini digunakan untuk memperkirakan penjualan bulan berikutnya. |
-| 26 | 416 | Tampilkan lagi halaman Penjualan. Teks penutup di tengah layar. | Terdapat kesalahan? Batalkan, lalu Amendemen | Apabila terdapat kesalahan setelah dokumen dikirim, klik Batalkan mulai dari dokumen terakhir, kemudian perbaiki dengan Amendemen. Sampai jumpa pada video berikutnya. |
+| 21 | 330 | Kembali ke **Penjualan**, klik **Riwayat Penjualan**. Zoom ke daftar: barang, bulan, jumlah. Buka satu baris. | Riwayat Penjualan: jumlah terjual per bulan | Riwayat Penjualan berisi jumlah barang terjual setiap bulan berdasarkan catatan sebelumnya. Data ini digunakan untuk memperkirakan penjualan bulan berikutnya. |
+| 22 | 348 | Tampilkan lagi halaman Penjualan. Teks penutup di tengah layar. | Terdapat kesalahan? Batalkan, lalu Amendemen | Apabila terdapat kesalahan setelah dokumen dikirim, klik Batalkan mulai dari dokumen terakhir, kemudian perbaiki dengan Amendemen. Sampai jumpa pada video berikutnya. |
 
 ## Catatan rekam
 
-- Durasi narasi sekitar 6 menit 50 detik apabila seluruh baris dibacakan perlahan; baris 20 dapat dipercepat (dipotong) agar tetap di bawah 6 menit.
-- Lakukan uji coba sekali tanpa merekam: Pembayaran memerlukan akun kas atau bank perusahaan yang sudah terisi.
+- Durasi narasi sekitar 6 menit apabila seluruh baris dibacakan perlahan; baris 20 dapat dipercepat (dipotong).
+- Naskah dipangkas 2026-12-01 (menu Admin tanpa Faktur Penjualan dan Pembayaran).
 - Baris 17: **Perbarui Item** adalah tombol tersendiri pada pesanan yang sudah dikirim; tombol di dialognya bertuliskan **Perbaruan** (terjemahan bawaan Frappe untuk Update). Apabila di layar berbeda, ikuti tampilan di layar.
 - Nama tombol di tabel mengikuti terjemahan Indonesia (Simpan, Kirim, Ya, Buat, Tambah Baris, Perbarui Item, Lampiran, Perangkat Saya, Unggah). Tombol cetak berupa ikon printer tanpa tulisan.
-- Pembersihan sesudah perekaman: klik **Batalkan** pada Pembayaran, Faktur, Surat Jalan, lalu Pesanan (mulai dari yang terakhir); hapus pelanggan "Toko Maju Jaya" apabila tidak digunakan lagi.
+- Pembersihan sesudah perekaman: klik **Batalkan** pada Surat Jalan, lalu Pesanan (mulai dari yang terakhir); hapus pelanggan "Toko Maju Jaya" apabila tidak digunakan lagi.
