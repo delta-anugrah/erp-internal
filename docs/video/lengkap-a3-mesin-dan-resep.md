@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | 0 | Halaman depan sudah login sebagai Ayu. Buka judul **Produksi**. | Mesin dan resep produk | Video ini membahas pengaturan mesin dan resep produk. Keduanya menentukan barang yang dibuat di setiap mesin dan bahan yang digunakan. |
 | 2 | 14 | Kartu daftar isi: judul tiap bagian dengan menit mulainya (dibuat otomatis setelah rekam). | Daftar isi | Berikut daftar isi video ini. Anda dapat langsung melompat ke bagian yang Anda perlukan. |
-| 3 | 22 | Buka daftar **Stasiun Kerja** (lewat pencarian atau dari Lantai Produksi, tombol **Buka mesin**). Tampil Mesin 01 sampai Mesin 14. | 14 mesin: Mesin 01 sampai 14 | Pabrik memiliki empat belas mesin injeksi, mulai dari Mesin nol satu hingga Mesin empat belas. |
+| 3 | 22 | Di halaman **Produksi**, klik kartu **Mesin**. Tampil Mesin 01 sampai Mesin 14. | 14 mesin: Mesin 01 sampai 14 | Pabrik memiliki empat belas mesin injeksi, mulai dari Mesin nol satu hingga Mesin empat belas. |
 | 4 | 36 | Buka **Mesin 04**. Zoom ke **No. Mesin**, **Merek Mesin**, **Model Mesin**, **Daya Jepit (Ton)**, **Tahun Buat**, **Buatan**. | Data setiap mesin | Setiap mesin memiliki nomor urut di lantai pabrik, merek, model, daya jepit, dan tahun pembuatan. |
 | 5 | 52 | Buka **Mesin 07**. Zoom ke centang **Dinonaktifkan** dan status Off. | Mesin nonaktif tidak dapat digunakan | Mesin yang tidak digunakan diberi centang Dinonaktifkan. Mesin tersebut tidak dapat dipilih untuk perintah produksi baru dan tampil mati di lantai produksi. |
 | 6 | 70 | Tunjuk centang **Dinonaktifkan**, jangan diubah. Lalu tunjuk tombol **Simpan**, jangan diklik. | Aktifkan kembali: hapus centang Dinonaktifkan | Apabila mesin akan digunakan kembali, hapus centang Dinonaktifkan. Lalu klik Simpan. |
@@ -39,11 +39,10 @@
 ## Catatan rekam
 
 - Durasi narasi sekitar 6 menit apabila dibaca perlahan; baris 6 dan 12 boleh dipotong.
-- Baris 3: Stasiun Kerja (Workstation) tidak tersedia sebagai kartu di halaman depan Produksi. Buka melalui pencarian di menu ("Stasiun Kerja") atau dari Lantai Produksi, klik mesin lalu **Buka mesin**.
-- Baris 5 dan 6: jangan ubah centang **Dinonaktifkan**.
+- Baris 3: sejak 2026-12-01 **Mesin** (Workstation) adalah kartu di halaman depan Produksi dan link di menu **Produksi**, untuk Admin dan Super Admin saja. Cara lain: dari Lantai Produksi, klik mesin lalu **Buka mesin**.- Baris 5 dan 6: jangan ubah centang **Dinonaktifkan**.
 - Baris 11: angka pcs per jam Seal Cap Mesin 04 = 3.600 detik dibagi 14 detik dikali 20 kavitas, sekitar 5.143. Apabila angkanya berbeda di layar, sesuaikan narasinya.
 - Baris 13: pada data yang sudah lengkap, hasilnya biasanya "BOM dibuat: 0, tetap: ...". Hal itu wajar. Narasi menyebut tombolnya "Buat Bill of Materials" agar suara tidak membaca singkatan.
 - Baris 20: gunakan file yang barisnya **Tidak berubah** (lihat data di atas), agar tidak menambah baris dan resep baru. Apabila ada baris **Ditolak**, dialog tetap terbuka agar alasannya terbaca.
 - Baris 22: Mesin 05 aktif tetapi tidak tercatat untuk Seal Cap. Apabila pesannya muncul saat memilih (bukan saat menyimpan), ikuti tampilan di layar.
 - Baris 23: tutup tanpa menyimpan agar tidak ada draf perintah produksi yang tertinggal.
-- Label mengikuti terjemahan bawaan ERPNext (Stasiun Kerja, Item, Dinonaktifkan). Apabila di layar berbeda, sesuaikan teks "Di layar".
+- Label mengikuti terjemahan bawaan ERPNext (Item, Dinonaktifkan); Workstation diterjemahkan aplikasi sebagai **Mesin**. Apabila di layar berbeda, sesuaikan teks "Di layar".

@@ -120,7 +120,7 @@ doc_events = {
 	},
 	"User": {
 		"before_insert": "erp_internal.surel.user_baru",  # no welcome mail while there is no email
-		"before_validate": "erp_internal.pengguna.cek_user_awal",
+		"before_validate": ["erp_internal.pengguna.cek_user_awal", "erp_internal.pengguna.profil_modul"],
 		"validate": "erp_internal.pengguna.cek_user",
 	},
 	"Has Role": {
@@ -151,6 +151,11 @@ doc_events = {
 	"Expense Entry": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
 }
 has_permission = {"User": "erp_internal.pengguna.boleh_ubah"}
+permission_query_conditions = {
+	"User": "erp_internal.pengguna.daftar_user",
+	"Role Profile": "erp_internal.pengguna.daftar_profil_peran",
+	"Module Profile": "erp_internal.pengguna.daftar_profil_modul",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

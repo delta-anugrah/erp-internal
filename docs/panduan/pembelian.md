@@ -3,20 +3,17 @@
 > **Dipakai Admin sejak 2026-11-23** (Mas Samuel: PO dan Sales Order, cetak format PO Samuel). Surat jalan boleh
 > tetap langsung tanpa Sales Order (`gudang.md`). Cuma **Admin** yang bisa membuka menu Buying.
 
-Untuk **Admin**. Urutannya: **Material Request → Purchase Order → Purchase Receipt → Purchase Invoice**.
-Barang tidak bisa diterima tanpa Purchase Order; sistem menolaknya.
+Untuk **Admin**. Urutannya: **Purchase Order → Purchase Receipt**. Barang tidak bisa diterima tanpa Purchase Order;
+sistem menolaknya. Menu **Buying** Admin berisi Supplier, Purchase Order, Purchase Receipt, Expense Entry dan Monthly
+Expenses. **Material Request** dan **Purchase Invoice** belum dipakai (Mas Samuel belum minta), jadi cuma ada di menu
+Super Admin.
 
 Ganti bahasa: klik judul menu di pojok kiri atas menu samping (nama bagian yang terbuka, misalnya **Produksi**), pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
 di tampilan bahasa Inggris.
 
-## 1. Lihat permintaan barang (Material Request)
+## 1. Pesan ke pemasok (Purchase Order)
 
-Yang pegang produksi atau gudang membuat **Material Request** kalau bahan mau habis. Buka **Buying → Material Request**,
-saring yang statusnya **Pending**.
-
-## 2. Pesan ke pemasok (Purchase Order)
-
-1. Dari Material Request: **Create → Purchase Order**. Atau langsung **Buying → Purchase Order → + Add Purchase Order**.
+1. Buka **Buying → Purchase Order → + Add Purchase Order**.
 2. Isi **Supplier** dan **Required By** (tanggal barang harus datang).
 3. Di **Items**: barang, **Quantity**. **Rate** (harga per kg, kemasan per buah) terisi sendiri dari daftar harga `Harga Bahan Baku`;
    ubah kalau harga supplier beda. Rate 0 berarti bahan itu belum punya harga di daftar. Gudang tujuan bahan baku:
@@ -38,7 +35,7 @@ yang memakainya, kalau tidak pencatatan gagal (`produksi.md` "Pigmen", `admin.md
 bawaannya Gudang Bahan Baku, harganya di `Harga Bahan Baku`. Stoknya berkurang lewat BOM saat hasil produksi dicatat
 (`produksi.md` "Kemasan"), dan pemakaiannya muncul di laporan Monthly Expenses (`admin.md`).
 
-## 3. Terima barang (Purchase Receipt)
+## 2. Terima barang (Purchase Receipt)
 
 Biasanya dikerjakan Gudang saat truk datang.
 
@@ -49,7 +46,9 @@ Biasanya dikerjakan Gudang saat truk datang.
 
 ![Purchase Receipt](gambar/pembelian-3.png)
 
-## 4. Catat tagihan pemasok (Purchase Invoice)
+## 3. Tagihan pemasok (Purchase Invoice, belum dipakai)
+
+Belum dipakai dan tidak ada di menu Admin. Kalau nanti perlu, langkahnya:
 
 1. Di Purchase Receipt: **Create → Purchase Invoice**.
 2. Samakan nomor dan tanggal dengan faktur pemasok (**Supplier Invoice No**, **Supplier Invoice Date**).

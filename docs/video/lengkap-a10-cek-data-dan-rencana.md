@@ -1,14 +1,14 @@
 # Video Lengkap A10: Cek Data dan Rencana Produksi
 
-- **Untuk siapa:** Admin baru yang belum pernah memakai aplikasi. Isi: laporan Data Belum Lengkap, laporan Siap Order, lalu rencana produksi bulanan dari Riwayat Penjualan hingga MRP.
-- **Durasi target:** sekitar 6 menit.
+- **Untuk siapa:** Admin baru yang belum pernah memakai aplikasi. Isi: laporan Data Belum Lengkap, laporan Siap Order, lalu rencana produksi bulanan dari Riwayat Penjualan hingga Jadwal Produksi Induk. MRP belum dipakai (hanya di menu Super Admin, sejak 2026-12-01), jadi tidak dibahas.
+- **Durasi target:** sekitar 5 menit 30 detik.
 - **Login:** `admin@example.com` (Ayu Lestari, peran Admin), sandi akun contoh.
 - **Data yang harus ada sebelum rekam:**
   - Data contoh (`buat_contoh`) dan data barang asli (`master.muat`, `penjualan.muat`, `mesin_barang.muat`) sudah dimuat, sehingga Riwayat Penjualan Januari sampai September 2026 sudah tersedia dan laporan Data Belum Lengkap berisi beberapa baris.
   - Pilih dua atau tiga produk yang memiliki Riwayat Penjualan untuk Perkiraan Penjualan, serta satu produk tanpa riwayat (untuk baris 15).
   - Pilih satu produk yang belum memiliki Lama Produksi Barang (statusnya **Isi lama produksi** di Siap Order).
 - **Bahasa tampilan:** Indonesia.
-- **Bab (daftar isi):** Data Belum Lengkap (baris 3), Siap Order (baris 10), Riwayat Penjualan (baris 13), Perkiraan Penjualan (baris 14), Jadwal Produksi Induk (baris 17), Kebutuhan bahan (baris 18), Lama Produksi Barang (baris 20).
+- **Bab (daftar isi):** Data Belum Lengkap (baris 3), Siap Order (baris 10), Riwayat Penjualan (baris 13), Perkiraan Penjualan (baris 14), Jadwal Produksi Induk (baris 17), Lama Produksi Barang (baris 18).
 
 | No | Detik | Di layar | Teks layar | Narasi |
 |---|---|---|---|---|
@@ -29,12 +29,10 @@
 | 15 | 214 | Pilih dua atau tiga produk di **Item**, plus satu produk tanpa riwayat. Klik **Simpan**, lalu klik **Isi dari Riwayat**. Zoom ke pesan "Diisi dari rata-rata ..." dan "Belum ada riwayat: ... Isi angkanya manual." | Isi dari Riwayat: rata-rata 3 bulan | Pilih produknya, lalu klik Simpan. Klik Isi dari Riwayat. Angka diisi dari rata-rata tiga bulan terakhir, sedangkan produk tanpa riwayat diisi nol. |
 | 16 | 234 | Ketik angka untuk produk tanpa riwayat. Ubah satu angka lain. Klik **Simpan**, lalu **Kirim** dan **Ya**. | Periksa angka, lalu kirim | Isi angka untuk produk tanpa riwayat. Jika ada promosi atau pelanggan baru, sesuaikan angka lainnya. Klik Simpan, lalu Kirim dan Ya. |
 | 17 | 252 | Di Perkiraan Penjualan yang sudah dikirim, klik **Buat MPS**. Tunjuk tab **Order Penjualan**, tombol **Dapatkan Pesanan Penjualan** dan **Dapatkan Permintaan Aktual**. Klik **Simpan**. | Jadwal Produksi Induk: jumlah yang akan dibuat | Dari perkiraan tersebut, klik Buat MPS. Pesanan yang masih terbuka dapat ikut dimasukkan melalui tab Order Penjualan. Lalu klik Simpan. |
-| 18 | 272 | Menu **Produksi**, kartu **MRP**. Isi **MPS** dengan jadwal tadi, **Gudang** gudang induk. Laporan muncul. | Material Requirements Planning (MRP): kebutuhan bahan untuk rencana | Laporan Material Requirements Planning menghitung kebutuhan bahan untuk rencana tersebut. Pilih jadwal dan gudang induk, lalu laporan akan langsung muncul. |
-| 19 | 288 | Zoom ke baris laporan: barang yang harus dibuat dan bahan yang harus dibeli, per hari. Centang dua baris, tunjuk tombol **Buat Pembelian / Perintah Kerja** tanpa klik. | Centang, lalu buat pesanan atau perintah | Laporan menampilkan barang yang harus dibuat dan bahan yang harus dibeli setiap hari. Centang barisnya, dan tombol Buat Pembelian atau Perintah Kerja akan membuat dokumennya dari sini. |
-| 20 | 308 | Menu **Produksi**, kartu **Lama Produksi Barang**, **+ Tambah Lama Produksi Barang**. Pilih produk yang statusnya **Isi lama produksi**. | Lama Produksi Barang: waktu pembuatan produk | Terakhir adalah Lama Produksi Barang. Di sini dicatat berapa lama satu produk selesai dibuat. |
-| 21 | 322 | Isi **Capacity per Day** 5.000 dan **Waktu Buffer** 1. Klik **Simpan**. | Kapasitas harian dan hari cadangan | Isi jumlah barang yang dapat diselesaikan dalam sehari, serta hari cadangan untuk penyetelan mesin atau pengiriman ke gudang. Kemudian klik Simpan. |
-| 22 | 338 | Kembali ke **Siap Order**, klik segarkan. Status produk itu berubah dari **Isi lama produksi** jadi tanggal di **Mulai Paling Lambat**. | Siap Order kini menampilkan tanggal mulai | Laporan Siap Order kini dapat menampilkan tanggal mulai untuk produk tersebut. Tanpa data lama produksi, tanggal tersebut tidak dapat dihitung. |
-| 23 | 354 | Kembali ke halaman depan. Teks penutup di tengah layar. | Riwayat, perkiraan, jadwal, Material Requirements Planning (MRP), perintah | Urutan kerja setiap bulan adalah riwayat penjualan, perkiraan, jadwal produksi, Material Requirements Planning, lalu perintah produksi. Jangan lupa memeriksa data yang belum lengkap. Sampai jumpa. |
+| 18 | 272 | Menu **Produksi**, kartu **Lama Produksi Barang**, **+ Tambah Lama Produksi Barang**. Pilih produk yang statusnya **Isi lama produksi**. | Lama Produksi Barang: waktu pembuatan produk | Terakhir adalah Lama Produksi Barang. Di sini dicatat berapa lama satu produk selesai dibuat. |
+| 19 | 286 | Isi **Capacity per Day** 5.000 dan **Waktu Buffer** 1. Klik **Simpan**. | Kapasitas harian dan hari cadangan | Isi jumlah barang yang dapat diselesaikan dalam sehari, serta hari cadangan untuk penyetelan mesin atau pengiriman ke gudang. Kemudian klik Simpan. |
+| 20 | 302 | Kembali ke **Siap Order**, klik segarkan. Status produk itu berubah dari **Isi lama produksi** jadi tanggal di **Mulai Paling Lambat**. | Siap Order kini menampilkan tanggal mulai | Laporan Siap Order kini dapat menampilkan tanggal mulai untuk produk tersebut. Tanpa data lama produksi, tanggal tersebut tidak dapat dihitung. |
+| 21 | 318 | Kembali ke halaman depan. Teks penutup di tengah layar. | Riwayat, perkiraan, jadwal, perintah | Urutan kerja setiap bulan adalah riwayat penjualan, perkiraan, jadwal produksi, lalu perintah produksi. Jangan lupa memeriksa data yang belum lengkap. Sampai jumpa. |
 
 ## Catatan rekam
 
@@ -42,7 +40,7 @@
 - Baris 14: **Gudang tua** adalah terjemahan bawaan ERPNext untuk Parent Warehouse, yaitu gudang induk perusahaan yang berada di atas lima gudang.
 - Baris 15: **Isi dari Riwayat** hanya berjalan pada Perkiraan Penjualan bulanan yang masih draf, jadi klik **Simpan** terlebih dahulu.
 - Baris 17: jika dialog **Buat** meminta isian lain, ikuti petunjuk di layar.
-- Baris 19: jangan mengklik **Buat Pembelian / Perintah Kerja** saat rekam, agar tidak terbentuk dokumen sungguhan.
-- Baris 22: Siap Order memakai bulan yang dipilih; produk harus memiliki kekurangan agar tanggalnya muncul. Jika statusnya menjadi **Aman**, hasil tersebut juga benar (stok cukup).
-- Label mengikuti terjemahan bawaan ERPNext (Frekuensi, Bulanan, Gudang tua, Item, Order Penjualan, Dapatkan Pesanan Penjualan, Dapatkan Permintaan Aktual, Gudang, Buat Pembelian / Perintah Kerja, Waktu Buffer, Buat, Simpan, Kirim). Number of Periods, MPS, dan Capacity per Day tidak ditemukan terjemahannya. Jika di layar berbeda, sesuaikan teks "Di layar".
+- Naskah dipangkas 2026-12-01 (menu Admin tanpa MRP).
+- Baris 20: Siap Order memakai bulan yang dipilih; produk harus memiliki kekurangan agar tanggalnya muncul. Jika statusnya menjadi **Aman**, hasil tersebut juga benar (stok cukup).
+- Label mengikuti terjemahan bawaan ERPNext (Frekuensi, Bulanan, Gudang tua, Item, Order Penjualan, Dapatkan Pesanan Penjualan, Dapatkan Permintaan Aktual, Waktu Buffer, Buat, Simpan, Kirim). Number of Periods, MPS, dan Capacity per Day tidak ditemukan terjemahannya. Jika di layar berbeda, sesuaikan teks "Di layar".
 - Setelah rekam: klik **Batalkan** pada Jadwal Produksi Induk dan Perkiraan Penjualan demo, dan hapus Lama Produksi Barang demo jika tidak dipakai.

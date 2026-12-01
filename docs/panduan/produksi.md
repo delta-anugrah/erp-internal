@@ -1,11 +1,11 @@
 # Panduan Produksi
 
 Untuk **Admin** (perkiraan, jadwal, resep, perintah produksi; hasil produksi cuma dilihat) dan **Produksi** (catat
-hasil produksi, lihat Work Order dan Plan vs Actual; `user.md`). **Sales History** juga ada di menu **Selling**.
+hasil produksi, lihat Work Order dan Plan vs Actual; `user.md`). **Sales History** ada di menu **Selling**.
 Alurnya:
 
 1. sekali per produk: **lama produksi** dan **resep (BOM)**;
-2. tiap bulan: **perkiraan penjualan → jadwal produksi → MRP → perintah produksi**;
+2. tiap bulan: **perkiraan penjualan → jadwal produksi → perintah produksi**;
 3. tiap shift: **catat hasil produksi** per mesin (bagus lewat Daily Input; reject lewat form Production Entry);
 4. tiap Senin: cek **Order Readiness** (Siap Order).
 
@@ -39,7 +39,8 @@ Floor** (pilihan paling atas).
   Mesin yang tidak dipakai (1, 7, 9-13: Disabled, status Off) tidak bisa dipilih untuk Work Order baru; tetap
   tampil di lantai sebagai Off. Statusnya juga tidak bisa diganti lewat tombol di panel: muncul catatan "Mesin NN
   tidak aktif. Admin bisa mengaktifkannya di Workstation-nya." Admin mengaktifkan mesin dengan menghapus centang
-  **Disabled** di Workstation-nya.
+  **Disabled** di Workstation-nya (**Manufacturing → Workstation**, di bahasa Indonesia **Mesin**; cuma Admin dan
+  Super Admin yang melihatnya di menu).
 - **Mesin yang boleh untuk satu barang**: daftar pilihan **Machine** di Work Order hanya berisi mesin yang
   tercantum di **Machine Capacity** untuk barang itu. Memilih mesin lain ditolak: "X tidak dibuat di Y. Mesin untuk
   barang ini: ...". Barang yang belum punya baris Machine Capacity boleh di mesin mana saja; di bawah kolom
@@ -111,14 +112,16 @@ memakai kemasan (reject digiling ulang, tidak dikemas). Barang kemasan harus dis
 Di Sales Forecast yang sudah di-submit: **Create → Master Production Schedule**. Kalau mau, tambahkan pesanan
 terbuka di tab Sales Orders (**Get Sales Orders**) lalu **Get Actual Demand**. **Save**.
 
-### 3. MRP
-**Manufacturing → MRP** (Material Requirements Planning Report). Isi **MPS** dengan jadwal tadi (tanggalnya terisi
+### 3. MRP (belum dipakai)
+Belum dipakai (Mas Samuel belum minta) dan tidak ada di menu Admin; cuma Super Admin yang melihatnya di
+**Manufacturing → MRP** (Material Requirements Planning Report). Kalau nanti dipakai: Isi **MPS** dengan jadwal tadi (tanggalnya terisi
 sendiri) dan **Warehouse** gudang induk perusahaan. Laporan menunjukkan berapa yang harus dibuat dan bahan yang harus
 dibeli, per hari. Centang baris yang mau dibuat, klik **Make Purchase / Work Order**.
 
 ### 4. Perintah produksi (Work Order, Admin)
 Gudang terisi sendiri: bahan dari Gudang Bahan Baku, proses di Gudang Produksi, hasil ke Gudang Barang Jadi.
-1. Buka Work Order-nya, **Submit**. Work Order baru otomatis mencentang **Skip Material Transfer to WIP**: bahan
+1. Buat lewat **Manufacturing → Work Order → + Add Work Order** (atau dari Sales Order: **Create → Work Order**),
+   isi produk, jumlah dan **Machine**, lalu **Submit**. Work Order baru otomatis mencentang **Skip Material Transfer to WIP**: bahan
    diambil dari Gudang Bahan Baku saat hasil dicatat, jadi Produksi tidak perlu menunggu **Start**.
 2. **Start** (Material Transfer for Manufacture) tidak wajib: cuma untuk Work Order yang centang tadi dihapus Admin.
 3. Hasil produksi dicatat Produksi lewat **Input harian** (di bawah, halaman **Daily Input**), bukan

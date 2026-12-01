@@ -129,7 +129,8 @@ laporan, filter **Item** menyaring ke satu barang dan variannya.
 2. Isi **Email** dan **First Name**, lalu **Role Profiles**: `Produksi` atau `Admin`, dan **Set New Password**:
    sandi pertamanya (beri tahu orangnya langsung, jangan lewat grup). Selama server belum punya email, wajib diisi:
    tanpa sandi orangnya tidak bisa masuk, dan email selamat datang tidak dikirim. **Save**.
-3. Di formnya: **Module Profile** sama dengan perannya (`Produksi` atau `Admin`). **Save**.
+3. **Module Profile** tidak perlu diisi: terisi sendiri sama dengan perannya waktu disimpan. Di tab **Roles &
+   Permissions** Admin cuma melihat Role Profiles.
 4. Kalau dia ikut absen: buat **Employee** dengan **User ID** = email ini (`docs/panduan/absen.md`, Karyawan baru).
 
 ### Nonaktifkan atau ganti sandi
@@ -147,7 +148,8 @@ laporan, filter **Item** menyaring ke satu barang dan variannya.
 ### Yang tidak bisa
 Admin hanya bisa memberi peran **Produksi** atau **Admin**. Peran **Super Admin**, **System Manager**, atau peran lain
 ditolak sistem ("You cannot give these roles"), juga untuk akun sendiri. Akun Super Admin dan Administrator tidak
-bisa diubah Admin ("Only a Super Admin can change this account").
+bisa diubah Admin ("Only a Super Admin can change this account"), dan tidak tampil di daftar Pengguna maupun
+pilihan Profil Peran milik Admin: yang tampil cuma Admin dan Produksi.
 
 ## Pengaturan usaha
 
@@ -161,4 +163,4 @@ installer backup ke PC admin, `docs/cadangan-pc.md`) cuma muncul di menu Super A
 lebih 10 %) dan setelan itu dipasang lagi tiap pembaruan, jadi perubahan di sana bisa balik sendiri. Perlu
 mengubahnya? Minta ke Super Admin.
 
-Perusahaan tidak PKP: template PPN ada, tapi tidak dipakai bawaan. Faktur hanya untuk mencatat.
+Perusahaan tidak PKP: template PPN ada, tapi tidak dipakai bawaan. Faktur hanya untuk mencatat, dan belum dipakai: menunya cuma ada di Super Admin.

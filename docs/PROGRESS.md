@@ -2,6 +2,60 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-12-01 afternoon, menus trimmed to what Samuel asked: docs, recorder, checks (uncommitted)
+
+- Docs follow the trimmed menus: guides `pembelian`, `penjualan`, `produksi` (hidden pages kept, marked "belum
+  dipakai", Abel: keep them), manual `admin.md` (Lampiran A.7), shotlist, video scripts A3, A5, A6, A10, H1.
+- `tools/rekam_demo.mjs`: A3 opens the Mesin card; A5 without Material Request, invoice, payment; A6 without invoice,
+  payment; A10 without MRP; H1 without Shift Type. Dry runs without voice: all five exit 0 (A10 and H1 on a second
+  try; the first failed before row 1 on a slow site).
+- Tests: `run-tests --app erp_internal` 393 integration + 13 unit OK; ruff OK (one test file reformatted);
+  `cek_layar` 3 users OK. Shots `adm-04`, `adm-38`, `adm-47`, `adm-80` retaken, `admin.pdf` rebuilt.
+- `erp-mariadb` exited 137 (not OOM, not Abel) during `cek_layar`; `docker start` brought it back.
+- Next: commit and PR (Abel's go), re-record the five videos on his "rekam".
+
+## 2026-12-01 midday, Abel's prod review: profiles, User form, Settings order, English voice (uncommitted)
+- Prod (v0.0.5) showed ERPNext's/HRMS's own Role Profiles (Purchase, Sales, Accounts, Manufacturing, Inventory, HR)
+  and Super Admin to an Admin: `_profil_boleh` now lists only `PROFIL_PERAN` (Super Admin) or Admin/Produksi.
+  `pengguna.profil_modul` (User `before_validate`) sets the Module Profile from the Role Profile; `user.js` hides the
+  role/module grids and Module Profile from users without System Manager. Asserts in `test_pengguna`.
+- Settings home and sidebar: Admin's five first, the Super Admin-only pages last (the hidden Download Backups card
+  left a gap before Missing Data on an Admin's home).
+- `rekam_demo.mjs` `LAFAL`: English terms respelled for the voice (Tim IT "ai-ti", Seal Cap, template, ...); sample
+  `~/Desktop/video-panduan/contoh-lafal.mp3`. A1 and S1 set the password in the New User dialog, no Module Profile
+  step. Manual shot adm-08 now shows the tab with only Profil Peran (retake pending).
+- Menus trimmed to Samuel's asks (Abel: Admin/Produksi as asked, the rest for Super Admin): `KHUSUS_SUPER_ADMIN`
+  also hides Sales/Purchase Invoice, Payment Entry, Material Request, MRP, Employee Checkin, Shift Type; new
+  `KHUSUS_ADMIN` Workstation ("Mesin") in Manufacturing for Admin; Sales History only in Selling; `id.csv`
+  "Roles" Peran, "Workstation" Mesin. `test_tampilan` 29 OK (new `test_mesin_bukan_untuk_produksi`). `cek_layar`
+  after this change not run to the end: the Mac's load average was 32-67 (a VM and a BPT build from other
+  sessions) and `/desk` timed out; guides, manual and videos still to follow (TODO).
+- Tests: `test_pengguna` 13 OK after the change; `cek_layar` 3 users OK (operator@/admin@ switched to English for
+  it, then back to Indonesian; it fails on the Apps tile in Indonesian). Full suite not rerun.
+
+## 2026-11-30/12-01 night, Super Admin hidden from Admin; videos reworked (uncommitted)
+- Abel's video review: `pengguna.daftar_user`, `daftar_profil_peran`, `daftar_profil_modul` (hooks
+  `permission_query_conditions`): an Admin's User lists and link searches leave out Administrator and Super Admin
+  accounts, Role/Module Profile pick lists show only Admin and Produksi. Test `test_akun_dilindungi_tersembunyi`.
+- Manual shot `adm-10-tolak-peran` now clears the profile and ticks Auditor in the role editor (the save reads the
+  ticks, not the `roles` table; it refuses to save unless Auditor is in `roles`). Two earlier tries saved the
+  sample operator without a Role Profile; restored to Produksi and the four Version rows deleted. `admin.pdf`
+  rebuilt.
+- `rekam_demo.pilihDariDaftar` picks from the open list first and types only when the choice is not in it, and
+  scrolls the option into the list before the click (an option below the list's edge was clicked through, leaving
+  the field empty). Gender is searched as "Male" (shown "Laki-laki"; "Laki" found nothing).
+- Scripts: A1 without the Super Admin refusal (roles card: Produksi, Admin), S1 says "Tim IT", H1 without attendance
+  (fingerprint machine in the office). Manual admin.md 3.4 and A.5 follow. Every video needs a retake.
+- Tests: `test_pengguna` 13 OK; full suite 392 integration + 13 unit OK (2033 s); H1 dry run without voice OK
+  (6:42, framing OK). Takes overnight into `~/Desktop/video-panduan/ulang-2026-12-01/` (per-video exit in
+  `log/ringkasan.txt`): 15 of 16 OK with framing OK. Failures and fixes: ringkas-operator (another session's
+  `manual_gambar` switched operator@'s language mid-take; retaken OK), P1 (v16.61's user menu reads "My Settings":
+  `id.csv` now "Pengaturan", and "Manage Dock" "Atur Dock"; retaken OK), A4 (3 times: Stock Balance's background
+  job is taken by the bench worker still running from 2026-11-26, pre-v16.61, which dies on an ImportError; a fresh
+  `bench worker` was started beside it, but pausing the old one was not allowed; after Abel restarted `bench start` and the Queued Prepared Reports were
+  deleted, A4 recorded OK, 5:36). Not run: ruff (CI runs it),
+  `cek_layar`.
+
 ## 2026-12-01 early, restore drill from R2; manual shots retaken
 - First restore drill from R2 passed on Abel's Mac (production v0.0.5 image, scratch project `erp-pulih` on 8081):
   set `20261130_204110`, sha256 equal R2 → server → Mac; Item 156, Customer 1, SLE 0, User 4, Work Order 0 equal

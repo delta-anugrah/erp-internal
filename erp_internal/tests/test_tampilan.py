@@ -380,6 +380,8 @@ class TestTampilan(IntegrationTestCase):
 				frappe.set_user("Administrator")
 			for modul in ("Stock", "Buying", "Manufacturing"):
 				for p in pintasan_aktif(modul):
+					if p["link_to"] in boot.erp_sembunyi:  # not this user's: the card leaves the home
+						continue
 					kartu = boot.erp_pintasan[p["link_to"]]
 					self.assertTrue(kartu["icon"], f"{profil}: {p['link_to']}")
 					self.assertEqual(kartu["ket"], KETERANGAN[p["link_to"]])
@@ -397,11 +399,30 @@ class TestTampilan(IntegrationTestCase):
 				menu_samping(boot)
 			finally:
 				frappe.set_user("Administrator")
-			link = {i.get("link_to") for i in boot.module_sidebars["Setup"]["items"]}
+			link = {
+				i.get("link_to") for s in boot.module_sidebars.values() for i in (s or {}).get("items") or []
+			}
 			for nama in KHUSUS_SUPER_ADMIN:
 				self.assertEqual(nama in link, terlihat, f"{profil}: {nama}")
 			self.assertEqual(boot.erp_sembunyi, [] if terlihat else list(KHUSUS_SUPER_ADMIN))
 			self.assertIn("Missing Data", link)
+			self.assertIn("Workstation", link)  # the machines: Admin and Super Admin (Abel 2026-12-01)
+
+	def test_mesin_bukan_untuk_produksi(self):
+		# Produksi reads Workstation for the Production Floor, but its menu does not list the machines.
+		from frappe.boot import get_bootinfo
+
+		from erp_internal.tampilan import KHUSUS_ADMIN, menu_samping
+
+		frappe.set_user(pengguna_profil(PRODUKSI, "menu"))
+		try:
+			boot = get_bootinfo()
+			menu_samping(boot)
+		finally:
+			frappe.set_user("Administrator")
+		link = {i.get("link_to") for s in boot.module_sidebars.values() for i in (s or {}).get("items") or []}
+		self.assertFalse(set(KHUSUS_ADMIN) & link)
+		self.assertTrue(set(KHUSUS_ADMIN) <= set(boot.erp_sembunyi))
 
 	def test_menu_samping_tak_pernah_gagal(self):
 		from erp_internal.tampilan import menu_samping

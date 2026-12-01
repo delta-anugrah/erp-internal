@@ -119,9 +119,9 @@ menu kiri jendela Pengaturan.
 | **Lantai Produksi** | Gambar 3D semua mesin dan statusnya |
 | **Input Harian** | Hasil produksi per shift (Admin hanya melihat) |
 | **Stok** | Barang, Mutasi Stok, Surat Jalan, Gudang, Saldo Stok, Kartu Stok, Merek, Dokumen Tanpa Lampiran |
-| **Penjualan** | Pelanggan, Pesanan Penjualan, Faktur Penjualan, Pembayaran, Riwayat Penjualan |
-| **Pembelian** | Pemasok, Permintaan Barang, Pesanan Pembelian, Penerimaan Barang, Faktur Pembelian, Harga Barang, Catatan Biaya, Biaya Bulanan |
-| **Produksi** | Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Resep Produk (BOM), Siap Order, Perkiraan Penjualan, MRP, Lama Produksi Barang |
+| **Penjualan** | Pelanggan, Pesanan Penjualan, Surat Jalan, Riwayat Penjualan |
+| **Pembelian** | Pemasok, Pesanan Pembelian, Penerimaan Barang, Catatan Biaya, Biaya Bulanan |
+| **Produksi** | Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Mesin, Jadwal Produksi Induk, Siap Order, Resep Produk (BOM), Perkiraan Penjualan, Lama Produksi Barang |
 | **Proyek** | Belum dipakai di pabrik |
 | **SDM** | Karyawan, absen, shift, hari libur, cuti |
 | **Pengaturan** | Pengguna, Perusahaan, Stok Awal & Stok Opname, Alasan Reject, Data Belum Lengkap |
@@ -129,7 +129,8 @@ menu kiri jendela Pengaturan.
 ![Menu kiri akun Admin](gambar/adm-04-menu-kiri.png)
 
 Klik judul untuk membuka daftar halamannya, klik lagi untuk menutup. Modul yang tidak dipakai pabrik (misalnya CRM
-dan Aset) dikunci dan tidak ditampilkan.
+dan Aset) dikunci dan tidak ditampilkan. Halaman yang belum dipakai (faktur, pembayaran, permintaan barang, MRP,
+absen masuk/pulang, jenis shift) hanya ada di menu Super Admin (Lampiran A).
 
 ### 2.5 Beranda dan kartu
 
@@ -158,13 +159,12 @@ dan **Data Belum Lengkap**.
 2. Isi **Email** dan **Nama Depan**.
 3. Isi **Atur Kata Sandi Baru** dengan sandi pertamanya. Ini wajib, karena aplikasi belum mengirim email.
 4. Di **Profil Peran**, pilih **Produksi** (petugas pabrik) atau **Admin** (pimpinan dan kepala bagian).
-5. Klik **Simpan**.
-6. Di form yang terbuka, isi **Profil Modul** dengan nama yang sama (**Produksi** atau **Admin**).
-7. Klik **Simpan** lagi.
+5. Klik **Simpan**. Hak aksesnya otomatis mengikuti peran yang dipilih. Di tab **Peran & Izin** hanya ada
+   **Profil Peran**.
 
 ![Form pengguna baru: email, nama, peran](gambar/adm-07-pengguna-baru.png)
 
-![Profil Modul diisi sama dengan perannya](gambar/adm-08-profil-modul.png)
+![Tab Peran & Izin: hanya Profil Peran](gambar/adm-08-profil-modul.png)
 
 > **Peringatan.** Beri tahu sandi pertama langsung kepada orangnya, jangan lewat grup. Minta ia menggantinya setelah
 > masuk pertama kali (Bab 2.3).
@@ -189,6 +189,8 @@ datanya tetap tersimpan. Jangan menghapus akun.
 - Admin hanya bisa memberi peran **Produksi** atau **Admin**. Peran lain ditolak dengan pesan "Anda tidak bisa memberi
   peran ini", juga untuk akun sendiri.
 - Akun Super Admin dan Administrator tidak bisa diubah Admin ("Hanya Super Admin yang bisa mengubah akun ini.").
+- Akun Super Admin dan Administrator juga tidak tampil di daftar Pengguna, dan pilihan Profil Peran
+  hanya memuat Admin dan Produksi.
 
 ![Pesan penolakan saat memberi peran lain](gambar/adm-10-tolak-peran.png)
 
@@ -326,7 +328,7 @@ tidak menghalangi penyimpanan, tetapi sebaiknya segera dibereskan (Bab 14).
 
 ### 6.1 Data mesin
 
-Pabrik punya 14 mesin injeksi, **Mesin 01** sampai **Mesin 14**. Data mesin dibuka lewat pencarian "Stasiun Kerja",
+Pabrik punya 14 mesin injeksi, **Mesin 01** sampai **Mesin 14**. Data mesin dibuka lewat **Produksi > Mesin**,
 atau dari Lantai Produksi: klik mesin, lalu **Buka mesin**.
 
 Setiap mesin mencatat **No. Mesin** (urutan di lantai pabrik), **Merek Mesin**, **Model Mesin**, **Daya Jepit (Ton)**,
@@ -488,7 +490,8 @@ Satu dokumen boleh berisi banyak barang dan banyak gudang. Stok awal tidak memer
 
 ## 8. Pembelian
 
-Urutan pembelian selalu sama: **Pesanan Pembelian, Penerimaan Barang, Faktur Pembelian, Pembayaran**.
+Urutan pembelian selalu sama: **Pesanan Pembelian**, lalu **Penerimaan Barang**. Faktur pembelian dan pembayaran
+belum dipakai (Bab 8.7).
 
 ![Beranda Pembelian dengan kartu-kartu](gambar/adm-38-beranda-pembelian.png)
 
@@ -501,9 +504,7 @@ Pemasok cukup dicatat sekali: **Pembelian > Pemasok > + Tambah Pemasok**, isi **
 
 ### 8.2 Permintaan Barang
 
-Kalau bahan hampir habis, gudang atau produksi membuat **Permintaan Barang**. Saring status **Pending**, buka satu,
-lalu klik **Buat > Pesanan Pembelian**. Barangnya terisi sendiri. Pesanan juga boleh dibuat langsung tanpa
-permintaan.
+Belum dipakai, jadi tidak ada di menu Admin. Pesanan pembelian dibuat langsung (Bab 8.3).
 
 ### 8.3 Pesanan Pembelian (PO)
 
@@ -555,6 +556,8 @@ gram.
 
 ### 8.7 Faktur Pembelian dan Pembayaran
 
+Belum dipakai dan tidak ada di menu Admin (hanya Super Admin). Kalau nanti dipakai, langkahnya:
+
 1. Dari penerimaan, klik **Buat > Faktur Pembelian**.
 2. Isi **Nomor Faktur Supplier** dan **Tanggal Faktur Supplier** sesuai faktur pemasok.
 3. **Simpan**, lampirkan foto faktur, **Kirim**, **Ya**.
@@ -569,7 +572,8 @@ gram.
 
 ## 9. Penjualan
 
-Urutan penjualan: **Pesanan Penjualan, Surat Jalan, Faktur Penjualan, Pembayaran**.
+Urutan penjualan: **Pesanan Penjualan**, lalu **Surat Jalan**. Faktur penjualan dan pembayaran belum dipakai
+(Bab 9.8).
 
 ![Beranda Penjualan dengan kartu-kartu](gambar/adm-47-beranda-penjualan.png)
 
@@ -638,7 +642,8 @@ tercetak merah setelah nama barang, misalnya " - Mesin 14".
 
 1. Dari pesanan yang sudah dikirim, klik **Buat > Surat Jalan**. Pilih **Tetapkan Gudang Sumber**, **Simpan**, **Kirim**,
    **Ya** (langkah lengkap di Bab 11.3).
-2. Dari surat jalan, klik **Buat > Faktur Penjualan**. **Templat Pajak dan Biaya Penjualan** dibiarkan kosong.
+2. Faktur dan pembayaran belum dipakai dan tidak ada di menu Admin (hanya Super Admin). Kalau nanti dipakai: dari
+   surat jalan, klik **Buat > Faktur Penjualan**. **Templat Pajak dan Biaya Penjualan** dibiarkan kosong.
    **Simpan**, lampirkan foto faktur, **Kirim**, **Ya**.
 3. Setelah pelanggan membayar, dari faktur klik **Buat > Pembayaran**. Isi tanggal, jumlah, dan rekening tujuan.
    **Simpan**, lampirkan bukti transfer, **Kirim**, **Ya**. Faktur tercatat lunas.
@@ -956,9 +961,9 @@ lewat tab **Order Penjualan** (**Dapatkan Pesanan Penjualan**, lalu **Dapatkan P
 
 ![Jadwal Produksi Induk, tab Order Penjualan](gambar/adm-77-jadwal-induk.png)
 
-### 15.4 MRP: kebutuhan bahan
+### 15.4 MRP: kebutuhan bahan (belum dipakai)
 
-**Produksi > MRP**. Isi jadwal tadi dan **Gudang** induk. Laporan menampilkan barang yang harus dibuat dan bahan yang
+Belum dipakai dan tidak ada di menu Admin (hanya Super Admin, Lampiran A.7). Kalau nanti dipakai: **Produksi > MRP**. Isi jadwal tadi dan **Gudang** induk. Laporan menampilkan barang yang harus dibuat dan bahan yang
 harus dibeli per hari. Centang barisnya, lalu **Buat Pembelian / Perintah Kerja** untuk membuat dokumennya.
 
 ![Laporan MRP dengan tombol Buat Pembelian / Perintah Kerja](gambar/adm-78-mrp.png)
@@ -972,7 +977,7 @@ harus dibeli per hari. Centang barisnya, lalu **Buat Pembelian / Perintah Kerja*
 
 ![Form Lama Produksi Barang](gambar/adm-79-lama-produksi.png)
 
-**Urutan kerja setiap bulan:** Riwayat Penjualan, Perkiraan Penjualan, Jadwal Produksi Induk, MRP, lalu Perintah
+**Urutan kerja setiap bulan:** Riwayat Penjualan, Perkiraan Penjualan, Jadwal Produksi Induk, lalu Perintah
 Produksi.
 
 ---
@@ -984,11 +989,11 @@ Produksi.
 
 ### 16.1 Kartu halaman SDM
 
-Beranda **SDM** punya delapan kartu: **Karyawan**, **Absen Masuk/Pulang**, **Kehadiran Hari Ini**, **Pengajuan Cuti
-Baru**, **Jenis Shift**, **Jadwal Shift**, **Daftar Hari Libur**, dan **Jatah Cuti**. Bagian lain (rekrutmen,
-penggajian, lembur) dikunci.
+Beranda **SDM** punya enam kartu: **Karyawan**, **Kehadiran Hari Ini**, **Pengajuan Cuti Baru**, **Jadwal Shift**,
+**Daftar Hari Libur**, dan **Jatah Cuti**. **Absen Masuk/Pulang** dan **Jenis Shift** hanya ada di menu Super Admin
+(absen memakai sidik jari). Bagian lain (rekrutmen, penggajian, lembur) dikunci.
 
-![Beranda SDM dengan delapan kartu](gambar/adm-80-beranda-sdm.png)
+![Beranda SDM dengan enam kartu](gambar/adm-80-beranda-sdm.png)
 
 ### 16.2 Karyawan baru
 
@@ -1017,8 +1022,8 @@ tim IT.
 ### 16.4 Absen dan kehadiran
 
 - Karyawan absen lewat ponsel (alamat aplikasi ditambah `/hrms`, tombol **Check In** dan **Check Out**, dengan lokasi).
-- Setiap absen tercatat di **Absen Masuk/Pulang**. Absen yang terlewat bisa ditambahkan petugas SDM di sana (**Tipe
-  Log** IN atau OUT), pada hari yang sama.
+- Setiap absen tercatat di **Absen Masuk/Pulang**. Halaman ini hanya ada di menu Super Admin; absen yang terlewat
+  ditambahkan Super Admin di sana (**Tipe Log** IN atau OUT), pada hari yang sama.
 - **Kehadiran** dibuat otomatis setiap jam. Hari kerja tanpa absen menjadi **Tidak Hadir**. Terlambat diberi tanda
   **Entri Terlambat**.
 
@@ -1065,7 +1070,7 @@ Sabtu, Minggu, dan hari libur tidak mengurangi jatah. Kalau sisa jatah tidak cuk
 ![Tombol Batalkan dan Amendemen](gambar/adm-85-batalkan-amendemen.png)
 
 > **Peringatan.** Kalau dokumen sudah punya dokumen lanjutan, batalkan mulai dari yang **terakhir**. Contoh
-> penjualan: Pembayaran, lalu Faktur Penjualan, lalu Surat Jalan, lalu Pesanan Penjualan.
+> penjualan: Surat Jalan dulu, lalu Pesanan Penjualan.
 
 Hasil Produksi hanya bisa dibatalkan oleh akun Produksi (Manual Operator Bab 7).
 
@@ -1093,8 +1098,8 @@ Hasil Produksi hanya bisa dibatalkan oleh akun Produksi (Manual Operator Bab 7).
 - **Kalau pengguna lupa sandi**, maka ganti sandinya di form pengguna (Bab 3.2) dan beri tahu langsung.
 - **Kalau muncul "Anda tidak bisa memberi peran ini"**, maka Anda mencoba memberi peran selain Produksi atau Admin.
   Hubungi Super Admin.
-- **Kalau pengguna baru tidak melihat menu yang benar**, maka periksa **Profil Peran** dan **Profil Modul**. Keduanya
-  harus sama.
+- **Kalau pengguna baru tidak melihat menu yang benar**, maka periksa **Profil Peran**-nya, lalu minta ia keluar dan
+  masuk lagi.
 - **Kalau halaman pengaturan usaha tidak ada di menu**, maka itu wajar. Hanya Super Admin yang melihatnya.
 
 **Barang, mesin, resep**
@@ -1116,8 +1121,6 @@ Hasil Produksi hanya bisa dibatalkan oleh akun Produksi (Manual Operator Bab 7).
   oranye.
 - **Kalau pesanan Seal Cap ditolak "pilih mesinnya, harganya ikut mesin"**, maka isi kolom **Mesin** di barisnya.
 - **Kalau mengubah harga Seal Cap ditolak**, maka itu wajar. Harga Seal Cap mengikuti mesin.
-- **Kalau Pembayaran tidak bisa disimpan karena rekening atau akun kas kosong**, maka minta Super Admin melengkapi akun
-  kas dan bank perusahaan.
 
 **Gudang dan produksi**
 
@@ -1160,7 +1163,7 @@ Hasil Produksi hanya bisa dibatalkan oleh akun Produksi (Manual Operator Bab 7).
 | Kirim | Mengesahkan dokumen. Stok dan uang baru tercatat |
 | Lama Produksi Barang | Kapasitas harian dan hari cadangan satu produk |
 | Mutasi Stok | Catatan pergerakan barang: masuk, pindah, keluar |
-| MRP | Laporan kebutuhan bahan untuk rencana produksi |
+| MRP | Laporan kebutuhan bahan untuk rencana produksi (belum dipakai) |
 | Nota Penerimaan Barang | Mutasi Stok untuk bahan masuk tanpa pesanan |
 | Perintah Produksi | Perintah membuat sejumlah barang di satu mesin |
 | Perkiraan Penjualan | Perkiraan jumlah terjual bulan depan |
@@ -1239,8 +1242,10 @@ ini hanya bisa dibuka lewat kode aplikasi.
 ### A.5 Pengguna dan peran
 
 - Petugas pabrik: **Produksi**. Pemilik dan kepala bagian: **Admin**. Tim IT: **Super Admin**.
-- Isi **Profil Modul** sama dengan **Profil Peran**.
-- Hanya Super Admin yang bisa memberi peran Super Admin dan mengubah akun Super Admin.
+- **Profil Modul** terisi sendiri sama dengan **Profil Peran** waktu akun disimpan. Super Admin masih melihatnya,
+  tetapi isinya selalu ikut Profil Peran waktu disimpan. Admin tidak melihatnya.
+- Hanya Super Admin yang bisa memberi peran Super Admin, mengubah akun Super Admin, dan melihat akun serta profil
+  Super Admin di daftar.
 - Semua akun terkunci (termasuk Administrator): tim IT menjalankan `make akun` di server untuk memberi sandi baru.
 
 ![Pilihan Profil Peran: Produksi, Admin, Super Admin](gambar/adm-90-sa-profil-peran.png)
@@ -1249,3 +1254,17 @@ ini hanya bisa dibuka lewat kode aplikasi.
 
 Aplikasi belum mengirim email. Selama itu, tombol yang butuh email disembunyikan. Begitu Super Admin memasang akun
 email keluar sebagai bawaan, tombol tersebut muncul lagi.
+
+### A.7 Halaman yang belum dipakai
+
+Halaman ini belum diminta pemilik, jadi tidak ada di menu Admin dan Produksi. Super Admin masih melihatnya di menu:
+
+| Menu | Halaman |
+|---|---|
+| **Penjualan** | Faktur Penjualan, Pembayaran |
+| **Pembelian** | Permintaan Barang, Faktur Pembelian |
+| **Produksi** | MRP |
+| **SDM** | Absen Masuk/Pulang, Jenis Shift |
+
+Halaman tersebut tetap bisa dibuka lewat alamatnya atau dari form lain (misalnya **Buat > Faktur Penjualan** di surat
+jalan).

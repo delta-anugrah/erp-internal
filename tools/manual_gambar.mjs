@@ -465,9 +465,10 @@ const RESEP = {
 	},
 	"adm-08-profil-modul": {
 		ke: async (h) => {
+			// Admin sees only Role Profiles on this tab; the Module Profile follows it (pengguna.profil_modul).
 			await h.form("User", h.akun["operator@example.com"]);
-			await h.page.locator('[data-fieldname="module_profile"]').first().scrollIntoViewIfNeeded().catch(() => {});
-			await tidur(800);
+			await h.page.locator(".form-tabs:visible .nav-link").nth(1).click();
+			await tidur(1200);
 		},
 	},
 	"adm-09-sandi-diaktifkan": {
@@ -479,11 +480,23 @@ const RESEP = {
 	"adm-10-tolak-peran": {
 		ke: async (h) => {
 			await h.form("User", h.akun["operator@example.com"]);
+			// Admin no longer sees the Super Admin profile (pengguna.daftar_profil_peran): tick a role outside its two.
+			// The save takes the roles from the role editor's ticks, not the table; without the tick it would save the
+			// cleared profile, so refuse first.
 			await h.page.evaluate(async () => {
-				if (cur_frm.fields_dict.role_profiles) {
-					cur_frm.add_child("role_profiles", { role_profile: "Super Admin" });
-					cur_frm.refresh_field("role_profiles");
-				} else await cur_frm.set_value("role_profile_name", "Super Admin");
+				const ed = cur_frm.roles_editor;
+				if (!ed) throw new Error("no role editor");
+				if (cur_frm.fields_dict.role_profiles) cur_frm.clear_table("role_profiles");
+				else await cur_frm.set_value("role_profile_name", "");
+				ed.disable = 0;
+				ed.show();
+				await new Promise((r) => setTimeout(r, 800));
+				const centang = document.querySelector('input[type="checkbox"][data-unit="Auditor"]');
+				if (!centang) throw new Error("Auditor tick not found");
+				centang.checked = true;
+				centang.dispatchEvent(new Event("change", { bubbles: true }));
+				ed.set_roles_in_table();
+				if (!cur_frm.doc.roles.some((r) => r.role === "Auditor")) throw new Error("Auditor not in roles");
 				cur_frm.save().catch(() => {});
 			});
 			await h.page.waitForSelector(".modal.show .msgprint, .msgprint-dialog.show", { timeout: 15000 });

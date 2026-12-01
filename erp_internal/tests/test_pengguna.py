@@ -52,9 +52,11 @@ class TestPengguna(IntegrationTestCase):
 		# Create a User, make them an Admin, disable them: all allowed.
 		baru = frappe.get_doc(user_baru("_uji.peng.baru@example.com", PRODUKSI)).insert()
 		self.assertIn("ERP User", peran(baru.name))
+		self.assertEqual(baru.module_profile, PRODUKSI)  # follows the Role Profile (pengguna.profil_modul)
 		baru.set("role_profiles", [{"role_profile": ADMIN}])
 		baru.save()
 		self.assertIn("ERP Admin", peran(baru.name))
+		self.assertEqual(baru.module_profile, ADMIN)
 		baru.enabled = 0
 		baru.save()
 		self.assertEqual(frappe.db.get_value("User", baru.name, "enabled"), 0)
@@ -215,6 +217,24 @@ class TestPengguna(IntegrationTestCase):
 		emp.first_name = "_Uji Dev Baru"
 		emp.save()
 		self.assertIn("System Manager", peran(self.dev))
+
+	def test_akun_dilindungi_tersembunyi(self):
+		# Abel 2026-11-30: an Admin's lists and link searches never show Administrator or a Super Admin.
+		from frappe.desk.search import search_link
+
+		users = frappe.get_list("User", pluck="name", limit_page_length=0)
+		self.assertIn(self.user, users)
+		self.assertNotIn(self.dev, users)
+		self.assertNotIn("Administrator", users)
+		cari = [r["value"] for r in search_link("User", "_uji.peng", page_length=50)]
+		self.assertIn(self.user, cari)
+		self.assertNotIn(self.dev, cari)
+		for doctype in ("Role Profile", "Module Profile"):
+			self.assertEqual(set(frappe.get_list(doctype, pluck="name")), {ADMIN, PRODUKSI}, doctype)
+		frappe.set_user(self.dev)
+		# ERPNext's and HRMS's own profiles (Accounts, Sales, HR, ...) are left out for everyone (Abel 2026-12-01).
+		self.assertEqual(set(frappe.get_list("Role Profile", pluck="name")), {SUPER_ADMIN, ADMIN, PRODUKSI})
+		self.assertIn(self.dev, frappe.get_list("User", pluck="name", limit_page_length=0))
 
 	def test_developer_tidak_dibatasi(self):
 		target = user_polos("_uji.peng.naik@example.com")

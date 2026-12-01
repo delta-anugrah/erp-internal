@@ -2,7 +2,9 @@
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-11-30, pins raised to frappe/erpnext v16.61.0, hrms v16.60.1): 391 integration + 13 unit
+Last full run (2026-12-01 afternoon, after the menu trim): 393 integration + 13 unit tests, all OK.
+Run before it (2026-12-01, after Super Admin was hidden from Admin): 392 integration + 13 unit tests, all OK.
+Run before it (2026-11-30, pins raised to frappe/erpnext v16.61.0, hrms v16.60.1): 391 integration + 13 unit
 tests, all OK; `cek_layar` 3 users OK; `tools/e2e_samuel.mjs` 15/15. The first run on the new pins failed 22:
 Produksi's submit (v16.61 checks BOM read on the session user, fixed by `production_entry._baca_sumber`), HRMS
 dropped Daily Work Summary (out of `DOCTYPE_MATI`), and v16.61 refuses Admin linking an Employee to a Super Admin
@@ -160,7 +162,28 @@ Lusin/Gross and knows no variant codes.
       A UI change after a take means that video is recorded again (rules: `docs/video/README.md` "Aturan naskah").
 - [x] Abel 2026-11-26: sample users renamed to `superadmin@`, `admin@`, `operator@example.com` (2026-11-30:
       `contoh.py` `SUREL`, tests, tools, docs; on erp.localhost through `frappe.rename_doc`, so their records follow).
-- [ ] Re-record the videos that show the old login: `ringkas-operator`, P1, P2 (`user@`), S1 (`developer@`).
+- [ ] Re-record all guide videos (Abel 2026-11-30: dropdowns picked from the list, no Super Admin in Admin videos,
+      "Tim IT", H1 without attendance; also the old login in ringkas-operator, P1, P2, S1). This supersedes the
+      approval of Ringkas Operator. Overnight take 2026-12-01 into `~/Desktop/video-panduan/ulang-2026-12-01/`
+      (log and `log/ringkasan.txt` there): 16 of 16 done (A4 at 10:41 after a `bench start`
+      restart), waiting for Abel's verdict. Out of date since the 12-01 midday changes: A1 and S1 (password in the
+      New User dialog, no Module Profile step) and every voice track `LAFAL` touches (English terms); re-record on
+      Abel's "rekam" after he approves `~/Desktop/video-panduan/contoh-lafal.mp3`.
+- [ ] Menus trimmed to what Samuel asked (Abel 2026-12-01, code done uncommitted: `KHUSUS_SUPER_ADMIN` now hides
+      Sales/Purchase Invoice, Payment Entry, Material Request, MRP, Employee Checkin, Shift Type from Admin; new
+      Workstation "Mesin" link for Admin (`KHUSUS_ADMIN`); Sales History out of Manufacturing). Docs done 2026-12-01:
+      guides `panduan/pembelian.md`, `penjualan.md`, `produksi.md` (those pages marked "belum dipakai", Super Admin
+      menu only), manual `admin.md` (menu rows, Produksi > Mesin, HR six cards, MRP and invoices marked unused, new
+      Lampiran A.7 listing the Super Admin-only pages), shotlist states of `adm-38`, `adm-47`, `adm-80`, video scripts
+      A3, A5, A6, A10, H1 and `docs/video/README.md`; shots `adm-04`, `adm-38`, `adm-47`, `adm-80` retaken and
+      `admin.pdf` rebuilt; the A3, A5, A6, A10, H1 scenarios of `rekam_demo.mjs` follow the new scripts (dry runs
+      without voice all exit 0). Full run 393 integration + 13 unit OK, `cek_layar` 3 users OK (run with the sample
+      users' language set to English, then back to Indonesian: the Apps tile check reads English titles). Still
+      open: commit and PR; re-record A3, A5, A6, A10, H1 on Abel's "rekam".
+- [ ] Warehouses (Abel 2026-12-01 asked if one is enough): advice given is four in use (Bahan Baku, Barang Jadi,
+      Reject, Pluit), Gudang Produksi unused since `skip_transfer`; waiting for his choice.
+- [ ] Ask Abel whether the Admin manual also says "Tim IT" instead of Super Admin (shot `adm-10` retaken
+      2026-12-01 with the role Auditor, `admin.pdf` rebuilt).
 - [ ] The new admin's onboarding (test everything together first).
 - [ ] Abel 2026-11-27: all guide videos (done 2026-11-28, waiting for his verdict), then a professional manual book
       PDF for Admin and one for Operator, in Indonesian, with real screenshots. Drafts: `docs/manual/operator.md`,
@@ -171,7 +194,8 @@ Lusin/Gross and knows no variant codes.
       2026-12-01 after the sample user rename (every shot shows the login's email bottom left, and the old ones
       `v0.0.2`): all 133 retaken (the last five at 04:55; `manual_gambar` opens a User form through
       `/desk/setup/user` first, since on v16.61 `set_route("Form", "User", …)` reloads into Frappe's Users shell) and
-      both PDFs rebuilt. Next: Abel reads `docs/manual/pdf/operator.pdf` and `admin.pdf`.
+      both PDFs rebuilt. Shot `adm-08-profil-modul` (tab with only Profil Peran) retaken 12-01 midday and
+      `admin.pdf` rebuilt. Next: Abel reads `docs/manual/pdf/operator.pdf` and `admin.pdf`.
 - [ ] v16.61: a User form opened by link (not from Settings > Users) lands in Frappe's Users shell with the System
       rail, also for Admin. Consider `tampilan.SHELL_DOKUMEN` User → Setup, then check as Admin (found 2026-12-01).
 - [x] The Company form's logo field is hidden by ERPNext v16 (IT sets the logo), so the Settings home card now says
