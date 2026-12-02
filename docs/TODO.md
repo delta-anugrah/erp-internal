@@ -163,13 +163,12 @@ Lusin/Gross and knows no variant codes.
 - [x] Abel 2026-11-26: sample users renamed to `superadmin@`, `admin@`, `operator@example.com` (2026-11-30:
       `contoh.py` `SUREL`, tests, tools, docs; on erp.localhost through `frappe.rename_doc`, so their records follow).
 - [ ] Re-record all guide videos (Abel 2026-11-30: dropdowns picked from the list, no Super Admin in Admin videos,
-      "Tim IT", H1 without attendance; also the old login in ringkas-operator, P1, P2, S1). This supersedes the
-      approval of Ringkas Operator. Overnight take 2026-12-01 into `~/Desktop/video-panduan/ulang-2026-12-01/`
-      (log and `log/ringkasan.txt` there): 16 of 16 done (A4 at 10:41 after a `bench start`
-      restart), waiting for Abel's verdict. Out of date since the 12-01 midday changes: A1 and S1 (password in the
-      New User dialog, no Module Profile step) and every voice track `LAFAL` touches (English terms); re-record on
-      Abel's "rekam" after he approves `~/Desktop/video-panduan/contoh-lafal.mp3`.
-- [ ] Menus trimmed to what Samuel asked (Abel 2026-12-01, code done uncommitted: `KHUSUS_SUPER_ADMIN` now hides
+      "Tim IT", H1 without attendance; 2026-12-01: trimmed menus, new voice after `contoh-lafal.mp3`). All 16
+      re-recorded 2026-12-01 evening to 2026-12-02 10:44 into `~/Desktop/video-panduan/ulang-2026-12-01-malam/`
+      (lengths in `docs/video/README.md`); the older takes deleted 2026-12-02 (to the Trash), so this folder is the only
+      copy; waiting for Abel's verdict. Recorder fixes in the PR after #26 (`rekam_demo.mjs`:
+      edge-tts retry, H1 cleanup cancels a failed take's HR documents, December holiday date; P2 script wording).
+- [x] Menus trimmed to what Samuel asked (Abel 2026-12-01, code merged in PR #26: `KHUSUS_SUPER_ADMIN` now hides
       Sales/Purchase Invoice, Payment Entry, Material Request, MRP, Employee Checkin, Shift Type from Admin; new
       Workstation "Mesin" link for Admin (`KHUSUS_ADMIN`); Sales History out of Manufacturing). Docs done 2026-12-01:
       guides `panduan/pembelian.md`, `penjualan.md`, `produksi.md` (those pages marked "belum dipakai", Super Admin
@@ -179,7 +178,7 @@ Lusin/Gross and knows no variant codes.
       `admin.pdf` rebuilt; the A3, A5, A6, A10, H1 scenarios of `rekam_demo.mjs` follow the new scripts (dry runs
       without voice all exit 0). Full run 393 integration + 13 unit OK, `cek_layar` 3 users OK (run with the sample
       users' language set to English, then back to Indonesian: the Apps tile check reads English titles). Still
-      open: commit and PR; re-record A3, A5, A6, A10, H1 on Abel's "rekam".
+      open: nothing (PR #26 merged 2026-12-01, 042f194; videos re-recorded 2026-12-02).
 - [ ] Warehouses (Abel 2026-12-01 asked if one is enough): advice given is four in use (Bahan Baku, Barang Jadi,
       Reject, Pluit), Gudang Produksi unused since `skip_transfer`; waiting for his choice.
 - [ ] Ask Abel whether the Admin manual also says "Tim IT" instead of Super Admin (shot `adm-10` retaken
