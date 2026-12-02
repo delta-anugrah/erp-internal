@@ -318,7 +318,16 @@ function suaraUntuk(teksAsli, tembolok) {
 	if (!existsSync(berkas)) {
 		// Written aside and renamed once whole: a dropped connection leaves no broken file in the cache.
 		const sementara = `${berkas}.tmp.mp3`;
-		execFileSync(EDGE_TTS, ["--voice", SUARA, `--rate=${TEMPO}`, "--text", ucapan, "--write-media", sementara]);
+		// The service now and then answers NoAudioReceived under many requests in a row (2026-12-01): retry after a pause.
+		for (let coba = 1; ; coba++) {
+			try {
+				execFileSync(EDGE_TTS, ["--voice", SUARA, `--rate=${TEMPO}`, "--text", ucapan, "--write-media", sementara], { stdio: ["ignore", "ignore", "pipe"] });
+				break;
+			} catch (e) {
+				if (coba >= 5) throw e;
+				execFileSync("sleep", [String(coba * 5)]);
+			}
+		}
 		renameSync(sementara, berkas);
 	}
 	const detik = TANPA_SUARA ? 0 : Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", berkas]).toString());
@@ -2564,7 +2573,9 @@ async function hapusPihak(doctype, name, field, dokumen) {
 		const lama = `${name} (uji ${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")})`;
 		const r = await api("frappe.client.rename_doc", { doctype, old_name: name, new_name: lama });
 		if (!r.ok) return console.error(`could not rename ${doctype} ${name}: ${r.e}`);
-		await api("frappe.client.set_value", { doctype, name: lama, fieldname: "disabled", value: 1 });
+		// Employee has no "disabled": Inactive keeps it out of the next take's employee search.
+		const [f, v] = doctype === "Employee" ? ["status", "Inactive"] : ["disabled", 1];
+		await api("frappe.client.set_value", { doctype, name: lama, fieldname: f, value: v });
 		console.log(`${doctype} ${name} renamed to ${lama} and disabled`);
 	}
 }
@@ -4763,7 +4774,14 @@ async function lengkapH1() {
 			if (!libur) throw new Error(`No Holiday List for ${tahun}`);
 			const u = (iso) => page.evaluate((d) => frappe.datetime.str_to_user(d), iso);
 			const mingguDepan = await page.evaluate((h) => { let d = frappe.datetime.add_days(h, 7); while (new Date(d).getDay() !== 1) d = frappe.datetime.add_days(d, 1); return d; }, hari);
-			const tglLibur = await page.evaluate((h) => frappe.datetime.add_days(h, 30), hari);
+			// 30 days ahead, but inside the list's year (a December take): else the last weekday of the year.
+			const tglLibur = await page.evaluate((h) => {
+				let d = frappe.datetime.add_days(h, 30);
+				if (d.slice(0, 4) === h.slice(0, 4)) return d;
+				d = `${h.slice(0, 4)}-12-31`;
+				while ([0, 6].includes(new Date(d).getDay())) d = frappe.datetime.add_days(d, -1);
+				return d;
+			}, hari);
 			await page.goto(`${URL}/desk/home`);
 			await tunggu(1500);
 			await mulaiRekam();
@@ -4944,7 +4962,19 @@ async function lengkapH1() {
 			}
 		}
 		const emp = (await api("frappe.client.get_list", { doctype: "Employee", filters: { first_name: "Fajar" }, fields: ["name"], limit_page_length: 5 })).x || [];
-		for (const { name } of emp) await hapusPihak("Employee", name, "employee", ["Leave Application", "Leave Allocation", "Shift Assignment", "Attendance"]);
+		const dokHR = ["Leave Application", "Leave Allocation", "Shift Assignment", "Attendance"];
+		if (emp.length) await hapusSebagaiSuperAdmin("Employee", "__none__"); // signs in as superadmin@
+		for (const { name } of emp) {
+			// A take that failed midway leaves submitted documents: cancelled first, so they can be deleted.
+			for (const dt of dokHR) {
+				const r = (await api("frappe.client.get_list", { doctype: dt, filters: { employee: name, docstatus: 1 }, fields: ["name"], limit_page_length: 50 })).x || [];
+				for (const { name: n } of r) {
+					const h = await api("frappe.client.cancel", { doctype: dt, name: n });
+					if (!h.ok) console.error(`could not cancel ${dt} ${n}: ${h.e}`);
+				}
+			}
+			await hapusPihak("Employee", name, "employee", dokHR);
+		}
 	}
 }
 

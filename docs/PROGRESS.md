@@ -2,7 +2,19 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
-## 2026-12-01 afternoon, menus trimmed to what Samuel asked: docs, recorder, checks (uncommitted)
+## 2026-12-02 morning, guide videos re-recorded (16 of 16)
+
+- The rest of the queue ran 01:22 to 10:44 into `~/Desktop/video-panduan/ulang-2026-12-01-malam/`; all 16 done,
+  lengths in `docs/video/README.md`, waiting for Abel's verdict.
+- P2 hung 7 h with an empty log (likely the laptop slept mid-take): killed, re-recorded. Then edge-tts refused one
+  sentence every time ("Jumlah rijek dihitung secara otomatis."): script now "Total reject dihitung secara otomatis.".
+- H1 failed three ways, each fixed in `rekam_demo.mjs`: a failed take's Fajar kept submitted HR documents and stayed
+  Active (cleanup now cancels them first; an undeletable Employee is set Inactive, it has no `disabled`); the
+  Idul Fitri date fell in 2027 on a December take (now kept inside the year); a leftover approved leave of Citra
+  (HR-LAP-2026-00006, 2026-12-01 17:10) clashed (cancelled by hand). After the final take: no Fajar, no Citra leave left.
+- Next: Abel reviews the videos; commit the recorder fixes and open a PR.
+
+## 2026-12-01 afternoon, menus trimmed to what Samuel asked: docs, recorder, checks (eb9d8fd, PR #26)
 
 - Docs follow the trimmed menus: guides `pembelian`, `penjualan`, `produksi` (hidden pages kept, marked "belum
   dipakai", Abel: keep them), manual `admin.md` (Lampiran A.7), shotlist, video scripts A3, A5, A6, A10, H1.
@@ -12,9 +24,13 @@ Newest first. One entry per working session: what changed, test results as run, 
 - Tests: `run-tests --app erp_internal` 393 integration + 13 unit OK; ruff OK (one test file reformatted);
   `cek_layar` 3 users OK. Shots `adm-04`, `adm-38`, `adm-47`, `adm-80` retaken, `admin.pdf` rebuilt.
 - `erp-mariadb` exited 137 (not OOM, not Abel) during `cek_layar`; `docker start` brought it back.
-- Next: commit and PR (Abel's go), re-record the five videos on his "rekam".
+- Evening: PR #26 merged 2026-12-01 (042f194); all 16 videos re-recorded into
+  `~/Desktop/video-panduan/ulang-2026-12-01-malam/` (Abel approved `contoh-lafal.mp3`). Six takes first failed on
+  edge-tts `NoAudioReceived`; `rekam_demo` now retries it up to 5 times with a 5/10/15/20 s pause. Done by 22:37: A1, A5, A6, A10; paused (laptop
+  too heavy, `erp-mariadb` stopped) with H1, S1, ringkas-operator, ringkas-admin, P1, P2, A2, A4, A7, A8, A9 and A3
+  left for the night.
 
-## 2026-12-01 midday, Abel's prod review: profiles, User form, Settings order, English voice (uncommitted)
+## 2026-12-01 midday, Abel's prod review: profiles, User form, Settings order, English voice (eb9d8fd, PR #26)
 - Prod (v0.0.5) showed ERPNext's/HRMS's own Role Profiles (Purchase, Sales, Accounts, Manufacturing, Inventory, HR)
   and Super Admin to an Admin: `_profil_boleh` now lists only `PROFIL_PERAN` (Super Admin) or Admin/Produksi.
   `pengguna.profil_modul` (User `before_validate`) sets the Module Profile from the Role Profile; `user.js` hides the
@@ -33,7 +49,7 @@ Newest first. One entry per working session: what changed, test results as run, 
 - Tests: `test_pengguna` 13 OK after the change; `cek_layar` 3 users OK (operator@/admin@ switched to English for
   it, then back to Indonesian; it fails on the Apps tile in Indonesian). Full suite not rerun.
 
-## 2026-11-30/12-01 night, Super Admin hidden from Admin; videos reworked (uncommitted)
+## 2026-11-30/12-01 night, Super Admin hidden from Admin; videos reworked (eb9d8fd, PR #26)
 - Abel's video review: `pengguna.daftar_user`, `daftar_profil_peran`, `daftar_profil_modul` (hooks
   `permission_query_conditions`): an Admin's User lists and link searches leave out Administrator and Super Admin
   accounts, Role/Module Profile pick lists show only Admin and Produksi. Test `test_akun_dilindungi_tersembunyi`.
