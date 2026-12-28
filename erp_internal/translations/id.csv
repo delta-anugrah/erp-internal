@@ -518,10 +518,10 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "Are you sure you want to log out?","Yakin ingin keluar?"
 "Password changed","Kata sandi diubah"
 "Confirm","Konfirmasi","Title of confirmation dialog"
-Shift Calendar,Jadwal Shift
+Shift Calendar,Kalender Shift
 Only for the Seal Cap machines: {0}.,Khusus mesin Seal Cap: {0}.
 "Seal Cap: who works day, night or is off","Seal Cap: siapa masuk pagi, malam, libur"
-The shift calendar could not be loaded.,Jadwal shift tidak bisa dimuat.
+The shift calendar could not be loaded.,Kalender shift tidak bisa dimuat.
 Day,Pagi,Shift
 Night,Malam,Shift
 Off,Libur,Shift
@@ -542,4 +542,4 @@ Pick a month.,Pilih bulan.
 {0} is in the list twice.,{0} tertulis dua kali.
 {0} is already in group {1}.,{0} sudah ada di group {1}.
 Shift Group,Group Shift
-The people of a group in the Shift Calendar.,Orang di tiap group pada Jadwal Shift.
+The people of a group in the Shift Calendar.,Orang di tiap group pada Kalender Shift.

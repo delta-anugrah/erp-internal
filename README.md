@@ -179,7 +179,7 @@ Server (`deploy/server/Makefile`, run in `~/erp` on the server; runbook `deploy/
 
 Needs Docker, `python3.14`, Node 24 with yarn, `redis-server` and `pipx install frappe-bench`.
 
-1. Create `~/Desktop/Projects/erp-internal-bench/.env` (mode 0600) with `DB_ROOT_PASSWORD=...` and
+1. Create `~/Desktop/Projects/pabrik-plastik/erp-internal-bench/.env` (mode 0600) with `DB_ROOT_PASSWORD=...` and
    `ADMIN_PASSWORD=...`. Never commit it. Another folder: set `ERP_BENCH`.
 2. Run `tools/setup_bench.sh`. It skips every part that already exists:
    1. `db`: container `erp-mariadb` (mariadb:11.8.9, 127.0.0.1:3308, utf8mb4);
@@ -190,7 +190,7 @@ Needs Docker, `python3.14`, Node 24 with yarn, `redis-server` and `pipx install 
    6. `sites`: `erp.localhost` and `erp-test.localhost` (`allow_tests`) with erpnext, hrms and erp_internal;
    7. `wizard`: completes the setup wizard of `erp.localhost` without a browser, ticks PT Delta Anugrah's `erp_aktif` (Run by ERP Internal) and runs
       `migrate`, which builds its warehouses, item groups, UOMs, production defaults and holiday lists (`erp_internal/setup.py`).
-3. `cd ~/Desktop/Projects/erp-internal-bench && bench start`, then open http://erp.localhost:8002 and sign in as
+3. `cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench && bench start`, then open http://erp.localhost:8002 and sign in as
    Administrator.
 
 ### Setup wizard values (erp.localhost)
@@ -233,7 +233,7 @@ Indonesian for everyone.
 ## Tests
 
 ```bash
-cd ~/Desktop/Projects/erp-internal-bench
+cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench
 bench --site erp-test.localhost run-tests --app erp_internal
 bench --site erp-test.localhost run-tests --module erp_internal.tests.test_situs   # one file
 ```
@@ -393,7 +393,7 @@ bench --site erp.localhost execute erp_internal.contoh.buat_contoh
 ```
 
 It is idempotent (a second run writes nothing) and refuses to run on a site with `erp_produksi` set. On the dev
-Mac the password is kept only in `~/Desktop/Projects/erp-internal-bench/.env` as `SAMPLE_PASSWORD`.
+Mac the password is kept only in `~/Desktop/Projects/pabrik-plastik/erp-internal-bench/.env` as `SAMPLE_PASSWORD`.
 
 ## Server
 

@@ -1,6 +1,6 @@
 """Make erp_internal/tests/data/kapasitas.xlsx, the sample file of the machine capacity import.
 
-    ~/Desktop/Projects/erp-internal-bench/env/bin/python tools/contoh_kapasitas.py
+    ~/Desktop/Projects/pabrik-plastik/erp-internal-bench/env/bin/python tools/contoh_kapasitas.py
 
 Our own made-up layout with Indonesian headers: six good rows (a template + Jenis, a template alone with the
 product name in lower case, a plain item by its code, the `Mesin 03` spelling, the `Warna DX` spelling with a

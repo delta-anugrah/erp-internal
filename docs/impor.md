@@ -206,7 +206,7 @@ Excel Samuel 2026-10-29 (penjualan Januari-September 2026 dan spesifikasi barang
 `erp_internal/data/penjualan_2026.json`. Jalankan **sesudah** `master.muat` (barangnya dari sana):
 
 ```bash
-cd ~/Desktop/Projects/erp-internal-bench
+cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench
 bench --site erp.localhost execute erp_internal.penjualan.muat
 ```
 
@@ -230,7 +230,7 @@ Sheet "Mesin & Kapasitas" dari Excel Samuel 2026-11-02 (mesin mana mencetak bara
 `erp_internal/data/mesin_barang.json`. Jalankan **sesudah** `master.muat` dan `penjualan.muat`:
 
 ```bash
-cd ~/Desktop/Projects/erp-internal-bench
+cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench
 bench --site erp.localhost execute erp_internal.mesin_barang.muat
 ```
 
@@ -268,7 +268,7 @@ yang membaca file dari Samuel apa adanya:
   `seal_cap.muat` dipanggil oleh `master.muat`; tidak ada perintah terpisah.
 
 ```bash
-cd ~/Desktop/Projects/erp-internal-bench
+cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench
 bench --site erp.localhost execute erp_internal.master.muat
 ```
 

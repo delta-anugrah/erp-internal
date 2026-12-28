@@ -111,7 +111,7 @@ tidak cocok dengan narasinya, padahal cek bingkainya lulus. Skripnya sudah dibet
   lagi, dan rekaman berhenti kalau harganya tidak terisi.
 - A9 baris 15 sampai 20: bulan berjalan belum punya data. Sekarang bulannya dicari dari laporannya.
 
-P2 dan A7 mendapat bab **Jadwal Shift** (halaman baru 2026-12-28). A7 mengubah nama grup A lalu langsung
+P2 dan A7 mendapat bab **Kalender Shift** (halaman baru 2026-12-28). A7 mengubah nama grup A lalu langsung
 mengembalikannya. Kelimanya direkam ulang ke `ulang-2026-12-28/`; lihat tabel untuk statusnya.
 
 | Video | Skenario di `rekam_demo.mjs` | Rekaman |

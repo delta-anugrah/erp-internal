@@ -200,7 +200,7 @@ perbaiki. Stock Entry-nya tidak bisa di-Cancel sendiri ("Cancel Production Entry
 Daftar alasan reject: **Settings → Reject Reason** (Admin). Tambah alasan baru di sana; alasan yang tidak dipakai lagi
 cukup dicentang **Disabled**, jangan dihapus.
 
-## Jadwal shift (Shift Calendar)
+## Kalender shift (Shift Calendar)
 
 Khusus mesin **Seal Cap** (Mesin 04 dan 14); mesin lain tidak ikut jadwal ini.
 

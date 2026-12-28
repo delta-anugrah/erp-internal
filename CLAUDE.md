@@ -33,9 +33,9 @@ formats, pigment and packing in the capacity BOMs, the Seal Cap brand codes, ite
 
 | Path | What |
 |---|---|
-| `~/Desktop/Projects/erp-internal` | This repo. It is the app root (`pyproject.toml`, package `erp_internal/`). Commit here. |
-| `~/Desktop/Projects/erp-internal-bench` | The bench (not a repo). `apps/erp_internal` is a symlink to this repo. |
-| `~/Desktop/Projects/erp-internal-bench/.env` | Secrets, mode 0600, never committed: `DB_ROOT_PASSWORD`, `ADMIN_PASSWORD`, `SAMPLE_PASSWORD` (= `erp_sandi_contoh`). |
+| `~/Desktop/Projects/pabrik-plastik/erp-internal` | This repo. It is the app root (`pyproject.toml`, package `erp_internal/`). Commit here. |
+| `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` | The bench (not a repo). `apps/erp_internal` is a symlink to this repo. |
+| `~/Desktop/Projects/pabrik-plastik/erp-internal-bench/.env` | Secrets, mode 0600, never committed: `DB_ROOT_PASSWORD`, `ADMIN_PASSWORD`, `SAMPLE_PASSWORD` (= `erp_sandi_contoh`). |
 | Docker `erp-mariadb` | MariaDB 11.8.9 on 127.0.0.1:3308, volume `erp-mariadb`, utf8mb4. |
 | Bench ports | web 8002, socketio 9002, redis queue 11002, redis cache 13002. |
 | Sites | `erp.localhost` (dev; wizard: PT Delta Anugrah, CPL; was PT Contoh Plastik until 2026-10-29) and `erp-test.localhost` (`allow_tests`). |
@@ -68,14 +68,14 @@ Versions are pinned in `versi.json`: frappe v16.61.0, erpnext v16.61.0, hrms v16
 ```bash
 tools/setup_bench.sh                     # whole dev setup; rerunnable, skips what exists
 tools/setup_bench.sh sites wizard        # only some parts: db bench ports apps link sites wizard
-cd ~/Desktop/Projects/erp-internal-bench
+cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench
 bench start                              # its own terminal tab; http://erp.localhost:8002
 bench --site erp.localhost migrate
 bench --site erp-test.localhost run-tests --app erp_internal
 bench --site erp-test.localhost run-tests --module erp_internal.tests.test_situs
 bench --site erp.localhost set-config erp_sandi_contoh <password>   # the sample users' password (dev only)
 bench --site erp.localhost execute erp_internal.contoh.buat_contoh   # DATA CONTOH; refused with erp_produksi
-~/Desktop/Projects/erp-internal-bench/env/bin/python tools/contoh_kapasitas.py   # rewrites tests/data/kapasitas.xlsx
+~/Desktop/Projects/pabrik-plastik/erp-internal-bench/env/bin/python tools/contoh_kapasitas.py   # rewrites tests/data/kapasitas.xlsx
 bench --site erp.localhost execute erp_internal.master.muat          # Samuel's catalog and machines; a second run writes nothing
 bench --site erp.localhost execute erp_internal.penjualan.muat       # Samuel's sales Excel (after master.muat); idempotent
 bench --site erp.localhost execute erp_internal.mesin_barang.muat    # item-to-machine list (after penjualan.muat); idempotent

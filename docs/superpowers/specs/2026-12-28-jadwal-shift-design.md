@@ -8,7 +8,7 @@ day run on 1 January 2027, A on 5 January, C on 9 January, so every date has one
 off. "Off" is the group's rest; the machines never stop. His January totals (day/night/off): A 11/10/10, B 12/9/10,
 C 8/12/11.
 
-**What is built.** Page `shift-calendar` ("Shift Calendar", Jadwal Shift) in Manufacturing: a month, Monday first, each
+**What is built.** Page `shift-calendar` ("Shift Calendar", Kalender Shift) in Manufacturing: a month, Monday first, each
 date with its three groups, and under it each group's names and totals. Months before January 2027 do not exist. The
 schedule is computed (`jadwal_shift.py`), never stored. DocType Shift Group (A, B, C, made by setup) holds the names,
 one per line; Admin and Super Admin edit them on the page, Produksi reads.
