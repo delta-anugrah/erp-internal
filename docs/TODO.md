@@ -36,8 +36,8 @@ Before that (2026-11-02, after the simpler User role): `bench --site erp-test.lo
 
 - [x] Page, names per group, tests, guides.
 - [x] Commit and PR (#28).
-- [ ] Merge #28: CI did not start (GitHub billing, 2026-12-28) and it needs one approval.
-- [ ] Abel: test it by hand after the merge, then a release with approval.
+- [x] Merged #28 (2026-12-29, CI 402 + 13 tests OK).
+- [ ] Abel: test it by hand, then a release with approval.
 - [ ] Admin types the real names on the server (they start empty there).
 - [ ] Samuel: swaps per person? used for pay? (`docs/menunggu-samuel.md`)
 - [ ] Retake the manual shots that show Manufacturing's menu or home (`op-08-beranda-produksi` first).
