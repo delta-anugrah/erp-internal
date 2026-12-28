@@ -16,7 +16,7 @@ Narasi dibacakan **per kalimat** (dipotong di `. ` `? ` `! `): `teks(...)` di sk
 setiap `lalu()` kalimat berikutnya, tepat sebelum aksi yang diceritakannya, jadi suara selalu cocok dengan layar.
 Kalimat menunggu kalimat sebelumnya selesai. Jumlah `lalu()` per baris harus sama dengan jumlah kalimat dikurangi satu
 (sisa kalimat dibacakan sebelum teks layar berikutnya). Ganti lewat `ERP_SUARA`, `ERP_TEMPO`; `ERP_TANPA_SUARA=1`
-merekam tanpa suara (dry run cepat). Hasil: `~/Desktop/video-panduan/<naskah>.mp4`. Kalau layanan suara menjawab
+merekam tanpa suara (dry run cepat). Hasil: `~/Desktop/Projects/media/erp-next/video-panduan/<naskah>.mp4`. Kalau layanan suara menjawab
 `NoAudioReceived` (sering saat banyak kalimat baru beruntun), perekam mencoba lagi sampai 5 kali dengan jeda.
 Ada kalimat yang selalu ditolak (misalnya "Jumlah rijek dihitung secara otomatis."): ganti kata-katanya di naskah,
 cek dulu dengan `edge-tts --voice id-ID-ArdiNeural --rate=-10% --text "..." --write-media coba.mp3`.
@@ -56,7 +56,7 @@ Laptop harus longgar saat rekam: memori penuh (swap hampir habis) membuat Lantai
 dan klik status tidak dijawab. Tutup aplikasi dan container yang tidak dipakai, dan colokkan charger.
 
 ```bash
-caffeinate -i node --env-file=../erp-internal-bench/.env tools/rekam_demo.mjs ringkas-operator ~/Desktop/video-panduan/ringkas-operator.mp4
+caffeinate -i node --env-file=../erp-internal-bench/.env tools/rekam_demo.mjs ringkas-operator ~/Desktop/Projects/media/erp-next/video-panduan/ringkas-operator.mp4
 ```
 
 ## Ringkas
@@ -98,24 +98,37 @@ Menu dipangkas 2026-12-01 (Admin dan Produksi hanya melihat yang diminta Mas Sam
 A5 (tanpa Permintaan Barang, Faktur Pembelian, Pembayaran), A6 (tanpa Faktur Penjualan dan Pembayaran), A10 (tanpa
 MRP) dan H1 (tanpa Jenis Shift) diubah, begitu juga A1 dan S1 (sandi di dialog Pengguna Baru, tanpa langkah Profil
 Modul). Semua 16 direkam ulang 2026-12-01 malam sampai 2026-12-02 pagi ke
-`~/Desktop/video-panduan/ulang-2026-12-01-malam/` (suara baru dengan `contoh-lafal.mp3` yang disetujui), menunggu
-penilaian Abel.
+`ulang-2026-12-01-malam/` (suara baru dengan `contoh-lafal.mp3` yang disetujui).
+
+Folder video sekarang `~/Desktop/Projects/media/erp-next/video-panduan/` (pindah dari `~/Desktop/video-panduan/`).
+
+Pemeriksaan 2026-12-28 (cuplikan gambar tiap 15 detik dicocokkan dengan naskah) menemukan tiga video yang layarnya
+tidak cocok dengan narasinya, padahal cek bingkainya lulus. Skripnya sudah dibetulkan:
+
+- A2 baris 3: pola kartu "Barang" ikut cocok dengan kartu Mutasi Stok. Sekarang memakai judul kartunya, dan saringan
+  daftar yang tersimpan dari rekaman lama dibersihkan dulu.
+- A6 baris 11: memilih barang yang sama di baris yang sama tidak mengisi harga. Sekarang barisnya dihapus lalu ditambah
+  lagi, dan rekaman berhenti kalau harganya tidak terisi.
+- A9 baris 15 sampai 20: bulan berjalan belum punya data. Sekarang bulannya dicari dari laporannya.
+
+P2 dan A7 mendapat bab **Jadwal Shift** (halaman baru 2026-12-28). A7 mengubah nama grup A lalu langsung
+mengembalikannya. Kelimanya direkam ulang ke `ulang-2026-12-28/`; lihat tabel untuk statusnya.
 
 | Video | Skenario di `rekam_demo.mjs` | Rekaman |
 |---|---|---|
 | `ringkas-operator` | ada (narasi per kalimat, daftar isi) | direkam ulang 2026-12-01/02 (4:32), menunggu penilaian Abel |
 | `ringkas-admin` | ada (narasi per kalimat, daftar isi) | direkam ulang 2026-12-01/02 (10:36), menunggu penilaian Abel |
 | `lengkap-p1-operator-mulai` | ada (narasi per kalimat, daftar isi; mengganti sandi lalu mengembalikannya) | direkam ulang 2026-12-01/02 (4:07), menunggu penilaian Abel |
-| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam ulang 2026-12-01/02 (8:19), menunggu penilaian Abel |
+| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam ulang 2026-12-28 (9:20), menunggu penilaian Abel |
 | `lengkap-a1-admin-mulai` | ada (mengganti sandi admin@ lalu mengembalikannya; budi@ dihapus di akhir lewat superadmin@) | direkam ulang 2026-12-01/02 (5:43), menunggu penilaian Abel |
-| `lengkap-a2-data-barang` | ada (membuat varian pigmen untuk warna tanpa pigmen, lalu menonaktifkannya) | direkam ulang 2026-12-01/02 (4:55), menunggu penilaian Abel |
+| `lengkap-a2-data-barang` | ada (membuat varian pigmen untuk warna tanpa pigmen, lalu menonaktifkannya) | direkam ulang 2026-12-28 (4:58), menunggu penilaian Abel |
 | `lengkap-a3-mesin-dan-resep` | ada (impor CSV yang semua barisnya Tidak berubah; draf Perintah Produksi dihapus) | direkam ulang 2026-12-01/02 (5:13), menunggu penilaian Abel |
 | `lengkap-a4-stok-awal` | ada (memilih bahan, kemasan, produk yang belum punya transaksi; stok awal dibatalkan di akhir) | direkam ulang 2026-12-01/02 (5:25), menunggu penilaian Abel |
 | `lengkap-a5-pembelian` | ada (pesanan pembelian langsung, tanpa Permintaan Barang; rantai dibatalkan; pemasok uji diganti nama dan dinonaktifkan) | direkam ulang 2026-12-01/02 (5:17), menunggu penilaian Abel |
-| `lengkap-a6-penjualan` | ada (harga satu produk berstok dibuat untuk rekaman; pelanggan uji diganti nama dan dinonaktifkan) | direkam ulang 2026-12-01/02 (7:15), menunggu penilaian Abel |
-| `lengkap-a7-produksi` | ada (Pesanan Seal Cap dibuat lewat API dengan lampiran; perintah produksi uji dihentikan dan ditutup) | direkam ulang 2026-12-01/02 (6:08), menunggu penilaian Abel |
+| `lengkap-a6-penjualan` | ada (harga satu produk berstok dibuat untuk rekaman; pelanggan uji diganti nama dan dinonaktifkan) | direkam ulang 2026-12-28 (6:47), menunggu penilaian Abel |
+| `lengkap-a7-produksi` | ada (Pesanan Seal Cap dibuat lewat API dengan lampiran; perintah produksi uji dihentikan dan ditutup) | direkam ulang 2026-12-28 (6:49), menunggu penilaian Abel |
 | `lengkap-a8-gudang-dan-kirim` | ada (dokumen dibatalkan di akhir; foto yang dilampirkan ke dokumen contoh dihapus lagi) | direkam ulang 2026-12-01/02 (6:29), menunggu penilaian Abel |
-| `lengkap-a9-biaya` | ada (biaya Bensin dibatalkan, draf Gaji Operator dihapus) | direkam ulang 2026-12-01/02 (4:44), menunggu penilaian Abel |
+| `lengkap-a9-biaya` | ada (biaya Bensin dibatalkan, draf Gaji Operator dihapus) | direkam ulang 2026-12-28 (4:51), menunggu penilaian Abel |
 | `lengkap-a10-cek-data-dan-rencana` | ada (tombol Buat MPS; perkiraan, jadwal, dan lama produksi uji dibersihkan) | direkam ulang 2026-12-01/02 (5:58), menunggu penilaian Abel |
 | `lengkap-h1-hr` | ada (Fajar, jadwal, jatah, cuti uji dibersihkan; baris libur Idul Fitri dihapus; tanpa absen sejak 2026-11-30) | direkam ulang 2026-12-01/02 (5:24), menunggu penilaian Abel |
 | `lengkap-s1-super-admin` | ada (pengguna operator.baru@ dihapus di akhir) | direkam ulang 2026-12-01/02 (4:38), menunggu penilaian Abel |

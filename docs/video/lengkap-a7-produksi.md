@@ -8,7 +8,7 @@
   - Satu Pesanan Penjualan Seal Cap yang sudah dikirim, dengan baris yang memakai Mesin 04 (misalnya dari video A6).
   - Satu barang produk dari laporan Data Belum Lengkap baris **Kemasan belum diisi** (untuk catatan oranye di baris 10).
 - **Bahasa tampilan:** Indonesia.
-- **Bab (daftar isi):** Dari Pesanan Penjualan (baris 3), Dibuat langsung (baris 6), Mesin dan resep (baris 7), Memindah mesin (baris 11), Lantai Produksi (baris 13), Input Harian (baris 16), Rencana vs Aktual (baris 19), Menghentikan dan menutup (baris 22).
+- **Bab (daftar isi):** Dari Pesanan Penjualan (baris 3), Dibuat langsung (baris 6), Mesin dan resep (baris 7), Memindah mesin (baris 11), Lantai Produksi (baris 13), Input Harian (baris 16), Rencana vs Aktual (baris 19), Menghentikan dan menutup (baris 22), Jadwal Shift (baris 24).
 
 | No | Detik | Di layar | Teks layar | Narasi |
 |---|---|---|---|---|
@@ -35,7 +35,10 @@
 | 21 | 320 | Ganti **Target dari** ke **Kapasitas**. Tunjuk satu baris bertulisan **Tanpa kapasitas**. | Target berdasarkan kapasitas mesin | Target juga dapat dihitung berdasarkan kecepatan mesin. Barang yang belum memiliki data kapasitas tidak memiliki target. |
 | 22 | 334 | Buka Perintah Produksi `CTH-` yang dibuat tadi. Klik **Status** lalu **Berhenti**. Status jadi Stopped. Tunjuk tombol **Re-terbuka** di menu **Status**. | Berhenti: dihentikan sementara, dapat dibuka kembali | Apabila produksi harus dihentikan, klik Status, lalu Berhenti. Perintah yang dihentikan dapat dibuka kembali dengan Re-terbuka. |
 | 23 | 350 | Klik **Status** lalu **Tutup**. Zoom ke pertanyaan konfirmasi, klik **Ya**. | Tutup: ditutup secara permanen | Apabila pesanan dibatalkan dan tidak akan dilanjutkan, klik Status, lalu Tutup dan Ya. Perlu diperhatikan, perintah yang sudah ditutup tidak dapat dilanjutkan kembali. |
-| 24 | 364 | Kembali ke halaman **Produksi**. Teks penutup di tengah layar. | Buat, pilih mesin, pantau, dan tutup | Dengan demikian, tugas Admin di produksi adalah membuat perintah, memilih mesin, memantau hasil, dan menghentikan perintah apabila diperlukan. Sampai jumpa pada video berikutnya. |
+| 24 | 364 | Menu **Produksi**, klik **Jadwal Shift**. Kalender satu bulan terbuka. Kursor menunjuk keterangan warna Pagi, Malam, Libur, lalu satu tanggal dengan tiga grupnya. | Jadwal Shift: khusus mesin Seal Cap | Khusus mesin Seal Cap, Jadwal Shift menampilkan giliran kerja grup A, B, dan C selama satu bulan. Setiap tanggal memiliki satu grup pagi, satu grup malam, dan satu grup libur. |
+| 25 | 382 | Gulir ke tabel nama, klik **Ubah nama** di grup A. Tambah baris "Budi", klik **Simpan**. Zoom ke daftar nama grup A. | Admin mengisi nama anggota grup | Untuk mengisi anggota, klik Ubah nama pada grupnya. Tulis satu nama pada setiap baris, lalu klik Simpan. Satu nama hanya boleh berada di satu grup. |
+| 26 | 400 | Kursor menunjuk tabel jumlah pagi, malam, dan libur. | Kehadiran dan gaji tidak dihitung di sini | Jadwal ini hanya menjadi panduan. Kehadiran dan gaji karyawan tidak dihitung dari halaman ini. |
+| 27 | 412 | Kembali ke halaman **Produksi**. Teks penutup di tengah layar. | Buat, pilih mesin, pantau, dan tutup | Dengan demikian, tugas Admin di produksi adalah membuat perintah, memilih mesin, memantau hasil, dan menghentikan perintah apabila diperlukan. Sampai jumpa pada video berikutnya. |
 
 ## Catatan rekam
 
