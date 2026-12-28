@@ -250,7 +250,7 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 13002, a Redis from an earlier run is still up: `lsof -nP -iTCP:11002 -iTCP:13002 -sTCP:LISTEN`, stop those
 `redis-server` processes, start again.
 
-`tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
+`tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
 PO print): `ERP_SANDI=<password> node tools/e2e_samuel.mjs`, exit code 1 on a failed step. It deletes what it made
 where ERPNext allows; each run leaves a cancelled Production Entry, its cancelled Stock Entries and a cancelled
@@ -333,7 +333,7 @@ line saying what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.
 | Selling | Customer, Open Sales Orders (Sales Order), Delivery Note, Sales History; Super Admin also Unpaid Sales Invoices (Sales Invoice), Payment Entry |
 | Buying | Supplier, Purchase Order, Purchase Receipt, Expense Entry, Monthly Expenses; Super Admin also Pending Material Requests (Material Request), Purchase Invoice |
 | Production Floor, Daily Input (own menu entries, first) | the floor page; the Daily Input page |
-| Manufacturing | Production Floor (home shortcut only), Work Orders in Process (Work Order), Daily Input (page; also an own menu entry), Plan vs Actual, Machine Capacity, then Admin only: Workstation ("Mesin", `tampilan.KHUSUS_ADMIN`), Master Production Schedule, Order Readiness, BOM, Sales Forecast, Item Lead Time; Super Admin also MRP |
+| Manufacturing | Production Floor (home shortcut only), Work Orders in Process (Work Order), Daily Input (page; also an own menu entry), Plan vs Actual, Machine Capacity, Shift Calendar (page), then Admin only: Workstation ("Mesin", `tampilan.KHUSUS_ADMIN`), Master Production Schedule, Order Readiness, BOM, Sales Forecast, Item Lead Time; Super Admin also MRP |
 | Projects | Open Projects (Project), My Open Tasks (Task), New Timesheet |
 | HR (HR app; its home is our Workspace "HR") | Employee, Today's Attendance (Attendance), New Leave Application, Shift Assignment, Holiday List, Leave Allocation; Super Admin also Employee Checkin, Shift Type |
 | Settings (Admin) | Users, Company, Opening Stock & Stock Count (Stock Reconciliation), Reject Reason, Missing Data; Super Admin also Stock, Selling, Buying, Manufacturing, Accounts, Projects and HR Settings (setup rewrites several of their fields on every update), and Download Backups with the PC Backup Installer (`docs/cadangan-pc.md`) |
@@ -356,7 +356,7 @@ Three Role Profiles (`erp_internal/tampilan.py` `PROFIL_PERAN`), all in the one 
 
 - **Produksi** (was User; Samuel 2026-11-23): `ERP User` only, no stock role. Creates only Production Entries (their
   stock moves are made by the system), sets a machine's status on the Production Floor, and reads Work Orders,
-  machines, Machine Capacity and Plan vs Actual; menu Manufacturing only. Guide: `docs/panduan/user.md`.
+  machines, Machine Capacity, the Shift Calendar and Plan vs Actual; menu Manufacturing only. Guide: `docs/panduan/user.md`.
 - **Admin**: the manager roles (Work Orders, items, suppliers, BOMs, stock, delivery notes, raw material in, stock
   reconciliation, selling, buying, projects, HR), users and the business
   settings (menu header Settings). `erp_internal/pengguna.py` lets an Admin give only the Admin and Produksi roles and
@@ -385,7 +385,7 @@ prices, customers, suppliers, 6 months of Sales History, open orders, 10 Machine
 included), 4 open Work Orders (plus one older order without a machine) with 7 days of output ending yesterday (Shift 1
 with rejects, technician Yudi; Shift 2 typed through Daily Input, technician Fadli), a transfer to Gudang Pluit and a
 delivery note from it, four expenses (operator wage per machine shift, fixed salaries every month, electricity and
-fuel once), employees on the shift, one project, and one user per role (`superadmin@`, `admin@`, `operator@example.com`):
+fuel once), employees on the shift, made-up names in the Shift Calendar groups, one project, and one user per role (`superadmin@`, `admin@`, `operator@example.com`):
 
 ```bash
 bench --site erp.localhost set-config erp_sandi_contoh <password>

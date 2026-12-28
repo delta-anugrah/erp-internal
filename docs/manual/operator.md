@@ -138,7 +138,7 @@ Menu Anda ada di sisi kiri layar. Isinya hanya tiga:
 |---|---|
 | **Lantai Produksi** | Melihat semua mesin dan mengganti statusnya |
 | **Input Harian** | Mencatat hasil produksi setiap shift |
-| **Produksi** | Beranda dengan kartu: Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin |
+| **Produksi** | Beranda dengan kartu: Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Jadwal Shift |
 
 ![Menu kiri akun Produksi](gambar/op-07-menu-kiri.png)
 
@@ -147,7 +147,7 @@ dan satu kalimat penjelasan. Klik kartu untuk membuka halamannya.
 
 ![Beranda Produksi dengan kartu-kartu](gambar/op-08-beranda-produksi.png)
 
-**Yang hanya bisa dilihat:** Perintah Produksi, Kapasitas Mesin, dan data mesin. Anda tidak melihat tombol tambah
+**Yang hanya bisa dilihat:** Perintah Produksi, Kapasitas Mesin, Jadwal Shift, dan data mesin. Anda tidak melihat tombol tambah
 atau ubah di halaman tersebut.
 
 ![Kapasitas Mesin, semua kolom terkunci](gambar/op-09-kapasitas-lihat.png)

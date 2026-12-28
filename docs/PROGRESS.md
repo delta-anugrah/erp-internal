@@ -2,6 +2,31 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-12-28 afternoon, guide videos checked against their scripts
+
+- Frames of all 16 videos compared with the scripts: A2 (item groups), A6 (price stayed 0) and A9 (month without data)
+  showed something else than the narration. Their scenarios in `rekam_demo.mjs` are fixed and now stop when the screen
+  does not hold what the narration says. P2 and A7 got a Shift Calendar chapter. Status per video: `docs/video/README.md`.
+- All five retaken with voice into `ulang-2026-12-28/` (A2 4:58, A6 6:47, A7 6:49, A9 4:51, P2 9:20): framing OK, a
+  frame every 10 s matches the narration; the sound was not listened to. App tests not run (no app code changed).
+- The videos moved to `~/Desktop/Projects/media/erp-next/video-panduan/`; older entries below name the old folder.
+- `bench start` drew a blank Desk (`$(...).dropdown is not a function`): after the folder move the generated link
+  `apps/frappe/frappe/public/node_modules` still held the old path, so the build carried jQuery twice. Fix: point it at
+  the real folder, let the watcher rebuild, start the bench again from the real folder. `bench build` may bring the old link back.
+
+## 2026-12-28, Shift Calendar for the Seal Cap machines
+
+- New page `shift-calendar` (spec `docs/superpowers/specs/2026-12-28-jadwal-shift-design.md`): groups A, B, C, 4 days on,
+  2 off, then the other shift, from 1 January 2027; names in DocType Shift Group. `panggil.js` split out of Daily Input.
+- The browser check caught a "Invalid Date" Sunday header (`2027-01-010`), fixed and now checked.
+- The project folder is now `~/Desktop/Projects/pabrik-plastik/` (was "Pabrik Plastik"): links `erp-internal` and `erp-internal-bench` in
+  `~/Desktop/Projects/` keep the bench's old paths working; `erp-mariadb` was gone, made again from its volume.
+- `cek_layar` and `e2e_samuel` need the sample users in English (the video recorder leaves Admin and Produksi in
+  Indonesian) and fresh sample data (`buat_contoh`), or Monthly Expenses has no Gaji Operator row.
+- Tests: `run-tests --app erp_internal` 402 integration + 13 unit OK; `jadwal_shift.mjs` OK; `cek_layar` 3 users OK;
+  `e2e_samuel` 15/15; ruff clean. Not on the server yet.
+- Next: Samuel's names and answers (`docs/menunggu-samuel.md`), commit and PR, retake the manual shot `op-08`.
+
 ## 2026-12-02 morning, guide videos re-recorded (16 of 16)
 
 - The rest of the queue ran 01:22 to 10:44 into `~/Desktop/video-panduan/ulang-2026-12-01-malam/`; all 16 done,

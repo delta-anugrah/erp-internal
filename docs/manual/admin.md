@@ -121,7 +121,7 @@ menu kiri jendela Pengaturan.
 | **Stok** | Barang, Mutasi Stok, Surat Jalan, Gudang, Saldo Stok, Kartu Stok, Merek, Dokumen Tanpa Lampiran |
 | **Penjualan** | Pelanggan, Pesanan Penjualan, Surat Jalan, Riwayat Penjualan |
 | **Pembelian** | Pemasok, Pesanan Pembelian, Penerimaan Barang, Catatan Biaya, Biaya Bulanan |
-| **Produksi** | Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Mesin, Jadwal Produksi Induk, Siap Order, Resep Produk (BOM), Perkiraan Penjualan, Lama Produksi Barang |
+| **Produksi** | Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Jadwal Shift (Seal Cap), Mesin, Jadwal Produksi Induk, Siap Order, Resep Produk (BOM), Perkiraan Penjualan, Lama Produksi Barang |
 | **Proyek** | Belum dipakai di pabrik |
 | **SDM** | Karyawan, absen, shift, hari libur, cuti |
 | **Pengaturan** | Pengguna, Perusahaan, Stok Awal & Stok Opname, Alasan Reject, Data Belum Lengkap |

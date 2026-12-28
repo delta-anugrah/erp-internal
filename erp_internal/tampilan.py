@@ -70,6 +70,7 @@ SHELL_DOKUMEN = {
 	"Production Entry": ("Manufacturing",),
 	"Reject Reason": ("Setup", "Manufacturing"),
 	"Expense Category": ("Buying",),
+	"Shift Group": ("Manufacturing",),
 }
 
 # Sidebar → the `link_to` values kept, in this order, after the module's home Workspace (always first,
@@ -115,6 +116,7 @@ SIDEBAR = {
 		"daily-input",  # in place of the Production Entry list, which stays reachable by URL
 		"Plan vs Actual",
 		"Machine Capacity",
+		"shift-calendar",
 		"Workstation",  # Admin only from here (KHUSUS_ADMIN): last, so a Produksi user's home has no gap
 		"Master Production Schedule",
 		"Order Readiness",
@@ -158,6 +160,7 @@ SIDEBAR = {
 NAMA_LINK = {
 	"production-floor": "Production Floor",
 	"daily-input": "Daily Input",
+	"shift-calendar": "Shift Calendar",
 	"backups": "Download Backups",
 }
 
@@ -171,6 +174,7 @@ IKON_LINK = {
 	"Master Production Schedule": "calendar-range",
 	"Material Requirements Planning Report": "calculator",
 	"daily-input": "sheet",
+	"shift-calendar": "calendar-sync",
 	"Order Readiness": "calendar-clock",
 	"Plan vs Actual": "target",
 	"Missing Documents": "paperclip",
@@ -441,6 +445,7 @@ PINTASAN = {
 		_p("daily-input", "Daily Input", "Page"),
 		_p("Plan vs Actual", jenis="Report"),
 		_p("Machine Capacity"),
+		_p("shift-calendar", "Shift Calendar", "Page"),
 		_p("Workstation"),  # Admin only from here (SIDEBAR's order)
 		_p("Master Production Schedule"),
 		_p("Order Readiness", jenis="Report"),
@@ -567,6 +572,7 @@ KETERANGAN = {
 	"daily-input": "Output per shift, like the Excel sheet",
 	"Plan vs Actual": "Target against output",
 	"Machine Capacity": "Speed and material per machine",
+	"shift-calendar": "Seal Cap: who works day, night or is off",
 	"Workstation": "The machines and their details",
 	"Master Production Schedule": "Production plan per month",
 	"Material Requirements Planning Report": "Materials the plan needs",

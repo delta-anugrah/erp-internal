@@ -338,6 +338,140 @@ body.desktop-page .icons .icon-title {
 	}
 }
 
+/* Shift Calendar (page `shift-calendar`, public/js/jadwal_shift.bundle.js): a month like Samuel's picture, day amber
+   and night blue in both themes. The seven columns share the width, so a 390 px phone shows the whole week. */
+.erp-js {
+	--js-day: #7a4a00;
+	--js-day-latar: rgba(245, 166, 35, 0.2);
+	--js-night: #1a4f9c;
+	--js-night-latar: rgba(66, 133, 244, 0.16);
+	padding: var(--padding-md);
+	container-type: inline-size;
+}
+[data-theme="dark"] .erp-js {
+	--js-day: #f0a830;
+	--js-night: #7ab0ff;
+}
+.erp-js-alat,
+.erp-js-legenda {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-sm);
+	align-items: center;
+}
+.erp-js-alat {
+	margin-bottom: var(--margin-md);
+}
+.erp-js-judul {
+	margin: 0;
+	font-size: var(--text-xl);
+	font-weight: 600;
+}
+.erp-js-legenda {
+	margin-left: auto;
+}
+.erp-js-giliran {
+	padding: 3px var(--padding-sm);
+	border-radius: var(--border-radius-sm);
+	font-size: var(--text-sm);
+	white-space: nowrap;
+	color: var(--text-muted);
+}
+.erp-js-giliran.erp-js-day {
+	color: var(--js-day);
+	background: var(--js-day-latar);
+}
+.erp-js-giliran.erp-js-night {
+	color: var(--js-night);
+	background: var(--js-night-latar);
+}
+.erp-js-kalender {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: separate;
+	border-spacing: 4px;
+}
+.erp-js-kalender th {
+	padding: var(--padding-xs) 0;
+	text-align: center;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+.erp-js-kalender td {
+	padding: 4px;
+	text-align: center;
+	vertical-align: top;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+}
+.erp-js-kalender td.erp-js-kosong {
+	border-color: transparent;
+}
+.erp-js-kalender td .erp-js-giliran + .erp-js-giliran {
+	margin-top: 3px;
+}
+.erp-js-tgl {
+	display: block;
+	margin-bottom: 2px;
+}
+.erp-js-kalender td.erp-js-hari-ini {
+	border-color: var(--text-color);
+}
+.erp-js-hari-ini .erp-js-tgl {
+	font-weight: 700;
+}
+.erp-js-catatan {
+	color: var(--text-muted);
+	margin: var(--margin-sm) 0 var(--margin-md);
+}
+.erp-js-ringkasan {
+	width: 100%;
+	max-width: 48rem;
+}
+.erp-js-ringkasan th,
+.erp-js-ringkasan td {
+	padding: var(--padding-sm);
+	border-bottom: 1px solid var(--border-color);
+	text-align: right;
+	vertical-align: top;
+}
+.erp-js-ringkasan th:first-child {
+	text-align: left;
+	font-weight: 400;
+}
+.erp-js-ringkasan thead th {
+	color: var(--text-muted);
+	font-weight: 500;
+}
+.erp-js-group {
+	font-weight: 700;
+	margin-right: var(--margin-sm);
+}
+.erp-js-nama {
+	margin-right: var(--margin-sm);
+	overflow-wrap: anywhere;
+}
+.erp-js-galat {
+	color: var(--red-600, #c92a2a);
+	margin: 0;
+}
+@container (max-width: 640px) {
+	.erp-js-legenda {
+		margin-left: 0;
+	}
+	.erp-js-kalender {
+		border-spacing: 2px;
+	}
+	.erp-js-kalender td {
+		padding: 2px 1px;
+	}
+	.erp-js-kalender td .erp-js-giliran {
+		padding: 2px 0;
+		font-size: 11px;
+		letter-spacing: -0.01em;
+	}
+}
+
 /* Missing data notices (kelengkapan.js): the fix link reads as a link in report cells and form notes. */
 a.erp-perbaiki {
 	color: var(--text-color);

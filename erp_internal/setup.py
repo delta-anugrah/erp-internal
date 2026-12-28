@@ -396,6 +396,7 @@ def pastikan_setup() -> None:
 	_format_cetak()
 	_alasan_reject()
 	_kategori_biaya()
+	_group_shift()
 	_kantor()
 	_proyek()
 	tampilan.terapkan()
@@ -772,6 +773,15 @@ def _kategori_biaya() -> None:
 			frappe.get_doc({"doctype": "Expense Category", "category_name": nama}).insert(
 				ignore_permissions=True
 			)
+
+
+def _group_shift() -> None:
+	"""The Shift Calendar's groups (`jadwal_shift.GROUP`) when missing; their names are Admin's."""
+	from erp_internal.jadwal_shift import GROUP
+
+	for nama in GROUP:
+		if not frappe.db.exists("Shift Group", nama):
+			frappe.get_doc({"doctype": "Shift Group", "group_name": nama}).insert(ignore_permissions=True)
 
 
 def _kantor() -> None:
