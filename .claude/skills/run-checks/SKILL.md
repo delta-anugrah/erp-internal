@@ -10,7 +10,7 @@ From `~/Desktop/Projects/erp-internal-bench` (sites must exist: `tools/setup_ben
    (the version CI pins in `.github/workflows/ci.yml`).
 4. If JS changed: `bench build --app erp_internal`.
 5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so); if the Production Floor
-   page changed, also `node tools/lantai.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
+   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
    changed: `node tools/e2e_samuel.mjs` (each profile's flow, all steps PASS) and `node tools/lantai.mjs` (its wo/xss
    cases make a Work Order through the machine lock).
 6. If shell scripts or Makefiles changed: `for f in deploy/*.sh deploy/server/*.sh tools/*.sh; do bash -n "$f" || echo "FAIL $f"; done` (bash -n reads only its first file) and `shellcheck -x deploy/*.sh deploy/server/*.sh tools/setup_lokal.sh`,

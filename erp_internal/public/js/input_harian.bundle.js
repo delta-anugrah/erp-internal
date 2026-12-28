@@ -1,49 +1,12 @@
+import { API, el, panggil } from "./panggil.js";
+
 // Daily Input (page `daily-input`; spec 2026-11-23 section 4): Samuel's weekly sheet, one block per Work Order with
 // a row per date and a cell per shift. Server: erp_internal/daily_input.py (get_data, save_cell, save_note).
 // Plain fetch with the CSRF token, never frappe.call: a refusal shows under its cell, never in a dialog. Record text
 // goes in through textContent only.
 frappe.provide("erp.input_harian");
 
-const API = "/api/method/";
 const DAILY = "erp_internal.daily_input.";
-
-// The text of a failed call: the server's message without its HTML (frappe.bold).
-function pesanGalat(j, status) {
-	let teks = "";
-	try {
-		teks = JSON.parse(j._server_messages || "[]")
-			.map((m) => JSON.parse(m).message)
-			.join(" ");
-	} catch (e) {
-		teks = "";
-	}
-	teks = new DOMParser().parseFromString(teks, "text/html").body.textContent.trim();
-	return teks || __("Not saved (HTTP {0}).", [status]);
-}
-
-async function panggil(metode, params, tulis = false) {
-	const isi = new URLSearchParams();
-	for (const [k, v] of Object.entries(params)) if (v != null) isi.append(k, v);
-	let r;
-	try {
-		r = tulis
-			? await fetch(API + metode, {
-					method: "POST",
-					headers: {
-						Accept: "application/json",
-						"Content-Type": "application/x-www-form-urlencoded",
-						"X-Frappe-CSRF-Token": frappe.csrf_token,
-					},
-					body: isi,
-			  })
-			: await fetch(`${API}${metode}?${isi}`, { headers: { Accept: "application/json" } });
-	} catch (e) {
-		throw new Error(__("No connection: try again."));
-	}
-	const j = await r.json().catch(() => ({}));
-	if (!r.ok) throw Object.assign(new Error(pesanGalat(j, r.status)), { status: r.status });
-	return j.message;
-}
 
 // 13384 → "13.384" (the locale's thousands dot); empty for no number.
 const angka = (n) => (n == null ? "" : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."));
@@ -54,13 +17,6 @@ const geser = (iso, hari) => {
 	return d.toISOString().slice(0, 10);
 };
 const senin = (iso) => geser(iso, -((new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7));
-
-function el(tag, kelas, teks) {
-	const e = document.createElement(tag);
-	if (kelas) e.className = kelas;
-	if (teks != null) e.textContent = teks;
-	return e;
-}
 
 erp.input_harian.pasang = function (wrapper) {
 	const akar = el("div", "erp-ih");

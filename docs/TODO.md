@@ -2,7 +2,8 @@
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-12-01 afternoon, after the menu trim): 393 integration + 13 unit tests, all OK.
+Last full run (2026-12-28, Shift Calendar): 402 integration + 13 unit tests, all OK.
+Run before it (2026-12-01 afternoon, after the menu trim): 393 integration + 13 unit tests, all OK.
 Run before it (2026-12-01, after Super Admin was hidden from Admin): 392 integration + 13 unit tests, all OK.
 Run before it (2026-11-30, pins raised to frappe/erpnext v16.61.0, hrms v16.60.1): 391 integration + 13 unit
 tests, all OK; `cek_layar` 3 users OK; `tools/e2e_samuel.mjs` 15/15. The first run on the new pins failed 22:
@@ -30,6 +31,16 @@ Before that (2026-11-03, guide pictures): 233 tests (13 unit + 220 integration),
 Before that (2026-11-02, item-to-machine list): 232 tests (13 unit + 219 integration), 231 OK + 1 fixed and rerun.
 Before that (2026-11-02, after the simpler User role): `bench --site erp-test.localhost run-tests --app erp_internal`:
 222 tests (13 unit + 209 integration), all OK. `node tools/cek_layar.mjs`: 3 users OK, every home shortcuts only.
+
+## Next: Shift Calendar (Samuel 2026-12-28, built on the dev sites)
+
+- [x] Page, names per group, tests, guides.
+- [x] Commit and PR (#28).
+- [ ] Merge #28: CI did not start (GitHub billing, 2026-12-28) and it needs one approval.
+- [ ] Abel: test it by hand after the merge, then a release with approval.
+- [ ] Admin types the real names on the server (they start empty there).
+- [ ] Samuel: swaps per person? used for pay? (`docs/menunggu-samuel.md`)
+- [ ] Retake the manual shots that show Manufacturing's menu or home (`op-08-beranda-produksi` first).
 
 ## Next: Excel import for Admin, no terminal (discussion 2026-11-28, nothing built yet)
 
@@ -156,7 +167,10 @@ Lusin/Gross and knows no variant codes.
         `curl -fsS https://downloads.rclone.org/version.txt` against `rclone version`).
   - [ ] After 2026-12-10: `rclone deletefile r2:erp-delta-anugrah-backup/tes/lock.txt` (the lock test file).
   - [ ] Decide: encrypt the sets before upload (rclone crypt; the key must live in Bitwarden or the sets are lost).
-- [ ] Guide videos: all 16 recorded with voice in `~/Desktop/video-panduan/` (lengths and status per video in
+- [ ] Abel watches the new A2, A6, A7, A9, P2 (retaken 2026-12-28) in `~/Desktop/Projects/media/erp-next/video-panduan/ulang-2026-12-28/`:
+      wrong screens in A2, A6, A9, the new Shift Calendar in A7 and P2. The older takes stay until Abel approves the new ones.
+- [ ] Guide videos: all 16 recorded with voice in `~/Desktop/Projects/media/erp-next/video-panduan/` (moved from
+      `~/Desktop/video-panduan/`; lengths and status per video in
       `docs/video/README.md`; tool and scripts committed in fdd9646, 3f099eb). Ringkas Operator approved by Abel
       2026-11-27; Ringkas Admin (10:54, after PR #18) and the 14 Lengkap (2026-11-27/28) wait for his verdict.
       A UI change after a take means that video is recorded again (rules: `docs/video/README.md` "Aturan naskah").

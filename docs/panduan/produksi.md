@@ -200,6 +200,20 @@ perbaiki. Stock Entry-nya tidak bisa di-Cancel sendiri ("Cancel Production Entry
 Daftar alasan reject: **Settings → Reject Reason** (Admin). Tambah alasan baru di sana; alasan yang tidak dipakai lagi
 cukup dicentang **Disabled**, jangan dihapus.
 
+## Jadwal shift (Shift Calendar)
+
+Khusus mesin **Seal Cap** (Mesin 04 dan 14); mesin lain tidak ikut jadwal ini.
+
+**Manufacturing → Shift Calendar** menampilkan satu bulan: tiap tanggal, group A, B, dan C masuk pagi (08.00-20.00),
+malam (20.00-08.00), atau libur. Polanya 4 hari kerja, 2 hari libur, lalu tukar shift, jadi tiap hari selalu ada satu
+group pagi, satu malam, dan satu libur. Libur itu orangnya; mesin tetap jalan. Jadwal mulai 1 Januari 2027.
+
+- Pindah bulan: tombol **‹** dan **›**; **This month** kembali ke bulan ini.
+- Tabel di bawah kalender: nama anggota tiap group dan jumlah pagi, malam, dan liburnya bulan itu.
+- **Edit names** (Admin saja): satu nama per baris, lalu **Save**. Satu nama cuma boleh ada di satu group.
+
+Jadwal ini cuma untuk dilihat: tidak mencatat siapa yang benar-benar masuk dan tidak dipakai menghitung gaji.
+
 ## Tiap Senin: Order Readiness (Siap Order, Admin)
 
 **Manufacturing → Order Readiness** Satu baris per produk jadi (per varian, misalnya per warna; template seperti "BASKOM-20" tidak ikut karena tidak pernah distok atau dijual), untuk bulan yang dipilih:

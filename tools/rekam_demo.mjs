@@ -1859,6 +1859,18 @@ async function klikMesinLantai(nama) {
 	await tidur(1200);
 }
 
+// The Shift Calendar from the menu, drawn (P2 and A7).
+async function bukaJadwalShift() {
+	await menu("/desk/manufacturing/shift-calendar");
+	await page.locator(".erp-js-kalender time").first().waitFor({ state: "visible", timeout: 30000 });
+	await tunggu(800);
+}
+// The shift colours in the legend, then one date with its three groups.
+async function bacaKalender() {
+	for (const j of ["day", "night", "off"]) await ke(page.locator(`.erp-js-legenda .erp-js-${j}`).first());
+	for (const j of ["day", "night", "off"]) await ke(page.locator(`.erp-js-kalender td:has(time[datetime$="-05"]) .erp-js-${j}`).first());
+}
+
 // docs/video/lengkap-p2-operator-kerja-harian.md: every Produksi feature (about 8 minutes). Row numbers below are
 // the script's. Mesin 05 is set Idle for the take (the attention card needs an active machine), and put back.
 async function lengkapP2() {
@@ -2261,6 +2273,22 @@ async function lengkapP2() {
 		await klik(page.locator(".erp-ih-alat button").filter({ hasText: /Tampilkan semua|Show all/ }).first());
 		await bukaInputHarian();
 		// 36
+		bab("Jadwal Shift");
+		await teks("Jadwal Shift: khusus mesin Seal Cap");
+		await bukaJadwalShift();
+		await lalu();
+		await zoom(page.locator(".erp-js-catatan").first(), 1.5);
+		await tungguSuara();
+		await zoom(null);
+		// 37
+		await teks("Pagi, malam, atau libur");
+		await bacaKalender();
+		await lalu();
+		for (const h of ["04", "05", "09", "13"]) await ke(page.locator(`.erp-js-kalender td:has(time[datetime$="-${h}"])`).first());
+		await lalu();
+		await ke(page.locator(".erp-js-ringkasan").first());
+		await tungguSuara();
+		// 38
 		await teks("Setiap shift: status mesin, lalu catat hasil");
 		await klik(sisi("production-floor"));
 		await bukaLantai();
@@ -2656,6 +2684,12 @@ async function lengkapA2() {
 				return null;
 			});
 			if (!warna) throw new Error("No colour without a pigment (Missing Data): add one to the sample first.");
+			// The Item list reopens with its last filters (row 5 of an earlier take filtered it on one template).
+			await page.goto(`${URL}/desk/stock/item`);
+			await page.waitForFunction(() => window.cur_list?.doctype === "Item" && cur_list.filter_area, null, { timeout: 30000 });
+			await tunggu(1500);
+			await page.evaluate(() => cur_list.filter_area.clear());
+			await tunggu(1500);
 			await page.goto(`${URL}/desk/home`);
 			await tunggu(1500);
 			await mulaiRekam();
@@ -2666,25 +2700,29 @@ async function lengkapA2() {
 			await teks("Data barang: produk, bahan, dan kemasan");
 			await menu("/desk/stock");
 			await lalu();
-			await klik(kartu(/Barang/));
+			await klik(kartu(/^\s*Barang\s*Produk,/)); // the title, not Mutasi Stok's "Barang masuk ..."
+			await page.waitForFunction(() => window.cur_list?.doctype === "Item", null, { timeout: 30000 });
 			await page.waitForSelector(".list-row-container:visible", { timeout: 30000 });
 			await tunggu(1500);
 			await daftarIsi();
 			// 3
 			bab("Grup barang");
 			await teks("4 grup: Barang Jadi, Bahan Baku, Kemasan, Pigmen");
-			const grup = page.locator(".list-row-head, .list-row-container").first();
-			await zoom(grup, 1.4);
-			await lalu();
-			for (const g of ["Barang Jadi", "Bahan Baku", "Kemasan", "Pigmen"]) {
-				const c = page.locator(".list-row-container").filter({ hasText: g }).first();
-				if (await c.isVisible().catch(() => false)) {
-					await ke(c);
-					await tidur(400);
-				}
-			}
+			await zoom(page.locator(".list-row-head:visible").first(), 1.2);
 			await tungguSuara();
 			await zoom(null);
+			await lalu();
+			await ke(page.locator('.standard-filter-section .frappe-control[data-fieldname="item_group"]:visible').first());
+			for (const g of ["Barang Jadi", "Bahan Baku", "Kemasan", "Pigmen"]) {
+				await page.evaluate((v) => cur_list.page.fields_dict.item_group.set_value(v), g);
+				await page.waitForFunction((v) => cur_list.data.length && cur_list.data.every((d) => d.item_group === v), g, { timeout: 15000 });
+				await tidur(300);
+				await ke(page.locator(".list-row-container:visible .list-row").filter({ hasText: g }).first());
+				await tidur(1100);
+			}
+			await tungguSuara();
+			await page.evaluate(() => cur_list.page.fields_dict.item_group.set_value(""));
+			await tunggu(700);
 			// 4
 			bab("Template dan varian");
 			await teks("Template adalah induk, varian adalah turunannya");
@@ -3664,22 +3702,31 @@ async function lengkapA6() {
 			await klik(page.locator(".modal.show .btn-modal-primary").first());
 			await page.waitForFunction(() => !document.querySelector(".modal.show"), null, { timeout: 30000 });
 			await tunggu(1500);
-			// 11
-			bab("Harga Seal Cap per mesin");
-			await teks("Harga Seal Cap mengikuti mesin");
+			await lalu();
 			// The saved price opens its own form: back to the order, still unsaved in the browser.
 			if (await page.evaluate(() => window.cur_frm?.doctype !== "Sales Order")) {
 				await page.goBack();
 				await page.waitForFunction(() => window.cur_frm?.doctype === "Sales Order", null, { timeout: 30000 });
 				await tunggu(1500);
 			}
+			// Picking the same item in the same row changes nothing, so its price stays 0: delete the row, add it again.
+			await klik(page.locator('.frappe-control[data-fieldname="items"]:visible .grid-row[data-idx="2"] .grid-row-check').first());
+			await tidur(500);
+			await klik(page.locator('.frappe-control[data-fieldname="items"]:visible .grid-remove-rows').first());
+			await page.waitForFunction(() => cur_frm.doc.items.length === 1, null, { timeout: 10000 });
+			await tidur(500);
 			await isiSel("items", 2, "item_code", tanpaHarga, tanpaHarga);
-			await tidur(1500);
-			await ke(sel("items", 2, "rate"));
+			await page.waitForFunction(() => cur_frm.doc.items[1]?.rate === 12000, null, { timeout: 15000 }); // the narration says it is filled
+			await tidur(800);
+			await zoom(sel("items", 2, "rate"), 1.8);
+			await tungguSuara();
+			await zoom(null);
 			await tglKirim();
 			await simpanLampirKirim(dokumen["po-pelanggan"]);
 			const so1 = await page.evaluate(() => cur_frm.doc.name);
-			await lalu();
+			// 11
+			bab("Harga Seal Cap per mesin");
+			await teks("Harga Seal Cap mengikuti mesin");
 			await menu("/desk/selling/sales-order");
 			await baru();
 			await isiLink("customer", "Empat Putra", "PT. Empat Putra Pangestu");
@@ -4095,7 +4142,45 @@ async function lengkapA7() {
 		await klik(page.locator(".modal.show").getByRole("button", { name: /^(Ya|Yes)$/ }).first());
 		await page.waitForFunction(() => cur_frm.doc.status === "Closed", null, { timeout: 30000 }).catch(() => {});
 		await tunggu(1500);
+		// The "Work Order has been Closed" message covers the menu: close it, or the next click only closes the message.
+		await jeda();
+		await klik(page.locator(".modal.show .btn-modal-close:visible").first());
+		await page.waitForFunction(() => !document.querySelector(".modal.show"), null, { timeout: 10000 });
 		// 24
+		bab("Jadwal Shift");
+		await teks("Jadwal Shift: khusus mesin Seal Cap");
+		await bukaJadwalShift();
+		await lalu();
+		await bacaKalender();
+		await tungguSuara();
+		// 25
+		await teks("Admin mengisi nama anggota grup");
+		const semula = (await api("frappe.client.get_value", { doctype: "Shift Group", filters: "A", fieldname: "members" })).x?.members ?? "";
+		await klik(page.locator(".erp-js-ringkasan button").first());
+		const isian = page.locator('.modal.show textarea[data-fieldname="members"]');
+		await isian.waitFor({ state: "visible", timeout: 15000 });
+		await tidur(700);
+		await lalu();
+		await klik(isian);
+		await page.keyboard.press("ControlOrMeta+End");
+		await page.keyboard.press("Enter");
+		await ketik("Budi");
+		await klik(page.locator(".modal.show .btn-modal-primary").first());
+		await page.locator(".erp-js-nama").first().filter({ hasText: "Budi" }).waitFor({ state: "visible", timeout: 15000 });
+		// The names back at once; the page keeps showing Budi until it is drawn again.
+		const balik = await api("erp_internal.jadwal_shift.save_members", { group: "A", members: semula });
+		if (!balik.ok) console.error(`could not restore the names of group A: ${balik.e}`);
+		await zoom(page.locator(".erp-js-nama").first(), 1.5);
+		await lalu();
+		await tungguSuara();
+		await zoom(null);
+		// 26
+		await teks("Kehadiran dan gaji tidak dihitung di sini");
+		await ke(page.locator(".erp-js-ringkasan").first());
+		await jeda();
+		await page.mouse.wheel(0, -2000); // the next page would open scrolled down
+		await tidur(700);
+		// 27
 		await teks("Buat, pilih mesin, pantau, dan tutup");
 		await menu("/desk/manufacturing");
 		await lalu();
@@ -4375,7 +4460,29 @@ async function lengkapA9() {
 		const tetap = await catatan("Gaji Karyawan Tetap");
 		const operator = await catatan("Gaji Operator");
 		if (!tetap || !operator) throw new Error("Sample expenses missing (run contoh.buat_contoh).");
-		const bulanLalu = await page.evaluate((h) => frappe.datetime.str_to_user(frappe.datetime.add_months(frappe.datetime.month_start(h), -1)), hari);
+		// The newest month whose report shows every row rows 16-18 read, and the newest one with the "no Gaji Operator"
+		// message (row 20): found, not assumed (the 2026-12-02 take showed a December with neither).
+		const { lengkap, kosong } = await page.evaluate(async (h) => {
+			const hasil = {};
+			for (let n = 0; n < 12 && !(hasil.lengkap && hasil.kosong); n++) {
+				const bulan = frappe.datetime.add_months(frappe.datetime.month_start(h), -n);
+				const r = await frappe.xcall("frappe.desk.query_report.run", { report_name: "Monthly Expenses", filters: { company: frappe.defaults.get_user_default("Company"), bulan } });
+				const ada = new Set((r.result || []).map((b) => b.kategori));
+				const wajib = ["Gaji Operator", "Mesin 02", "Mesin 03", "Gaji Karyawan Tetap", "Listrik", "Bensin", "Pigmen", "Kemasan"];
+				if (!hasil.lengkap && wajib.every((k) => ada.has(k))) hasil.lengkap = frappe.datetime.str_to_user(bulan);
+				if (!hasil.kosong && r.message) hasil.kosong = frappe.datetime.str_to_user(bulan);
+			}
+			return hasil;
+		}, hari);
+		if (!lengkap || !kosong) throw new Error(`Monthly Expenses: no month with every row (${lengkap}) or none without Gaji Operator (${kosong}).`);
+		const pilihBulan = async (tanggal) => {
+			await klik(page.locator('.page-form:visible [data-fieldname="bulan"] input').first());
+			await page.keyboard.press("ControlOrMeta+A");
+			await ketik(tanggal);
+			await page.keyboard.press("Escape");
+			await page.keyboard.press("Tab");
+			await tunggu(2500);
+		};
 		await page.goto(`${URL}/desk/home`);
 		await tunggu(1500);
 		await mulaiRekam();
@@ -4507,7 +4614,8 @@ async function lengkapA9() {
 		await tunggu(1500);
 		await lalu();
 		await ke(page.locator('.page-form:visible [data-fieldname="company"]').first());
-		await ke(page.locator('.page-form:visible [data-fieldname="bulan"]').first());
+		await pilihBulan(lengkap);
+		await page.locator(".dt-row:visible").filter({ hasText: /Pigmen/ }).first().waitFor({ state: "visible", timeout: 15000 });
 		await tungguSuara();
 		// 16
 		await teks("Satu baris untuk setiap kategori");
@@ -4533,14 +4641,10 @@ async function lengkapA9() {
 		// 20
 		bab("Gaji operator belum dicatat");
 		await teks("Pesan muncul jika gaji operator belum dicatat");
-		await klik(page.locator('.page-form:visible [data-fieldname="bulan"] input').first());
-		await page.keyboard.press("ControlOrMeta+A");
-		await ketik(bulanLalu);
-		await page.keyboard.press("Escape");
-		await page.keyboard.press("Tab");
-		await tunggu(2500);
-		const pesan = page.locator(".report-message:visible, .report-footer:visible, .msg-box:visible").filter({ hasText: /Gaji|wage/i }).first();
-		if (await pesan.count()) await zoom(pesan, 1.6);
+		await pilihBulan(kosong);
+		const pesan = page.locator(".text-warning:visible").filter({ hasText: /Gaji operator tidak dihitung/ }).first();
+		await pesan.waitFor({ state: "visible", timeout: 15000 });
+		await zoom(pesan, 1.6);
 		await lalu();
 		await tungguSuara();
 		await zoom(null);

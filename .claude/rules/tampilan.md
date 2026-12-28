@@ -33,7 +33,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
 - Our module `Planning` has no Dock entry or Sidebar and stays blocked in the Admin and Produksi Module Profiles (Super Admin's blocks only `MODUL_MATI`); its Sales History
   is in `SIDEBAR["Selling"]` only, Order Readiness in Manufacturing, and the Planning
   DocTypes and reports in `SIDEBAR["Manufacturing"]` and `PINTASAN["Manufacturing"]`: Production Floor, Work Order,
-  Daily Input (page `daily-input`, in place of the Production Entry list), Plan vs Actual, Machine Capacity first (what Produksi reads), then Admin's (Workstation
+  Daily Input (page `daily-input`, in place of the Production Entry list), Plan vs Actual, Machine Capacity, Shift Calendar (page `shift-calendar`) first (what Produksi reads), then Admin's (Workstation
   (`KHUSUS_ADMIN`: Produksi reads it but its menu leaves it out, `test_mesin_bukan_untuk_produksi`), MPS, Order
   Readiness, BOM, Sales Forecast, Item Lead Time), then MRP (Super Admin only). What Samuel did not ask for sits in
   `KHUSUS_SUPER_ADMIN` and closes its lists (Abel 2026-12-01): Sales Invoice and Payment Entry in Selling, Material
@@ -71,8 +71,8 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   profile must read Company (`test_izin_per_profil`); `setup.IZIN_TAMBAHAN` gives Manufacturing User that read.
 - Produksi (was User; Samuel, 2026-11-23) is `PERAN_USER` ("ERP User") alone, no stock role: menu header
   Manufacturing only (`IKON`, `MODUL_BOLEH`). `PERAN_USER` holds Production Entry (create, submit, cancel, amend;
-  its JSON), reads Machine Capacity and Reject Reason (JSON), Workstation, Work Order and Company
-  (`setup.IZIN_TAMBAHAN`), opens the Production Floor and Plan vs Actual, and sets a machine's status through
+  its JSON), reads Machine Capacity, Reject Reason and Shift Group (JSON), Workstation, Work Order and Company
+  (`setup.IZIN_TAMBAHAN`), opens the Production Floor, Shift Calendar and Plan vs Actual, and sets a machine's status through
   `production_floor.set_status` only; its Manufacturing sidebar shows only what it reads. No Sales History or Order
   Readiness. `setup.IZIN_DICABUT` (`_cabut_izin`) clears exactly the old User's listed rights on Price List, Account,
   Stock Settings and Customer Group at migrate, deleting a row only when no right is left on it. A Production Entry's Manufacture and Repack are made and cancelled with

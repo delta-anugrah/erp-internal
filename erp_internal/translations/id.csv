@@ -518,3 +518,28 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "Are you sure you want to log out?","Yakin ingin keluar?"
 "Password changed","Kata sandi diubah"
 "Confirm","Konfirmasi","Title of confirmation dialog"
+Shift Calendar,Jadwal Shift
+Only for the Seal Cap machines: {0}.,Khusus mesin Seal Cap: {0}.
+"Seal Cap: who works day, night or is off","Seal Cap: siapa masuk pagi, malam, libur"
+The shift calendar could not be loaded.,Jadwal shift tidak bisa dimuat.
+Day,Pagi,Shift
+Night,Malam,Shift
+Off,Libur,Shift
+Previous month,Bulan sebelumnya
+This month,Bulan ini
+Next month,Bulan berikutnya
+Off means the group rests. The machines keep running.,Libur berarti orangnya istirahat. Mesin tetap jalan.
+Group,Group
+No names yet,Belum ada nama
+Edit names,Ubah nama
+Edit the names of group {0},Ubah nama di group {0}
+Names of group {0},Nama di group {0}
+Names,Nama
+One name per line.,Satu nama per baris.
+Names saved,Nama tersimpan
+Save,Simpan
+Pick a month.,Pilih bulan.
+{0} is in the list twice.,{0} tertulis dua kali.
+{0} is already in group {1}.,{0} sudah ada di group {1}.
+Shift Group,Group Shift
+The people of a group in the Shift Calendar.,Orang di tiap group pada Jadwal Shift.

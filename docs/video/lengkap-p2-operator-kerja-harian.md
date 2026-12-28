@@ -1,14 +1,14 @@
 # Video Lengkap P2: Operator, Kerja Harian
 
-- **Untuk siapa:** operator pabrik dengan akun Produksi yang sudah menonton P1. Isi: seluruh fitur Produksi, dari Lantai Produksi hingga laporan.
-- **Durasi target:** sekitar 6 menit.
+- **Untuk siapa:** operator pabrik dengan akun Produksi yang sudah menonton P1. Isi: seluruh fitur Produksi, dari Lantai Produksi hingga laporan dan Jadwal Shift.
+- **Durasi target:** sekitar 9 menit.
 - **Login:** `operator@example.com` (Citra Wulandari, peran Produksi), sandi akun contoh.
 - **Data yang harus ada sebelum rekam:**
   - Data contoh di `erp.localhost` (`buat_contoh`): perintah produksi terbuka di Mesin 02 dan 03, hasil Shift 1 dan Shift 2 selama tujuh hari terakhir, serta minimal satu angka bergaris bawah (hasil yang memiliki reject).
   - Minimal satu mesin aktif berstatus selain Produksi (misalnya Menganggur), agar kartu **Perlu perhatian** berisi mesin aktif selain mesin yang mati.
   - Bahan, pigmen, dan kemasan barang yang digunakan pada baris 23 memiliki stok di Gudang Bahan Baku.
 - **Bahasa tampilan:** Indonesia.
-- **Bab (daftar isi):** Lantai Produksi (baris 3), Status mesin (baris 11), Input Harian (baris 17), Mengisi hasil per shift (baris 20), Cetak dan Excel (baris 25), Reject lewat form Hasil Produksi (baris 27), Rencana vs Aktual (baris 31), Membaca perintah produksi (baris 34).
+- **Bab (daftar isi):** Lantai Produksi (baris 3), Status mesin (baris 11), Input Harian (baris 17), Mengisi hasil per shift (baris 20), Cetak dan Excel (baris 25), Reject lewat form Hasil Produksi (baris 27), Rencana vs Aktual (baris 31), Membaca perintah produksi (baris 34), Jadwal Shift (baris 36).
 
 | No | Detik | Di layar | Teks layar | Narasi |
 |---|---|---|---|---|
@@ -47,7 +47,9 @@
 | 33 | 448 | Zoom ke kolom **Target**, **Bagus**, **Reject**, **Tercapai %** dengan warna hijau, oranye, merah, lalu kolom alasan reject. | Hijau tercapai, oranye hampir, merah kurang | Hijau berarti target tercapai, oranye berarti hampir tercapai, dan merah berarti masih jauh dari target. Setiap alasan reject memiliki kolomnya sendiri. |
 | 34 | 464 | Menu **Produksi**, klik **Perintah Produksi**, buka satu yang sedang jalan. Zoom ke status, jumlah, jumlah yang sudah dibuat, dan **Mesin**. Zoom ke catatan oranye kalau ada. | Membaca perintah produksi | Perintah produksi menampilkan barang, jumlah pesanan, jumlah yang sudah jadi, dan mesinnya. Catatan oranye berarti datanya belum lengkap, sehingga Anda perlu memberi tahu Admin. |
 | 35 | 482 | Klik tombol **Catat Hasil**. Input Harian terbuka hanya di kotak perintah itu. Klik **Tampilkan semua**. | Catat Hasil membuka kotak perintah tersebut | Tombol Catat Hasil membuka Input Harian langsung pada kotak perintah tersebut. Klik Tampilkan semua untuk melihat seluruh kotak kembali. |
-| 36 | 496 | Kembali ke **Lantai Produksi**, tampilan awal. | Setiap shift: status mesin, lalu catat hasil | Pada setiap shift, jaga status mesin di Lantai Produksi, lalu catat hasilnya di Input Harian. Selamat bekerja. |
+| 36 | 496 | Menu **Produksi**, klik **Jadwal Shift**. Kalender satu bulan terbuka. Zoom ke tulisan "Khusus mesin Seal Cap: Mesin 04, Mesin 14." | Jadwal Shift: khusus mesin Seal Cap | Jadwal Shift menampilkan giliran kerja grup A, B, dan C selama satu bulan. Jadwal ini khusus untuk mesin Seal Cap, yaitu Mesin nol empat dan Mesin empat belas. |
+| 37 | 512 | Kursor menunjuk keterangan warna Pagi, Malam, Libur, lalu satu tanggal dengan tiga grupnya, lalu beberapa tanggal berikutnya. Gulir ke tabel nama di bawah kalender. | Pagi, malam, atau libur | Setiap tanggal memiliki satu grup pagi, satu grup malam, dan satu grup libur. Polanya empat hari kerja, dua hari libur, lalu berganti shift. Nama anggota setiap grup tertera di bawah kalender. |
+| 38 | 532 | Kembali ke **Lantai Produksi**, tampilan awal. | Setiap shift: status mesin, lalu catat hasil | Pada setiap shift, jaga status mesin di Lantai Produksi, lalu catat hasilnya di Input Harian. Selamat bekerja. |
 
 ## Catatan rekam
 

@@ -121,7 +121,7 @@ menu kiri jendela Pengaturan.
 | **Stok** | Barang, Mutasi Stok, Surat Jalan, Gudang, Saldo Stok, Kartu Stok, Merek, Dokumen Tanpa Lampiran |
 | **Penjualan** | Pelanggan, Pesanan Penjualan, Surat Jalan, Riwayat Penjualan |
 | **Pembelian** | Pemasok, Pesanan Pembelian, Penerimaan Barang, Catatan Biaya, Biaya Bulanan |
-| **Produksi** | Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Mesin, Jadwal Produksi Induk, Siap Order, Resep Produk (BOM), Perkiraan Penjualan, Lama Produksi Barang |
+| **Produksi** | Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Jadwal Shift (Seal Cap), Mesin, Jadwal Produksi Induk, Siap Order, Resep Produk (BOM), Perkiraan Penjualan, Lama Produksi Barang |
 | **Proyek** | Belum dipakai di pabrik |
 | **SDM** | Karyawan, absen, shift, hari libur, cuti |
 | **Pengaturan** | Pengguna, Perusahaan, Stok Awal & Stok Opname, Alasan Reject, Data Belum Lengkap |
@@ -745,6 +745,16 @@ hanya melihat; tombol Batalkan dan Amendemen tidak ada.
 
 > **Catatan.** Admin tidak punya tombol **Selesai** dan **Catat Hasil**. Perintah selesai sendiri saat jumlah barang
 > bagus di Input Harian sudah cukup.
+
+### 10.9 Jadwal Shift (Seal Cap)
+
+**Produksi > Jadwal Shift** menampilkan group A, B, dan C per tanggal: pagi, malam, atau libur, khusus Mesin 04 dan 14.
+
+1. Klik **Ubah nama** pada group yang mau diisi.
+2. Tulis satu nama per baris. Satu nama hanya boleh ada di satu group.
+3. Klik **Simpan**.
+
+Jadwal ini tidak mencatat kehadiran dan tidak dipakai menghitung gaji.
 
 ---
 

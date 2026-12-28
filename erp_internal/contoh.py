@@ -227,6 +227,7 @@ def buat_contoh() -> dict[str, int]:
 	_biaya(company, hari_ini)
 	pengguna = _pengguna(company, sandi)
 	_kantor(company, pengguna, hari_ini)
+	_group_shift()
 	return {dt: frappe.db.count(dt, {"_user_tags": ("like", f"%{TANDA}%")}) for dt in DIBUAT}
 
 
@@ -561,6 +562,14 @@ def _kantor(company: str, pengguna: dict[str, str], hari_ini: date) -> None:
 		from frappe.desk.form.assign_to import add as tugaskan
 
 		tugaskan({"assign_to": [karyawan], "doctype": "Task", "name": pertama})
+
+
+def _group_shift() -> None:
+	"""Four made-up names per Shift Calendar group, only where it has none."""
+	for g in frappe.get_all("Shift Group", {"members": ("is", "not set")}, pluck="name"):
+		frappe.get_doc("Shift Group", g).update(
+			{"members": "\n".join(f"Orang {g}{n}" for n in range(1, 5))}
+		).save()
 
 
 def _mesin(nomor: int) -> str:

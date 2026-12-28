@@ -25,6 +25,17 @@ place in the last column and strike the row.
 | 17 | His pigment list: colour, ratio (g per kg of material; "1 gram pigment : 1 kg bahan"), price per kg | Admin makes pigments by hand, ratio 1 (spec section 8, plan Task 11, built 2026-11-23: template `PIGMEN` stocked in grams, bought per Kg; the dev sample data has Merah and Biru); since 2026-11-24 `seal_cap.muat` makes the Seal Cap colours Coklat Muda, Hijau, Biru, Pink, Putih, Coklat at 1 g/kg with 350.000/Kg in Harga Bahan Baku, the other colours are still open; Bening, Bening Transparan, Campur and Neutral are treated as made without pigment (`kelengkapan.WARNA_TANPA_PIGMEN`; Neutral by Abel's default, spec A6), so Missing Data does not list them; Samuel to confirm; the Missing Data report lists what is still empty | `PIGMEN` variants, `penjualan.muat` |
 | 18 | His packing list: packing item, pieces per packing, price (spec A2) | Admin fills Packing rows and prices in Harga Bahan Baku by hand; dev sample data has CTH-DUS and CTH-PLASTIK; the Seal Cap packing (Plastik 35x50, Plastik 30x45 500, Karung 3.500 per piece, Samuel 2026-11-25) is priced by `seal_cap.muat`; the Missing Data report lists what is still empty | Item Packing rows, Harga Bahan Baku |
 
+## Shift Calendar (Mas Samuel, WhatsApp 2026-12-28), built on the dev sites
+
+He asked for a calendar of 3 groups on 2 shifts for the "tutup gas" machines: the Seal Cap only (Mesin 04 and 14), not the others (Abel 2026-12-28; spec
+`docs/superpowers/specs/2026-12-28-jadwal-shift-design.md`). Still open:
+
+| Question | Default until he answers |
+|---|---|
+| The names of the 4 people per group | made-up names on dev; empty on the server, Admin types them |
+| Swaps or absences per person? | not possible |
+| Only to look at, or also to count pay per person? | only to look at |
+
 ## Answers and new requests (Mas Samuel, WhatsApp 2026-11-23), items 1-7 built
 
 Agreed with Abel. Items 1-7 are built on the dev sites (2026-11-23; 6 Seal Cap, 2026-11-24, plan Task 16; plan

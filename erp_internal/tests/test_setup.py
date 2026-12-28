@@ -115,6 +115,7 @@ class TestSetup(IntegrationTestCase):
 					"Holiday List Assignment",
 					"Leave Type",
 					"Reject Reason",
+					"Shift Group",
 					"Property Setter",
 				)
 			}

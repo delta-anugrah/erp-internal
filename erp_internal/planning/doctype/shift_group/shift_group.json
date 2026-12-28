@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "autoname": "field:group_name",
+ "creation": "2026-12-28 11:30:00.000000",
+ "description": "The people of a group in the Shift Calendar.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "group_name",
+  "members"
+ ],
+ "fields": [
+  {
+   "fieldname": "group_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Group",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "One name per line.",
+   "fieldname": "members",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Names"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-28 11:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Planning",
+ "name": "Shift Group",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Manufacturing Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Manufacturing User"
+  },
+  {
+   "read": 1,
+   "role": "ERP User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "group_name",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
