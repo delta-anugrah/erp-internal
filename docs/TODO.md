@@ -35,7 +35,9 @@ Before that (2026-11-02, after the simpler User role): `bench --site erp-test.lo
 ## Next: Shift Calendar (Samuel 2026-12-28, built on the dev sites)
 
 - [x] Page, names per group, tests, guides.
-- [ ] Abel: look at it, then commit, PR, and a release with approval.
+- [x] Commit and PR (#28).
+- [ ] Merge #28: CI did not start (GitHub billing, 2026-12-28) and it needs one approval.
+- [ ] Abel: test it by hand after the merge, then a release with approval.
 - [ ] Admin types the real names on the server (they start empty there).
 - [ ] Samuel: swaps per person? used for pay? (`docs/menunggu-samuel.md`)
 - [ ] Retake the manual shots that show Manufacturing's menu or home (`op-08-beranda-produksi` first).

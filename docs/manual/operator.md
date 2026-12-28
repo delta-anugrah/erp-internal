@@ -155,6 +155,10 @@ atau ubah di halaman tersebut.
 **Yang tidak tersedia:** menu Stok, Penjualan, Pembelian, dan SDM. Itu bukan bagian dari tugas operator. Kalau
 Anda butuh perintah produksi baru, barang baru, atau perubahan data, sampaikan kepada Admin.
 
+**Jadwal Shift** khusus mesin Seal Cap (Mesin 04 dan 14). Layarnya menampilkan satu bulan. Setiap tanggal berisi satu
+group pagi (08.00-20.00), satu group malam (20.00-08.00), dan satu group libur. Polanya 4 hari kerja, 2 hari libur,
+lalu tukar shift, mulai 1 Januari 2027. Nama anggota setiap group diisi oleh Admin.
+
 ---
 
 ## 4. Lantai Produksi dan status mesin

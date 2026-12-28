@@ -1,7 +1,7 @@
 # Video Lengkap A7: Produksi
 
-- **Untuk siapa:** Admin baru yang belum pernah memakai sistem. Isi: seluruh tugas Admin di produksi, mulai dari Perintah Produksi hingga laporan Rencana vs Aktual.
-- **Durasi target:** sekitar 5 menit 30 detik.
+- **Untuk siapa:** Admin baru yang belum pernah memakai sistem. Isi: seluruh tugas Admin di produksi, mulai dari Perintah Produksi hingga laporan Rencana vs Aktual dan Jadwal Shift.
+- **Durasi target:** sekitar 7 menit.
 - **Login:** `admin@example.com` (Ayu Lestari, peran Admin), sandi akun contoh.
 - **Data yang harus tersedia sebelum perekaman:**
   - Data contoh (`buat_contoh`) dan data barang asli (`master.muat`, `penjualan.muat`, `mesin_barang.muat`) sudah dimuat: barang contoh `CTH-` memiliki Kapasitas Mesin di Mesin 02 dan 03, Perintah Produksi contoh yang terbuka, dan Hasil Produksi tujuh hari terakhir.

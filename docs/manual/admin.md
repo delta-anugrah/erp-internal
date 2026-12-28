@@ -746,6 +746,16 @@ hanya melihat; tombol Batalkan dan Amendemen tidak ada.
 > **Catatan.** Admin tidak punya tombol **Selesai** dan **Catat Hasil**. Perintah selesai sendiri saat jumlah barang
 > bagus di Input Harian sudah cukup.
 
+### 10.9 Jadwal Shift (Seal Cap)
+
+**Produksi > Jadwal Shift** menampilkan group A, B, dan C per tanggal: pagi, malam, atau libur, khusus Mesin 04 dan 14.
+
+1. Klik **Ubah nama** pada group yang mau diisi.
+2. Tulis satu nama per baris. Satu nama hanya boleh ada di satu group.
+3. Klik **Simpan**.
+
+Jadwal ini tidak mencatat kehadiran dan tidak dipakai menghitung gaji.
+
 ---
 
 ## 11. Gudang harian dan surat jalan
