@@ -239,12 +239,30 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 			nyala(menu, "Work Order (WO)", "Manufacturing");
 			await page.screenshot({ path: join(HASIL, `${slug(profil)}-menu.png`) });
 			// A link of another group lights only itself.
+			const terbuka = () =>
+				page.evaluate(() =>
+					[...document.querySelectorAll(".section-item")]
+						.filter((e) => e.querySelector(":scope .section-break") && e.querySelector(":scope > .nested-container:not(.hidden)"))
+						.map((e) => e.dataset.id)
+						.join()
+				);
 			if (profil !== "Produksi") {
+				// Only the lit link's group is open (Abel 2026-12-29); another one opens by hand.
+				cek((await terbuka()) === "Manufacturing", `open menu groups: ${await terbuka()}`);
+				await page.locator(".section-item .section-break", { hasText: "Selling" }).first().click();
 				await page.locator(".sidebar-items .item-anchor", { hasText: "Delivery Note (DO)" }).first().click();
 				await page.waitForURL(/\/delivery-note/);
 				await page.waitForLoadState("networkidle");
 				await page.waitForTimeout(1000);
 				nyala(await baca_menu(), "Delivery Note (DO)", "Selling");
+				cek((await terbuka()) === "Selling", `open menu groups after a move: ${await terbuka()}`);
+				// A slow server: "Loading..." instead of an empty page, gone once the list is there.
+				await page.route("**/api/**", (r) => setTimeout(() => r.continue().catch(() => {}), 1500));
+				await page.evaluate(() => void frappe.set_route("List", "Supplier"));
+				const muat = page.locator(".erp-memuat");
+				await muat.waitFor({ timeout: 5000 }).catch(() => cek(false, "a slow page shows no Loading sign"));
+				await muat.waitFor({ state: "detached", timeout: 20000 }).catch(() => cek(false, "the Loading sign stays"));
+				await page.unroute("**/api/**");
 			}
 			if (profil === "Admin") {
 				// Accounts has no header; a page Frappe opens there still shows the menu.
@@ -480,6 +498,8 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 	const n_hp = await ph.locator(".section-item .section-break:visible").count();
 	cek(n_hp === GRUP_PROFIL[profil].length, `phone menu groups: ${n_hp}`);
 	await ph.screenshot({ path: join(HASIL, `${slug(profil)}-menu-hp.png`) });
+	// Only Machine Capacity's own group is open for Admin; Produksi's menu has no groups.
+	if (profil !== "Produksi") await ph.locator(".section-item .section-break:visible", { hasText: "Manufacturing" }).first().click();
 	await ph.locator(".item-anchor:visible", { hasText: "Work Order (WO)" }).first().click();
 	// The router writes the shell into the URL a moment after the click.
 	const tujuan = "/desk/manufacturing/work-order";

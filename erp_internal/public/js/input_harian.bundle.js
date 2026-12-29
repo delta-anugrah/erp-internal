@@ -35,12 +35,16 @@ erp.input_harian.pasang = function (wrapper) {
 
 	async function muat() {
 		const nomor = ++s.nomor;
+		akar.setAttribute("aria-busy", "true");
+		erp_internal.memuat?.(); // "Loading..." when it takes long
 		let data;
 		try {
 			data = await panggil(`${DAILY}get_data`, { dari: s.senin, work_order: s.work_order });
 		} catch (e) {
 			if (nomor === s.nomor) galatMuat(e);
 			return;
+		} finally {
+			if (nomor === s.nomor) akar.removeAttribute("aria-busy");
 		}
 		if (nomor !== s.nomor) return;
 		s.data = data;

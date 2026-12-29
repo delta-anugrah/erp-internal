@@ -320,6 +320,7 @@ Raw Material,Bahan Baku
 Finished Goods,Barang Jadi
 Operators and parts are simulated,"Operator dan komponen adalah simulasi"
 Loading production floor…,Memuat lantai produksi…
+Loading...,Memuat...
 Needs attention,Perlu perhatian
 All machines running,Semua mesin berjalan
 Show attention list,Tampilkan daftar perhatian
@@ -1297,3 +1298,152 @@ Supplier Specific Items,Barang Khusus Pemasok
 No limits set. Every item can be bought from this supplier.,Tidak dibatasi. Semua barang bisa dibeli dari pemasok ini.
 No limits set. Every item can be sold to this customer.,Tidak dibatasi. Semua barang bisa dijual ke pelanggan ini.
 No,No,Daily Input
+Back to default,Kembali ke default
+Click a date to change it.,Klik tanggal untuk mengubahnya.
+Change {0},Ubah {0}
+Group {0},Group {0}
+Group A,Group A
+Group B,Group B
+Group C,Group C
+Budi replaced by Andi,Budi diganti Andi
+Schedule saved,Jadwal tersimpan
+{0}: {1} groups.,{0}: {1} group.
+{0}: no group.,{0}: tidak ada group.
+Use the default,Pakai jadwal default
+{0} changed dates in {1} go back to the standard rotation. Other months and the names stay.,{0} tanggal yang diubah di {1} kembali ke jadwal default. Bulan lain dan nama-nama tidak berubah.
+Back to the standard rotation,Kembali ke jadwal default
+Shift Change,Perubahan Shift
+A date of the Shift Calendar that differs from the rotation.,Tanggal di Kalender Shift yang beda dari polanya.
+The Shift Calendar starts on {0}.,Kalender Shift mulai {0}.
+Prices per Region,Harga per Daerah
+Own prices for a region or customer,Harga khusus daerah atau pelanggan
+Sales List,Daftar Penjualan
+"Every sale of a month, paid or not","Semua penjualan sebulan, lunas atau belum"
+Send to Gudang Pluit,Kirim ke Gudang Pluit
+The prices could not be loaded.,Harga tidak bisa dimuat.
+Price list,Daftar harga
+Pick a region or customer,Pilih daerah atau pelanggan
+New price list,Daftar harga baru
+Pick a price list above. A customer without one buys at the normal price ({0}).,Pilih daftar harga di atas. Pelanggan tanpa daftar sendiri pakai harga normal ({0}).
+"No regional prices yet: every customer buys at the normal price ({0}). Make one with New price list, for example Harga Bandung.","Belum ada harga daerah: semua pelanggan pakai harga normal ({0}). Buat lewat Daftar harga baru, misalnya Harga Bandung."
+Customers with these prices: {0},Pelanggan dengan harga ini: {0}
+No customer has these prices yet.,Belum ada pelanggan dengan harga ini.
+Pick customers,Pilih pelanggan
+Search an item,Cari barang
+Show,Tampilkan
+All,Semua
+Own price,Harga khusus
+Normal price,Harga normal
+"Type only the prices that differ, they are saved by themselves. Empty = the normal price.","Isi harga yang beda saja, langsung tersimpan sendiri. Kosong = harga normal."
+Unit,Satuan
+Price here,Harga di sini
+Nothing matches. Try another word.,Tidak ada yang cocok. Coba kata lain.
+No item has a normal price yet. Fill it in Item Price first.,Belum ada barang yang punya harga normal. Isi dulu di Harga Barang.
+{0} to {1} of {2},{0} sampai {1} dari {2}
+Previous,Sebelumnya
+Next,Berikutnya
+Price of {0} per {1},Harga {0} per {1}
+"Type a number, with a comma for decimals: 24,5","Isi dengan angka, pakai koma untuk desimal: 24,5"
+"Saved: {0} per {1}, {2}","Tersimpan: {0} per {1}, {2}"
+Name,Nama
+"A region or one customer, for example Harga Bandung.","Nama daerah atau satu pelanggan, misalnya Harga Bandung."
+Customers who buy at {0},Pelanggan yang pakai {0}
+Customers,Pelanggan
+"A customer has one price list: picked here, it leaves its old one. Taken off, it buys at the normal price.",Satu pelanggan punya satu daftar harga: dipilih di sini berarti keluar dari daftar lamanya. Dihapus dari sini berarti pakai harga normal.
+Customers saved,Pelanggan tersimpan
+Pick a price list.,Pilih daftar harga.
+Pick an item.,Pilih barang.
+The price must be above 0. Leave it empty to use the normal price.,Harga harus lebih dari 0. Kosongkan untuk pakai harga normal.
+Give the price list a name.,Isi nama daftar harganya.
+There is already a price list with this name.,Sudah ada daftar harga dengan nama ini.
+The From date must be on or before the To date.,Tanggal Dari harus sebelum atau sama dengan tanggal Sampai.
+Invoice,Invoice
+Price,Harga
+Not paid yet,Belum dibayar
+From,Dari
+To,Sampai
+day,pagi
+night,malam
+off,libur
+{0} is below 0.,{0} kurang dari 0.
+{0} is empty.,{0} belum diisi.
+More than one item is named {0}: use its code.,Ada lebih dari satu barang bernama {0}: pakai kodenya.
+{0} has several colours or types: use the code of one.,{0} punya beberapa warna atau jenis: pakai kode salah satunya.
+No unit {0}.,Tidak ada satuan {0}.
+No price list {0}.,Tidak ada daftar harga {0}.
+Already in the app.,Sudah ada di aplikasi.
+An address needs a city.,Alamat harus ada kotanya.
+The group must be one of: {0}.,Grupnya harus salah satu dari: {0}.
+The price of {0} follows the machine.,Harga {0} ikut mesinnya.
+No new price.,Harga baru kosong.
+The price must be above 0.,Harga harus lebih dari 0.
+{0} is not sold per {1}.,{0} tidak dijual per {1}.
+was {0},tadinya {0}
+{0} has no stock.,{0} tidak punya stok.
+No warehouse {0}.,Tidak ada gudang {0}.
+Not counted.,Tidak dihitung.
+No cost known for {0}: fill Cost per Unit.,Harga modal {0} belum ada: isi kolom Harga Modal per Satuan.
+Pick what to import.,Pilih dulu mau impor apa.
+The same as row {0}.,Sama dengan baris {0}.
+The import page could not be loaded.,Halaman impor tidak bisa dimuat.
+"Customers, items, prices, stock counts","Pelanggan, barang, harga, hitungan stok"
+Skipped,Dilewati
+"New customers with phone, address and price list.","Pelanggan baru, lengkap dengan telepon, alamat, dan daftar harga."
+New suppliers with phone and address.,"Pemasok baru, lengkap dengan telepon dan alamat."
+Suppliers,Pemasok
+Materials and packing,Bahan dan kemasan
+New items without colours or types.,Barang baru yang tidak punya pilihan warna atau jenis.
+Selling prices,Harga jual
+"The template lists every item, only the new price is left to fill.","Template sudah berisi semua barang, tinggal isi harga barunya."
+Stock count,Hitungan stok
+"The template lists the stock now, only what you counted is left to fill.","Template sudah berisi stok sekarang, tinggal isi hasil hitungan."
+What do you want to import?,Mau impor apa?
+Download the template and fill it in Excel,"Unduh template, lalu isi di Excel"
+Choose the filled file,Pilih file yang sudah diisi
+"Check, then save","Cek dulu, baru simpan"
+Download template,Unduh template
+Pick one above first.,Pilih salah satu di atas dulu.
+Choose another file,Ganti file
+Choose file,Pilih file
+Saving...,Menyimpan...
+Reading the file...,Membaca file...
+Saved: {0} rows.,Tersimpan: {0} baris.
+"The stock count is a draft. Check it, then submit it: only then the stock changes.","Hitungan stok ini masih draf. Cek dulu, lalu konfirmasi: baru stoknya berubah."
+"Refused rows are left out. Fix them in Excel and choose the file again, or save the rest.","Baris yang ditolak tidak ikut. Betulkan di Excel lalu pilih filenya lagi, atau simpan sisanya saja."
+Save {0} rows,Simpan {0} baris
+New,Baru,Import
+Changed,Berubah,Import
+Type your question first.,Tulis dulu pertanyaannya.
+The question is too long: at most {0} characters.,Pertanyaannya terlalu panjang: maksimal {0} huruf.
+That was a lot of questions. Try again in an hour.,Pertanyaannya sudah banyak. Coba lagi satu jam lagi.
+The assistant has reached today's limit. Try again tomorrow.,Asisten sudah mencapai batas hari ini. Coba lagi besok.
+The assistant is not switched on yet.,Asisten belum aktif.
+The assistant is busy. Try again in a moment.,Asisten sedang sibuk. Coba lagi sebentar lagi.
+The assistant cannot answer now. Tell the IT team: the reason is in the Error Log.,Asisten tidak bisa menjawab sekarang. Beri tahu tim IT: alasannya ada di Error Log.
+The assistant cannot answer that. Ask it in another way.,Asisten tidak bisa menjawab itu. Coba tanya dengan kata lain.
+How do I record the output of a shift?,Cara mencatat hasil satu shift?
+How do I record rejects?,Cara mencatat reject?
+What if I typed a wrong number?,Kalau salah ketik angka bagaimana?
+How do I enter a customer's order?,Cara memasukkan pesanan pelanggan?
+How do I send goods and make the invoice?,Cara kirim barang lalu buat invoice?
+How do I set a different price for a region?,Cara membuat harga khusus per daerah?
+The assistant is not switched on yet. Only a Super Admin sees this.,Asisten belum aktif. Tulisan ini hanya terlihat oleh Super Admin.
+"Make an API key in the Claude Console, with a monthly spend limit.","Buat API key di Claude Console, dengan batas biaya per bulan."
+"Put it in the site config as {0}, then clear the cache.","Simpan di site config sebagai {0}, lalu bersihkan cache."
+Hello! Ask me how to do something in this app.,Halo! Tanya saja cara mengerjakan sesuatu di aplikasi ini.
+Looking it up...,Sedang mencari jawabannya...
+Assistant,Asisten
+New chat,Obrolan baru
+Type your question,Tulis pertanyaan
+Send,Kirim
+Answers come from AI and can be wrong. Do not type customer data or prices.,Dijawab oleh AI dan bisa salah. Jangan tulis data pelanggan atau harga.
+Ask the assistant,Tanya asisten
+Cheque/Reference No,No. Cek / Referensi
+Party Type,Jenis Pihak
+Party Name,Nama Pihak
+Accounts and Transaction Details,Akun dan Rincian Transaksi
+Is Return (Credit Note),Retur (Nota Kredit)
+Submitting...,Mengonfirmasi...
+{0} has been submitted successfully,{0} sudah dikonfirmasi
+Select Items to Manufacture,Pilih Barang yang Dibuat
+Select BOM and Qty for Production,Pilih Resep dan Qty yang Dibuat

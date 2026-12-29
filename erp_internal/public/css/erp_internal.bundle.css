@@ -363,15 +363,19 @@ body.desktop-page .icons .icon-title {
 
 /* Shift Calendar (page `shift-calendar`, public/js/jadwal_shift.bundle.js): a month like Samuel's picture, day amber
    and night blue in both themes. The seven columns share the width; on a phone the table scrolls in its box. */
-.erp-js {
+.erp-js,
+.erp-js-pilih {
 	--js-day: #7a4a00;
 	--js-day-latar: rgba(245, 166, 35, 0.2);
 	--js-night: #1a4f9c;
 	--js-night-latar: rgba(66, 133, 244, 0.16);
+}
+.erp-js {
 	padding: var(--padding-md);
 	container-type: inline-size;
 }
-[data-theme="dark"] .erp-js {
+[data-theme="dark"] .erp-js,
+[data-theme="dark"] .erp-js-pilih {
 	--js-day: #f0a830;
 	--js-night: #7ab0ff;
 }
@@ -444,6 +448,74 @@ body.desktop-page .icons .icon-title {
 }
 .erp-js-hari-ini .erp-js-tgl {
 	font-weight: 700;
+}
+/* A date Admin may change: the button's ::after makes the whole cell the target. */
+.erp-js-kalender td {
+	position: relative;
+}
+.erp-js-ubah {
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+}
+.erp-js-ubah::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: var(--border-radius);
+}
+.erp-js-ubah:hover::after {
+	background: rgba(128, 128, 128, 0.14);
+}
+.erp-js-ubah:focus-visible {
+	outline: none;
+}
+.erp-js-ubah:focus-visible::after {
+	outline: 2px solid var(--text-color);
+	outline-offset: 1px;
+}
+.erp-js-kalender td.erp-js-diubah {
+	border: 2px dashed var(--text-color);
+}
+.erp-js-tanda {
+	margin-top: 3px;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+.erp-js-pilih {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: var(--margin-md);
+}
+.erp-js-pilih legend {
+	margin-bottom: 6px;
+	font-size: 16px;
+	font-weight: 600;
+}
+.erp-js-pilih label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--border-color);
+	font-size: 16px;
+	cursor: pointer;
+}
+.erp-js-pilih label:has(:checked) {
+	border-color: currentcolor;
+	font-weight: 600;
+}
+.erp-js-pilih label:not(:has(:checked)) {
+	background: none;
+	color: var(--text-color);
+}
+.erp-js-pilih input {
+	margin: 0;
 }
 .erp-js-catatan {
 	color: var(--text-muted);
@@ -816,5 +888,424 @@ body.erp-menu .desk-mobile-sheet-sidebar .item-anchor { min-height: 44px; }
 @media (max-width: 575.98px) {
 	body.has-mobile-nav .lantai-host {
 		bottom: var(--desk-mobile-nav-height);
+	}
+}
+
+/* "Loading..." (public/js/memuat.js), above Frappe's #freeze (2000). */
+.erp-memuat {
+	position: fixed;
+	z-index: 2001;
+	top: 40%;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 24px;
+	border: 1px solid var(--border-color);
+	border-radius: 10px;
+	background: var(--bg-color, #fff);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	color: var(--text-color);
+	font-size: 16px;
+	font-weight: 500;
+	pointer-events: none;
+}
+.erp-memuat::before {
+	content: "";
+	width: 20px;
+	height: 20px;
+	border: 3px solid var(--border-color);
+	border-top-color: #2490ef;
+	border-radius: 50%;
+	animation: erp-putar 0.8s linear infinite;
+}
+@keyframes erp-putar {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Prices per Region (page `region-prices`, public/js/harga_daerah.bundle.js). */
+.erp-hd {
+	padding: var(--padding-md);
+}
+.erp-hd,
+.erp-hd :is(.btn, .form-control, input, label) {
+	font-size: 16px;
+	line-height: 1.4;
+}
+.erp-hd :is(.btn, .form-control, input) {
+	min-height: 44px;
+}
+.erp-hd-alat,
+.erp-hd-orang,
+.erp-hd-kaki,
+.erp-hd-saring {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-sm);
+	align-items: center;
+}
+.erp-hd-alat {
+	align-items: flex-end;
+	margin-bottom: var(--margin-md);
+}
+.erp-hd-pilih {
+	flex: 1 1 260px;
+	max-width: 420px;
+}
+.erp-hd-pilih .form-group {
+	margin: 0;
+}
+.erp-hd-cari {
+	flex: 1 1 220px;
+	max-width: 420px;
+}
+.erp-hd ::placeholder {
+	color: var(--text-muted);
+	font-weight: 400;
+	opacity: 1;
+}
+.erp-hd-saring [aria-pressed="true"] {
+	background: var(--text-color);
+	color: var(--bg-color, #fff);
+}
+.erp-hd :is(.erp-hd-catatan, .erp-hd-kosong, .erp-hd-pesan, .erp-hd-warna) {
+	color: var(--text-muted);
+}
+.erp-hd-pesan:empty,
+.erp-hd-galat:empty {
+	display: none;
+}
+.erp-hd-catatan {
+	margin: var(--margin-sm) 0 var(--margin-md);
+}
+.erp-hd-galat {
+	color: var(--red-600, #c92a2a);
+}
+[data-theme="dark"] .erp-hd-galat {
+	color: #ff8787;
+}
+.erp-hd-kotak {
+	overflow-x: auto;
+}
+.erp-hd-tabel {
+	width: 100%;
+}
+.erp-hd-tabel :is(th, td) {
+	padding: 8px;
+	border-bottom: 1px solid var(--border-color);
+	vertical-align: middle;
+}
+.erp-hd-tabel .erp-hd-angka {
+	text-align: right;
+}
+.erp-hd-tabel td.erp-hd-angka {
+	font-variant-numeric: tabular-nums;
+}
+.erp-hd-tabel input {
+	width: 130px;
+	margin-left: auto;
+	text-align: right;
+}
+.erp-hd-urut {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-weight: 600;
+}
+.erp-hd-nama {
+	font-weight: 500;
+}
+.erp-hd-warna {
+	font-size: 14px;
+}
+.erp-hd-kaki {
+	justify-content: flex-end;
+	margin-top: var(--margin-md);
+}
+@media (max-width: 600px) {
+	.erp-hd-tabel :is(th, td) {
+		padding: 8px 4px;
+	}
+	.erp-hd-tabel input {
+		width: 96px;
+	}
+}
+
+/* Import from Excel (page `import-excel`, public/js/impor_excel.bundle.js); the rest is .erp-hd's. */
+.erp-ie-langkah {
+	margin-bottom: 28px;
+}
+.erp-ie-langkah h2 {
+	margin: 0 0 12px;
+	font-size: 18px;
+	font-weight: 600;
+}
+.erp-ie-langkah > div > * + * {
+	margin-top: 12px;
+}
+.erp-ie-jenis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 12px;
+}
+.erp-ie-jenis.erp-ie-jenis > * + * {
+	margin-top: 0;
+}
+.erp-ie-kartu {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-lg, 10px);
+	background: none;
+	color: var(--text-color);
+	font-size: 16px;
+	text-align: left;
+}
+.erp-ie-kartu span {
+	color: var(--text-muted);
+	font-size: 14px;
+}
+.erp-ie-kartu:hover {
+	border-color: var(--text-muted);
+}
+.erp-ie-kartu[aria-pressed="true"] {
+	outline: 2px solid var(--text-color);
+}
+.erp-ie-berkas {
+	margin-left: 12px;
+	overflow-wrap: anywhere;
+}
+.erp-ie-selesai {
+	font-size: 18px;
+	font-weight: 600;
+}
+.erp-ie .erp-hd-tabel td {
+	overflow-wrap: break-word;
+}
+.erp-ie .erp-hd-tabel .indicator-pill {
+	white-space: nowrap;
+}
+.erp-ie .erp-hd-tabel td:nth-child(3) {
+	min-width: 140px;
+}
+
+/* The chat assistant (public/js/asisten.js): under Frappe's dialogs (1050), above everything on the page. */
+.erp-as-gelembung {
+	position: fixed;
+	z-index: 1040;
+	right: 20px;
+	bottom: 68px; /* clear of a list's "Load More" */
+	width: 52px;
+	height: 52px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: #1f5fbf;
+	color: #fff;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+.erp-as-gelembung:hover {
+	background: #194f9f;
+}
+.erp-as-gelembung:focus-visible,
+.erp-as :is(button, a):focus-visible {
+	outline: 3px solid #7ab0ff;
+	outline-offset: 2px;
+}
+/* The Production Floor has its own buttons in that corner; an open chat replaces the bubble. */
+body[data-route^="production-floor"] :is(.erp-as-gelembung, .erp-as),
+body.erp-as-buka .erp-as-gelembung,
+body:not(.erp-as-buka) .erp-as {
+	display: none;
+}
+/* The last row of a page can be scrolled clear of the bubble. */
+body:has(.erp-as-gelembung) .layout-main-section {
+	padding-bottom: 124px;
+}
+.erp-as {
+	position: fixed;
+	z-index: 1045;
+	right: 20px;
+	bottom: 20px;
+	width: 400px;
+	height: min(640px, calc(100dvh - 40px));
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--border-color);
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--fg-color, #fff);
+	color: var(--text-color);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+	font-size: 16px;
+	line-height: 1.5;
+}
+.erp-as-ikon {
+	display: inline-flex;
+}
+.erp-as-kepala {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 8px 8px 16px;
+	background: #1f5fbf;
+	color: #fff;
+}
+.erp-as-kepala h2 {
+	flex: 1;
+	margin: 0;
+	color: inherit;
+	font-size: 17px;
+	font-weight: 600;
+}
+.erp-as-tombol {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+}
+.erp-as-tombol:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+.erp-as-log {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+}
+.erp-as-pesan {
+	flex: none;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+.erp-as-pesan p {
+	margin: 0 0 8px;
+	font-size: inherit;
+}
+.erp-as-pesan p:last-child {
+	margin: 0;
+}
+.erp-as-user {
+	align-self: flex-end;
+	max-width: 85%;
+	padding: 8px 14px;
+	border-radius: 14px 14px 4px 14px;
+	background: #1f5fbf;
+	color: #fff;
+	white-space: pre-wrap;
+}
+.erp-as-butir {
+	display: grid;
+	grid-template-columns: 24px 1fr;
+}
+.erp-as-pesan a {
+	color: #1f5fbf;
+	font-weight: 600;
+	text-decoration: underline;
+}
+[data-theme="dark"] .erp-as-pesan a {
+	color: #8bbcff;
+}
+.erp-as-pikir {
+	color: var(--text-muted);
+	animation: erp-as-denyut 1.4s ease-in-out infinite;
+}
+@keyframes erp-as-denyut {
+	50% {
+		opacity: 0.55;
+	}
+}
+.erp-as-galat {
+	padding: 10px 14px;
+	border: 1px solid #d9534f;
+	border-radius: 10px;
+}
+.erp-as-contoh {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.erp-as-contoh .btn {
+	min-height: 44px;
+	height: auto;
+	padding: 8px 14px;
+	font-size: 16px;
+	text-align: left;
+	white-space: normal;
+}
+.erp-as-form {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+	padding: 12px 16px 4px;
+	border-top: 1px solid var(--border-color);
+}
+.erp-as-form textarea {
+	flex: 1;
+	height: auto;
+	min-height: 60px;
+	resize: none;
+	font-size: 16px;
+	line-height: 1.4;
+}
+.erp-as-form textarea::placeholder {
+	color: var(--text-muted);
+	font-weight: 400;
+	opacity: 1;
+}
+.erp-as-kirim {
+	flex: none;
+	width: 48px;
+	height: 48px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+}
+.erp-as-catatan {
+	margin: 0;
+	padding: 0 16px 12px;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+@media (max-width: 767px) {
+	.erp-as {
+		inset: 0;
+		width: auto;
+		height: auto;
+		border: 0;
+		border-radius: 0;
+	}
+	body.has-mobile-nav .erp-as-gelembung {
+		bottom: calc(var(--desk-mobile-nav-height) + 60px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.erp-as-pikir {
+		animation: none;
+	}
+}
+@media print {
+	.erp-as-gelembung,
+	.erp-as {
+		display: none !important;
 	}
 }

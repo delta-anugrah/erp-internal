@@ -64,15 +64,34 @@ tambal(frappe.ui.Sidebar, "load_sidebar_data", function (asli, args) {
 	this.nest_section_items();
 });
 
-// The group of the lit link opens, also when it is a folded one.
+// Only the group of the lit link is open (Abel 2026-12-29). A page the menu does not list keeps the last one; before
+// any link was lit the groups stay as they are.
+let grup_terakhir = null;
+function satu_grup(sidebar) {
+	const lit = sidebar.active_item?.get(0);
+	const grup = sidebar.items.filter((i) => i.item?.erp_grup);
+	if (lit) grup_terakhir = grup.find((g) => g.wrapper?.get(0)?.contains(lit))?.item.erp_grup || "";
+	if (grup_terakhir === null) return;
+	// Folded to icons, Frappe keeps every group open and takes `old_state` back when the menu unfolds.
+	const ikon_saja = !sidebar.sidebar_expanded && !sidebar.panel_can_close();
+	for (const g of grup) {
+		const tutup = g.item.erp_grup !== grup_terakhir;
+		g.old_state = tutup;
+		if (!ikon_saja && g.collapsed !== tutup) tutup ? g.close() : g.open();
+	}
+}
+
 tambal(frappe.ui.Sidebar, "make_sidebar", function (asli, args) {
 	asli.apply(this, args);
-	if (!pakai_menu(this.current_module)) return;
-	const lit = this.active_item?.get(0);
-	const bagian = lit && this.items.find((i) => i.item?.erp_grup && i.wrapper?.get(0)?.contains(lit));
-	if (!bagian) return;
-	bagian.old_state = false;
-	if (bagian.collapsed) bagian.open();
+	if (pakai_menu(this.current_module)) satu_grup(this);
+});
+
+// Frappe calls this on every move and when the menu unfolds: a group opened by hand stays until another link is lit.
+tambal(frappe.ui.Sidebar, "highlight_active_item", function (asli, args) {
+	const dulu = this.erp_nyala;
+	asli.apply(this, args);
+	this.erp_nyala = this.active_item?.find(".item-anchor").attr("href");
+	if (this.erp_nyala !== dulu && pakai_menu(this.current_module)) satu_grup(this);
 });
 
 // No dock on our pages: the menu is the switcher.
