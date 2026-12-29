@@ -24,6 +24,8 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
       251 checks. Import: 500 customers or suppliers a file (16 s), prices faster (1000 in 12 s).
 - [ ] Abel: Console organization, link the Max credit (US$100 a month; expires each month), spend limit, API key into
       `erp_claude_kunci` (README "The assistant"). Then try real questions, before it goes to the server.
+- [x] Short manual for the Admin (Abel 2026-12-29): `docs/manual/admin-ringkas.md`, 10 pages. After the release put the version
+      on its cover (`versi` at the top of the file).
 - [ ] Train the Admin 2026-12-30 on the local site (the server is still v0.0.5) and ask `docs/pertanyaan-admin.md`.
 - [ ] After those answers: returns, print layouts for their paper, reject back to material, the customer's own resin,
       supplier bills.
