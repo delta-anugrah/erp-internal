@@ -148,7 +148,9 @@ function muat(frm) {
 }
 
 frappe.ui.form.on("Work Order", "production_item", muat);
-frappe.ui.form.on("Sales Order Item", { item_code: muat, rate: muat, items_remove: muat });
+// ERPNext writes `rate` without its trigger while it fills a line: look once the line is filled, not before.
+const nanti = frappe.utils.debounce(muat, 400);
+frappe.ui.form.on("Sales Order Item", { item_code: nanti, price_list_rate: nanti, rate: nanti, items_remove: muat });
 
 $(document).on("form-refresh", (e, frm) => {
 	muat(frm);

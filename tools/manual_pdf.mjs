@@ -1,5 +1,5 @@
 // Builds the user manuals of docs/manual/ into PDFs (A4, cover, contents, header/footer).
-//   node tools/manual_pdf.mjs [operator|admin ...]   -> docs/manual/pdf/<name>.pdf
+//   node tools/manual_pdf.mjs [operator|admin|admin-ringkas ...]   -> docs/manual/pdf/<name>.pdf
 // Needs Playwright's Chromium (cd tools && npm install && npx playwright install chromium).
 // No Markdown library is installed, so md() below handles only what the manuals use:
 // front matter, #-###, paragraphs, **bold**, `code`, [links](#x), ![images](gambar/x.png),
@@ -12,7 +12,7 @@ import { chromium } from "playwright";
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MANUAL = join(REPO, "docs", "manual");
 const KELUAR = join(MANUAL, "pdf");
-const SEMUA = ["operator", "admin"];
+const SEMUA = ["operator", "admin", "admin-ringkas"];
 const PERUSAHAAN = "PT Delta Anugrah";
 const FONT = `-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif`;
 
@@ -133,7 +133,7 @@ const depan = (teks) => {
 
 // Header and footer are CSS page margin boxes (Chromium 131+), not Playwright's templates, because
 // only CSS can leave them off the cover (@page :first).
-const css = (judul, v) => `
+const css = (judul, v, tinggi = "120mm") => `
 @page { size: A4; margin: 22mm 18mm 20mm 18mm;
 	@top-left { content: "${judul}"; font: 7.5pt ${FONT}; color: #6b7682; vertical-align: bottom; padding-bottom: 4mm; }
 	@top-right { content: "${PERUSAHAAN}"; font: 7.5pt ${FONT}; color: #6b7682; vertical-align: bottom; padding-bottom: 4mm; }
@@ -186,7 +186,8 @@ aside.peringatan { border-color: #d9822b; background: #fdf1e4; }
 aside.peringatan strong:first-child { color: #a85a12; }
 aside.tips { border-color: #3b8a5a; background: #edf6f0; }
 figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
-figure img { max-width: 100%; max-height: 120mm; border: 1px solid var(--garis); }
+.utuh { break-inside: avoid; }
+figure img { max-width: 100%; max-height: ${tinggi}; border: 1px solid var(--garis); }
 figcaption { font-size: 8.5pt; color: #5b6774; margin-top: 1.5mm; font-style: italic; }
 .kosong { height: 34mm; border: 1.5px dashed #aab4bf; background: #eef1f4; border-radius: 3px; display: flex;
 	flex-direction: column; align-items: center; justify-content: center; gap: 1.5mm; color: #6b7682; padding: 0 10mm; }
@@ -213,7 +214,11 @@ const halaman = (nama) => {
 	let pertama = true;
 	let diDaftar = false;
 	const isi = sisa
-		.map((b) => {
+		.map((b, i) => {
+			// A heading, its steps and their picture stay on one page.
+			const utuh = (n) => ["h3", "list", "img"].every((j, k) => sisa[n + k]?.jenis === j);
+			if (utuh(i)) return `<div class="utuh">${b.html}`;
+			if (utuh(i - 2)) return `${b.html}</div>`;
 			if (b.jenis !== "h2") return diDaftar && b.jenis === "list" ? `<div class="isi-daftar">${b.html}</div>` : b.html;
 			diDaftar = /Daftar isi/i.test(b.html);
 			const h = pertama ? b.html.replace("<h2", '<h2 class="pertama"') : b.html;
@@ -221,8 +226,8 @@ const halaman = (nama) => {
 			return h;
 		})
 		.join("\n");
-	const v = versi();
-	const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(judul)}</title><style>${css(judul.replace(/["\\]/g, ""), v)}</style></head>
+	const v = meta.versi || versi(); // a manual ahead of the release names its own
+	const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(judul)}</title><style>${css(judul.replace(/["\\]/g, ""), v, meta.tinggi_gambar)}</style></head>
 <body>
 <section class="sampul">
 	<div class="perusahaan">${PERUSAHAAN}</div>

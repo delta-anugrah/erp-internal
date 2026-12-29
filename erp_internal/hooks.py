@@ -50,7 +50,8 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = "/assets/erp_internal/css/erp_internal.css"  # public/css: avatar cursor, sidebar fold arrow, Settings version
+# A bundle, not a plain /assets path: its built name carries a hash, so a browser never pairs an old copy with new JS.
+app_include_css = "erp_internal.bundle.css"  # public/css: avatar cursor, sidebar fold arrow, our pages
 app_include_js = "erp_internal.bundle.js"  # public/js: language, menu, version, no-email (surel.js)
 
 # The app version under the login card (erp_internal/versi.py; Desk shows it in the Settings dialog, public/js/versi.js),
@@ -78,15 +79,22 @@ doctype_js = {
 	"Sales Forecast": "public/js/sales_forecast.js",
 	"Work Order": "public/js/work_order.js",
 	"Sales Order": "public/js/sales_order.js",  # a Seal Cap line's price follows its machine
+	"Customer": "public/js/customer.js",  # only selling price lists to pick from
 	"User": "public/js/user.js",  # no email: no Reset Password, Create User Email, Send Welcome Email (surel.py)
 }
+
+doctype_list_js = {"Stock Entry": "public/js/stock_entry_list.js"}  # "Send to Gudang Pluit"
 
 # proyek.py: an employee submits only their own timesheet (IZIN_TAMBAHAN gives the Employee role submit).
 # pengguna.py: an Admin hands out only Admin and Produksi roles and leaves Super Admin accounts alone.
 doc_events = {
 	"Timesheet": {"before_submit": "erp_internal.proyek.cek_pemilik_timesheet"},
+	# forecast.py: the hidden Parent Warehouse is always the company's top group.
+	"Sales Forecast": {"before_validate": "erp_internal.planning.forecast.isi_gudang"},
 	# pengiriman.py: every Delivery Note line ships from the note's warehouse.
 	"Delivery Note": {"validate": "erp_internal.pengiriman.ikut_gudang"},
+	# pengiriman.py: an invoice made from one Delivery Note has its number.
+	"Sales Invoice": {"autoname": "erp_internal.pengiriman.nomor_invoice"},
 	# production_floor.py: the Production Floor page refreshes the machine that changed. Work Order uses on_change:
 	# ERPNext sets produced_qty and status with db_set, which runs only before_change/on_change, and on_change also
 	# runs after save, submit, cancel and update-after-submit. Workstation keeps on_update: Job Card writes its status
@@ -143,7 +151,6 @@ doc_events = {
 		"before_update_after_submit": "erp_internal.seal_cap.harga_terkunci",
 		"before_submit": "erp_internal.lampiran.cek_lampiran",
 	},
-	"Sales Invoice": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
 	"Purchase Order": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
 	"Purchase Receipt": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
 	"Purchase Invoice": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
@@ -172,10 +179,8 @@ permission_query_conditions = {
 # application home page (will override Website Settings)
 # home_page = "login"
 
-# website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
+# Login opens Beranda (page `beranda`); a bare /desk goes there too (public/js/menu_samping.js).
+role_home_page = {"ERP Admin": "desk/beranda", "ERP User": "desk/beranda"}
 
 # Generators
 # ----------
@@ -227,8 +232,10 @@ extend_bootinfo = [
 	"erp_internal.tampilan.saring_aplikasi",
 	"erp_internal.tampilan.merek_aplikasi",
 	"erp_internal.tampilan.menu_samping",
+	"erp_internal.beranda.boot",
 	"erp_internal.tampilan.saring_modul_mati",
 	"erp_internal.lampiran.boot",
+	"erp_internal.asisten.boot",  # erp_asisten: the chat bubble (public/js/asisten.js)
 	"erp_internal.surel.boot",  # erp_tanpa_email: public/js/surel.js hides what needs email
 ]
 
@@ -241,6 +248,8 @@ override_whitelisted_methods = {
 	"frappe.desk.page.workspace_restore.workspace_restore.restore_workspace_edits": (
 		"erp_internal.ruang_kerja.restore_workspace_edits"
 	),
+	# harga_daerah.py: a line keeps no old price when the customer or the unit changes.
+	"erpnext.stock.get_item_details.apply_price_list": "erp_internal.harga_daerah.apply_price_list",
 	# The Employee form asks for Salary Structure, which the Payroll lock refuses.
 	"hrms.overrides.employee_master.get_assignable_masters": "erp_internal.tampilan.master_karyawan",
 }

@@ -46,7 +46,7 @@
 //   strip        back to the floor from a Work Order form (sidebar link, browser back): host left edge = page body's
 //                left edge (no empty strip), no dialog
 //   hidden       page left / tab hidden: no get_data on a nudge; on return the change shows within 3 s
-//   id           operator@example.com in Indonesian: "Lantai Produksi" and the status names (switched back after)
+//   id           operator@example.com in Indonesian: "Lantai Produksi" and the status names (back to English after)
 //   hud          the info bar: company name, a ticking clock, 14 machines, status chips and KPIs equal to get_data(),
 //                a table row selects like a scene click, nothing covers the panel, camera +/−, the table's fold is
 //                remembered; at 390 px two compact rows, the table collapsed, the bottom sheet on top
@@ -66,7 +66,7 @@
 //                load gives way to the note
 //   glass        every fixed card's backdrop-filter blurs; every text >= 4.5:1 on its card, light and dark; with
 //                prefers-reduced-transparency (CDP) every card and label is opaque with no backdrop-filter
-// ERP_BENCH (default ~/Desktop/Projects/erp-internal-bench) and ERP_SITE (erp.localhost) are for bench execute.
+// ERP_BENCH (default ~/Desktop/Projects/pabrik-plastik/erp-internal-bench) and ERP_SITE (erp.localhost) are for bench execute.
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -78,7 +78,7 @@ import { chromium } from "playwright";
 const URL = (process.env.ERP_URL || "http://erp.localhost:8002").replace(/\/$/, "");
 const SANDI = process.env.ERP_SANDI;
 const HASIL = join(dirname(fileURLToPath(import.meta.url)), "hasil");
-const BENCH = process.env.ERP_BENCH || join(homedir(), "Desktop/Projects/erp-internal-bench");
+const BENCH = process.env.ERP_BENCH || join(homedir(), "Desktop/Projects/pabrik-plastik/erp-internal-bench");
 const SITUS = process.env.ERP_SITE || "erp.localhost";
 const KASUS = process.argv.slice(2);
 const jalankan = (nama) => !KASUS.length || KASUS.includes(nama);
@@ -106,7 +106,20 @@ for (const m of MATI) bench("execute", "frappe.db.set_value", "--args", JSON.str
 const pulihkanMati = () => {
 	for (const m of MATI) bench("execute", "frappe.db.set_value", "--args", JSON.stringify(["Workstation", m, { disabled: 1, status: "Off" }]));
 };
-process.on("exit", pulihkanMati);
+// The labels are checked in English; Indonesian is the site's default. The user's own setting is put back at the end.
+const OPERATOR = "operator@example.com";
+const bahasaOperator = (lang) => {
+	bench("execute", "frappe.db.set_value", "--args", JSON.stringify(["User", OPERATOR, "language", lang]));
+	bench("execute", "frappe.clear_cache", "--kwargs", JSON.stringify({ user: OPERATOR }));
+};
+const bahasaAwal = JSON.parse(
+	bench("execute", "frappe.get_all", "--kwargs", JSON.stringify({ doctype: "User", filters: { name: OPERATOR }, pluck: "language" })).trim().split("\n").pop()
+)[0];
+bahasaOperator("en");
+process.on("exit", () => {
+	bahasaOperator(bahasaAwal);
+	pulihkanMati();
+});
 process.on("SIGINT", () => process.exit(130));
 
 const browser = await chromium.launch({ args: ARGS_GL });
@@ -677,7 +690,9 @@ if (jalankan("pilih")) await kasus("pilih", async () => {
 	await q.evaluate(() => erp.lantai.aktif.pilih("Mesin 03"));
 	await q.waitForTimeout(900);
 	const ph = await panelDari(q);
-	cek(ph && Math.abs(ph.kotak.bawah - 844) <= 1 && ph.kotak.l >= 380, `pilih: phone panel is not a bottom sheet ${JSON.stringify(ph?.kotak)}`);
+	// The sheet ends where the floor ends, above Desk's phone tab bar (`hud` checks that nothing covers it).
+	const bawah = await q.evaluate(() => erp.lantai.aktif.host.getBoundingClientRect().bottom);
+	cek(ph && Math.abs(ph.kotak.bawah - bawah) <= 1 && ph.kotak.l >= 380, `pilih: phone panel is not a bottom sheet ${JSON.stringify(ph?.kotak)}`);
 	await q.screenshot({ path: join(HASIL, "lantai-pilih-hp.png") });
 	await hp.close();
 });
@@ -705,7 +720,9 @@ if (jalankan("status")) await kasus("status", async () => {
 		await tunggu(p, () => !erp.lantai.aktif.host.shadowRoot.querySelector(".panel .status button.sibuk"), null, 5000);
 		await ctx.unroute("**/api/method/erp_internal.production_floor.set_status");
 		cek((await ambilNilai(p, "Workstation", NAMA, "status")) === "Problem", `status: server status after the click is ${await ambilNilai(p, "Workstation", NAMA, "status")}`);
-		const l = await labelDari(p, NAMA);
+		// On a busy computer the floor's own refresh comes a moment after the button is free again.
+		let l;
+		for (let i = 0; i < 20 && (l = await labelDari(p, NAMA))?.chipStatus !== "Problem"; i++) await p.waitForTimeout(150);
 		cek(l?.chipStatus === "Problem", `status: the label chip reads ${l?.chipStatus}`);
 		const pn = await panelDari(p);
 		cek(pn?.tombol.find((t) => t.status === "Problem")?.aktif, "status: the panel does not mark Problem as current");

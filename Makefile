@@ -28,7 +28,7 @@ ABBR ?= DAN
 TAHUN ?= $(shell date +%Y)
 export COMPANY ABBR TAHUN
 # The bench of `make dev` (tools/setup_bench.sh makes it).
-BENCH ?= $(HOME)/Desktop/Projects/erp-internal-bench
+BENCH ?= $(HOME)/Desktop/Projects/pabrik-plastik/erp-internal-bench
 SERVER := $(MAKE) --no-print-directory -f deploy/server/Makefile COMPOSE='$(COMPOSE)'
 PORT_ENV = $(or $(shell sed -n 's/^PORT=//p' $(LOKAL)/.env 2>/dev/null),$(PORT))
 

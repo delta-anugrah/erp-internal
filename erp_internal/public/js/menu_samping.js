@@ -1,52 +1,47 @@
-// One labelled sidebar instead of the icon rail on ERP and HR pages (Abel, 2026-11-03: nobody knew what the bare
-// rail icons meant). Every module of `frappe.boot.erp_menu` (tampilan.menu_samping) becomes a collapsible
-// Section Break with that module's own sidebar items under it, so Frappe still draws, opens and highlights
-// everything itself. Without a dock Frappe already puts search, notifications and the user menu in the sidebar
-// and folds it to icons. Any failure here leaves Frappe's own dock and sidebar.
+// One menu grouped by the work instead of the icon rail and ERPNext's modules (Abel, 2026-11-03 and 2026-12-29).
+// Every group of `frappe.boot.erp_menu` (tampilan.menu_samping, table MENU) becomes a collapsible Section Break with
+// its links under it, on every page of a module in `frappe.boot.erp_shell`, so Frappe still draws, opens and
+// highlights everything itself. Without a dock Frappe already puts search, notifications and the user menu in the
+// sidebar and folds it to icons. A bare /desk opens Beranda. Any failure here leaves Frappe's own dock and sidebar.
 
 frappe.provide("erp_internal.menu_samping");
 
-// tampilan.MODUL_TANPA_IKON: no header of their own, but a page Frappe opens there still shows the menu.
+// tampilan.MODUL_TANPA_IKON: no link of the menu, but a page Frappe opens there still shows it.
 const TANPA_IKON = ["Accounts", "Leaves"];
-// One open/closed state for the whole menu; Frappe keys it per module, so sections would jump between pages.
-const KUNCI_STATUS = "erp_menu";
+// One open/closed state for the whole menu; Frappe keys it per module, so groups would jump between pages.
+const KUNCI_STATUS = "erp_menu_2";
 
-function menu() {
-	return frappe.boot.erp_menu || [];
-}
+const punya_beranda = () => !!frappe.boot?.page_info?.beranda;
 
 function pakai_menu(shell) {
-	const m = menu();
-	return m.some((x) => x.shell === shell) || (m.length > 0 && TANPA_IKON.includes(shell));
+	const s = frappe.boot.erp_shell || [];
+	return s.includes(shell) || (s.length > 0 && TANPA_IKON.includes(shell));
 }
 
-// The menu as one sidebar item list: first the `atas` links (tampilan.MENU_ATAS) as entries of their own, then per
-// module a Section Break with its other links as children, each routed into the module's own shell. A module's own
-// Section Breaks and spacers are dropped (Frappe nests one level only).
-erp_internal.menu_samping.gabung = function (menu, sidebars, atas = []) {
+// The menu as one sidebar item list: Beranda, then per group a Section Break with its links as children, each routed
+// into its own module's shell. A group without a label (Produksi's) is a plain list.
+erp_internal.menu_samping.gabung = function (menu, beranda = punya_beranda()) {
 	const items = [];
-	for (const tujuan of atas) {
-		const m = menu.find((x) => (sidebars[x.shell]?.items || []).some((i) => i.link_to === tujuan));
-		const i = m && sidebars[m.shell].items.find((i) => i.link_to === tujuan);
-		if (i) items.push({ ...i, child: 0, erp_shell: m.shell });
-	}
+	if (beranda)
+		items.push({ type: "Link", link_type: "Page", link_to: "beranda", label: __("Home"), icon: "house", child: 0 });
 	for (const m of menu) {
-		const isi = (sidebars[m.shell]?.items || []).filter(
-			(i) => i.type !== "Section Break" && i.type !== "Spacer" && !atas.includes(i.link_to)
-		);
-		if (!isi.length) continue;
-		items.push({
-			type: "Section Break",
-			label: __(m.label),
-			icon: m.icon,
-			collapsible: 1,
-			keep_closed: 1,
-			erp_shell: m.shell,
-		});
-		for (const i of isi) items.push({ ...i, child: 1, erp_shell: m.shell });
+		if (m.label)
+			items.push({
+				type: "Section Break",
+				label: __(m.label),
+				icon: m.icon,
+				collapsible: 1,
+				keep_closed: m.lipat,
+				erp_grup: m.kunci,
+			});
+		for (const i of m.items) items.push({ ...i, label: __(i.label), child: m.label ? 1 : 0 });
 	}
 	return items;
 };
+
+// A bare /desk (login of a signed-in browser, the logo, the phone's Home) is Beranda; the Apps screen keeps its own
+// address, /desk/desktop. Frappe's own re-route table: coming from Beranda it goes back instead of looping.
+if (punya_beranda()) frappe.re_route[""] = "beranda";
 
 function tambal(cls, nama, baru) {
 	const asli = cls.prototype[nama];
@@ -65,24 +60,38 @@ tambal(frappe.ui.Sidebar, "load_sidebar_data", function (asli, args) {
 	const pakai = pakai_menu(this.current_module);
 	$("body").toggleClass("erp-menu", pakai);
 	if (!pakai) return;
-	this.sidebar_items = erp_internal.menu_samping.gabung(
-		menu(),
-		frappe.boot.module_sidebars,
-		frappe.boot.erp_menu_atas || []
-	);
+	this.sidebar_items = erp_internal.menu_samping.gabung(frappe.boot.erp_menu || []);
 	this.nest_section_items();
 });
 
-// The page's own module opens too, not only the one holding a lit link (a page the menu does not list lights
-// nothing). A shut phone drawer or a folded panel counts as the rail: Frappe opened every section for it and
-// remembered each one's state to restore on unfolding, so that remembered state is set to open as well.
+// Only the group of the lit link is open (Abel 2026-12-29). A page the menu does not list keeps the last one; before
+// any link was lit the groups stay as they are.
+let grup_terakhir = null;
+function satu_grup(sidebar) {
+	const lit = sidebar.active_item?.get(0);
+	const grup = sidebar.items.filter((i) => i.item?.erp_grup);
+	if (lit) grup_terakhir = grup.find((g) => g.wrapper?.get(0)?.contains(lit))?.item.erp_grup || "";
+	if (grup_terakhir === null) return;
+	// Folded to icons, Frappe keeps every group open and takes `old_state` back when the menu unfolds.
+	const ikon_saja = !sidebar.sidebar_expanded && !sidebar.panel_can_close();
+	for (const g of grup) {
+		const tutup = g.item.erp_grup !== grup_terakhir;
+		g.old_state = tutup;
+		if (!ikon_saja && g.collapsed !== tutup) tutup ? g.close() : g.open();
+	}
+}
+
 tambal(frappe.ui.Sidebar, "make_sidebar", function (asli, args) {
 	asli.apply(this, args);
-	if (!pakai_menu(this.current_module)) return;
-	const bagian = this.items.find((i) => i.item?.erp_shell === this.current_module && i.open);
-	if (!bagian) return;
-	bagian.old_state = false;
-	if (bagian.collapsed) bagian.open();
+	if (pakai_menu(this.current_module)) satu_grup(this);
+});
+
+// Frappe calls this on every move and when the menu unfolds: a group opened by hand stays until another link is lit.
+tambal(frappe.ui.Sidebar, "highlight_active_item", function (asli, args) {
+	const dulu = this.erp_nyala;
+	asli.apply(this, args);
+	this.erp_nyala = this.active_item?.find(".item-anchor").attr("href");
+	if (this.erp_nyala !== dulu && pakai_menu(this.current_module)) satu_grup(this);
 });
 
 // No dock on our pages: the menu is the switcher.
@@ -98,13 +107,13 @@ tambal(frappe.ui.sidebar_item.TypeLink, "get_path", function (asli, args) {
 
 tambal(frappe.ui.sidebar_item.TypeSectionBreak, "prepare", function (asli, args) {
 	asli.apply(this, args);
-	if (this.item.erp_shell) this.current_module = KUNCI_STATUS;
+	if (this.item.erp_grup) this.current_module = KUNCI_STATUS;
 });
 
 // Frappe draws no icon on a top-level Section Break; a menu header has one, and its name as a tooltip when folded.
 tambal(frappe.ui.sidebar_item.TypeSectionBreak, "make", function (asli, args) {
 	asli.apply(this, args);
-	if (!this.item.erp_shell || !this.wrapper) return;
+	if (!this.item.erp_grup || !this.wrapper) return;
 	this.wrapper
 		.find(".section-break")
 		.first()
@@ -119,4 +128,13 @@ tambal(frappe.ui.sidebar_item.TypeSectionBreak, "make", function (asli, args) {
 				true
 			)}</span>`
 		);
+});
+
+// The header names the company, not a module, and its menu offers no module or app to switch to: that is the menu's
+// (and Beranda's) work now.
+tambal(frappe.ui.SidebarHeader, "get_display_title", function (asli, args) {
+	return pakai_menu(this.sidebar.current_module) ? "Delta Anugrah" : asli.apply(this, args);
+});
+tambal(frappe.ui.SidebarHeader, "switcher_items", function (asli, args) {
+	return pakai_menu(this.sidebar.current_module) ? [] : asli.apply(this, args);
 });

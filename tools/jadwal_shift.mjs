@@ -1,6 +1,6 @@
 // Browser check of the Shift Calendar (page shift-calendar) on the sample data: Samuel's January 2027 cell by cell,
-// month buttons, names edited by Admin and refused to Produksi, load and save errors, both languages, both themes,
-// 1440/768/390 px. Leaves the names as they were.
+// month buttons, names and dates edited by Admin and refused to Produksi, load and save errors, both languages, both
+// themes, 1440/768/390 px. Leaves the names as they were, and the dates: they are changed in a month nobody changed.
 //
 //   ERP_SANDI=<password> node tools/jadwal_shift.mjs       # ERP_URL defaults to http://erp.localhost:8002
 
@@ -25,6 +25,7 @@ const gagal = [];
 const browser = await chromium.launch();
 
 async function periksa(profil, surel) {
+	let bulan_uji = null; // the month whose dates this run changes: back to the rotation at the end
 	const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const page = await context.newPage();
 	page.setDefaultTimeout(15000);
@@ -41,9 +42,26 @@ async function periksa(profil, surel) {
 			(b) => fetch("/api/method/erp_internal.bahasa.ganti", { method: "POST", headers: { "X-Frappe-CSRF-Token": frappe.csrf_token, "Content-Type": "application/x-www-form-urlencoded" }, body: `lang=${b}` }),
 			lang
 		);
+	// The HTTP status of a write to the shift calendar.
+	const tulis = (metode, isi) =>
+		page.evaluate(
+			async ([m, body]) =>
+				(await fetch(`/api/method/erp_internal.jadwal_shift.${m}`, { method: "POST", headers: { "X-Frappe-CSRF-Token": frappe.csrf_token, "Content-Type": "application/x-www-form-urlencoded" }, body })).status,
+			[metode, isi]
+		);
 	await page.goto(`${URL}/desk/manufacturing`);
 	await page.waitForFunction(() => window.frappe?.boot?.lang);
 	const bahasa_awal = await page.evaluate(() => frappe.boot.lang);
+	// Runs when this block ends, after an error too: the user's own language comes back.
+	await using _pulih = {
+		[Symbol.asyncDispose]: async () => {
+			await page.goto(`${URL}/desk`);
+			await page.waitForFunction(() => window.frappe?.boot?.lang);
+			await bahasa_ke(bahasa_awal);
+			if (bulan_uji) cek((await tulis("reset_month", `bulan=${bulan_uji}`)) === 200, `the changed dates of ${bulan_uji} stay`);
+			await context.close();
+		},
+	};
 	await bahasa_ke("en");
 
 	const judul = page.locator(".erp-js-judul");
@@ -59,6 +77,129 @@ async function periksa(profil, surel) {
 		}
 	};
 	const tombol = (nama) => page.locator(".erp-js").getByRole("button", { name: nama, exact: true });
+
+	// Dates changed by hand (Abel 2026-12-29), on two dates of a month nobody changed.
+	async function ubahTanggal() {
+		for (let n = 1; n < 60 && !bulan_uji; n++) {
+			const b = new Date(Date.UTC(2027, n, 1)).toISOString().slice(0, 7);
+			const d = (await (await page.request.get(`${URL}/api/method/erp_internal.jadwal_shift.get_data?bulan=${b}`)).json()).message;
+			// "_Uji" is this script's own, left by a run that was stopped.
+			if (d.hari.every((h) => !h.diubah || h.note.startsWith("_Uji"))) bulan_uji = b;
+		}
+		await tulis("reset_month", `bulan=${bulan_uji}`);
+		const nama_bulan = new Date(`${bulan_uji}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+		const keBulan = async () => {
+			await page.goto(`${URL}/desk/manufacturing/shift-calendar`);
+			await tunggu(kini("en-GB"));
+			for (let n = 0; n < 60 && !(await judul.innerText()).includes(nama_bulan); n++) {
+				const dulu = await judul.innerText();
+				await tombol("Next month").click();
+				await judul.filter({ hasNotText: dulu }).filter({ hasText: /\d{4}/ }).waitFor();
+			}
+		};
+		await keBulan();
+
+		const modal = page.locator(".modal.show");
+		const catatan = modal.locator('input[data-fieldname="note"]');
+		const tombolModal = (nama) => modal.getByRole("button", { name: nama, exact: true });
+		const sel = (tgl) => page.locator(".erp-js-kalender td", { has: page.locator(`time[datetime="${bulan_uji}-${tgl}"]`) });
+		const giliran = async (tgl) => (await sel(tgl).locator(".erp-js-giliran").allInnerTexts()).join();
+		const terpilih = () => modal.locator("input[type=radio]:checked").evaluateAll((e) => e.map((x) => x.value).join());
+		const siap = async () => {
+			await catatan.waitFor();
+			await page.waitForTimeout(600); // the opening animation: Esc is ignored until it ends
+		};
+		const tutup = () => modal.waitFor({ state: "detached" });
+		const pilih = (group, jenis) => modal.locator(`label:has([name="erp-js-${group}"][value="${jenis}"])`).click();
+		const ditandai = page.locator(".erp-js-diubah");
+
+		cek(await tombol("Back to default").isDisabled(), "Back to default is open in a month without changes");
+		const asli = await giliran("10");
+		const pola = asli.replace(/[ABC] /g, "");
+		const total = await page.locator(".erp-js-ringkasan tbody").innerText();
+
+		// The whole cell opens the dialog, with the date's own shifts; Esc changes nothing.
+		const kotak = await sel("10").boundingBox();
+		await page.mouse.click(kotak.x + kotak.width - 6, kotak.y + kotak.height - 6);
+		await siap();
+		cek((await modal.locator(".modal-title").innerText()).includes(`10 ${nama_bulan}`), `the dialog is called ${await modal.locator(".modal-title").innerText()}`);
+		cek((await terpilih()) === pola, `the dialog holds ${await terpilih()}, the cell ${asli}`);
+		cek((await modal.locator('[role="status"]').innerText()) === "", "warns about the standard rotation");
+		cek(!(await tombolModal("Use the default").count()), "an unchanged date offers Use the default");
+		await pilih("A", "off");
+		await catatan.fill("_Uji tidak jadi");
+		await page.keyboard.press("Escape");
+		await tutup();
+		cek((await giliran("10")) === asli && !(await ditandai.count()), "Esc changed the date");
+
+		// By keyboard, everybody on days: pointed out, allowed. No connection: the reason in the dialog, nothing lost.
+		await sel("10").locator(".erp-js-ubah").focus();
+		await page.keyboard.press("Enter");
+		await siap();
+		for (const g of "ABC") await pilih(g, "day");
+		cek((await modal.locator('[role="status"]').innerText()) === "Day: 3 groups. Night: no group.", `the warning reads "${await modal.locator('[role="status"]').innerText()}"`);
+		await catatan.fill("_Uji <i>Budi</i> diganti Andi");
+		sengaja = true;
+		await page.route("**/erp_internal.jadwal_shift.save_day", (r) => r.abort());
+		await tombolModal("Save").click();
+		await modal.locator(".erp-js-galat").filter({ hasText: "No connection" }).waitFor();
+		await page.unroute("**/erp_internal.jadwal_shift.save_day");
+		sengaja = false;
+		cek((await terpilih()) === "day,day,day" && (await catatan.inputValue()).startsWith("_Uji"), "a failed save lost what was picked");
+		await page.screenshot({ path: join(HASIL, "jadwal-tanggal.png") });
+		let kiriman = 0;
+		page.on("request", (r) => r.url().includes("save_day") && kiriman++);
+		await tombolModal("Save").dblclick();
+		await tutup();
+		await ditandai.first().waitFor();
+		cek(kiriman === 1, `a double click saved ${kiriman} times`);
+		cek((await giliran("10")) === "A day,B day,C day", `the changed date shows ${await giliran("10")}`);
+		cek((await sel("10").locator(".erp-js-tanda").innerText()).includes("Budi") && !(await sel("10").locator(".erp-js-tanda i").count()), "the note is not shown as plain text");
+		cek((await page.locator(".erp-js-ringkasan tbody").innerText()) !== total, "the totals did not follow the change");
+
+		// Kept after a reload, then "Use the default" and Save take the mark away.
+		await keBulan();
+		cek((await ditandai.count()) === 1 && (await giliran("10")) === "A day,B day,C day", "the change is gone after a reload");
+		await page.screenshot({ path: join(HASIL, "jadwal-diubah.png") });
+		await sel("10").locator(".erp-js-ubah").click();
+		await siap();
+		await tombolModal("Use the default").click();
+		cek((await terpilih()) === pola && (await catatan.inputValue()) === "", `Use the default gives ${await terpilih()}`);
+		await tombolModal("Save").click();
+		await tutup();
+		await page.waitForFunction(() => !document.querySelector(".erp-js-diubah"));
+		cek((await giliran("10")) === asli, "Use the default did not bring the rotation back");
+
+		// Two dates on a phone, then the whole month back, asked first.
+		await page.setViewportSize({ width: 390, height: 844 });
+		for (const [n, tgl] of ["10", "11"].entries()) {
+			await sel(tgl).locator(".erp-js-ubah").click();
+			await siap();
+			await catatan.fill("_Uji catatan yang agak panjang untuk satu tanggal");
+			if (!n) await page.screenshot({ path: join(HASIL, "jadwal-tanggal-hp.png") });
+			await tombolModal("Save").click();
+			await tutup();
+			await sel(tgl).locator(".erp-js-tanda").waitFor();
+		}
+		await page.screenshot({ path: join(HASIL, "jadwal-diubah-hp.png"), fullPage: true });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.screenshot({ path: join(HASIL, "jadwal-diubah-panjang.png"), fullPage: true });
+		await tombol("Back to default").click();
+		const tanya = modal.filter({ hasText: `2 changed dates in ${nama_bulan} go back to the standard rotation.` });
+		await tanya.waitFor();
+		await page.waitForTimeout(600);
+		await page.screenshot({ path: join(HASIL, "jadwal-kembali.png") });
+		await page.keyboard.press("Escape");
+		await tutup();
+		cek((await ditandai.count()) === 2, "Esc on Back to default changed the month");
+		await tombol("Back to default").click();
+		await page.waitForTimeout(600);
+		await tombolModal("Back to default").click();
+		await tutup();
+		await page.waitForFunction(() => !document.querySelector(".erp-js-diubah"));
+		cek((await page.locator(".erp-js-ringkasan tbody").innerText()) === total, "the totals are not the standard ones again");
+		cek(await tombol("Back to default").isDisabled(), "Back to default stays open after it");
+	}
 
 	// Opened from the menu, as a person would.
 	await page.goto(`${URL}/desk/manufacturing`);
@@ -115,15 +256,12 @@ async function periksa(profil, surel) {
 	const ubah = page.getByRole("button", { name: "Edit the names of group A" });
 	if (profil === "Produksi") {
 		cek((await ubah.count()) === 0, "sees Edit names");
-		const status = await page.evaluate(async () => {
-			const r = await fetch("/api/method/erp_internal.jadwal_shift.save_members", {
-				method: "POST",
-				headers: { "X-Frappe-CSRF-Token": frappe.csrf_token, "Content-Type": "application/x-www-form-urlencoded" },
-				body: "group=A&members=X",
-			});
-			return r.status;
-		});
-		cek(status === 403, `save_members answered ${status}, not 403`);
+		cek((await page.locator(".erp-js-ubah").count()) === 0, "can click a date");
+		cek(!(await tombol("Back to default").count()), "sees Back to default");
+		for (const [metode, isi] of [["save_members", "group=A&members=X"], ["save_day", "tanggal=2027-02-10&a=day&b=off&c=night&note=x"], ["reset_month", "bulan=2027-02"]]) {
+			const status = await tulis(metode, isi);
+			cek(status === 403, `${metode} answered ${status}, not 403`);
+		}
 		galat.splice(0, galat.length, ...galat.filter((g) => !g.includes("403")));
 	} else {
 		const nama = page.locator(".erp-js-nama").first();
@@ -176,6 +314,7 @@ async function periksa(profil, surel) {
 		await simpan.click();
 		await nama.filter({ hasText: awal.split("\n").join(", ") || "No names yet" }).waitFor();
 		await page.setViewportSize({ width: 1440, height: 900 });
+		await ubahTanggal();
 	}
 
 	// Both themes and languages at three widths: nothing cut, no sideways scroll, readable colours.
@@ -183,6 +322,17 @@ async function periksa(profil, surel) {
 		await bahasa_ke(bahasa);
 		await page.goto(`${URL}/desk/manufacturing/shift-calendar`);
 		await tunggu(bulan);
+		if (bahasa === "id" && profil === "Admin") {
+			// The dialog of a date in Indonesian: no English word left.
+			await page.locator(".erp-js-ubah").nth(9).click();
+			await page.locator('.modal.show input[data-fieldname="note"]').waitFor();
+			await page.waitForTimeout(600);
+			const teks = await page.locator(".modal.show").innerText();
+			cek(!/\b(Day|Night|Off|Note|Save|Use)\b/.test(teks), `Indonesian dialog: ${teks.replace(/\s+/g, " ")}`);
+			await page.screenshot({ path: join(HASIL, "jadwal-tanggal-id.png") });
+			await page.keyboard.press("Escape");
+			await page.locator(".modal.show").waitFor({ state: "detached" });
+		}
 		if (bahasa === "id") cek((await page.locator(".erp-js-kalender td:not(.erp-js-kosong)").first().innerText()).match(/[ABC] pagi/), "Indonesian cells are not translated");
 		for (const tema of ["light", "dark"]) {
 			await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), tema);
@@ -216,9 +366,7 @@ async function periksa(profil, surel) {
 		}
 		await page.setViewportSize({ width: 1440, height: 900 });
 	}
-	await bahasa_ke(bahasa_awal);
 	cek(!galat.length, `console errors: ${galat.join(" | ").slice(0, 600)}`);
-	await context.close();
 }
 
 // Separate logins, side by side.

@@ -1,8 +1,53 @@
 # TODO
 
+## Now (2026-12-29): Beranda, shorter menu, plain words
+
+Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
+
+- [x] Plan (`docs/superpowers/plans/2026-12-29-beranda-menu-kata-plan.md`), then steps 1 to 4 of the spec on local.
+- [x] Gudang Produksi retired (Abel 2026-12-29): `setup.GUDANG_PENSIUN` disables it on migrate and clears the company's
+      default, unless it holds stock or serves an open Work Order. Old documents stay. The next release does the same on
+      the server: check its stock and open Work Orders there first.
+- [x] Step 5 "Tagih" (Sales Invoice, Payment Entry) in Admin's menu and on Beranda (Abel 2026-12-29).
+- [ ] The Admin's two Excel files are read; gaps and questions: `docs/menunggu-samuel.md`, "From the factory's Admin".
+      Nothing of it is built before Abel picks.
+- [x] A Sales Invoice is confirmed without a photo (Abel 2026-12-29). The guides `panduan/admin.md`, `panduan/penjualan.md` and
+      `manual/admin.md` still say one is required: change them with step 5 of the spec.
+- [x] Language switch cleared the cache before the commit, so a page could stay in the old language (`bahasa.ganti`).
+- [x] Left menu: only the lit link's group is open; "Loading..." on every slow page (Abel 2026-12-29).
+- [x] Shift Calendar: a date can be edited, "Back to default" for the month (Abel 2026-12-29). What they really need to change:
+      `docs/pertanyaan-admin.md`.
+- [x] Easier for the Admin (Abel 2026-12-29): Prices per Region, Import from Excel, Sales List, the invoice takes its
+      Delivery Note's number, Send to Gudang Pluit, short Create menus.
+- [x] Assistant (chat) built, tested with faked answers only.
+- [x] Admin pages checked as the Admin role in Chromium and WebKit (Safari's engine), 247 checks each; `beranda.mjs` full run
+      251 checks. Import: 500 customers or suppliers a file (16 s), prices faster (1000 in 12 s).
+- [ ] Abel: Console organization, link the Max credit (US$100 a month; expires each month), spend limit, API key into
+      `erp_claude_kunci` (README "The assistant"). Then try real questions, before it goes to the server.
+- [x] Short manual for the Admin (Abel 2026-12-29): `docs/manual/admin-ringkas.md`, 10 pages, cover v0.0.6 (`versi` at
+      the top of the file: change it with each release that changes its screens).
+- [ ] Frappe's own bug, not patched (found 2026-12-29): the first page after login of the same user on two devices in the same
+      instant can answer 500 (`sessions.update_user_metadata`, MariaDB 1020 loses the savepoint). A reload cures it. Look again
+      at the next Frappe version.
+- [ ] Train the Admin 2026-12-30 on the local site (the server is still v0.0.5) and ask `docs/pertanyaan-admin.md`.
+- [ ] After those answers: returns, print layouts for their paper, reject back to material, the customer's own resin,
+      supplier bills.
+- [ ] Before the release: list the language stored on the server's accounts (one stored as English keeps English).
+- [ ] Frappe's lists cut the last column (amount, status) at 390 px on nine lists: Frappe's own fault, not patched.
+- [ ] Later, on Abel's word: step 5 of the spec (guides, manual, pictures, videos; they still show invoices as unused and five warehouses). Do not send the current videos to Samuel.
+
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-12-28, Shift Calendar): 402 integration + 13 unit tests, all OK.
+Last full run (2026-12-29 21:30, before the manual and training): 446 integration + 13 unit tests, all OK; `cek_layar` 3 users,
+`jadwal_shift`, `admin_mudah` 247, `e2e_samuel` 15/15, `beranda.mjs` 251, `denah.test.mjs` OK; `asisten` (27) and `lantai.mjs status`
+failed beside the server tests, then OK (causes in the checks' comments).
+Run before it (2026-12-29 18:35, Admin shortcuts, import, assistant): 445 integration + 13 unit tests, all OK; `beranda.mjs` all parts
+OK, `cek_layar` 3 users OK, `e2e_samuel` 15/15, `admin_mudah` 247 checks, `jadwal_shift` and `asisten` OK (faked answers).
+Run before it (2026-12-29 evening, step "Tagih" and Gudang Produksi retired): 419 integration + 13 unit tests, all OK;
+`beranda.mjs` 245 checks, `cek_layar` 3 users OK, `e2e_samuel` 15/15.
+Run before it (2026-12-29, Beranda, menu and words): 417 integration + 13 unit tests, all OK (then `test_tampilan` 32 OK with the hashed CSS); `cek_layar` 3 users OK;
+`tools/e2e_samuel.mjs` 15/15; `jadwal_shift` OK; `beranda.mjs` 243 checks; `lantai.mjs` all OK (60.0 fps).
+Run before it (2026-12-28, Shift Calendar): 402 integration + 13 unit tests, all OK.
 Run before it (2026-12-01 afternoon, after the menu trim): 393 integration + 13 unit tests, all OK.
 Run before it (2026-12-01, after Super Admin was hidden from Admin): 392 integration + 13 unit tests, all OK.
 Run before it (2026-11-30, pins raised to frappe/erpnext v16.61.0, hrms v16.60.1): 391 integration + 13 unit
@@ -36,13 +81,13 @@ Before that (2026-11-02, after the simpler User role): `bench --site erp-test.lo
 
 - [x] Page, names per group, tests, guides.
 - [x] Commit and PR (#28).
-- [ ] Merge #28: CI did not start (GitHub billing, 2026-12-28) and it needs one approval.
-- [ ] Abel: test it by hand after the merge, then a release with approval.
+- [x] Merged #28 (2026-12-29, CI 402 + 13 tests OK).
+- [ ] Abel: test it by hand, then a release with approval.
 - [ ] Admin types the real names on the server (they start empty there).
 - [ ] Samuel: swaps per person? used for pay? (`docs/menunggu-samuel.md`)
 - [ ] Retake the manual shots that show Manufacturing's menu or home (`op-08-beranda-produksi` first).
 
-## Next: Excel import for Admin, no terminal (discussion 2026-11-28, nothing built yet)
+## Excel import for Admin, no terminal (discussion 2026-11-28; built 2026-12-29 as page Import from Excel)
 
 Found on erp.localhost: Data Import is System Manager only (Admin cannot open it, not just missing from the menu);
 Admin may create Item, Customer, Supplier, Stock Reconciliation, Sales History, Item Price, Brand; Expense Entry has
@@ -52,9 +97,8 @@ Lusin/Gross and knows no variant codes.
 
 - [ ] Abel: ask Samuel which Excel files he still keeps outside the ERP (customers, suppliers, opening stock, sales
       history of a year or more, pigment list, packing list) and get a sample of each, as he uses it.
-- [ ] Abel: decide whether Admin gets Data Import (risk: "Update Existing Records" overwrites many records, no undo)
-      or it stays Super Admin only.
-- [ ] Then: design per file (Data Import vs custom import), check the v16.61 Data Import wizard in the browser and
+- [x] Data Import stays Super Admin only; the Admin has our own page (customers, suppliers, materials, prices, stock count).
+- [ ] Sales history from Excel is still only through Data Import. Check the v16.61 Data Import wizard in the browser and
       drop the "Belum dicek di situs" note in `docs/impor.md`.
 
 ## Next: Samuel's requests of 2026-11-23 (decisions in `docs/menunggu-samuel.md`, 2026-11-23 table)
@@ -194,7 +238,7 @@ Lusin/Gross and knows no variant codes.
       users' language set to English, then back to Indonesian: the Apps tile check reads English titles). Still
       open: nothing (PR #26 merged 2026-12-01, 042f194; videos re-recorded 2026-12-02).
 - [ ] Warehouses (Abel 2026-12-01 asked if one is enough): advice given is four in use (Bahan Baku, Barang Jadi,
-      Reject, Pluit), Gudang Produksi unused since `skip_transfer`; waiting for his choice.
+      Reject, Pluit), Gudang Produksi unused since `skip_transfer`; he agreed 2026-12-29, see Now.
 - [ ] Ask Abel whether the Admin manual also says "Tim IT" instead of Super Admin (shot `adm-10` retaken
       2026-12-01 with the role Auditor, `admin.pdf` rebuilt).
 - [ ] The new admin's onboarding (test everything together first).
@@ -335,7 +379,7 @@ run on several machines (Pot Bunga on 2, 4 and 6). Sheet "Bahan Baku" keeps cycl
       retake with `ERP_SANDI=<password> node tools/panduan_gambar.mjs`). `absen.md` and `proyek.md`
       reference no picture yet; `produksi.md` has `produksi-1.png` (the Production Floor).
 - [ ] Deferred (Samuel 2026-10-31: the office uses fingerprint, HR not a priority; location needs https, so test on the server): try the phone check-in (`/hrms`, Add to Home Screen) as `operator@example.com` on a real phone. The sample
-      password is `SAMPLE_PASSWORD` in `~/Desktop/Projects/erp-internal-bench/.env`.
+      password is `SAMPLE_PASSWORD` in `~/Desktop/Projects/pabrik-plastik/erp-internal-bench/.env`.
 - [x] Sign in as `user@` and `admin@example.com`: User has no Settings, Admin does; full width. `cek_layar` 3 users OK 2026-10-31.
 - [x] As `admin@`: create a user with Role Profile User, then try to give it Developer (must be refused). Playwright/API 2026-10-31: Developer refused (403, "You cannot give these roles").
 - [x] As `user@`: Sales Order → Delivery Note → Sales Invoice → Payment Entry ends Paid. API as `user@` 2026-10-31: SAL-ORD-2026-00007 → MAT-DN-2026-00003 → ACC-SINV-2026-00003 Paid (ACC-PAY-2026-00002). Found: the default price list was the empty Standard Selling (Rate 0), fixed in `master._harga_bawaan`.

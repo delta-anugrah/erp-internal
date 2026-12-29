@@ -35,12 +35,16 @@ erp.input_harian.pasang = function (wrapper) {
 
 	async function muat() {
 		const nomor = ++s.nomor;
+		akar.setAttribute("aria-busy", "true");
+		erp_internal.memuat?.(); // "Loading..." when it takes long
 		let data;
 		try {
 			data = await panggil(`${DAILY}get_data`, { dari: s.senin, work_order: s.work_order });
 		} catch (e) {
 			if (nomor === s.nomor) galatMuat(e);
 			return;
+		} finally {
+			if (nomor === s.nomor) akar.removeAttribute("aria-busy");
 		}
 		if (nomor !== s.nomor) return;
 		s.data = data;
@@ -197,7 +201,9 @@ erp.input_harian.pasang = function (wrapper) {
 		sek.dataset.wo = b.work_order;
 		sek.dataset.mesin = b.mesin || "";
 
-		sek.appendChild(el("div", "erp-ih-po", `${__("No.Po.")} ${b.po_no}`));
+		// The server sends the Work Order's own name when the order has no customer number.
+		const nomor = b.po_no === b.work_order ? __("WO No.") : __("Customer PO No.");
+		sek.appendChild(el("div", "erp-ih-po", `${nomor} ${b.po_no}`));
 		const ringkas = sek.appendChild(el("div", "erp-ih-ringkas"));
 		ringkas.appendChild(el("span", null, `${__("PO")} : ${angka(b.qty)} ${b.uom}`));
 		if (b.kemasan.length)
@@ -215,7 +221,7 @@ erp.input_harian.pasang = function (wrapper) {
 		const kotak = sek.appendChild(el("div", "erp-ih-kotak"));
 		const tabel = kotak.appendChild(el("table", "erp-ih-tabel"));
 		const tr = tabel.appendChild(el("thead")).appendChild(el("tr"));
-		tr.append(el("th", "erp-ih-no", __("No")), el("th", null, __("Tanggal")));
+		tr.append(el("th", "erp-ih-no", __("No", null, "Daily Input")), el("th", null, __("Tanggal")));
 		tr.append(el("th", "erp-ih-mw", __("Merk")), el("th", "erp-ih-mw", __("Warna")));
 		for (const x of shift) {
 			const th = tr.appendChild(el("th", null, __(x.nama)));

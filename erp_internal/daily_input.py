@@ -463,7 +463,7 @@ def buku(data: dict) -> Workbook:
 		tulis(baris, 5 + n // 2, k_ket, " · ".join(packing[1:]) or None, rata="right", tebal=True)
 		baris += 1
 		kepala = [
-			_("No"),
+			_("No", context="Daily Input"),
 			_("Tanggal"),
 			_("Merk"),
 			_("Warna"),

@@ -39,6 +39,9 @@ The full description is in CLAUDE.md's "Where things are"; the design and its tw
   `panel.kotak()` (host-relative, cached, re-measured by a ResizeObserver or `ukurKotak()`, never per frame); the bundle joins
   them into `halangan`. `adegan.aturRuang()` fits the default view into the free area (`setViewOffset` on a scaled virtual frame, never above 1x) beside the
   KPI row and the larger free side of the left column (machine table + attention card): to its right, or below it; an open panel only moves the centre; do not call `saveState()` for it (it would overwrite home with the current view). `lantai.mjs label-rapi` checks it at three window sizes.
+- **On a phone** the floor ends above Desk's tab bar (`body.has-mobile-nav`, `erp_internal.bundle.css`), and an open panel hides the
+  attention and machine cards. A taller bar or button takes room from the selected machine's label: after any size change run
+  `lantai.mjs hud label-rapi pilih` (2026-12-29: the 44 px back button and the uncovered panel broke these unnoticed).
 - One WebGL context for the whole session: leaving the page pauses, coming back resumes; never create a second canvas.
   One InstancedMesh per part (10 draw calls for 14 machines); a refresh with the same machines touches only changed rows.
 - Fetch with plain `fetch`, never `frappe.call`: a failed request must not open a message dialog.
@@ -62,7 +65,7 @@ The full description is in CLAUDE.md's "Where things are"; the design and its tw
 
 ## The info cards (`hud.js`)
 
-- **Top bar** (`.bar`): back button `.kembali` (an arrow, `frappe.set_route("manufacturing")`; not a house, since the
+- **Top bar** (`.bar`): back button `.kembali` (an arrow, `frappe.set_route("beranda")`; not a house, since the
   camera bar's house `.reset` resets the view; `cek_layar` clicks it), company logo, live dot and the 1 s clock. Under 760 px the output card's "/ plan" sits under its figure (it
   ran past the screen's edge on one line); `cek_layar` checks the back button and that card on a 390 px phone.
 - **Left column (`.kiri`)**, top left right under the top bar (under the KPI row below 1100 px): the machine table, then directly under it the

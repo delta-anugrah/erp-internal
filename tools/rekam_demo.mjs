@@ -2273,8 +2273,8 @@ async function lengkapP2() {
 		await klik(page.locator(".erp-ih-alat button").filter({ hasText: /Tampilkan semua|Show all/ }).first());
 		await bukaInputHarian();
 		// 36
-		bab("Jadwal Shift");
-		await teks("Jadwal Shift: khusus mesin Seal Cap");
+		bab("Kalender Shift");
+		await teks("Kalender Shift: khusus mesin Seal Cap");
 		await bukaJadwalShift();
 		await lalu();
 		await zoom(page.locator(".erp-js-catatan").first(), 1.5);
@@ -4147,8 +4147,8 @@ async function lengkapA7() {
 		await klik(page.locator(".modal.show .btn-modal-close:visible").first());
 		await page.waitForFunction(() => !document.querySelector(".modal.show"), null, { timeout: 10000 });
 		// 24
-		bab("Jadwal Shift");
-		await teks("Jadwal Shift: khusus mesin Seal Cap");
+		bab("Kalender Shift");
+		await teks("Kalender Shift: khusus mesin Seal Cap");
 		await bukaJadwalShift();
 		await lalu();
 		await bacaKalender();

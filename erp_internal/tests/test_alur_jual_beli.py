@@ -89,8 +89,7 @@ class TestAlurJualBeli(IntegrationTestCase):
 		si.set("taxes", [])
 		si.set_taxes()
 		si.insert()
-		lampirkan("Sales Invoice", si.name)
-		si.submit()
+		si.submit()  # made in the app: no photo needed (Abel 2026-12-29)
 		self.assertEqual(si.grand_total, 1_110_000)
 		self.assertEqual(si.items[0].sales_order, so.name)
 
@@ -101,6 +100,42 @@ class TestAlurJualBeli(IntegrationTestCase):
 		dn.insert()
 		dn.submit()
 		self.assertEqual(stok(self.ember, self.jadi), 490)
+
+	def test_nomor_invoice_ikut_surat_jalan(self):
+		# The Admin's paper (2026-12-29): a delivery note and its invoice share one number.
+		stok_awal(self.pabrik, self.ember, 500, "Gudang Barang Jadi")
+		dn = [self.surat_jalan(self.pesanan_jual(10, 10000)) for _n in range(2)]
+		nomor = dn[0].name.partition("DN-")[2]
+		si = make_sales_invoice(dn[0].name)
+		si.insert()
+		self.assertEqual(si.name, f"INV-{nomor}")
+		si.submit()
+		si.cancel()
+		# The number is taken, or the invoice covers two notes: ERPNext's own series.
+		self.assertNotIn("INV-", make_sales_invoice(dn[0].name).insert().name[:4])
+		dua = make_sales_invoice(dn[1].name, make_sales_invoice(dn[0].name))
+		self.assertEqual(len({d.delivery_note for d in dua.items}), 2)
+		self.assertNotIn("INV-", dua.insert().name[:4])
+
+	def test_daftar_penjualan(self):
+		from erp_internal.planning.report.sales_list.sales_list import execute
+
+		stok_awal(self.pabrik, self.ember, 500, "Gudang Barang Jadi")
+		dn = self.surat_jalan(self.pesanan_jual(10, 10000))
+		si = make_sales_invoice(dn.name)
+		si.append("items", {"item_code": self.ember, "qty": 1, "rate": 500, "warehouse": self.jadi})
+		si.insert()
+		f = {"company": self.pabrik, "dari": today(), "sampai": today(), "customer": self.pelanggan}
+		self.assertNotIn(si.name, [r.get("invoice") for r in execute(f)[1]])  # a draft is no sale yet
+		si.submit()
+		_kolom, baris = execute(f)
+		milik = [r for r in baris if r.get("invoice") == si.name]
+		self.assertEqual([(r.qty, r.rate, r.amount) for r in milik], [(10, 10000, 100000), (1, 500, 500)])
+		self.assertEqual(milik[0].delivery_note, dn.name)
+		self.assertEqual([r.sisa for r in milik], [100500, None])  # owed once per invoice
+		self.assertEqual(baris[-1]["amount"], sum(r["amount"] for r in baris[:-1]))
+		self.assertEqual(execute({**f, "dari": "2020-01-01", "sampai": "2020-01-31"})[1], [])
+		self.assertRaises(frappe.ValidationError, execute, {**f, "dari": today(), "sampai": "2020-01-31"})
 
 	def surat_jalan_langsung(self, **lain):
 		return frappe.get_doc(

@@ -57,6 +57,9 @@ class TestInputHarian(IntegrationTestCase):
 		frappe.db.savepoint("uji_input_harian")
 		self.addCleanup(frappe.db.rollback, save_point="uji_input_harian")
 		self.addCleanup(frappe.set_user, "Administrator")
+		# The messages are matched in English; the site speaks Indonesian.
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		frappe.local.lang = "en"
 		self.hari_ini = getdate(today())
 		self.kemarin = add_days(self.hari_ini, -1)
 		self.jauh = add_days(self.hari_ini, -400)  # a week with no entries

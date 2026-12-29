@@ -33,7 +33,7 @@ He asked for a calendar of 3 groups on 2 shifts for the "tutup gas" machines: th
 | Question | Default until he answers |
 |---|---|
 | The names of the 4 people per group | made-up names on dev; empty on the server, Admin types them |
-| Swaps or absences per person? | not possible |
+| Swaps or absences per person? | not possible; the Admin can change a date's groups (Abel 2026-12-29) |
 | Only to look at, or also to count pay per person? | only to look at |
 
 ## Answers and new requests (Mas Samuel, WhatsApp 2026-11-23), items 1-7 built
@@ -80,3 +80,32 @@ Defaults in force until Abel or Samuel say otherwise: the spec's "Calls made" 1-
 | 6 | Roles: admin and user only | done: Role Profiles User, Admin, Developer (plan Revision 4); renamed Produksi, Admin, Super Admin 2026-11-23 |
 | 7 | "host" (meaning still to confirm) | server, Task 7/8 |
 | 4 (2026-10-28 17:40) | Machines often switch products; material price changes per purchase batch; minimum stock is what he wants the software to work out; reject is internal only (bad or broken pieces), never from customers | machine per Work Order (`erp_mesin`), so switching is fine; material cost follows each purchase through stock valuation, so only grams per pcs and PP/HDPE are needed; minimum stock to be suggested from the sales history (Excel, row 2; done 2026-10-29: `safety_stock` = half an average month, `penjualan.STOK_MIN_BULAN`); reject goes to Gudang Reject at production, no customer-return flow |
+
+## From the factory's Admin (WhatsApp with Abel, 2026-12-29, and two Excel files read the same day)
+
+Works in Excel today. Built 2026-12-29: the invoice step, and points 1 (number only), 2, 4 and 5 below. Questions to ask:
+`docs/pertanyaan-admin.md`.
+
+| What the Admin does or said | In the app now | Gap |
+|---|---|---|
+| Inventory: material stock, material use, material purchases | Stock Balance, Daily Input (uses material by the recipe), Purchase Order, Purchase Receipt | compare columns with the Excel |
+| Sales: delivery note, invoice/faktur, sales list | Delivery Note, Sales Invoice and Payment Entry in the Admin's menu; Sales List since 2026-12-29 | **Abel 2026-12-29: invoices are made in the app**, which replaces Samuel's "no invoices for now" (above); done the same day: step "Tagih" |
+| Goods are made in Dadap and carried to Jembatan 3, where sales go out; two stocks, the main one in Dadap | Gudang Barang Jadi and Gudang Pluit; moving is a Stock Entry, with a "Send to Gudang Pluit" button | Jembatan 3 = Gudang Pluit (Abel 2026-12-29); who records the move and when; do sales ever leave Dadap directly |
+
+What the Excel files (November and December 2026: seal caps for one customer, household goods for many) show:
+
+| In the Excel | In the app now | Suggested |
+|---|---|---|
+| Delivery note and invoice share one running number; both go on what looks like pre-printed paper; a receipt ("Tanda Terima") lists several invoices handed over at once | invoice number follows the Delivery Note (since 2026-12-29), ERPNext's print layouts, no Tanda Terima | 1: done: the invoice takes its Delivery Note's number. Open: print layouts and Tanda Terima, after a photo of the paper |
+| Prices differ per region (Jakarta, Tangerang, Bandung), per customer and for cash; some discounts and shipping costs | a price list per region or customer (Prices per Region) | 2: done: page Prices per Region. Open: cash price, discounts, shipping costs |
+| Returns on about a third of the household invoices, taken off the same invoice at a lower price | no return step (Samuel said no customer returns: this contradicts it) | 3: ask Samuel and the Admin, then a return step |
+| Goods move Dadap to Jembatan 3 every 2 or 3 days under a numbered note; material use is booked at that moment | Stock Entry from the "Send to Gudang Pluit" button; material use booked at Daily Input | 4: done: button "Send to Gudang Pluit"; material use stays at Daily Input |
+| Monthly sales list; for seal caps also per customer order with deliveries and invoices | report Sales List | 5: done; per customer order: not yet |
+| Rejects come back as material | stay in Gudang Reject | 6: a step back to material |
+| The seal cap customer supplies the resin and bills it weekly by usage (pieces x weight) | resin is bought and received like any other | 7: decide after asking whose the resin is until used |
+| Supplier bills are marked paid | Purchase Invoice is Super Admin's only | 8: ask whether the Admin tracks it here |
+
+A Sales Invoice no longer needs a photo before it is confirmed (Abel 2026-12-29); one may still be attached.
+Seal cap weight: 0.86 g in the Excel now (0.9177 g before), 0.88 g in our BOM. The Excel's seal cap material balance is
+wrong from 9 December (71 formulas skip rows, about 1,913 kg too high): count by hand before the opening stock. Two
+technicians swap day and night weekly there; the Shift Calendar has three groups, 4 days on and 2 off.

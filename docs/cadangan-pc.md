@@ -17,7 +17,7 @@ PC itu boleh tetap dipakai untuk membuka ERP; pengambilan backup jalan sendiri d
 
 ## Memasang (sekitar 10 menit)
 
-1. Di PC admin, login ke ERP sebagai **Super Admin**, buka **Settings > Download Backups**.
+1. Di PC admin, login ke ERP sebagai **Super Admin**, buka menu **Super Admin > Unduh Backup** (Download Backups).
 2. Klik **PC Backup Installer**. File `pasang-cadangan-pc.cmd` terunduh. Chrome bisa bertanya apakah file ini
    aman: pilih Keep.
 3. Klik dua kali file itu. Kalau muncul "Windows protected your PC": More info > Run anyway (wajar untuk script

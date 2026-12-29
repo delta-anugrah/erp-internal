@@ -10,7 +10,7 @@ nilai_tetap() {
 	baris "Country" "Indonesia" "tax and address formats"
 	baris "Time zone" "Asia/Jakarta" "the clock of every document"
 	baris "Currency" "IDR" "the money every price and report is in"
-	baris "Language" "English" "each user can switch to Indonesian later"
+	baris "Language" "English" "of the wizard only; the app is Indonesian, each user can switch"
 	baris "Chart of accounts" "Standard" "the list of bookkeeping accounts"
 }
 

@@ -3,6 +3,9 @@
 Each item's demand is the average of the last full months (`rumus.bulan_acuan`) of Sales History plus
 submitted Sales Orders, counted in stock quantity by order date, rounded up. People edit the numbers before
 submitting.
+
+`isi_gudang` fills "Parent Warehouse", required by ERPNext and hidden by our form script: it only ever means "all
+warehouses of the company".
 """
 
 from datetime import date
@@ -60,6 +63,31 @@ def qty_per_bulan(company: str, items: list[str], dari: date, sampai: date) -> d
 		tambah(r.item_code, r.transaction_date, r.qty)
 
 	return hasil
+
+
+def gudang_induk(company: str) -> str | None:
+	"""The company's top warehouse group, which holds all its other warehouses."""
+	return frappe.db.get_value(
+		"Warehouse",
+		{"company": company, "is_group": 1, "disabled": 0, "parent_warehouse": ("is", "not set")},
+		"name",
+		order_by="creation",
+	)
+
+
+def isi_gudang(doc: Document, method: str | None = None) -> None:
+	"""Sales Forecast `before_validate`: fill an empty warehouse, or one left from the company chosen before."""
+	if not doc.company:
+		return
+	if doc.parent_warehouse and (
+		frappe.db.get_value("Warehouse", doc.parent_warehouse, "company") == doc.company
+	):
+		return
+	doc.parent_warehouse = gudang_induk(doc.company)
+	if not doc.parent_warehouse:
+		frappe.throw(
+			_("Company {0} has no top warehouse group. Ask a Super Admin to add one.").format(doc.company)
+		)
 
 
 def isi(doc: Document, hari_ini: date) -> dict:

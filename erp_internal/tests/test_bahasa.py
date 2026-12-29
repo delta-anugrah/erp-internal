@@ -1,6 +1,7 @@
-"""English by default, Indonesian per user: the switch, and a translation for every string of ours."""
+"""Indonesian by default, English per user: the switch, and a translation for every string of ours."""
 
 import csv
+import re
 
 import frappe
 from frappe.tests import IntegrationTestCase
@@ -20,7 +21,61 @@ def baris_csv() -> dict[str, str]:
 		return {kunci(r[0], r[2] if len(r) > 2 else None): r[1] for r in csv.reader(f) if r}
 
 
+# The words Abel approved (design 2026-12-29, section 3): what the user reads, asked the way the screens ask for it.
+KATA_WAJIB = {
+	"Submit": "Konfirmasi",
+	"Submitted": "Sudah Dikonfirmasi",
+	"To Deliver": "Belum Dikirim",
+	"To Receive": "Belum Diterima",
+	"To Bill": "Belum Ditagih",
+	"Stock Entry Type": "Jenis Mutasi",
+	"Required By": "Dibutuhkan Tanggal",
+	"Left:Employee": "Sudah Keluar",
+	"Re-open": "Buka Lagi",
+	"Amend": "Perbaiki",
+	"Grand Total": "Total Akhir",
+	"Letter Head": "Kop Surat",
+	"Get Items": "Ambil Barang",
+	"Email": "Email",
+	"Maintain Stock": "Catat Stok",
+	"Qty To Manufacture": "Jumlah yang Dibuat",
+	"Item": "Barang",
+	"Brand": "Merek",
+	"Workstation": "Mesin",
+	"Password": "Password",
+	"Sales Order": "Pesanan Penjualan (SO)",
+	"Purchase Order": "Pesanan Pembelian (PO)",
+	"Work Order": "Perintah Produksi (WO)",
+	"Delivery Note": "Surat Jalan (DO)",
+	"BOM": "Resep Produk (BOM)",
+	"Sales Invoice": "Invoice Penjualan",
+	"Purchase Invoice": "Invoice Pembelian",
+	"Customer PO No.": "No. PO Pelanggan",
+	"WO No.": "No. WO",
+	"No.Po.": "No.Po.",
+}
+# Other words for the same things, kept out of our own Indonesian.
+KATA_LAIN = (
+	r"\b([Kk]amu|[Ss]andi|[Ss]ubmit|[Ff]aktur|[Ss]urel|Perintah Kerja|Stasiun Kerja|Workstation|Persediaan)\b"
+)
+
+
 class TestBahasa(IntegrationTestCase):
+	def test_kata_wajib(self):
+		semua = frappe.translate.get_all_translations("id")
+		self.assertEqual({k: semua.get(k) for k in KATA_WAJIB}, KATA_WAJIB)
+
+	def test_satu_kata_satu_hal(self):
+		salah = {k: v for k, v in baris_csv().items() if re.search(KATA_LAIN, v)}
+		self.assertEqual(salah, {})
+
+	def test_open_status_dan_tombol(self):
+		# "Open" is a status on a document and a button elsewhere: the context tells them apart.
+		semua = frappe.translate.get_all_translations("id")
+		self.assertEqual((semua["Open"], semua["Open:Project"]), ("Buka", "Terbuka"))
+		# "No" answers a question, but heads the row number column of Daily Input.
+		self.assertEqual((semua["No"], semua["No:Daily Input"]), ("Tidak", "No"))
+
 	def test_label_kita_dipakai(self):
 		semua = frappe.translate.get_all_translations("id")
 		for sumber, target in baris_csv().items():
@@ -34,6 +89,17 @@ class TestBahasa(IntegrationTestCase):
 		self.assertEqual(frappe.db.get_value("User", u, "language"), "id")
 		ganti("en")
 		self.assertEqual(frappe.db.get_value("User", u, "language"), "en")
+
+	def test_cache_kosong_sesudah_commit(self):
+		# A request that runs while the language changes caches the old boot again: the clearing comes after the commit.
+		u = buat_pengguna("_uji.bahasa@example.com", "Produksi", None, None)
+		frappe.set_user(u)
+		self.addCleanup(frappe.set_user, "Administrator")
+		self.addCleanup(frappe.cache.hdel, "bootinfo", u)
+		ganti("en")
+		frappe.cache.hset("bootinfo", u, {"lang": "id"})
+		frappe.db.after_commit.run()
+		self.assertIsNone(frappe.cache.hget("bootinfo", u))
 
 	def test_bahasa_lain_ditolak(self):
 		self.assertRaises(frappe.ValidationError, ganti, "fr")
@@ -56,9 +122,22 @@ class TestBahasa(IntegrationTestCase):
 
 	def test_layar_diterjemahkan(self):
 		# Shortcut labels and counts, and renamed modules, are shown through _() / __() as well.
-		from erp_internal.tampilan import KETERANGAN, LABEL, NAMA_APLIKASI, PINTASAN
+		from erp_internal.tampilan import (
+			ALUR,
+			KETERANGAN,
+			LABEL,
+			LINK_URL,
+			MENU,
+			NAMA_APLIKASI,
+			NAMA_MENU,
+			PINTASAN,
+		)
 
 		teks = set(LABEL.values()) | set(NAMA_APLIKASI.values()) | set(KETERANGAN.values())
+		teks |= set(NAMA_MENU.values()) | {u["label"] for u in LINK_URL.values()}
+		teks |= {t for label, ket, _link in ALUR for t in (label, ket)}
+		for m in MENU:
+			teks |= {m["label"], *(nama for nama, _link in m.get("bagian") or ())}
 		for daftar in PINTASAN.values():
 			teks |= {p["label"] for p in daftar} | {p["format"] for p in daftar if p.get("format")}
 		self.assertEqual(sorted(teks - set(baris_csv())), [])

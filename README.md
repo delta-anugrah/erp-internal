@@ -60,7 +60,7 @@ question shows a suggestion in `[brackets]`: press **Enter** to take it.
      Country:           Indonesia            (tax and address formats)
      Time zone:         Asia/Jakarta         (the clock of every document)
      Currency:          IDR                  (the money every price and report is in)
-     Language:          English              (each user can switch to Indonesian later)
+     Language:          English              (of the wizard only; the app is Indonesian, each user can switch)
      Chart of accounts: Standard             (the list of bookkeeping accounts)
    ```
 
@@ -179,7 +179,7 @@ Server (`deploy/server/Makefile`, run in `~/erp` on the server; runbook `deploy/
 
 Needs Docker, `python3.14`, Node 24 with yarn, `redis-server` and `pipx install frappe-bench`.
 
-1. Create `~/Desktop/Projects/erp-internal-bench/.env` (mode 0600) with `DB_ROOT_PASSWORD=...` and
+1. Create `~/Desktop/Projects/pabrik-plastik/erp-internal-bench/.env` (mode 0600) with `DB_ROOT_PASSWORD=...` and
    `ADMIN_PASSWORD=...`. Never commit it. Another folder: set `ERP_BENCH`.
 2. Run `tools/setup_bench.sh`. It skips every part that already exists:
    1. `db`: container `erp-mariadb` (mariadb:11.8.9, 127.0.0.1:3308, utf8mb4);
@@ -190,7 +190,7 @@ Needs Docker, `python3.14`, Node 24 with yarn, `redis-server` and `pipx install 
    6. `sites`: `erp.localhost` and `erp-test.localhost` (`allow_tests`) with erpnext, hrms and erp_internal;
    7. `wizard`: completes the setup wizard of `erp.localhost` without a browser, ticks PT Delta Anugrah's `erp_aktif` (Run by ERP Internal) and runs
       `migrate`, which builds its warehouses, item groups, UOMs, production defaults and holiday lists (`erp_internal/setup.py`).
-3. `cd ~/Desktop/Projects/erp-internal-bench && bench start`, then open http://erp.localhost:8002 and sign in as
+3. `cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench && bench start`, then open http://erp.localhost:8002 and sign in as
    Administrator.
 
 ### Setup wizard values (erp.localhost)
@@ -226,21 +226,21 @@ copy of `app_data` only); a workspace saved from the desk keeps them (`erp_inter
 
 ## Language
 
-The UI is English. Each user switches to Indonesian, and back, from the sidebar header's menu (the module name
-at the top left: "Bahasa Indonesia" / "English"); the Indonesian is `erp_internal/translations/id.csv`. Dates, numbers, time zone and currency are
+The UI is Indonesian. Each user switches to English, and back, from the user menu ("English" / "Bahasa Indonesia"); a
+language stored on the account wins. The Indonesian is `erp_internal/translations/id.csv`. Dates, numbers, time zone and currency are
 Indonesian for everyone.
 
 ## Tests
 
 ```bash
-cd ~/Desktop/Projects/erp-internal-bench
+cd ~/Desktop/Projects/pabrik-plastik/erp-internal-bench
 bench --site erp-test.localhost run-tests --app erp_internal
 bench --site erp-test.localhost run-tests --module erp_internal.tests.test_situs   # one file
 ```
 
 Browser check of each role's screens (needs `bench start` and the sample users `superadmin@`, `admin@`, `operator@example.com` of `contoh.py`):
 `cd tools && npm install && npx playwright install chromium`, then `ERP_SANDI=<password> node tools/cek_layar.mjs`
-(the password is `SAMPLE_PASSWORD` in the bench's `.env`). It also checks the app version under the login card (as a guest) and at the foot of each role's Settings dialog. Screenshots land in `tools/hasil/` (not committed). The user guides' pictures (`docs/panduan/gambar/`) are retaken the same way with `tools/panduan_gambar.mjs` (name a picture to retake only it: `produksi-1`; Admin's screens as `admin@`, `gudang-2`/`gudang-3` too, since Produksi records production only).
+(the password is `SAMPLE_PASSWORD` in the bench's `.env`). `node tools/beranda.mjs` checks Beranda, every link of the menu, and our pages at six widths. `cek_layar` also checks the app version under the login card (as a guest) and at the foot of each role's Settings dialog. Screenshots land in `tools/hasil/` (not committed). The user guides' pictures (`docs/panduan/gambar/`) are retaken the same way with `tools/panduan_gambar.mjs` (name a picture to retake only it: `produksi-1`; Admin's screens as `admin@`, `gudang-2`/`gudang-3` too, since Produksi records production only).
 `tools/lantai.mjs` checks the Production Floor page (`/desk/production-floor`, Manufacturing's first link) the same
 way: the 14 machines in floor order, status lamps, labels, the side panel and its status buttons, live updates, the
 info bar, the attention card, the loading screen, the dark decor, the glass look in light and dark, a plain table without WebGL, and the smoothness budget (frame rate,
@@ -250,7 +250,9 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 13002, a Redis from an earlier run is still up: `lsof -nP -iTCP:11002 -iTCP:13002 -sTCP:LISTEN`, stop those
 `redis-server` processes, start again.
 
-`tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
+`tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/admin_mudah.mjs` checks Prices per
+Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `ERP_USER=admin@example.com` opens the pages as the Admin, `ERP_BROWSER=webkit` in Safari's engine. `tools/asisten.mjs` checks the
+assistant's chat with faked answers (no API key, no cost). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
 PO print): `ERP_SANDI=<password> node tools/e2e_samuel.mjs`, exit code 1 on a failed step. It deletes what it made
 where ERPNext allows; each run leaves a cancelled Production Entry, its cancelled Stock Entries and a cancelled
@@ -295,7 +297,7 @@ tools/manual_pdf.mjs [operator|admin]` then builds `docs/manual/pdf/` (both fold
   erp_internal.mesin_barang.muat` reads `erp_internal/data/mesin_barang.json` and makes a Machine Capacity row per
   template + Jenis and machine ("( n )" = the mould's cavities) (54 rows) and their BOMs (`docs/impor.md`, tested by `tests/test_mesin_barang.py`). Machines 1, 7, 9-13 are inactive (`mesin.json` `aktif`).
 - Production (`erp_internal/planning/`, module Planning): the company's Work Orders default to its Gudang
-  Produksi / Barang Jadi / Reject and items to their group's warehouse (`setup._produksi`). A draft monthly Sales
+  Barang Jadi / Reject (no material transfer, Gudang Produksi is retired: `setup.GUDANG_PENSIUN`) and items to their group's warehouse (`setup._produksi`). A draft monthly Sales
   Forecast gets "Fill from History" (`planning/forecast.py`: the last 3 full months of Sales History and submitted
   orders, rounded up), then MPS → MRP → Work Order; the Order Readiness report shows what is short and when to
   start (`planning/rumus.py`, design §10). It needs read permission on the chosen Company (and Warehouse);
@@ -316,36 +318,60 @@ tools/manual_pdf.mjs [operator|admin]` then builds `docs/manual/pdf/` (both fold
 - Missing data notices (Abel 2026-11-24, `erp_internal/kelengkapan.py`): products without packing, colours without a
   pigment, products without a selling price or machine capacity, no running Gaji Operator expense, pigment or packing
   without stock. Orange notes on the Item, Sales Order and Work Order forms and in Monthly Expenses, each with a link
-  to the place it is fixed, and the report Settings → Missing Data listing all of them.
+  to the place it is fixed, and the report Data & Settings → Missing Data listing all of them.
 
 ## Screens
 
+Everyone lands on Beranda after login (`/desk/beranda`, also a bare `/desk`): the daily links as cards, by group or as the
+steps of the work (each user's choice is kept), with Data & Settings and Super Admin as views of the same page. Produksi
+gets six big buttons. The Apps screen is `/desk/desktop`.
+
 On ERP and HR pages the left side is one labelled menu instead of Frappe's icon rail (`erp_internal/public/js/menu_samping.js`,
-`tampilan.menu_samping`): a collapsible header per module, with its icon (`IKON_MODUL`), and the module's links under it. The
-page's module opens by itself; several can be open at once. Frappe's own System app keeps its rail.
-Every module shows only what the guides' flows use (`tampilan.IKON`, `SIDEBAR`, `PINTASAN`); each home is a grid of
-cards to the same links as its menu entries, nothing else. Each card shows the link's menu icon, its title, a count where it has one, and one
-line saying what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.js`):
+`tampilan.menu_samping`): Beranda, then the groups of `tampilan.MENU`, the same table Beranda draws. Only the lit link's
+group is open; one opened by hand stays until another link lights up. A page that takes more than 0.4 s shows "Loading..."
+(`public/js/memuat.js`). Frappe's own System app keeps its rail.
 
-| Menu header | Home and links |
+| Menu group | Links |
 |---|---|
-| Stock | Stock Entry, Delivery Note, Item, Brand, Warehouse, Stock Balance, Stock Ledger, Missing Documents |
-| Selling | Customer, Open Sales Orders (Sales Order), Delivery Note, Sales History; Super Admin also Unpaid Sales Invoices (Sales Invoice), Payment Entry |
-| Buying | Supplier, Purchase Order, Purchase Receipt, Expense Entry, Monthly Expenses; Super Admin also Pending Material Requests (Material Request), Purchase Invoice |
-| Production Floor, Daily Input (own menu entries, first) | the floor page; the Daily Input page |
-| Manufacturing | Production Floor (home shortcut only), Work Orders in Process (Work Order), Daily Input (page; also an own menu entry), Plan vs Actual, Machine Capacity, Shift Calendar (page), then Admin only: Workstation ("Mesin", `tampilan.KHUSUS_ADMIN`), Master Production Schedule, Order Readiness, BOM, Sales Forecast, Item Lead Time; Super Admin also MRP |
-| Projects | Open Projects (Project), My Open Tasks (Task), New Timesheet |
-| HR (HR app; its home is our Workspace "HR") | Employee, Today's Attendance (Attendance), New Leave Application, Shift Assignment, Holiday List, Leave Allocation; Super Admin also Employee Checkin, Shift Type |
-| Settings (Admin) | Users, Company, Opening Stock & Stock Count (Stock Reconciliation), Reject Reason, Missing Data; Super Admin also Stock, Selling, Buying, Manufacturing, Accounts, Projects and HR Settings (setup rewrites several of their fields on every update), and Download Backups with the PC Backup Installer (`docs/cadangan-pc.md`) |
+| Every Day | Production Floor, Daily Input, Order Readiness |
+| Selling | Sales Order (SO), Delivery Note (DO), Sales Invoice, Payment Entry, Sales List, Customer |
+| Buying | Purchase Order (PO), Purchase Receipt, Supplier |
+| Manufacturing | Work Order (WO), Plan vs Actual, Shift Calendar |
+| Stock | Item, Stock Balance, Stock Ledger, Stock Entry |
+| Costs | Expense Entry, Monthly Expenses |
+| Data & Settings (folded) | Item Price, Prices per Region, BOM, Brand, Stock Reconciliation, Workstation ("Mesin"), Machine Capacity, Reject Reason, Item Lead Time, Sales History, Sales Forecast, Project, Employee, User, Import from Excel, Missing Data, Missing Documents |
+| Super Admin (folded, Super Admin only) | attendance and leave, Purchase Invoice, Material Request, MPS, MRP, Company, Warehouse, the business settings, Download Backups (`docs/cadangan-pc.md`), All apps, System |
 
-The "Super Admin also" links are `tampilan.KHUSUS_SUPER_ADMIN`: the business settings, and what Samuel did not ask for
-(no invoices or payments for now, no material requests or MRP, attendance by fingerprint; Abel 2026-12-01). They
+The old module homes still open by URL, but nothing links to them. Each is a grid of cards to its module's links
+(`tampilan.IKON`, `SIDEBAR`, `PINTASAN`), with the link's icon, its title, a count where it has one, and one line saying
+what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.js`).
+
+The Super Admin links are `tampilan.KHUSUS_SUPER_ADMIN`: the business settings, and what Samuel did not ask for
+(no supplier invoices, no material requests or MRP, attendance by fingerprint; Abel 2026-12-01 and 2026-12-29). They
 still open by URL and from other forms' Create buttons.
 
-The menu folds to a rail of module icons and opens again with the 32 px arrow at the panel's bottom edge; the browser
-remembers the choice (`erp_internal/public/css/erp_internal.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).
+**Prices per Region** keeps one price list per region or special customer: type only the prices that differ, then pick the
+customers. **Import from Excel** takes customers, suppliers, materials, selling prices and a stock count (`docs/impor.md`).
+**Shift Calendar**: click a date to change it, "Back to default" brings a month back.
 
-The table is Admin's view. A Produksi user's menu has only Manufacturing (`IKON`, `MODUL_BOLEH`); within them they see only what their roles read. A direct URL to another permitted
+### The assistant
+
+A chat bubble at the bottom right answers "how do I ..." questions. It uses the Claude API and knows only the guide
+`erp_internal/asisten.md` and the kind of page that is open: no customers, prices or documents are sent, except what the
+user types. It is off until the site has a key:
+
+1. In the Claude Console, make an organization, set a monthly spend limit, and make an API key. The monthly credit of a
+   Claude Max plan is claimed by linking that organization in claude.ai, Settings > Billing.
+2. `bench --site <site> set-config erp_claude_kunci <key>`, then `bench --site <site> clear-cache`. The key is a secret:
+   never commit it or paste it in a chat.
+
+The model needs 30-day data retention in that organization (the Console's default). Limits: 30 questions a user an hour, 150 a
+site a day. When the credit is gone the chat says so and the rest of the app keeps working.
+
+The menu folds to a rail of group icons and opens again with the 32 px arrow at the panel's bottom edge; the browser
+remembers the choice (`erp_internal/public/css/erp_internal.bundle.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).
+
+A Produksi user's menu is a plain list of six links: Daily Input, Production Floor, Work Order, Plan vs Actual, Shift Calendar, Machine Capacity (`MENU_PRODUKSI`). A direct URL to another permitted
 doctype or report still opens. Unused modules (`tampilan.MODUL_MATI`) and HR's unused DocTypes (`tampilan.DOCTYPE_MATI`:
 recruitment, appraisal, training, expenses, travel, lifecycle, vehicles, skills, overtime) are locked for everyone but
 Administrator and their reports are disabled; remove an entry and migrate to unlock it.
@@ -356,10 +382,10 @@ Three Role Profiles (`erp_internal/tampilan.py` `PROFIL_PERAN`), all in the one 
 
 - **Produksi** (was User; Samuel 2026-11-23): `ERP User` only, no stock role. Creates only Production Entries (their
   stock moves are made by the system), sets a machine's status on the Production Floor, and reads Work Orders,
-  machines, Machine Capacity, the Shift Calendar and Plan vs Actual; menu Manufacturing only. Guide: `docs/panduan/user.md`.
+  machines, Machine Capacity, the Shift Calendar and Plan vs Actual; six links in its menu. Guide: `docs/panduan/user.md`.
 - **Admin**: the manager roles (Work Orders, items, suppliers, BOMs, stock, delivery notes, raw material in, stock
   reconciliation, selling, buying, projects, HR), users and the business
-  settings (menu header Settings). `erp_internal/pengguna.py` lets an Admin give only the Admin and Produksi roles and
+  settings (menu Data & Settings). `erp_internal/pengguna.py` lets an Admin give only the Admin and Produksi roles and
   never change a Super Admin's account; its User lists and link searches leave out Administrator and Super Admin
   accounts, and its Role/Module Profile choices show only Admin and Produksi (`daftar_user`, `daftar_profil_peran`,
   `daftar_profil_modul`); the Module Profile follows the Role Profile on save (`pengguna.profil_modul`), and an
@@ -393,7 +419,7 @@ bench --site erp.localhost execute erp_internal.contoh.buat_contoh
 ```
 
 It is idempotent (a second run writes nothing) and refuses to run on a site with `erp_produksi` set. On the dev
-Mac the password is kept only in `~/Desktop/Projects/erp-internal-bench/.env` as `SAMPLE_PASSWORD`.
+Mac the password is kept only in `~/Desktop/Projects/pabrik-plastik/erp-internal-bench/.env` as `SAMPLE_PASSWORD`.
 
 ## Server
 

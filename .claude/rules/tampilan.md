@@ -1,16 +1,25 @@
 ---
-paths: ["erp_internal/tampilan.py", "erp_internal/setup.py", "erp_internal/pengguna.py", "erp_internal/tests/test_tampilan.py", "tools/cek_layar.mjs", "erp_internal/contoh.py", "erp_internal/planning/**", "erp_internal/daily_input.py", "erp_internal/lampiran.py", "erp_internal/kelengkapan.py"]
+paths: ["erp_internal/tampilan.py", "erp_internal/beranda.py", "erp_internal/public/js/beranda.bundle.js", "erp_internal/public/js/menu_samping.js", "erp_internal/public/js/memuat.js", "erp_internal/translations/id.csv", "erp_internal/setup.py", "erp_internal/pengguna.py", "erp_internal/tests/test_tampilan.py", "tools/cek_layar.mjs", "erp_internal/contoh.py", "erp_internal/planning/**", "erp_internal/daily_input.py", "erp_internal/lampiran.py", "erp_internal/kelengkapan.py"]
 ---
 # Navigation in Frappe v16 (what `tampilan.py` changes; built on v16.53, pinned v16.61 since 2026-11-30)
 
-The desk is module-first. Desktop Settings stays on "Apps" (`_halaman_apps`): no Desktop Icon grid, no Desktop
+After login everyone lands on Beranda (page `beranda`, 2026-12-29, spec
+`docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`): big links in two layouts, "Kelompok" (groups) or "Alur
+Kerja" (steps), kept per user (`beranda.simpan_tampilan`; Produksi has six buttons and no switch). It hides the left
+menu; Data & Settings and Super Admin are views of the same page (`/desk/beranda/pengaturan`, `/super-admin`). One table,
+`tampilan.MENU` (groups, `MENU_PRODUKSI`, steps `ALUR`, names `NAMA_MENU`, non-document links `LINK_URL`), feeds Beranda
+and the left menu; a link shows only when the user's own sidebars hold it. `hooks.role_home_page` and
+`frappe.re_route[""]` send login and a bare `/desk` there; the Apps screen is `/desk/desktop` (Super Admin: All apps).
+When the bundle fails the page shows a plain list. Checks: `test_beranda`, `test_tampilan`, `tools/beranda.mjs`.
+
+Under it the desk is module-first. Desktop Settings stays on "Apps" (`_halaman_apps`): no Desktop Icon grid, no Desktop
 Icon rows. What a user sees, and the site layer we write for each (never the app's own row):
 
 | Surface | App's row (read only) | Our site layer |
 |---|---|---|
 | Apps screen | `add_to_apps_screen` hook (erpnext: any desk user; hrms: Employee read) | `saring_aplikasi` (`extend_bootinfo`): a tile with no visible rail entry for the user is hidden |
 | Rail of modules | `<app>/dock/<app>/<app>.json` (`Dock`, standard 1) | `Dock` with blank `user`: `IKON` order, rest `hidden` 1, title from `LABEL`; not shown on ERP and HR pages (the menu below) |
-| Menu (ERP and HR pages) | none | `menu_samping` (`extend_bootinfo`, `erp_menu`) + `public/js/menu_samping.js`: every module of the user as a collapsible header |
+| Menu (ERP and HR pages) | none | `menu_samping` (`extend_bootinfo`, `erp_menu`) + `public/js/menu_samping.js`: Beranda, then the groups of `MENU` as collapsible headers |
 | Module sidebar | `<app>/<module>/sidebar/<name>/<name>.json` (`Sidebar`) | `Custom Sidebar` with blank `user`: Home, then `SIDEBAR`, rest hidden |
 | Module home | `Workspace` (standard, content blocks) | `Custom Workspace` (`PINTASAN`): shortcuts only (`BLOK_TETAP` empty: no number or link cards); each shortcut drawn as a card with its sidebar icon and a `KETERANGAN` line (boot `erp_pintasan`; a link in several sidebars keeps the first non-empty icon (Super Admin also gets Planning's own sidebar, whose rows are bare), else `IKON_LINK`; `test_kartu_pintasan` checks Admin and Super Admin on Stock, Buying, Manufacturing; `public/js/pintasan.js` wraps `frappe.widget.widget_factory.shortcut`; CSS `.erp-kartu`, Abel 2026-11-25) |
 | Per user | none | `User.block_modules` from the Module Profile of the same name (`blok_profil`: Admin and Produksi outside `MODUL_BOLEH`, Super Admin only `MODUL_MATI`; `_modul_pengguna` keeps each profile's users on it at migrate, `pengguna.profil_modul` on every User save, and Administrator's own blocks on `MODUL_MATI`) |
@@ -34,17 +43,17 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   is in `SIDEBAR["Selling"]` only, Order Readiness in Manufacturing, and the Planning
   DocTypes and reports in `SIDEBAR["Manufacturing"]` and `PINTASAN["Manufacturing"]`: Production Floor, Work Order,
   Daily Input (page `daily-input`, in place of the Production Entry list), Plan vs Actual, Machine Capacity, Shift Calendar (page `shift-calendar`) first (what Produksi reads), then Admin's (Workstation
-  (`KHUSUS_ADMIN`: Produksi reads it but its menu leaves it out, `test_mesin_bukan_untuk_produksi`), MPS, Order
-  Readiness, BOM, Sales Forecast, Item Lead Time), then MRP (Super Admin only). What Samuel did not ask for sits in
-  `KHUSUS_SUPER_ADMIN` and closes its lists (Abel 2026-12-01): Sales Invoice and Payment Entry in Selling, Material
-  Request and Purchase Invoice in Buying (after Expense Entry and Monthly Expenses), Employee Checkin and Shift Type
-  in HR, so no lower profile's home has a gap; `menu_samping` builds `erp_sembunyi` from both tables; `SIDEBAR["Setup"]` and `PINTASAN["Home"]` hold
-  Admin's five first (Users, Company, Stock Reconciliation, Reject Reason, Missing Data (`kelengkapan.py`)), then the
+  (`KHUSUS_ADMIN`: Produksi reads it but its menu leaves it out, `test_mesin_bukan_untuk_produksi`), Order
+  Readiness, BOM, Sales Forecast, Item Lead Time), then MPS and MRP (Super Admin only). What Samuel did not ask for sits in
+  `KHUSUS_SUPER_ADMIN` and closes its lists (Abel 2026-12-01; Sales Invoice and Payment Entry are Admin's since 2026-12-29, step "Bill the Customer"): Material
+  Request and Purchase Invoice in Buying (after Expense Entry and Monthly Expenses), everything but Employee
+  in HR (2026-12-29), so no lower profile's home has a gap; `menu_samping` builds `erp_sembunyi` from both tables; `SIDEBAR["Setup"]` and `PINTASAN["Home"]` hold
+  Admin's four first (Users, Stock Reconciliation, Reject Reason, Missing Data (`kelengkapan.py`)), then the
   `KHUSUS_SUPER_ADMIN` settings pages and Frappe's Download Backups page (`backups`, `NAMA_LINK`) last, so an Admin's
   home has no gap (a Page shortcut the user may not open leaves an empty cell; Abel 2026-12-01; 13 shortcuts for
-  Super Admin, the cap in `cek_layar`); Brand and Missing Documents (Admin only) close `SIDEBAR["Stock"]` and
+  Super Admin, the cap in `cek_layar`); Missing Documents (Admin only) and Warehouse (Super Admin only) close `SIDEBAR["Stock"]` and
   `PINTASAN["Stock"]`. The Planning module itself stays blocked for Admin and Produksi.
-- Production Floor (page `production-floor`, `lantai.md`; in the menu an entry of its own above the headers, `MENU_ATAS`) is the first link of Manufacturing's sidebar after Home and
+- Production Floor (page `production-floor`, `lantai.md`; in the menu under Every Day) is the first link of Manufacturing's sidebar after Home and
   the first shortcut of its home: `SIDEBAR` names it by its route and `NAMA_LINK` gives the label (a Page has no
   title in the sidebar row), `PINTASAN` uses `_p("production-floor", "Production Floor", "Page")`. The page hides the
   sidebar on purpose; coming back to it from a Work Order stays under `/desk/manufacturing/` (`cek_layar`).
@@ -52,7 +61,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   `add_to_apps_screen` (hooks.py; title Production Floor, `public/images/aplikasi-lantai.svg`, sequence 3), shown by
   `production_floor.boleh_buka` (the Page's own roles; never raises in boot). It has no dock, so `saring_aplikasi`
   skips it. Its route names the shell, `/desk/manufacturing/production-floor`: without it Frappe kept the user's home
-  shell (`/desk/accounts/...`). Tile titles wrap to two lines (`erp_internal.css`, `.icons .icon-title`: Frappe's
+  shell (`/desk/accounts/...`). Tile titles wrap to two lines (`erp_internal.bundle.css`, `.icons .icon-title`: Frappe's
   desktop.css loads later). `test_tile_production_floor`, `cek_layar` (tile, its href).
 - Sidebar icons (Abel, 2026-10-29): `IKON_LINK` (link → lucide icon name, `/assets/frappe/icons/lucide/icons.svg`) gives
   every shown link an icon on every sidebar. `_baris_sidebar` sets it as the row's override only where it differs from
@@ -69,8 +78,8 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
 - Three Role Profiles (`PROFIL_PERAN`): Produksi, Admin, Super Admin (were User, Admin, Developer until 2026-11-23: `patches/profil_tiga.py` renames them, `NAMA_LAMA`). Admin holds the manager roles plus ERPNext's *User roles (`_PERAN_USER`, not `ERP User`)
   (Stock Manager alone reads neither Company nor Stock Balance in v16) and `PERAN_ADMIN` ("ERP Admin"). Every
   profile must read Company (`test_izin_per_profil`); `setup.IZIN_TAMBAHAN` gives Manufacturing User that read.
-- Produksi (was User; Samuel, 2026-11-23) is `PERAN_USER` ("ERP User") alone, no stock role: menu header
-  Manufacturing only (`IKON`, `MODUL_BOLEH`). `PERAN_USER` holds Production Entry (create, submit, cancel, amend;
+- Produksi (was User; Samuel, 2026-11-23) is `PERAN_USER` ("ERP User") alone, no stock role: a plain list
+  of six links (`MENU_PRODUKSI`), module Manufacturing only (`IKON`, `MODUL_BOLEH`). `PERAN_USER` holds Production Entry (create, submit, cancel, amend;
   its JSON), reads Machine Capacity, Reject Reason and Shift Group (JSON), Workstation, Work Order and Company
   (`setup.IZIN_TAMBAHAN`), opens the Production Floor, Shift Calendar and Plan vs Actual, and sets a machine's status through
   `production_floor.set_status` only; its Manufacturing sidebar shows only what it reads. No Sales History or Order
@@ -87,7 +96,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   its JSON) and does the stock work: Material Receipt, Delivery Note without a Sales Order (`setup.PENGATURAN_ALUR`
   `so_required` No). Frappe resaves a changed profile's users in a background job; `_pengguna_profil` does it at
   migrate.
-- Admin's modules (menu headers) add `Setup`, shown as "Settings" (`LABEL`): users, Company, opening stock and the reject reasons, and the Missing Data report (the business settings pages and Frappe's Download Backups page `backups` (`docs/cadangan-pc.md`), `KHUSUS_SUPER_ADMIN`, show only for System Manager: `menu_samping` drops them from the boot sidebars and sends `erp_sembunyi`, `pintasan.js` removes their home cards and editor blocks; DocPerms unchanged, the URL still opens; `test_pengaturan_khusus_super_admin`, Abel 2026-11-25); its home is
+- Admin's modules add `Setup`, shown as "Settings" (`LABEL`; its links are under Data & Settings in the menu): users, opening stock and the reject reasons, and the Missing Data report (the business settings pages and Frappe's Download Backups page `backups` (`docs/cadangan-pc.md`), `KHUSUS_SUPER_ADMIN`, show only for System Manager: `menu_samping` drops them from the boot sidebars and sends `erp_sembunyi`, `pintasan.js` removes their home cards and editor blocks; DocPerms unchanged, the URL still opens; `test_pengaturan_khusus_super_admin`, Abel 2026-11-25); its home is
   ERPNext's `Home` Workspace (`PINTASAN["Home"]`). System Settings and Build stay with System Manager (`setup.PENGATURAN_SISTEM` sets `disable_system_update_notification` 1, so they never see Frappe's "New updates are available" popup: versions change only through `versi.json` and an image, 2026-11-30); Frappe's own
   Apps tile (`check_app_permission`) shows for Super Admin only.
 - User management: `setup.IZIN_TAMBAHAN` gives `ERP Admin` User read/write/create on permlevel 0 and 1 (roles sit on
@@ -115,23 +124,42 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   `update_workspace_settings`, `delete_page`, `set_workspace_module`, `restore_workspace_edits`) to
   `erp_internal/ruang_kerja.py`: Frappe's function runs unchanged, then `saring_aplikasi` and `merek_aplikasi` on
   the reply (`test_ruang_kerja`).
-- One labelled menu instead of the rail (Abel, 2026-11-03: nobody knew what the bare icons meant). `menu_samping`
-  sends `erp_menu`: the user's modules in `IKON` order that have a link in their boot sidebar, `{shell, label
-  (LABEL), icon (IKON_MODUL)}`; ERP and HR share it. `public/js/menu_samping.js` (in `erp_internal.bundle.js`, needs
-  `bench build`) patches Frappe's `Sidebar` on a shell named there, or on Accounts/Leaves (`MODUL_TANPA_IKON`): its
-  items become one `Section Break` per module (icon drawn by us, open/closed state under one key `erp_menu`) with that
-  module's resolved items as children, each routed into its own shell (`TypeLink.get_path`); the page's module
-  opens by itself (`make_sidebar`). `MENU_ATAS` links (Production Floor, Daily Input) are entries of their own above the headers
-  (`erp_menu_atas`), still in `SIDEBAR` so their module's home and route stay. `Sidebar.dock_enabled` returns false there, so Frappe runs dock-less: search,
-  notifications and the user menu sit in the sidebar, the header shows the app's icon and the module, and folding
-  leaves a rail of module icons (our CSS hides the links). Every patch falls back to Frappe's own code on an error.
-  Frappe's System app (Build) keeps its rail. No link repeats its module's header icon (`test_ikon_sidebar`: Work
-  Order wrench, Purchase Order clipboard-list, Project folder-open, the settings sliders); each home row is
-  `IKON_RUMAH` house; every icon we name must exist in the sprite (`test_ikon_ada`). `cek_layar` checks the headers per
-  profile, the open and lit module, a link into another module, an Accounts page (Admin), Build's rail (Super Admin),
-  the folded rail and the phone menu (v16.61: a bottom sheet opened by tapping the page title, closed after a link; also on a Stock page the menu does not list, which lights nothing).
-- Our CSS is one plain file, `public/css/erp_internal.css` (`hooks.app_include_css`, served as-is: no build, no
-  `bench start` restart, only `clear-cache` after a hooks change). It gives the Apps screen avatar a pointer and
+- One labelled menu instead of the rail (Abel, 2026-11-03: nobody knew what the bare icons meant), grouped by the work
+  since 2026-12-29. `menu_samping` sends `erp_menu` (the groups of `MENU` the user has links in: `{kunci, label, icon,
+  lipat, items}`), `erp_alur` (the steps) and `erp_shell` (the shells that show the menu). `public/js/menu_samping.js`
+  (in `erp_internal.bundle.js`, needs `bench build`) patches Frappe's `Sidebar` on those shells and on Accounts/Leaves
+  (`MODUL_TANPA_IKON`): Beranda first, then one `Section Break` per group (icon drawn by us, open/closed state under one
+  key `erp_menu_2`, `lipat` starts folded), each link routed into its own shell (`TypeLink.get_path`); only the lit link's
+  group is open (`satu_grup`, Abel 2026-12-29): one opened by hand stays until another link is lit, and a page the menu does not
+  list keeps the last group. `public/js/memuat.js` (same bundle) wraps `frappe.router.route`: a "Loading..." sign when a move
+  takes over 0.4 s, until the new page holds something; Daily Input and the Shift Calendar call `erp_internal.memuat` too,
+  with `aria-busy` on their root. `cek_layar` checks both. Produksi's list has no groups. `Sidebar.dock_enabled` returns false there, so Frappe
+  runs dock-less: search, notifications and the user menu sit in the sidebar, the header reads "Delta Anugrah" and offers
+  no app or module switch, and folding leaves a rail of group icons (our CSS hides the links). Every patch falls back to
+  Frappe's own code on an error. Frappe's System app (Build) keeps its rail. Every icon we name must exist in the sprite
+  (`test_ikon_ada`). The old module homes still open by URL; nothing links to them (the floor's back button leads to
+  Beranda). `cek_layar` checks the groups per profile, the lit link, a link of another group, an Accounts page (Admin),
+  Build's rail (Super Admin), the folded rail and the phone menu (v16.61: a bottom sheet opened by tapping the page
+  title, closed after a link).
+- Words (2026-12-29): Indonesian is the default language (`setup.PENGATURAN_SISTEM`), a language stored on the account
+  wins, English stays in the user menu. All words live in `translations/id.csv` (`source,target[,context]`), also the
+  corrections of Frappe's and ERPNext's own. One word per thing: Konfirmasi (Submit), Perintah Produksi, Mesin, Barang,
+  Stok, Merek, Invoice, Password, Anda, Qty. Abbreviations ((SO), (PO), (WO), (DO), (BOM)) only on menus, cards and page
+  titles, never in our own sentences. A status whose English word is also a button takes a context (`Open` + `Project`).
+  `test_bahasa` pins Abel's words (`KATA_WAJIB`) and refuses the other words (`KATA_LAIN`) in our rows. Changing a column
+  label changes the Data Import template (`docs/impor.md`).
+- Our work pages (Beranda, Daily Input, Shift Calendar): text of 16 px, buttons of 44 px, number cells 36 px with a mouse
+  and 44 px on a touch screen; wide tables scroll in their own box. `tools/beranda.mjs lebar` measures six widths.
+- `public/js/menu_buat.js` (Abel 2026-12-29) cuts the Create menus of Sales Order, Delivery Note and Sales Invoice to the steps in
+  use (it wraps `Form.add_custom_button`): a new ERPNext entry stays away until it is added there.
+- `public/js/asisten.js` (`.erp-as*`, Abel 2026-12-29): the assistant's bubble sits 68 px above the bottom, clear of a list's
+  "Load More"; not on the Production Floor, not in print. Its text goes in through `textContent` only.
+- Sales Forecast's required Parent Warehouse is hidden (`sales_forecast.js`) and filled on the server
+  (`planning/forecast.isi_gudang`): the company's top group.
+- Our CSS is one bundle, `public/css/erp_internal.bundle.css` (`hooks.app_include_css`): run `bench build --app erp_internal` and
+  `clear-cache` after a change. Until 2026-12-29 it was a plain `/assets` path, which a browser keeps for 12 hours: after a release the
+  new JS met the old CSS and Beranda's logo filled the screen (Abel's Chrome; the checks start with an empty cache and never saw it).
+  Never include a plain path: `test_berkas_tampilan_bernama_hash`. It gives the Apps screen avatar a pointer and
   keeps the sidebar's fold arrow visible on a desktop, and styles the version line at the foot of the Settings
   dialog (`public/js/versi.js`, in the same bundle as `menu_samping.js`: wraps `SettingsDialog.render_sidebar`), and
   the module home cards (`.erp-kartu`: icon and count on top, title and `KETERANGAN` line below, min-height 132px,
@@ -150,7 +178,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   localStorage `desk-sidebar-collapsed`. `cek_layar` folds, checks the folded arrow is >= 32 px and on top at its
   centre, reloads and reopens it for each user.
 - `setup.IMPOR_BOLEH` (`_impor_boleh`) sets `allow_import` 1 on Stock Reconciliation so Data Import loads opening stock.
-- `tools/cek_layar.mjs` opens each module home with `frappe.set_route("Workspaces", <name>)`, counts only message
+- `tools/cek_layar.mjs` runs in English (it switches each sample user and back), opens each module home with `frappe.set_route("Workspaces", <name>)`, counts only message
   dialogs (`.msgprint-dialog`), and checks the rail of each tile on the user's Apps screen
   (`app_data[].on_apps_screen`), failing on a tile with nothing behind it. It also opens every home on the user's
   rail (`<profile>-home-<module>.png`): shortcuts only, each an `.erp-kartu` with icon and line, at most `PINTASAN_MAKS` (13). It reads the version on /login

@@ -1,6 +1,6 @@
 ---
 name: setup-bench
-description: Sets up a dev machine for erp_internal (MariaDB container erp-mariadb, the bench at ~/Desktop/Projects/erp-internal-bench with pinned Frappe/ERPNext/HRMS v16, sites erp.localhost and erp-test.localhost, the setup wizard) and checks it with the site test. Use when a machine has no bench yet or the bench or sites must be rebuilt.
+description: Sets up a dev machine for erp_internal (MariaDB container erp-mariadb, the bench at ~/Desktop/Projects/pabrik-plastik/erp-internal-bench with pinned Frappe/ERPNext/HRMS v16, sites erp.localhost and erp-test.localhost, the setup wizard) and checks it with the site test. Use when a machine has no bench yet or the bench or sites must be rebuilt.
 disable-model-invocation: true
 argument-hint: "[parts: db bench ports apps link sites wizard]"
 ---
@@ -16,7 +16,7 @@ bpt.localhost, cloud.localhost, onprem.localhost.
 2. Check the ports are free, or held by this bench already:
    `for p in 3308 8002 9002 11002 13002; do lsof -nP -iTCP:$p -sTCP:LISTEN; done`. A taken port: pick the next free
    one, change it in `tools/setup_bench.sh` and CLAUDE.md.
-3. `$ERP_BENCH/.env` (default `~/Desktop/Projects/erp-internal-bench/.env`) must exist with mode 0600 and hold
+3. `$ERP_BENCH/.env` (default `~/Desktop/Projects/pabrik-plastik/erp-internal-bench/.env`) must exist with mode 0600 and hold
    `DB_ROOT_PASSWORD` and `ADMIN_PASSWORD`. The developer writes it; never ask for the values in chat.
 4. Run `tools/setup_bench.sh $ARGUMENTS` from the repo (all parts when no argument). Every part skips what exists.
    `bench init` and the two `new-site` runs take several minutes each.

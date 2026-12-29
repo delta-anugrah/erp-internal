@@ -1,0 +1,1311 @@
+/* Desk styles of erp_internal (hooks.py app_include_css). A plain file served from public/ as-is: no bundle,
+   so a change needs no `bench build` and no restart of `bench start`. */
+
+/* The profile avatar at the top right of the Apps screen opens the user menu: show it as clickable, like the
+   dock's own avatar button. */
+.desktop-avatar,
+.desktop-avatar .avatar {
+	cursor: pointer;
+}
+
+/* The module sidebar folds and opens with the arrow on its edge (Frappe's Sidebar.toggle_width; the state is
+   kept in localStorage "desk-sidebar-collapsed"). Frappe v16.53 shows that arrow only while the pointer is on
+   the panel's 8 px edge, so nobody found it. Keep it visible on a desktop; a phone uses Frappe's drawer. */
+@media (min-width: 768px) {
+	.body-sidebar-container .sidebar-collapse-arrow {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	/* With the panel folded all the way (dock mode, `.sidebar-hidden`), Frappe parks the arrow at left -12px,
+	   half under the dock (z-index 1030), so it could not be seen. Put it in the dock, centred above the
+	   profile avatar, as a real button: 32 px with a border and a shadow (Abel, 2026-10-29: the 24 px disc was
+	   too small to find). The container starts at the dock's 57 px edge, so -45px centres 32 px in it. */
+	.body-sidebar-container.sidebar-hidden .sidebar-collapse-arrow {
+		left: -45px;
+		bottom: 60px;
+		z-index: 1031;
+	}
+
+	/* The same 32 px button, wherever the folded panel leaves it: in the dock, or on the edge of the menu's rail
+	   of icons (ERP and HR pages, no dock). */
+	.body-sidebar-container.sidebar-hidden .sidebar-collapse-arrow,
+	body.erp-menu .body-sidebar-container:not(.expanded) .sidebar-collapse-arrow {
+		width: 32px;
+		height: 32px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 8px;
+		border: 1px solid var(--border-color);
+		background: var(--fg-color);
+		color: var(--text-color);
+		box-shadow: var(--shadow-md);
+	}
+
+	.body-sidebar-container.sidebar-hidden .sidebar-collapse-arrow:hover,
+	.body-sidebar-container.sidebar-hidden .sidebar-collapse-arrow:focus-visible,
+	body.erp-menu .body-sidebar-container:not(.expanded) .sidebar-collapse-arrow:hover,
+	body.erp-menu .body-sidebar-container:not(.expanded) .sidebar-collapse-arrow:focus-visible {
+		background: var(--btn-default-hover-bg, var(--fg-hover-color));
+	}
+
+	.body-sidebar-container.sidebar-hidden .sidebar-collapse-arrow .icon,
+	body.erp-menu .body-sidebar-container:not(.expanded) .sidebar-collapse-arrow .icon {
+		width: 16px;
+		height: 16px;
+	}
+}
+
+/* The menu sidebar on ERP and HR pages (public/js/menu_samping.js, Abel 2026-11-03): each module is a heading row
+   with its icon, read like a menu entry (dark, semi-bold, the rows' own spacing), not Frappe's faded group caption;
+   its links sit indented under it. `!important` only where Frappe's `.section-break` has it. */
+body.erp-menu .sidebar-items > .section-item:has(.section-break):not(:first-child) {
+	margin-top: 2px;
+}
+
+body.erp-menu .section-break {
+	color: var(--ink-gray-8) !important;
+	gap: 8px !important;
+}
+
+body.erp-menu .section-break .sidebar-item-label,
+body.erp-menu .sidebar-items > .sidebar-item-container:not(.section-item) .sidebar-item-label {
+	font-weight: 600;
+	color: var(--ink-gray-8);
+}
+
+body.erp-menu .section-item > .nested-container {
+	margin-left: 12px;
+	padding-left: 4px;
+	border-left: 1px solid var(--border-color);
+}
+
+/* Folded to its rail, the menu shows the module icons only: Frappe opens every group there, which would list
+   every link of every module as a bare icon. A click on an icon opens the sidebar on that module. */
+body.erp-menu .body-sidebar-container:not(.expanded) .section-item > .nested-container {
+	display: none;
+}
+
+/* A form whose name is a random hash (Sales History, Machine Capacity) shows its title; the hash under the
+   title in the form sidebar only raised questions (Abel, 2026-10-29: hide what users don't need). */
+body[data-route^="Form/Sales History/"] .form-name-container,
+body[data-route^="Form/Machine Capacity/"] .form-name-container {
+	display: none !important;
+}
+
+/* Apps screen tile titles wrap to a second line instead of an ellipsis: "Production Floor" read "Production …"
+   (Frappe's desktop.css keeps one line, and loads after this file: hence `.icons` for the specificity). Two lines
+   at most, centred under the icon. */
+body.desktop-page .icons .icon-title {
+	white-space: normal;
+	text-align: center;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* The app version at the foot of the Settings dialog's left menu (public/js/versi.js): pushed to the bottom of the
+   column, small and quiet like Frappe's group headers. */
+.settings-dialog-sidebar .erp-versi {
+	margin-top: auto;
+	padding: var(--padding-sm) var(--padding-sm) 0;
+	font-size: var(--text-xs);
+	color: var(--text-muted);
+}
+
+/* Daily Input (page `daily-input`, public/js/input_harian.bundle.js): Samuel's sheet. Blue column header, green
+   TOTAL, pink machine cell, yellow CLOSE/DONE, as in his Excel; tints that read in both themes. A block's table
+   scrolls inside its own box if it must; measured on the page's own width (a container query, so the desk
+   sidebar counts): Merk and Warna fold away under 760 px (they are in the block header), and under 440 px the
+   cells tighten so both shifts fit a 390 px phone. */
+.erp-ih {
+	padding: var(--padding-md);
+	container-type: inline-size;
+}
+/* Our work pages: text of 16 px and buttons of 44 px at every width; a wide table scrolls in its own box. A number
+   cell is 36 px high with a mouse, to keep the look of the Excel sheet, and 44 px on a touch screen. */
+.erp-ih,
+.erp-ih :is(.btn, .form-control, input, select),
+.erp-js,
+.erp-js .btn {
+	font-size: 16px;
+	line-height: 1.4;
+}
+.erp-ih :is(.btn, .form-control, .erp-ih-ringkas a),
+.erp-js .btn {
+	min-height: 44px;
+}
+.erp-ih .btn:not([hidden]),
+.erp-ih .erp-ih-ringkas a,
+.erp-js .btn:not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+}
+.erp-ih .erp-ih-sel {
+	min-height: 36px;
+}
+@media (pointer: coarse) {
+	.erp-ih .erp-ih-sel {
+		min-height: 44px;
+	}
+}
+@media (max-width: 440px) {
+	.erp-ih {
+		padding: var(--padding-sm);
+	}
+}
+.erp-ih-kecil {
+	margin: var(--margin-xs) 0 0;
+}
+.erp-ih-kepala {
+	margin-bottom: var(--margin-lg);
+}
+.erp-ih-alat {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-sm);
+	align-items: center;
+	margin-bottom: var(--margin-md);
+}
+.erp-ih-alat .erp-ih-mesin {
+	width: auto;
+	min-width: 10rem;
+}
+.erp-ih-wo {
+	font-weight: 600;
+}
+.erp-ih-info {
+	display: grid;
+	grid-template-columns: max-content max-content minmax(0, 1fr);
+	gap: var(--margin-xs) var(--margin-sm);
+	align-items: center;
+}
+.erp-ih-label {
+	font-weight: 600;
+}
+.erp-ih-nilai {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-sm);
+	align-items: center;
+}
+.erp-ih-teknisi {
+	width: 12rem;
+	max-width: 100%;
+}
+.erp-ih-redup {
+	color: var(--text-muted);
+}
+.erp-ih-catatan {
+	color: var(--text-muted);
+	padding: var(--padding-md) 0;
+}
+.erp-ih-blok {
+	margin-bottom: var(--margin-xl);
+}
+.erp-ih-po {
+	display: inline-block;
+	padding: 2px var(--padding-sm);
+	font-weight: 700;
+	background: rgba(244, 143, 117, 0.22);
+}
+.erp-ih-ringkas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-xs) var(--margin-xl);
+	margin: var(--margin-xs) 0;
+	font-weight: 600;
+}
+.erp-ih-ringkas a.erp-ih-redup {
+	font-weight: 400;
+}
+.erp-ih-kotak {
+	overflow-x: auto;
+	max-width: 100%;
+}
+.erp-ih-tabel {
+	border-collapse: collapse;
+	min-width: 100%;
+}
+.erp-ih-tabel th,
+.erp-ih-tabel td {
+	border: 1px solid var(--border-color);
+	padding: 2px var(--padding-sm);
+	text-align: center;
+	vertical-align: middle;
+}
+.erp-ih-tabel thead th {
+	background: rgba(66, 133, 244, 0.22);
+	font-weight: 700;
+	white-space: nowrap;
+}
+.erp-ih-jam {
+	font-weight: 600;
+}
+.erp-ih-tabel tfoot td {
+	background: rgba(52, 168, 83, 0.28);
+	font-weight: 700;
+}
+.erp-ih-tabel td.erp-ih-angka {
+	text-align: right;
+	min-width: 7.5rem;
+}
+.erp-ih-tabel .erp-ih-tgl {
+	white-space: nowrap;
+}
+.erp-ih-tabel .erp-ih-ket {
+	min-width: 10rem;
+}
+.erp-ih-tabel th.erp-ih-selesai {
+	background: #ffeb3b;
+	color: #c2185b;
+}
+.erp-ih-tabel th.erp-ih-kosong,
+.erp-ih-tabel td.erp-ih-kosong {
+	background: transparent;
+	border: none;
+}
+.erp-ih-mesin-sel {
+	background: rgba(233, 30, 99, 0.16);
+	color: #d81b60;
+	font-size: var(--text-xl);
+	font-weight: 700;
+	min-width: 7rem;
+}
+.erp-ih-tanpa-mesin {
+	display: block;
+	font-weight: 400;
+	color: var(--text-color);
+	max-width: 12rem;
+}
+.erp-ih-sel {
+	width: 100%;
+	min-width: 6.5rem;
+	border: 1px solid transparent;
+	border-radius: var(--border-radius-sm);
+	background: var(--control-bg);
+	color: var(--text-color);
+	padding: 2px 6px;
+	text-align: right;
+}
+.erp-ih-sel.erp-ih-teks {
+	text-align: left;
+}
+.erp-ih-sel:focus {
+	outline: none;
+	border-color: var(--primary);
+	background: var(--bg-color);
+}
+.erp-ih-sel[aria-invalid="true"] {
+	border-color: var(--red-500, #e03636);
+}
+.erp-ih-galat {
+	color: var(--red-600, #c92a2a);
+	text-align: left;
+	white-space: normal;
+	max-width: 14rem;
+}
+.erp-ih-tautan {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	text-decoration: underline;
+}
+.erp-ih-tambah {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-sm);
+	align-items: center;
+	margin-top: var(--margin-sm);
+}
+.erp-ih-tambah input[type="date"] {
+	width: auto;
+}
+@container (max-width: 760px) {
+	.erp-ih-tabel .erp-ih-mw {
+		display: none;
+	}
+	.erp-ih-tabel th,
+	.erp-ih-tabel td {
+		padding: 2px 3px;
+	}
+	.erp-ih-tabel td.erp-ih-angka {
+		min-width: 0;
+	}
+	.erp-ih-sel {
+		min-width: 4.25rem;
+		padding: 2px 3px;
+	}
+	.erp-ih-tabel .erp-ih-ket {
+		min-width: 4.5rem;
+	}
+	.erp-ih-mesin-sel {
+		min-width: 0;
+	}
+}
+@container (max-width: 420px) {
+	.erp-ih-tabel th,
+	.erp-ih-tabel td {
+		padding: 2px;
+	}
+	.erp-ih-tabel thead th {
+		white-space: normal;
+	}
+	.erp-ih-sel {
+		min-width: 3.5rem;
+		padding: 2px;
+	}
+	.erp-ih-tabel .erp-ih-ket {
+		min-width: 3.5rem;
+	}
+}
+
+/* Shift Calendar (page `shift-calendar`, public/js/jadwal_shift.bundle.js): a month like Samuel's picture, day amber
+   and night blue in both themes. The seven columns share the width; on a phone the table scrolls in its box. */
+.erp-js,
+.erp-js-pilih {
+	--js-day: #7a4a00;
+	--js-day-latar: rgba(245, 166, 35, 0.2);
+	--js-night: #1a4f9c;
+	--js-night-latar: rgba(66, 133, 244, 0.16);
+}
+.erp-js {
+	padding: var(--padding-md);
+	container-type: inline-size;
+}
+[data-theme="dark"] .erp-js,
+[data-theme="dark"] .erp-js-pilih {
+	--js-day: #f0a830;
+	--js-night: #7ab0ff;
+}
+.erp-js-alat,
+.erp-js-legenda {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-sm);
+	align-items: center;
+}
+.erp-js-alat {
+	margin-bottom: var(--margin-md);
+}
+.erp-js-judul {
+	margin: 0;
+	font-size: var(--text-xl);
+	font-weight: 600;
+}
+.erp-js-legenda {
+	margin-left: auto;
+}
+.erp-js-giliran {
+	padding: 3px var(--padding-sm);
+	border-radius: var(--border-radius-sm);
+	white-space: nowrap;
+	color: var(--text-muted);
+}
+.erp-js-giliran.erp-js-day {
+	color: var(--js-day);
+	background: var(--js-day-latar);
+}
+.erp-js-giliran.erp-js-night {
+	color: var(--js-night);
+	background: var(--js-night-latar);
+}
+.erp-js-kotak {
+	overflow-x: auto;
+}
+.erp-js-kalender {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: separate;
+	border-spacing: 4px;
+}
+.erp-js-kalender th {
+	padding: var(--padding-xs) 0;
+	text-align: center;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+.erp-js-kalender td {
+	padding: 4px;
+	text-align: center;
+	vertical-align: top;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+}
+.erp-js-kalender td.erp-js-kosong {
+	border-color: transparent;
+}
+.erp-js-kalender td .erp-js-giliran + .erp-js-giliran {
+	margin-top: 3px;
+}
+.erp-js-tgl {
+	display: block;
+	margin-bottom: 2px;
+}
+.erp-js-kalender td.erp-js-hari-ini {
+	border-color: var(--text-color);
+}
+.erp-js-hari-ini .erp-js-tgl {
+	font-weight: 700;
+}
+/* A date Admin may change: the button's ::after makes the whole cell the target. */
+.erp-js-kalender td {
+	position: relative;
+}
+.erp-js-ubah {
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+}
+.erp-js-ubah::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: var(--border-radius);
+}
+.erp-js-ubah:hover::after {
+	background: rgba(128, 128, 128, 0.14);
+}
+.erp-js-ubah:focus-visible {
+	outline: none;
+}
+.erp-js-ubah:focus-visible::after {
+	outline: 2px solid var(--text-color);
+	outline-offset: 1px;
+}
+.erp-js-kalender td.erp-js-diubah {
+	border: 2px dashed var(--text-color);
+}
+.erp-js-tanda {
+	margin-top: 3px;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+.erp-js-pilih {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: var(--margin-md);
+}
+.erp-js-pilih legend {
+	margin-bottom: 6px;
+	font-size: 16px;
+	font-weight: 600;
+}
+.erp-js-pilih label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--border-color);
+	font-size: 16px;
+	cursor: pointer;
+}
+.erp-js-pilih label:has(:checked) {
+	border-color: currentcolor;
+	font-weight: 600;
+}
+.erp-js-pilih label:not(:has(:checked)) {
+	background: none;
+	color: var(--text-color);
+}
+.erp-js-pilih input {
+	margin: 0;
+}
+.erp-js-catatan {
+	color: var(--text-muted);
+	margin: var(--margin-sm) 0 var(--margin-md);
+}
+.erp-js-ringkasan {
+	width: 100%;
+	max-width: 48rem;
+}
+.erp-js-ringkasan th,
+.erp-js-ringkasan td {
+	padding: var(--padding-sm);
+	border-bottom: 1px solid var(--border-color);
+	text-align: right;
+	vertical-align: top;
+}
+.erp-js-ringkasan th:first-child {
+	text-align: left;
+	font-weight: 400;
+}
+.erp-js-ringkasan thead th {
+	color: var(--text-muted);
+	font-weight: 500;
+}
+.erp-js-group {
+	font-weight: 700;
+	margin-right: var(--margin-sm);
+}
+.erp-js-nama {
+	margin-right: var(--margin-sm);
+	overflow-wrap: anywhere;
+}
+.erp-js-galat {
+	color: var(--red-600, #c92a2a);
+	margin: 0;
+}
+@container (max-width: 640px) {
+	.erp-js-legenda {
+		margin-left: 0;
+	}
+	.erp-js-kalender {
+		min-width: 34rem;
+		border-spacing: 2px;
+	}
+	.erp-js-kalender td {
+		padding: 2px 1px;
+	}
+	.erp-js-kalender td .erp-js-giliran {
+		padding: 2px 0;
+	}
+}
+
+/* Missing data notices (kelengkapan.js): the fix link reads as a link in report cells and form notes. */
+a.erp-perbaiki {
+	color: var(--text-color);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* Module home cards (pintasan.js, Abel 2026-11-25): a taller card. Top row: the link's icon in a soft
+   Delta-blue square and the count on the right; below it, across the card, the title and one muted line, so
+   narrow columns (768 px beside the menu) never cut the title. */
+.widget.shortcut-widget-box.erp-kartu {
+	min-height: 132px;
+	padding: 16px;
+	justify-content: flex-start;
+}
+.erp-kartu .widget-head {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr);
+	grid-template-areas: "ikon kontrol" "label label";
+	align-items: start;
+	row-gap: 12px;
+}
+.erp-kartu .erp-kartu-ikon {
+	grid-area: ikon;
+}
+.erp-kartu .widget-control {
+	grid-area: kontrol;
+	justify-self: end;
+}
+.erp-kartu .widget-label {
+	grid-area: label;
+}
+.erp-kartu .erp-kartu-ikon {
+	flex: 0 0 40px;
+	height: 40px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(31, 71, 130, 0.1);
+	color: #1f4782;
+}
+[data-theme="dark"] .erp-kartu .erp-kartu-ikon {
+	background: rgba(143, 179, 236, 0.16);
+	color: #8fb3ec;
+}
+.erp-kartu .widget-label {
+	min-width: 0;
+}
+.erp-kartu .widget-title {
+	font-size: var(--text-lg);
+	font-weight: 600;
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+}
+.erp-kartu .widget-title .ellipsis {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+}
+.erp-kartu .widget-subtitle {
+	display: block;
+	margin-top: 4px;
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+	white-space: normal;
+	line-height: 1.35;
+}
+@media (max-width: 767px) {
+	.widget.shortcut-widget-box.erp-kartu {
+		min-height: 0;
+		padding: 12px 14px;
+	}
+}
+
+/* A report's row number column: the datatable sizes it from the row count in the body font plus 22 px, but the
+   cell has 8 px padding on each side in a 14 px font, so from row 10 the number shows as "4..." (Abel 2026-11-26).
+   Less padding there gives the digits the room. */
+.page-container[data-page-route="query-report"] .dt-cell__content--col-0,
+.page-container[data-page-route="query-report"] .dt-cell__content--header-0 {
+	padding-left: 3px;
+	padding-right: 3px;
+	text-overflow: clip;
+}
+
+/* Order Readiness' Stock cell (Abel 2026-11-27): red at 0 or less, orange under Safety Stock, green otherwise. */
+.erp-stok { font-weight: 600; }
+.erp-stok-red { color: var(--red-600); }
+.erp-stok-orange { color: var(--orange-600); }
+.erp-stok-green { color: var(--green-600); }
+
+
+/* Beranda (page `beranda`, public/js/beranda.bundle.js), after the mock-up Abel approved on 2026-12-29. Text is 16 px
+   or more (a card's second line 15 px), buttons at least 44 px high. */
+.erp-b {
+	--b-latar: #f3f5f8;
+	--b-kartu: #fff;
+	--b-teks: #16202c;
+	--b-redup: #505b69;
+	--b-garis: #d3d9e1;
+	--b-biru: #1f4782;
+	--b-biru-teks: #fff;
+	--b-aksen: #1f4782;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	min-height: 100vh;
+	padding: clamp(16px, 3vw, 40px);
+	color: var(--b-teks);
+	font-size: 16px;
+	line-height: 1.4;
+}
+[data-theme="dark"] .erp-b {
+	--b-latar: transparent;
+	--b-kartu: #1f2733;
+	--b-teks: #eef2f7;
+	--b-redup: #b3bdca;
+	--b-garis: #3a4655;
+	--b-aksen: #9cc1ff;
+}
+[data-theme="light"] #page-beranda { background: #f3f5f8; }
+#page-beranda .page-body,
+#page-beranda .layout-main-section { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.erp-b *,
+.erp-b *::before { box-sizing: border-box; }
+.erp-b [hidden] { display: none !important; }
+.erp-b h1,
+.erp-b h2,
+.erp-b p { margin: 0; color: inherit; }
+.erp-b h1 { font-size: 30px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.erp-b h2 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.erp-b .erp-b-redup { color: var(--b-redup); font-size: 17px; }
+.erp-b a { color: inherit; text-decoration: none; }
+.erp-b button { font: inherit; color: inherit; cursor: pointer; }
+.erp-b a:focus-visible,
+.erp-b button:focus-visible,
+.erp-b input:focus-visible { outline: 3px solid #4d8df0; outline-offset: 2px; }
+
+.erp-b-kepala { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.erp-b-merek { display: flex; align-items: center; gap: 12px; min-height: 46px; font-size: 19px; font-weight: 700; }
+.erp-b-merek img { height: 40px; width: auto; }
+.erp-b-cari { position: relative; flex: 1 1 260px; max-width: 520px; margin-left: auto; }
+.erp-b-cari > .erp-b-ikon { position: absolute; left: 14px; top: 13px; color: var(--b-redup); }
+.erp-b-cari input {
+	width: 100%;
+	height: 46px;
+	padding: 0 14px 0 44px;
+	border: 1px solid var(--b-garis);
+	border-radius: 12px;
+	background: var(--b-kartu);
+	color: inherit;
+	font-size: 16px;
+}
+.erp-b-cari input::placeholder { color: #67727f; font-weight: 400; }
+[data-theme="dark"] .erp-b-cari input::placeholder { color: #98a4b3; }
+.erp-b-hasil {
+	position: absolute;
+	z-index: 10;
+	top: 52px;
+	left: 0;
+	right: 0;
+	display: grid;
+	gap: 6px;
+	padding: 10px;
+	border: 1px solid var(--b-garis);
+	border-radius: 14px;
+	background: var(--b-kartu);
+	box-shadow: 0 12px 32px rgba(16, 24, 40, 0.18);
+}
+.erp-b-akun {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 46px;
+	padding: 0 16px;
+	border: 1px solid var(--b-garis);
+	border-radius: 12px;
+	background: var(--b-kartu);
+}
+.erp-b-kepala > .erp-b-merek:nth-last-child(2) { margin-right: auto; } /* Produksi: no search between */
+
+.erp-b-judul { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+.erp-b-judul > div:first-child { display: grid; gap: 6px; flex: 1 1 300px; }
+.erp-b-pindah { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.erp-b-pindah > span { margin-right: 8px; }
+.erp-b-pindah button {
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px solid var(--b-garis);
+	border-radius: 10px;
+	background: var(--b-kartu);
+	font-size: 16px;
+	font-weight: 600;
+}
+.erp-b-pindah button[aria-pressed="true"] { background: var(--b-biru); border-color: var(--b-biru); color: var(--b-biru-teks); }
+
+/* Full width, two groups side by side at most, so a group's tiles fit in one row on a wide screen (Abel 2026-12-29). */
+.erp-b-deret { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(440px, 34%)), 1fr)); gap: 20px; }
+.erp-b-deret:empty { display: none; }
+.erp-b-kotak {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-width: 0;
+	padding: 20px;
+	border: 1px solid var(--b-garis);
+	border-radius: 16px;
+	background: var(--b-kartu);
+}
+.erp-b-isi { display: grid; gap: 12px; }
+.erp-b-isi-besar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.erp-b-isi-kecil,
+.erp-b-isi-baris { display: flex; flex-wrap: wrap; } /* flex: a tile left on the last row fills it */
+.erp-b-isi-kecil > a { flex: 1 1 136px; } /* room for "Pembayaran" on one line */
+.erp-b-isi-baris > a { flex: 1 1 280px; }
+.erp-b-isi-operator { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.erp-b-isi-operator > a { grid-column: span 2; }
+.erp-b-isi-operator > a:nth-child(n + 3) { grid-column: span 1; }
+
+.erp-b-kartu {
+	display: flex;
+	gap: 14px;
+	min-width: 0;
+	min-height: 54px;
+	padding: 14px 16px;
+	border: 1px solid var(--b-garis);
+	border-radius: 14px;
+	background: var(--b-kartu);
+	overflow-wrap: anywhere;
+}
+.erp-b .erp-b-kartu:hover { border-color: var(--b-aksen); box-shadow: 0 2px 10px rgba(31, 71, 130, 0.14); }
+.erp-b-ikon { flex: none; line-height: 0; color: var(--b-aksen); }
+.erp-b-ikon svg { width: 20px; height: 20px; stroke: currentColor; }
+.erp-b-teks { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.erp-b-nama { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.erp-b-ket { font-size: 15px; color: var(--b-redup); line-height: 1.35; }
+.erp-b-angka { font-size: 24px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.erp-b-angka:empty { display: none; }
+
+.erp-b-besar { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; min-height: 124px; padding: 20px; }
+.erp-b-besar .erp-b-nama { font-size: 21px; font-weight: 700; }
+.erp-b-besar .erp-b-ket { font-size: 16px; }
+.erp-b-besar .erp-b-ikon svg { width: 34px; height: 34px; }
+.erp-b-besar .erp-b-kalimat { grid-column: 2; font-size: 16px; line-height: 1.3; }
+.erp-b-besar.erp-b-lain { grid-template-columns: auto 1fr auto; min-height: 92px; }
+.erp-b-besar.erp-b-lain .erp-b-ikon:last-child svg { width: 22px; height: 22px; }
+.erp-b-isi-operator > a:nth-child(-n + 2) { min-height: 168px; }
+
+.erp-b-kecil { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; min-height: 150px; }
+.erp-b-kecil .erp-b-teks { grid-column: 1 / -1; grid-row: 1; }
+.erp-b-kecil .erp-b-ikon { grid-row: 2; align-self: end; }
+.erp-b-kecil .erp-b-ikon svg { width: 30px; height: 30px; }
+.erp-b-kecil .erp-b-angka { grid-row: 2; align-self: end; }
+
+.erp-b-tombol { align-items: center; }
+.erp-b-tombol .erp-b-teks { flex: 1; }
+.erp-b-tombol .erp-b-angka { font-size: 20px; }
+.erp-b-tombol { flex-wrap: wrap; }
+.erp-b-tombol .erp-b-teks { flex: 1 1 60%; }
+.erp-b-tombol .erp-b-kalimat { flex: 1 0 100%; padding-left: 34px; font-size: 16px; font-weight: 600; line-height: 1.3; }
+
+.erp-b-baris { align-items: center; min-height: 84px; }
+.erp-b-baris .erp-b-ikon svg { width: 28px; height: 28px; }
+
+.erp-b .erp-b-utama { background: var(--b-biru); border-color: var(--b-biru); color: var(--b-biru-teks); }
+.erp-b .erp-b-utama .erp-b-ikon,
+.erp-b .erp-b-utama .erp-b-ket { color: inherit; }
+
+.erp-b-alur { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.erp-b-alur > li { flex: 1 1 200px; } /* the five steps side by side from 1280 px */
+.erp-b-langkah { display: flex; align-items: center; gap: 12px; }
+.erp-b-no {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--b-biru);
+	color: var(--b-biru-teks);
+	font-size: 19px;
+	font-weight: 700;
+}
+.erp-b .erp-b-alur .erp-b-redup { font-size: 16px; }
+.erp-b-balik { display: inline-flex; align-items: center; gap: 10px; align-self: start; min-height: 44px; color: var(--b-aksen) !important; font-weight: 600; }
+.erp-b-polos ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.erp-b-polos li a { display: flex; align-items: center; min-height: 44px; color: var(--b-aksen); text-decoration: underline; }
+
+@media (max-width: 767px) {
+	.erp-b { gap: 20px; padding-bottom: 96px; } /* room for the phone's tab bar */
+	.erp-b h1 { font-size: 26px; }
+	.erp-b-cari { order: 3; flex-basis: 100%; max-width: none; }
+	.erp-b-akun { margin-left: auto; padding: 0 12px; }
+	.erp-b-kotak { padding: 16px; }
+	.erp-b-isi-operator > a,
+	.erp-b-isi-operator > a:nth-child(n + 3) { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+	.erp-b-isi-operator > a:nth-child(n + 3) { grid-column: span 2; }
+}
+
+/* The left menu: 16 px text for eyes that are not young any more, and names in full (Abel 2026-12-29). */
+body.erp-menu { --sidebar-width: 272px; }
+body.erp-menu .body-sidebar .standard-sidebar-item .sidebar-item-label.sidebar-item-label { font-size: 16px; line-height: 1.25; }
+body.erp-menu .body-sidebar-container.expanded .sidebar-items .item-anchor,
+body.erp-menu .desk-mobile-sheet-sidebar .item-anchor { height: auto; min-height: 32px; padding-top: 4px; padding-bottom: 4px; }
+body.erp-menu .body-sidebar-container.expanded .sidebar-items .sidebar-item-label,
+body.erp-menu .desk-mobile-sheet-sidebar .sidebar-item-label { white-space: normal; }
+body.erp-menu .desk-mobile-sheet-sidebar .item-anchor { min-height: 44px; }
+
+/* Production Floor: it ends above Desk's phone tab bar, which otherwise covers the machine panel's last rows. */
+.lantai-host {
+	bottom: 0;
+}
+@media (max-width: 575.98px) {
+	body.has-mobile-nav .lantai-host {
+		bottom: var(--desk-mobile-nav-height);
+	}
+}
+
+/* "Loading..." (public/js/memuat.js), above Frappe's #freeze (2000). */
+.erp-memuat {
+	position: fixed;
+	z-index: 2001;
+	top: 40%;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 24px;
+	border: 1px solid var(--border-color);
+	border-radius: 10px;
+	background: var(--bg-color, #fff);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	color: var(--text-color);
+	font-size: 16px;
+	font-weight: 500;
+	pointer-events: none;
+}
+.erp-memuat::before {
+	content: "";
+	width: 20px;
+	height: 20px;
+	border: 3px solid var(--border-color);
+	border-top-color: #2490ef;
+	border-radius: 50%;
+	animation: erp-putar 0.8s linear infinite;
+}
+@keyframes erp-putar {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Prices per Region (page `region-prices`, public/js/harga_daerah.bundle.js). */
+.erp-hd {
+	padding: var(--padding-md);
+}
+.erp-hd,
+.erp-hd :is(.btn, .form-control, input, label) {
+	font-size: 16px;
+	line-height: 1.4;
+}
+.erp-hd :is(.btn, .form-control, input) {
+	min-height: 44px;
+}
+.erp-hd-alat,
+.erp-hd-orang,
+.erp-hd-kaki,
+.erp-hd-saring {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--margin-sm);
+	align-items: center;
+}
+.erp-hd-alat {
+	align-items: flex-end;
+	margin-bottom: var(--margin-md);
+}
+.erp-hd-pilih {
+	flex: 1 1 260px;
+	max-width: 420px;
+}
+.erp-hd-pilih .form-group {
+	margin: 0;
+}
+.erp-hd-cari {
+	flex: 1 1 220px;
+	max-width: 420px;
+}
+.erp-hd ::placeholder {
+	color: var(--text-muted);
+	font-weight: 400;
+	opacity: 1;
+}
+.erp-hd-saring [aria-pressed="true"] {
+	background: var(--text-color);
+	color: var(--bg-color, #fff);
+}
+.erp-hd :is(.erp-hd-catatan, .erp-hd-kosong, .erp-hd-pesan, .erp-hd-warna) {
+	color: var(--text-muted);
+}
+.erp-hd-pesan:empty,
+.erp-hd-galat:empty {
+	display: none;
+}
+.erp-hd-catatan {
+	margin: var(--margin-sm) 0 var(--margin-md);
+}
+.erp-hd-galat {
+	color: var(--red-600, #c92a2a);
+}
+[data-theme="dark"] .erp-hd-galat {
+	color: #ff8787;
+}
+.erp-hd-kotak {
+	overflow-x: auto;
+}
+.erp-hd-tabel {
+	width: 100%;
+}
+.erp-hd-tabel :is(th, td) {
+	padding: 8px;
+	border-bottom: 1px solid var(--border-color);
+	vertical-align: middle;
+}
+.erp-hd-tabel .erp-hd-angka {
+	text-align: right;
+}
+.erp-hd-tabel td.erp-hd-angka {
+	font-variant-numeric: tabular-nums;
+}
+.erp-hd-tabel input {
+	width: 130px;
+	margin-left: auto;
+	text-align: right;
+}
+.erp-hd-urut {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-weight: 600;
+}
+.erp-hd-nama {
+	font-weight: 500;
+}
+.erp-hd-warna {
+	font-size: 14px;
+}
+.erp-hd-kaki {
+	justify-content: flex-end;
+	margin-top: var(--margin-md);
+}
+@media (max-width: 600px) {
+	.erp-hd-tabel :is(th, td) {
+		padding: 8px 4px;
+	}
+	.erp-hd-tabel input {
+		width: 96px;
+	}
+}
+
+/* Import from Excel (page `import-excel`, public/js/impor_excel.bundle.js); the rest is .erp-hd's. */
+.erp-ie-langkah {
+	margin-bottom: 28px;
+}
+.erp-ie-langkah h2 {
+	margin: 0 0 12px;
+	font-size: 18px;
+	font-weight: 600;
+}
+.erp-ie-langkah > div > * + * {
+	margin-top: 12px;
+}
+.erp-ie-jenis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 12px;
+}
+.erp-ie-jenis.erp-ie-jenis > * + * {
+	margin-top: 0;
+}
+.erp-ie-kartu {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-lg, 10px);
+	background: none;
+	color: var(--text-color);
+	font-size: 16px;
+	text-align: left;
+}
+.erp-ie-kartu span {
+	color: var(--text-muted);
+	font-size: 14px;
+}
+.erp-ie-kartu:hover {
+	border-color: var(--text-muted);
+}
+.erp-ie-kartu[aria-pressed="true"] {
+	outline: 2px solid var(--text-color);
+}
+.erp-ie-berkas {
+	margin-left: 12px;
+	overflow-wrap: anywhere;
+}
+.erp-ie-selesai {
+	font-size: 18px;
+	font-weight: 600;
+}
+.erp-ie .erp-hd-tabel td {
+	overflow-wrap: break-word;
+}
+.erp-ie .erp-hd-tabel .indicator-pill {
+	white-space: nowrap;
+}
+.erp-ie .erp-hd-tabel td:nth-child(3) {
+	min-width: 140px;
+}
+
+/* The chat assistant (public/js/asisten.js): under Frappe's dialogs (1050), above everything on the page. */
+.erp-as-gelembung {
+	position: fixed;
+	z-index: 1040;
+	right: 20px;
+	bottom: 68px; /* clear of a list's "Load More" */
+	width: 52px;
+	height: 52px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: #1f5fbf;
+	color: #fff;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+.erp-as-gelembung:hover {
+	background: #194f9f;
+}
+.erp-as-gelembung:focus-visible,
+.erp-as :is(button, a):focus-visible {
+	outline: 3px solid #7ab0ff;
+	outline-offset: 2px;
+}
+/* The Production Floor has its own buttons in that corner; an open chat replaces the bubble. */
+body[data-route^="production-floor"] :is(.erp-as-gelembung, .erp-as),
+body.erp-as-buka .erp-as-gelembung,
+body:not(.erp-as-buka) .erp-as {
+	display: none;
+}
+/* The last row of a page can be scrolled clear of the bubble. */
+body:has(.erp-as-gelembung) .layout-main-section {
+	padding-bottom: 124px;
+}
+.erp-as {
+	position: fixed;
+	z-index: 1045;
+	right: 20px;
+	bottom: 20px;
+	width: 400px;
+	height: min(640px, calc(100dvh - 40px));
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--border-color);
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--fg-color, #fff);
+	color: var(--text-color);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+	font-size: 16px;
+	line-height: 1.5;
+}
+.erp-as-ikon {
+	display: inline-flex;
+}
+.erp-as-kepala {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 8px 8px 16px;
+	background: #1f5fbf;
+	color: #fff;
+}
+.erp-as-kepala h2 {
+	flex: 1;
+	margin: 0;
+	color: inherit;
+	font-size: 17px;
+	font-weight: 600;
+}
+.erp-as-tombol {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+}
+.erp-as-tombol:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+.erp-as-log {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+}
+.erp-as-pesan {
+	flex: none;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+.erp-as-pesan p {
+	margin: 0 0 8px;
+	font-size: inherit;
+}
+.erp-as-pesan p:last-child {
+	margin: 0;
+}
+.erp-as-user {
+	align-self: flex-end;
+	max-width: 85%;
+	padding: 8px 14px;
+	border-radius: 14px 14px 4px 14px;
+	background: #1f5fbf;
+	color: #fff;
+	white-space: pre-wrap;
+}
+.erp-as-butir {
+	display: grid;
+	grid-template-columns: 24px 1fr;
+}
+.erp-as-pesan a {
+	color: #1f5fbf;
+	font-weight: 600;
+	text-decoration: underline;
+}
+[data-theme="dark"] .erp-as-pesan a {
+	color: #8bbcff;
+}
+.erp-as-pikir {
+	color: var(--text-muted);
+	animation: erp-as-denyut 1.4s ease-in-out infinite;
+}
+@keyframes erp-as-denyut {
+	50% {
+		opacity: 0.55;
+	}
+}
+.erp-as-galat {
+	padding: 10px 14px;
+	border: 1px solid #d9534f;
+	border-radius: 10px;
+}
+.erp-as-contoh {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.erp-as-contoh .btn {
+	min-height: 44px;
+	height: auto;
+	padding: 8px 14px;
+	font-size: 16px;
+	text-align: left;
+	white-space: normal;
+}
+.erp-as-form {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+	padding: 12px 16px 4px;
+	border-top: 1px solid var(--border-color);
+}
+.erp-as-form textarea {
+	flex: 1;
+	height: auto;
+	min-height: 60px;
+	resize: none;
+	font-size: 16px;
+	line-height: 1.4;
+}
+.erp-as-form textarea::placeholder {
+	color: var(--text-muted);
+	font-weight: 400;
+	opacity: 1;
+}
+.erp-as-kirim {
+	flex: none;
+	width: 48px;
+	height: 48px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+}
+.erp-as-catatan {
+	margin: 0;
+	padding: 0 16px 12px;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+@media (max-width: 767px) {
+	.erp-as {
+		inset: 0;
+		width: auto;
+		height: auto;
+		border: 0;
+		border-radius: 0;
+	}
+	body.has-mobile-nav .erp-as-gelembung {
+		bottom: calc(var(--desk-mobile-nav-height) + 60px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.erp-as-pikir {
+		animation: none;
+	}
+}
+@media print {
+	.erp-as-gelembung,
+	.erp-as {
+		display: none !important;
+	}
+}

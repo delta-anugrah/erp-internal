@@ -13,10 +13,10 @@ from frappe.utils import cint, get_time, getdate, today
 
 from erp_internal import tampilan
 
-# System Settings. The UI is English by default (each user may switch to Indonesian); dates, numbers,
-# time zone and currency stay Indonesian.
+# System Settings. The UI is Indonesian by default (each user may switch to English); an account with a language
+# stored on it keeps that one. Dates, numbers, time zone and currency are Indonesian in both.
 PENGATURAN_SISTEM = {
-	"language": "en",
+	"language": "id",
 	"time_zone": "Asia/Jakarta",
 	"country": "Indonesia",
 	"date_format": "dd-mm-yyyy",
@@ -180,20 +180,27 @@ SATUAN_PECAHAN = ("Kg", "Gram", SATUAN_KEMASAN)  # every other UOM takes whole n
 PENGATURAN_VARIAN = {"allow_different_uom": 1}  # Item Variant Settings
 GUDANG_PABRIK = (
 	"Gudang Bahan Baku",
-	"Gudang Produksi",
 	"Gudang Barang Jadi",
 	"Gudang Reject",
 	"Gudang Pluit",
 )
+# Retired: Work Orders skip the material transfer (BAWAAN_WO), so nothing passes through it (Abel 2026-12-29).
+GUDANG_PENSIUN = ("Gudang Produksi",)
 # Where finished goods are sold from (Samuel 2026-11-23): a Delivery Note picks one, Order Readiness counts both.
 GUDANG_JUAL = ("Gudang Barang Jadi", "Gudang Pluit")
 
 # The sales and purchasing flow: a Delivery Note is made directly (Samuel 2026-11-02; Sales Orders came back 2026-11-23 but stay optional before a delivery),
 # every purchase receipt starts from an order; stock never goes negative and is valued FIFO.
 PENGATURAN_ALUR = {
-	"Selling Settings": {"so_required": "No", "dn_required": "No"},
+	# No price made by itself from a typed rate: with the fallback below it would copy the normal price into a region's list.
+	"Stock Settings": {
+		"allow_negative_stock": 0,
+		"valuation_method": "FIFO",
+		"auto_insert_price_list_rate_if_missing": 0,
+	},
+	# A region's or customer's price list holds only what differs (harga_daerah.py): the rest at the normal price.
+	"Selling Settings": {"so_required": "No", "dn_required": "No", "fallback_to_default_price_list": 1},
 	"Buying Settings": {"po_required": "Yes", "pr_required": "No"},
-	"Stock Settings": {"allow_negative_stock": 0, "valuation_method": "FIFO"},
 }
 # DocTypes the Data Import tool may take although v16 ships them with `allow_import` off: the opening stock
 # is imported as a Stock Reconciliation (docs/impor.md, `test_impor_stok_awal`).
@@ -213,7 +220,6 @@ INDUK_PAJAK = "Duties and Taxes"  # the chart's group for tax accounts
 
 # Production. v16 keeps the Work Order's default warehouses on the Company.
 GUDANG_PRODUKSI = {
-	"default_wip_warehouse": "Gudang Produksi",
 	"default_fg_warehouse": "Gudang Barang Jadi",
 	"default_scrap_warehouse": "Gudang Reject",
 }
@@ -361,7 +367,8 @@ TATA_FORM = {
 	"Stock Reconciliation": {"pindah": {"set_warehouse": "purpose"}},
 	"Work Order": {"sembunyi": ("allow_alternative_item",)},
 	"Item": {"sembunyi": ("allow_alternative_item",)},
-	"Customer": {"sembunyi": ("default_currency",)},
+	# The New Customer dialog asks which price list the customer buys at (harga_daerah.py).
+	"Customer": {"sembunyi": ("default_currency",), "cepat": ("default_price_list",)},
 	"Supplier": {"sembunyi": ("default_currency",)},
 	"Employee": {"sembunyi": ("middle_name", "salutation")},
 	# The New User dialog asks for the password (Abel 2026-11-27). The form keeps it in its hidden Change Password
@@ -534,10 +541,25 @@ def _gudang_pabrik(company: str) -> None:
 		elif frappe.db.get_value("Warehouse", wh, "disabled"):
 			frappe.db.set_value("Warehouse", wh, "disabled", 0)
 
+	pensiun = {gudang(company, nama) for nama in GUDANG_PENSIUN}
 	for wh in frappe.get_all("Warehouse", {"company": company, "is_group": 0, "disabled": 0}, pluck="name"):
 		# A warehouse with stock history stays; disabling it would hide stock that exists.
-		if wh not in milik and not frappe.db.exists("Stock Ledger Entry", {"warehouse": wh}):
+		if wh not in milik | pensiun and not frappe.db.exists("Stock Ledger Entry", {"warehouse": wh}):
 			frappe.db.set_value("Warehouse", wh, "disabled", 1)
+	for wh in pensiun:
+		_pensiunkan_gudang(company, wh)
+
+
+def _pensiunkan_gudang(company: str, wh: str) -> None:
+	"""Disable `wh` and take it off the company's defaults. One that holds stock or serves an open Work Order stays."""
+	if frappe.db.exists("Bin", {"warehouse": wh, "actual_qty": ("!=", 0)}) or frappe.db.exists(
+		"Work Order",
+		{"wip_warehouse": wh, "docstatus": 1, "status": ("not in", ("Completed", "Closed"))},
+	):
+		return
+	if frappe.db.get_value("Company", company, "default_wip_warehouse") == wh:
+		frappe.db.set_value("Company", company, "default_wip_warehouse", None)
+	frappe.db.set_value("Warehouse", wh, "disabled", 1)
 
 
 def _tata_form() -> None:

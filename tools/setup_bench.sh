@@ -4,12 +4,12 @@
 #   tools/setup_bench.sh            # all parts
 #   tools/setup_bench.sh db bench   # only the named parts: db bench ports apps link sites wizard
 #
-# ERP_BENCH (default ~/Desktop/Projects/erp-internal-bench) must hold a mode-0600 .env with
+# ERP_BENCH (default ~/Desktop/Projects/pabrik-plastik/erp-internal-bench) must hold a mode-0600 .env with
 # DB_ROOT_PASSWORD and ADMIN_PASSWORD. The values are never printed.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ERP_BENCH="${ERP_BENCH:-$HOME/Desktop/Projects/erp-internal-bench}"
+ERP_BENCH="${ERP_BENCH:-$HOME/Desktop/Projects/pabrik-plastik/erp-internal-bench}"
 PYTHON="${PYTHON:-python3.14}"
 DB_CONTAINER=erp-mariadb
 DB_PORT=3308

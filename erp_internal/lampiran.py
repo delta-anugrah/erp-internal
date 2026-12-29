@@ -1,7 +1,8 @@
 """Real documents attached (Samuel 2026-11-23, spec section 7): a paper document the office keeps (order, invoice,
 receipt, payment, a received delivery) must have its photo or scan attached before it is submitted.
 
-Production's own records (Manufacture and Repack Stock Entries, Work Orders, BOMs, Production Entries, Stock
+A Sales Invoice is made in the app itself, so there is no paper to photograph first (Abel 2026-12-29); one may still be
+attached. Production's own records (Manufacture and Repack Stock Entries, Work Orders, BOMs, Production Entries, Stock
 Reconciliations) are not in the table and never need one.
 """
 
@@ -11,7 +12,6 @@ from frappe import _
 # DocType -> None (always) or (field, values): only when the document's field holds one of the values.
 WAJIB_LAMPIRAN: dict[str, tuple[str, tuple[str, ...]] | None] = {
 	"Sales Order": None,
-	"Sales Invoice": None,
 	"Purchase Order": None,
 	"Purchase Receipt": None,
 	"Purchase Invoice": None,
@@ -26,7 +26,6 @@ TANGGAL_DOK = {
 	"Sales Order": "transaction_date",
 	"Purchase Order": "transaction_date",
 	"Delivery Note": "posting_date",
-	"Sales Invoice": "posting_date",
 	"Purchase Receipt": "posting_date",
 	"Purchase Invoice": "posting_date",
 	"Payment Entry": "posting_date",

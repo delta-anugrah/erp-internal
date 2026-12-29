@@ -2,15 +2,16 @@
 name: run-checks
 description: Run before calling any erp-internal task done - migrates the dev sites, runs the app's tests and lint, and checks commits carry no Claude attribution.
 ---
-From `~/Desktop/Projects/erp-internal-bench` (sites must exist: `tools/setup_bench.sh sites wizard`):
+From `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` (sites must exist: `tools/setup_bench.sh sites wizard`):
 
 1. `bench --site erp-test.localhost migrate && bench --site erp.localhost migrate`
 2. `bench --site erp-test.localhost run-tests --app erp_internal` - all must pass; report the count.
-3. `cd ~/Desktop/Projects/erp-internal && uvx ruff@0.17.6 check erp_internal && uvx ruff@0.17.6 format --check erp_internal`
+3. `cd ~/Desktop/Projects/pabrik-plastik/erp-internal && uvx ruff@0.17.6 check erp_internal && uvx ruff@0.17.6 format --check erp_internal`
    (the version CI pins in `.github/workflows/ci.yml`).
 4. If JS changed: `bench build --app erp_internal`.
-5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so); if the Production Floor
-   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
+5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so) and
+   `node tools/beranda.mjs` (parts `superadmin admin produksi lebar harian`; its NOTE lines are Frappe's own faults); if the Production Floor
+   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If Prices per Region, Import from Excel, Sales List or the Stock Entry list changed: `node tools/admin_mudah.mjs`; the assistant: `node tools/asisten.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
    changed: `node tools/e2e_samuel.mjs` (each profile's flow, all steps PASS) and `node tools/lantai.mjs` (its wo/xss
    cases make a Work Order through the machine lock).
 6. If shell scripts or Makefiles changed: `for f in deploy/*.sh deploy/server/*.sh tools/*.sh; do bash -n "$f" || echo "FAIL $f"; done` (bash -n reads only its first file) and `shellcheck -x deploy/*.sh deploy/server/*.sh tools/setup_lokal.sh`,
@@ -22,3 +23,44 @@ From `~/Desktop/Projects/erp-internal-bench` (sites must exist: `tools/setup_ben
 8. Run the `docs-sync` agent with the changed files; update `docs/TODO.md` and `docs/PROGRESS.md`.
 
 Write results exactly as run; a step not run is "not run" with the reason.
+
+## Mistakes already made
+
+- 2026-12-29: 446 tests passed on `erp-test.localhost` and two failed in CI, whose site is new each time: the default language had
+  become Indonesian, so a new company got Indonesian account names, and `Create` had no row in `id.csv`. After a change to
+  `PENGATURAN_SISTEM` or to anything a new company or site gets, only CI's fresh site proves it: wait for it before calling the tests done.
+- 2026-12-29: reported `asisten.mjs` as passed from the last lines of its log while it had failed. Report a check only from its
+  exit code, after it ended.
+- 2026-12-29: Import from Excel allowed 2000 customers a file, about 70 s on the Mac against the server's 120 s limit, after which
+  nothing is saved. Time a new upload or batch with a file at its own limit before calling it done.
+- 2026-12-29: `npx playwright install webkit` in the repo root fetched another version's browser. Run it in `tools/`. And log in once
+  per user: four scripts logging in as the same user at once ended each other's session.
+- 2026-12-29: a short English word translated in `id.csv` ("No", "Left", "Open", "Overdue", "Check") changed every Frappe and ERPNext
+  screen where it means something else. Give such a word a context, and look at the screens in Indonesian, not only at the tests.
+- 2026-12-29: `beranda.mjs` opened search results with Enter in Chromium only; in Safari a click on them did nothing. Anything that closes
+  on `focusout` needs a real mouse click in WebKit.
+- 2026-12-29: `lantai.mjs` run beside the full server suite failed on load (`perf`, page timeouts). Run them one after the other, and rerun
+  a failed case alone before calling it load: two of the five failures were real.
+- 2026-12-29: `sed` with a line break in the replacement joined the lines, so a comment swallowed the code after it. Use Edit for more
+  than one line, then read the diff.
+- 2026-12-29: Playwright's `networkidle` returns at once after a move inside the desk, so `beranda.mjs` left reports half loaded and blamed
+  the next page. Wait for the requests themselves (`tenang`).
+- 2026-12-29: `page.evaluate(() => frappe.set_route(x))` returns a promise the browser may collect; Playwright then says "Execution context was
+  destroyed" though nothing reloaded. Write `void frappe.set_route(x)`.
+- 2026-12-29: every browser check starts with an empty cache, so none saw that a returning browser kept the old CSS beside the new JS
+  (Beranda's logo filled the screen). Every included file needs a hashed name (`*.bundle.css`, `*.bundle.js`).
+- 2026-12-29: `until ! pgrep -f "tools/beranda.mjs"` never ended, because `pgrep -f` also matched the waiting shell itself. Wait on the PID
+  (`while kill -0 <pid>`).
+- 2026-12-29: after `bench build` Beranda lost all its styles: `/desk` asked for the old `css/erp_internal.css` (404) and `frappe.boot.erp_beranda`
+  was undefined. The likely cause is a `bench start` worker older than the last `hooks.py` change refilling the hooks cache; `bench --site
+  erp.localhost clear-cache` cured it, a restart of `bench start` after a `hooks.py` change should prevent it.
+- 2026-12-29: three tests in `test_hasil_produksi` passed in the full run but failed alone: they matched English messages while the
+  site speaks Indonesian. Match with `_()`, and run a changed module alone too.
+- 2026-12-29: a probe that searched the whole error answer for an English message always found it: in developer mode the traceback
+  holds the source line. Read `_server_messages` only, and run a new probe against the old code too: it must fail there.
+- 2026-12-29: every menu link has a `.nested-container` of its own, so "is this group open" needs `:scope > .nested-container`.
+- 2026-12-29: two parallel logins of the same user answered HTTP 500 in a browser check (likely a database deadlock). Log in one at a time.
+- 2026-12-29: a new Item Price without `valid_from` got today's date (Frappe refills defaults on insert), so an order dated earlier missed
+  the price. Test a new price with an older document date too.
+- 2026-12-29: `frappe.local.__dict__` raises AttributeError; keep a per-request cache in `frappe.flags`.
+- 2026-12-29: Esc closed the assistant only while something inside it had focus, and a disabled field takes none. Test keys in the disabled state too.

@@ -81,12 +81,12 @@ class TestImpor(IntegrationTestCase):
 
 	def test_impor_salah_terbaca(self):
 		# v16 checks every link before importing: an unknown Item Group stops the whole file (status back
-		# to Pending) and the warning names the value, the field and the sheet row (row 2: the first data
+		# to Pending) and the warning names the value, the field and the sheet row (baris 2: the first data
 		# row under the header).
 		impor = impor_csv("Item", berkas("barang_salah.csv"))
 		self.assertNotEqual(impor.status, "Success")
 		pesan = " ".join(w["message"] for w in json.loads(impor.template_warnings or "[]"))
 		self.assertIn("_Tidak Ada Grup", pesan)
 		self.assertIn("Item Group", pesan)
-		self.assertIn("row 2", pesan)
+		self.assertIn("baris 2", pesan)
 		self.assertFalse(frappe.db.exists("Item", "_UJI-SALAH1"))

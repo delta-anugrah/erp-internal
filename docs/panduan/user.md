@@ -25,7 +25,7 @@ Mesin yang tidak aktif (1, 7, 9-13) tetap Off: tombolnya menolak dengan catatan,
 - **Production Floor**: mesin mana jalan, mana bermasalah.
 - **Work Order**: perintah produksi dan progresnya.
 - **Machine Capacity**: kapasitas mesin per produk.
-- **Shift Calendar** (Jadwal Shift): group mana masuk pagi, malam, atau libur, khusus Seal Cap (`produksi.md`, "Jadwal shift").
+- **Shift Calendar** (Kalender Shift): group mana masuk pagi, malam, atau libur, khusus Seal Cap (`produksi.md`, "Kalender shift").
 - Laporan: **Plan vs Actual**.
 
 Ada yang perlu dibuat atau diubah di luar itu (Work Order baru, surat jalan, bahan masuk, barang baru)? Minta ke

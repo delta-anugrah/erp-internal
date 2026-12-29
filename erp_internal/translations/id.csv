@@ -2,7 +2,7 @@ Stock,Stok
 Selling,Penjualan
 Buying,Pembelian
 Manufacturing,Produksi
-Invoicing,Faktur & Pembayaran
+Invoicing,Invoice & Pembayaran
 Projects,Proyek
 Shift & Attendance,Absensi
 Leaves,Cuti
@@ -14,16 +14,16 @@ Stock Reconciliation,Stok Opname
 Stock Balance,Saldo Stok
 Stock Ledger,Kartu Stok
 Customer,Pelanggan
-Sales Order,Pesanan Penjualan
-Delivery Note,Surat Jalan
-Sales Invoice,Faktur Penjualan
+Sales Order,Pesanan Penjualan (SO)
+Delivery Note,Surat Jalan (DO)
+Sales Invoice,Invoice Penjualan
 Payment Entry,Pembayaran
 Sales Order Analysis,Analisis Pesanan Penjualan
 Supplier,Pemasok
 Material Request,Permintaan Barang
-Purchase Order,Pesanan Pembelian
+Purchase Order,Pesanan Pembelian (PO)
 Purchase Receipt,Penerimaan Barang
-Purchase Invoice,Faktur Pembelian
+Purchase Invoice,Invoice Pembelian
 Accounts Receivable,Piutang
 Accounts Payable,Hutang
 BOM,Resep Produk (BOM)
@@ -31,7 +31,7 @@ Item Lead Time,Lama Produksi Barang
 Sales Forecast,Perkiraan Penjualan
 Master Production Schedule,Jadwal Produksi Induk
 Material Requirements Planning Report,Rencana Kebutuhan Material (MRP)
-Work Order,Perintah Produksi
+Work Order,Perintah Produksi (WO)
 Project,Proyek
 Task,Tugas
 Timesheet,Catatan Jam Kerja
@@ -59,7 +59,7 @@ Choose English or Indonesian.,Pilih English atau Bahasa Indonesia.
 New Stock Entry,Mutasi Stok Baru
 New Sales Order,Pesanan Penjualan Baru
 Open Sales Orders,Pesanan Penjualan Terbuka
-Unpaid Sales Invoices,Faktur Penjualan Belum Lunas
+Unpaid Sales Invoices,Invoice Penjualan Belum Lunas
 Order Readiness,Siap Order
 Pending Material Requests,Permintaan Barang Tertunda
 New Purchase Order,Pesanan Pembelian Baru
@@ -117,9 +117,9 @@ Set lead time,Isi lama produksi,Order Readiness
 Scheduled,Terjadwal,Order Readiness
 OK,Aman,Order Readiness
 Sample data is not allowed on a production site (site config erp_produksi is set).,Data contoh tidak boleh di situs produksi (site config erp_produksi terisi).
-Set site config erp_sandi_contoh first: it is the password of the sample users.,Isi dulu site config erp_sandi_contoh: itu sandi para pengguna contoh.
+Set site config erp_sandi_contoh first: it is the password of the sample users.,Isi dulu site config erp_sandi_contoh: itu password para pengguna contoh.
 "Warehouse {0} does not belong to company {1}.","Gudang {0} bukan milik perusahaan {1}."
-"You can only submit your own timesheet.","Kamu cuma bisa submit timesheet milikmu sendiri."
+You can only submit your own timesheet.,Anda hanya bisa mengonfirmasi catatan jam kerja sendiri.
 HR,SDM
 ERP,ERP
 System,Sistem
@@ -138,14 +138,14 @@ Made In,Buatan
 "Order on the factory floor, 1 is the first machine.","Urutan di lantai pabrik, 1 = mesin pertama."
 Machine,Mesin
 "Unknown machine status: {0}","Status mesin tidak dikenal: {0}"
-"{0} is inactive. An Admin can turn it on in its Workstation.","{0} tidak aktif. Admin bisa mengaktifkannya di Workstation-nya."
+{0} is inactive. An Admin can turn it on in its Workstation.,{0} tidak aktif. Admin bisa mengaktifkannya di menu Mesin.
 "{0} is not a numbered machine.","{0} bukan mesin bernomor."
 Not permitted,Tidak diizinkan
 Production Floor,Lantai Produksi
 No.,No.
 Reset view,Atur Ulang Tampilan
 "The machine list could not be loaded.","Daftar mesin tidak dapat dimuat."
-"No numbered machines yet (set Machine No. on a Workstation).","Belum ada mesin bernomor (isi No. Mesin pada Workstation)."
+No numbered machines yet (set Machine No. on a Workstation).,Belum ada mesin bernomor (isi No. Mesin di menu Mesin).
 Close,Tutup
 Open machine,Buka mesin
 "No Work Order running on this machine.","Tidak ada Perintah Produksi yang berjalan di mesin ini."
@@ -170,7 +170,7 @@ Live,Live
 Not updated yet,Belum diperbarui
 Zoom in,Perbesar
 Zoom out,Perkecil
-WO,PP
+WO,WO
 A template covers all its variants; a variant's own row wins over its template's.,Template berlaku untuk semua variannya; baris milik varian menang atas baris template.
 Cavities,Kavitas
 Cavities must be at least 1.,Kavitas minimal 1.
@@ -180,7 +180,7 @@ Cycle time must be more than 0.,Waktu siklus harus lebih dari 0.
 Disabled,Nonaktif
 Grams per piece.,Gram per pcs.
 Grams per shot (sprue and runner).,Gram per tembakan (sprue dan runner).
-"How fast one machine makes one product: cycle time, cavities, weights and material. The target for Plan vs Actual and the source of the BOMs.","Seberapa cepat satu mesin membuat satu produk: waktu siklus, kavitas, berat dan bahan. Jadi target Rencana vs Aktual dan sumber BOM."
+"How fast one machine makes one product: cycle time, cavities, weights and material. The target for Plan vs Actual and the source of the BOMs.","Seberapa cepat satu mesin membuat satu produk: waktu siklus, kavitas, berat dan bahan. Jadi target Rencana vs Aktual dan sumber Resep Produk."
 Jenis,Jenis
 "Jenis can only be set on a template item, not on {0}.","Jenis hanya boleh diisi pada barang template, bukan pada {0}."
 Machine Capacity,Kapasitas Mesin
@@ -205,9 +205,9 @@ Shot,Tembakan
 {0} already has a capacity row on {1}.,{0} sudah punya baris kapasitas di {1}.
 {0} must be a stock item counted in Kg.,{0} harus barang stok dengan satuan Kg.
 A machine that no longer runs this mould.,Mesin yang tidak lagi menjalankan cetakan ini.
-Make BOMs,Buat BOM
-"BOMs made: {0}, unchanged: {1}, switched off: {2}.","BOM dibuat: {0}, tetap: {1}, dinonaktifkan: {2}."
-Set the material of this row before making BOMs.,Isi bahan baris ini dulu sebelum membuat BOM.
+Make BOMs,Buat Resep Produk
+"BOMs made: {0}, unchanged: {1}, switched off: {2}.","Resep dibuat: {0}, tetap: {1}, dinonaktifkan: {2}."
+Set the material of this row before making BOMs.,Isi bahan baris ini dulu sebelum membuat resep.
 Pigment Ratio (g per kg),Rasio Pigmen (g per kg)
 The pigment ratio must be more than 0 g per kg.,Rasio pigmen harus lebih dari 0 g per kg.
 Item Packing,Kemasan Barang
@@ -217,7 +217,7 @@ Row {0}: Pieces per Packing must be more than 0.,Baris {0}: Isi per Kemasan haru
 Used by production,Dipakai produksi
 Row {0}: {1} must be stocked in a UOM that allows fractions ({2}).,Baris {0}: {1} harus distok dalam satuan yang boleh pecahan ({2}).
 Apply,Terapkan
-Cavities must be a whole number.,Cavity harus bilangan bulat.
+Cavities must be a whole number.,Kavitas harus bilangan bulat.
 Columns ignored: {0},Kolom diabaikan: {0}
 Excel or CSV file,File Excel atau CSV
 Import Machine Capacity,Impor Kapasitas Mesin
@@ -245,8 +245,8 @@ The row names no machine.,Baris ini tidak menyebut mesin.
 The row names no material.,Baris ini tidak menyebut bahan.
 The row names no product.,Baris ini tidak menyebut produk.
 "Unexpected error, see the Error Log.","Terjadi kesalahan, lihat Error Log."
-You cannot read this file.,Kamu tidak boleh membaca file ini.
-"BOMs made: {0}, switched off: {1}.","BOM dibuat: {0}, dinonaktifkan: {1}."
+You cannot read this file.,Anda tidak boleh membaca file ini.
+"BOMs made: {0}, switched off: {1}.","Resep dibuat: {0}, dinonaktifkan: {1}."
 "{0} is ambiguous: write it with a comma for decimals, e.g. 1,25 or 1250.","{0} bisa dibaca dua cara: tulis desimal dengan koma, mis. 1,25 atau 1250."
 {0} is not a number.,{0} bukan angka.
 New,Baru
@@ -258,7 +258,7 @@ Production Entry,Hasil Produksi
 Production Entry Reject,Reject Hasil Produksi
 Reject Reason,Alasan Reject
 Record Output,Catat Hasil
-"What one machine made in one shift for one Work Order. Submit moves the stock: good pieces to the finished goods warehouse, rejects to the reject warehouse, material used for both.","Hasil satu mesin dalam satu shift untuk satu Perintah Produksi. Saat Submit stok bergerak sendiri: barang bagus ke gudang barang jadi, reject ke gudang reject, bahan terpakai untuk keduanya."
+"What one machine made in one shift for one Work Order. Submit moves the stock: good pieces to the finished goods warehouse, rejects to the reject warehouse, material used for both.","Hasil satu mesin dalam satu shift untuk satu Perintah Produksi. Saat dikonfirmasi, stok bergerak sendiri: barang bagus ke gudang barang jadi, reject ke gudang reject, bahan terpakai untuk keduanya."
 "Why a moulded piece went to reject. Production Entry lists its rejects by these reasons.","Kenapa satu barang cetak jadi reject. Hasil Produksi mencatat reject-nya per alasan ini."
 "No longer offered on new Production Entries; old entries keep it.","Tidak ditawarkan lagi di Hasil Produksi baru; catatan lama tetap memakainya."
 Defaults to the Work Order's machine.,Otomatis mesin Perintah Produksi.
@@ -276,12 +276,12 @@ The total of the reject rows below.,Jumlah semua baris reject di bawah.
 Rejects,Reject
 "Rejected pieces by reason: they go to the reject warehouse and do not count toward the Work Order.","Barang reject per alasan: masuk gudang reject dan tidak dihitung ke Perintah Produksi."
 Notes,Catatan
-Stock Entries,Stock Entry
-Good Pieces Entry,Stock Entry Barang Bagus
-Reject Entry,Stock Entry Reject
-Amended From,Diamendemen Dari
+Stock Entries,Mutasi Stok
+Good Pieces Entry,Mutasi Stok Barang Bagus
+Reject Entry,Mutasi Stok Reject
+Amended From,Perbaikan Dari
 Production Entry {0},Hasil Produksi {0}
-Submit Work Order {0} first.,Submit dulu Perintah Produksi {0}.
+Submit Work Order {0} first.,Konfirmasi dulu Perintah Produksi {0}.
 Work Order {0} takes no output: it is {1}.,Perintah Produksi {0} tidak bisa diberi hasil: statusnya {1}.
 "Work Order {0} belongs to {1}, not {2}.","Perintah Produksi {0} milik {1}, bukan {2}."
 Work Order {0} runs on {1}. Change the Work Order's machine first.,Perintah Produksi {0} jalan di {1}. Ganti dulu mesin di Perintah Produksi.
@@ -291,7 +291,7 @@ Row {0}: the reason {1} is disabled.,Baris {0}: alasan {1} sudah dinonaktifkan.
 Enter the good qty or at least one reject.,Isi jumlah bagus atau minimal satu reject.
 The date cannot be in the future.,Tanggal tidak boleh di masa depan.
 Run hours must be more than 0 and at most 24.,Jam jalan harus lebih dari 0 dan paling banyak 24.
-Set the Default Scrap Warehouse of {0} first.,Isi dulu Default Scrap Warehouse di {0}.
+Set the Default Scrap Warehouse of {0} first.,Isi dulu Gudang Skrap Bawaan di {0}.
 Work Order {0} does not exist.,Perintah Produksi {0} tidak ada.
 Re-open Work Order {0} first.,Buka lagi dulu Perintah Produksi {0}.
 From Date cannot be after To Date.,Dari Tanggal tidak boleh setelah Sampai Tanggal.
@@ -311,7 +311,7 @@ To Date,Sampai Tanggal
 Group by,Kelompokkan per
 Target from,Target dari
 A template matches all its variants.,Template mencakup semua variannya.
-Work Order: its quantity spread over its planned days. Capacity: pieces per hour × run hours.,Work Order: jumlahnya dibagi rata ke hari rencananya. Capacity: pcs per jam × jam jalan.
+Work Order: its quantity spread over its planned days. Capacity: pieces per hour × run hours.,Perintah Produksi: jumlahnya dibagi rata ke hari rencananya. Kapasitas: pcs per jam × jam jalan.
 Plan vs Actual,Rencana vs Aktual
 Machine + Day,Mesin + Hari
 Day,Hari
@@ -320,13 +320,14 @@ Raw Material,Bahan Baku
 Finished Goods,Barang Jadi
 Operators and parts are simulated,"Operator dan komponen adalah simulasi"
 Loading production floor…,Memuat lantai produksi…
+Loading...,Memuat...
 Needs attention,Perlu perhatian
 All machines running,Semua mesin berjalan
 Show attention list,Tampilkan daftar perhatian
 Hide attention list,Sembunyikan daftar perhatian
 "Name the company: {0} companies are run by this app.","Sebutkan perusahaannya: ada {0} perusahaan yang dijalankan aplikasi ini."
 Title,Judul
-"The machine can only be changed while the Work Order is Not Started or In Process.",Mesin hanya bisa diganti selama Work Order belum mulai atau sedang berjalan.
+The machine can only be changed while the Work Order is Not Started or In Process.,Mesin hanya bisa diganti selama Perintah Produksi belum mulai atau sedang jalan.
 Finish,Selesai
 Record output in Daily Input.,Catat hasil produksi di Input Harian.
 Cancel Production Entry {0} instead.,Batalkan Hasil Produksi {0} saja.
@@ -334,32 +335,31 @@ ERP User,Pengguna ERP
 "{0} is not in use. Choose another machine.",{0} sedang tidak dipakai. Pilih mesin lain.
 "{0} is not made on {1}. Machines for it: {2}.","{0} tidak dibuat di {1}. Mesin untuk barang ini: {2}."
 none in use,tidak ada yang dipakai
-"No Machine Capacity row for this item yet: every machine is allowed.","Belum ada baris Machine Capacity untuk barang ini: semua mesin boleh."
+No Machine Capacity row for this item yet: every machine is allowed.,Belum ada baris Kapasitas Mesin untuk barang ini: semua mesin boleh.
 ERP_AKUN is not set: run make setup.,ERP_AKUN belum diisi: jalankan make setup.
 A password needs at least {0} characters.,Password minimal {0} karakter.
 {0} is already a {1} account: tick {1} to give it a new password.,{0} sudah akun {1}: centang {1} untuk memberi password baru.
 Forgot password? Ask an Admin to change your password.,Lupa password? Minta Admin untuk mengganti password Anda.
 Create User Email,Buat Email Pengguna
-Email,Surel
-Password,Kata sandi
-Reset Password,Atur ulang kata sandi
+Email,Email
+Password,Password
+Reset Password,Ganti Password
 "Create the Super Admin, Admin and Produksi accounts after the setup wizard; for now only Administrator.","Buat akun Super Admin, Admin dan Produksi setelah setup wizard; untuk sekarang hanya Administrator."
 Unknown role {0}.,Peran {0} tidak dikenal.
 {0} is not a valid email address.,{0} bukan alamat email yang benar.
 {0} is given twice.,{0} diisi dua kali.
-Back to Manufacturing,Kembali ke Produksi
 Missing Documents,Dokumen Tanpa Lampiran
 Document Type,Jenis Dokumen
 Document,Dokumen
-"Attach a photo or scan of the real document before you submit.","Lampirkan foto atau hasil scan dokumen aslinya sebelum diajukan."
+Attach a photo or scan of the real document before you submit.,Lampirkan foto atau hasil scan dokumen aslinya sebelum dikonfirmasi.
 Attach the signed delivery note.,Lampirkan surat jalan yang sudah ditandatangani.
 "Enter whole pieces, like 13.384.","Isi jumlah pcs utuh, misalnya 13.384."
-"No machine yet: Admin sets it on the Work Order.","Belum ada mesin: Admin mengisinya di Work Order."
-Change it in the Production Entry form.,Ubah lewat form Production Entry.
+No machine yet: Admin sets it on the Work Order.,Belum ada mesin: Admin mengisinya di Perintah Produksi.
+Change it in the Production Entry form.,Ubah lewat formulir Hasil Produksi.
 "Enter a number first: a note needs an entry to hold it.","Isi angkanya dulu: keterangan butuh entri untuk disimpan."
 Technician,Teknisi
 Who ran the machine in this shift.,Yang menjalankan mesin di shift ini.
-"The date cannot be before the Work Order was made ({0}).","Tanggalnya tidak boleh sebelum Work Order dibuat ({0})."
+The date cannot be before the Work Order was made ({0}).,Tanggalnya tidak boleh sebelum Perintah Produksi dibuat ({0}).
 Daily Input,Input Harian
 The daily input could not be loaded.,Input harian tidak bisa dimuat.
 Not saved (HTTP {0}).,Tidak tersimpan (HTTP {0}).
@@ -379,7 +379,7 @@ No.Po.,No.Po.
 PO,PO
 Packing,Packing
 {0} of {1} {2},{0} isi {1} {2}
-No,No
+No,Tidak
 Merk,Merk
 Warna,Warna
 Keterangan,Keterangan
@@ -388,12 +388,12 @@ TOTAL,TOTAL
 + Add date,+ Tambah tanggal
 Add date,Tambah tanggal
 "Pick a date from {0} to {1}.","Pilih tanggal dari {0} sampai {1}."
-"Underlined numbers were recorded in the Production Entry form: change them there.","Angka bergaris bawah dicatat lewat form Production Entry: ubah di sana."
+Underlined numbers were recorded in the Production Entry form: change them there.,Angka bergaris bawah dicatat lewat formulir Hasil Produksi: ubah di sana.
 Print,Cetak
 Excel,Excel
 Allow pop-ups for this site to print.,Izinkan pop-up untuk situs ini agar bisa mencetak.
 Try again,Coba lagi
-Your session may have ended: log in again.,Sesi kamu mungkin sudah berakhir: masuk lagi.
+Your session may have ended: log in again.,Sesi Anda mungkin sudah berakhir: masuk lagi.
 ERP Admin,Admin ERP
 Expense Entry,Catatan Biaya
 Expense Category,Kategori Biaya
@@ -419,23 +419,23 @@ Per machine shift: the amount for one machine in one shift.,Per shift mesin: jum
 {0} shifts · {1} days 24 h · {2} days 12 h,{0} shift · {1} hari 24 jam · {2} hari 12 jam
 "{0} has no stock in {1} yet: receive it there before recording output, or recording fails.","{0} belum ada stoknya di {1}: terima barangnya di sana dulu sebelum mencatat hasil produksi, kalau tidak pencatatan gagal."
 Missing Data,Data Belum Lengkap
-Check,Pemeriksaan
+Check,Pemeriksaan,Missing Data
 What happens,Akibatnya
 How to fix,Cara membetulkan
 No packing set,Kemasan belum diisi
 Packing is not used up and its cost is not counted.,Kemasan tidak ikut terpakai dan biayanya tidak dihitung.
-Fill the Packing table of the item,Isi tabel Packing di barangnya
+Fill the Packing table of the item,Isi tabel Kemasan di barangnya
 No pigment for the colour,Pigmen warna ini belum ada
 No pigment is used up for these products and its cost is not counted.,Barang ini tidak memakai pigmen dan biayanya tidak dihitung.
 Make the pigment of this colour,Buat pigmen warna ini
 No selling price,Harga jual belum ada
-A Sales Order line starts at 0.,Baris Sales Order mulai dari 0.
+A Sales Order line starts at 0.,Baris Pesanan Penjualan mulai dari 0.
 Add a selling price,Tambah harga jual
 No operator wage expense,Biaya gaji operator belum ada
 Operator wages are not counted in Monthly Expenses.,Gaji operator tidak dihitung di Biaya Bulanan.
 Add the Gaji Operator expense,Tambah biaya Gaji Operator
 No machine capacity,Kapasitas mesin belum ada
-"Any machine is allowed for it, and Plan vs Actual has no target.","Semua mesin boleh membuatnya, dan Plan vs Actual tidak punya target."
+"Any machine is allowed for it, and Plan vs Actual has no target.","Semua mesin boleh membuatnya, dan Rencana vs Aktual tidak punya target."
 Add a Machine Capacity row,Tambah baris Kapasitas Mesin
 No stock,Stok kosong
 Recording output fails while it is out of stock.,Pencatatan hasil produksi gagal selama stoknya kosong.
@@ -447,41 +447,41 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "{0}: pick the machine, the price follows it.","{0}: pilih mesinnya, harganya ikut mesin."
 {0} has no price on {1}. Machines: {2},{0} tidak punya harga di {1}. Mesin: {2}
 "{0}: on {1} the price is {2}, not {3}.","{0}: di {1} harganya {2}, bukan {3}."
-"Goods in and moves between warehouses","Barang masuk dan pindah gudang"
-"Goods sent to customers","Barang yang dikirim ke pelanggan"
-"Products, materials and packing","Produk, bahan, dan kemasan"
-"Brand codes and their inserts","Kode merk dan jumlah insertnya"
+Goods in and moves between warehouses,Pindah antar gudang
+Goods sent to customers,Barang yang dikirim
+"Products, materials and packing","Produk, bahan, kemasan"
+Brand codes and their inserts,Kode merek dan insert
 "The factory and Pluit warehouses","Gudang pabrik dan Pluit"
-"Stock per item and warehouse","Stok per barang dan gudang"
-"Every stock movement","Semua pergerakan stok"
+Stock per item and warehouse,Sisa barang sekarang
+Every stock movement,Riwayat keluar masuk
 "Documents without a photo yet","Dokumen yang belum ada fotonya"
 "Your customers","Daftar pelanggan"
-"Customer orders","Pesanan pelanggan"
+Customer orders,Pesanan dari pelanggan
 "Bills to customers","Tagihan ke pelanggan"
 "Money in and out","Uang masuk dan keluar"
-"Monthly sales per item","Penjualan bulanan per barang"
+Monthly sales per item,Penjualan per bulan
 "Your suppliers","Daftar pemasok"
 "Materials to buy","Bahan yang perlu dibeli"
 "Orders to suppliers","Pesanan ke pemasok"
-"Goods received from suppliers","Barang diterima dari pemasok"
+Goods received from suppliers,Barang yang datang
 "Bills from suppliers","Tagihan dari pemasok"
-"Wages, electricity and other costs","Gaji, listrik, dan biaya lain"
-"All costs of a month","Semua biaya dalam sebulan"
-"Live view of every machine","Status semua mesin secara langsung"
-"What to make, on which machine","Barang apa dibuat di mesin mana"
-"Output per shift, like the Excel sheet","Hasil per shift, seperti Excel harian"
-"Target against output","Target dibanding hasil"
-"Speed and material per machine","Kecepatan dan bahan per mesin"
-"The machines and their details","Data mesin dan rinciannya"
+"Wages, electricity and other costs","Listrik, upah, lainnya"
+All costs of a month,Total biaya sebulan
+Live view of every machine,Lihat semua mesin
+"What to make, on which machine","Bikin apa, di mesin mana"
+"Output per shift, like the Excel sheet",Catat hasil tiap shift
+Target against output,Target dan hasilnya
+Speed and material per machine,Kecepatan dan bahan tiap mesin
+The machines and their details,Daftar mesin
 "Workstation","Mesin"
 "Production plan per month","Rencana produksi per bulan"
 "Materials the plan needs","Bahan yang dibutuhkan rencana"
-"Can each order ship on time","Apakah pesanan bisa dikirim tepat waktu"
-"The recipe of each product","Resep tiap produk"
-"Expected sales","Perkiraan penjualan"
-"Days to make or buy an item","Lama hari membuat atau membeli barang"
-"Office projects","Proyek kantor"
-"Tasks given to you","Tugas untuk kamu"
+Can each order ship on time,Barang cukup atau kurang
+The recipe of each product,Bahan untuk tiap produk
+Expected sales,Perkiraan bulan depan
+Days to make or buy an item,Berapa hari membuat barang
+Office projects,Proyek kantor dan tugasnya
+Tasks given to you,Tugas untuk Anda
 "Hours worked on projects","Jam kerja di proyek"
 "Staff records","Data karyawan"
 "Clock in and out","Absen masuk dan pulang"
@@ -491,24 +491,24 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "Who works which shift","Siapa kerja di shift mana"
 "Days off","Hari libur"
 "Leave days given","Jatah cuti"
-"Accounts and roles","Akun dan peran"
+Accounts and roles,Akun dan hak akses
 "Company details","Data perusahaan"
-"Opening stock and stock counts","Stok awal dan stock opname"
+Opening stock and stock counts,Stok awal dan hitung ulang
 "Stock options","Pengaturan stok"
 "Selling options","Pengaturan penjualan"
 "Buying options","Pengaturan pembelian"
 "Production options","Pengaturan produksi"
-"Why pieces are rejected","Alasan barang reject"
+Why pieces are rejected,Kenapa barang ditolak
 "Accounting options","Pengaturan akuntansi"
 "Project options","Pengaturan proyek"
 "HR options","Pengaturan HR"
-"Data still to fill in","Data yang belum diisi"
+Data still to fill in,Data yang masih kosong
 "Backups and the PC backup installer","Backup dan installer backup PC"
 "PC Backup Installer","Installer Backup PC"
 "Download Backups","Unduh Backup"
 "Download Files Backup","Unduh Backup File"
 "Search…","Cari…"
-"In Qty","Kuantitas Masuk"
+In Qty,Qty Masuk
 "Home","Beranda"
 "Reload","Muat ulang"
 "My Settings","Pengaturan"
@@ -516,12 +516,11 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "Manage Dock","Atur Dock"
 "Confirm","Konfirmasi"
 "Are you sure you want to log out?","Yakin ingin keluar?"
-"Password changed","Kata sandi diubah"
+Password changed,Password diganti
 "Confirm","Konfirmasi","Title of confirmation dialog"
-Shift Calendar,Jadwal Shift
+Shift Calendar,Kalender Shift
 Only for the Seal Cap machines: {0}.,Khusus mesin Seal Cap: {0}.
-"Seal Cap: who works day, night or is off","Seal Cap: siapa masuk pagi, malam, libur"
-The shift calendar could not be loaded.,Jadwal shift tidak bisa dimuat.
+The shift calendar could not be loaded.,Kalender shift tidak bisa dimuat.
 Day,Pagi,Shift
 Night,Malam,Shift
 Off,Libur,Shift
@@ -542,4 +541,910 @@ Pick a month.,Pilih bulan.
 {0} is in the list twice.,{0} tertulis dua kali.
 {0} is already in group {1}.,{0} sudah ada di group {1}.
 Shift Group,Group Shift
-The people of a group in the Shift Calendar.,Orang di tiap group pada Jadwal Shift.
+The people of a group in the Shift Calendar.,Orang di tiap group pada Kalender Shift.
+Every Day,Setiap Hari
+Costs,Biaya
+Data & Settings,Data & Pengaturan
+Super Admin,Super Admin
+Items and Prices,Barang dan Harga
+Sales and Projects,Penjualan dan Proyek
+People,Orang
+Completeness Check,Cek Kelengkapan
+All apps,Semua Aplikasi
+The Apps screen,Layar pilihan aplikasi
+Frappe's own settings,Pengaturan bawaan sistem
+Sales Order (SO),Pesanan Penjualan (SO)
+Purchase Order (PO),Pesanan Pembelian (PO)
+Work Order (WO),Perintah Produksi (WO)
+Delivery Note (DO),Surat Jalan (DO)
+Take the Order,Terima Pesanan
+The customer orders goods.,Pelanggan pesan barang.
+Check and Buy Materials,Cek dan Beli Bahan
+"Enough or short? If short, buy.","Cukup atau kurang? Kalau kurang, beli."
+Produce,Produksi
+"Run the machines, record the output.","Jalankan mesin, catat hasilnya."
+Ship,Kirim
+Bill the Customer,Tagih
+"Send the invoice, record the payment.","Kirim invoice, catat pembayarannya."
+The finished goods go to the customer.,Barang jadi dikirim ke pelanggan.
+Item Price,Harga Barang
+Selling and buying prices,Harga jual dan harga beli
+"Who works, who is off","Siapa masuk, siapa libur"
+"Good morning, {0}","Selamat pagi, {0}"
+"Good day, {0}","Selamat siang, {0}"
+"Good afternoon, {0}","Selamat sore, {0}"
+"Good evening, {0}","Selamat malam, {0}"
+What would you like to do?,Mau mengerjakan apa?
+Follow the steps from left to right. The blue button is the one used most.,Ikuti urutannya dari kiri ke kanan. Tombol biru paling sering dipakai.
+View,Tampilan
+Groups,Kelompok
+Workflow,Alur Kerja
+Search the menu,Cari menu
+No menu named like that.,Tidak ada menu dengan nama itu.
+More,Lainnya
+"Machines, prices, recipes, employees, users. Rarely opened, so kept together here.","Mesin, harga, resep, karyawan, pengguna. Jarang dibuka, jadi dikumpulkan di sini."
+"Invoices, attendance and the settings of the whole system.","Invoice, absensi, dan pengaturan seluruh sistem."
+Back to Home,Kembali ke Beranda
+"Fill in once, rarely changed.","Isi sekali, jarang diubah."
+Account menu,Menu akun
+{0} machines running,{0} mesin jalan
+{0} shifts not recorded yesterday,{0} shift kemarin belum diisi
+Yesterday is complete,Kemarin sudah lengkap
+"{0} ready, {1} short","{0} siap, {1} kurang"
+not delivered yet,belum dikirim
+not received yet,belum diterima
+not confirmed yet,belum dikonfirmasi
+in process,sedang jalan
+in the list,di daftar
+The view could not be saved.,Tampilan tidak bisa disimpan.
+Unknown view: {0},Tampilan tidak dikenal: {0}
+Home could not be drawn. These are your menus:,Beranda tidak bisa ditampilkan. Ini menu Anda:
+Accepted Qty in Stock UOM,Qty Diterima dalam Satuan Stok
+Actual Batch Quantity,Qty Batch Aktual
+Actual Qty (at source/target),Qty Aktual (di sumber/target)
+Add Serial / Batch No (Rejected Qty),Tambah No Seri / Batch (Qty Ditolak)
+Additional Transferred Qty,Qty Transfer Tambahan
+Against Sales Invoice,Terhadap Invoice Penjualan
+Against Stock Entry,Terhadap Mutasi Stok
+Allocate Full Amount to Stock Items,Alokasikan Seluruh Jumlah ke Barang Stok
+Allow purchase invoice creation without purchase order,Izinkan pembuatan Invoice Pembelian tanpa Pesanan Pembelian
+Allow sales invoice creation without delivery note,Izinkan pembuatan invoice penjualan tanpa surat jalan
+Allow sales invoice creation without sales order,Izinkan pembuatan invoice penjualan tanpa pesanan penjualan
+Amount Difference with Purchase Invoice,Selisih Jumlah dengan Invoice Pembelian
+Available Qty,Qty Tersedia
+Available Qty at Company,Qty Tersedia di Perusahaan
+Available Qty at Source Warehouse,Qty Tersedia di Gudang Sumber
+Available Qty at Target Warehouse,Qty Tersedia di Gudang Tujuan
+Available Qty at WIP Warehouse,Qty Tersedia di Gudang Barang dalam Proses
+Available Qty For Consumption,Qty Tersedia untuk Konsumsi
+Basic Rate (as per Stock UOM),Harga Dasar (sesuai Satuan Stok)
+BOM Explosion Item,Barang Rincian BOM
+BOM Item,Barang BOM
+BOM Secondary Item,BOM Barang Sekunder
+Customer Provided Item Cost,Biaya Barang yang Disediakan Pelanggan
+Day(s) after invoice date,Hari setelah Tanggal Invoice
+Day(s) after the end of the invoice month,Hari setelah akhir bulan Invoice
+Default Buying Cost Center,Pusat Biaya Pembelian Bawaan
+Default Discount Account,Akun Diskon Bawaan
+Default Expense Account,Akun Beban Bawaan
+Default Inventory Account,Akun Stok Bawaan
+Default Item Manufacturer,Produsen Barang Bawaan
+Default Price List,Daftar Harga Bawaan
+Default Selling Cost Center,Pusat Biaya Penjualan Bawaan
+Default Shift,Shift Bawaan
+Default Supplier,Pemasok Bawaan
+Default Warehouse,Gudang Bawaan
+Defaults,Nilai Bawaan
+Deferred Accounting Defaults,Bawaan Akuntansi Ditangguhkan
+Disassembled Qty,Qty Dibongkar
+Expenses Added To Stock Account,Akun Beban yang Ditambahkan ke Stok
+Expenses Added To Stock Contra Account,Akun Lawan Beban yang Ditambahkan ke Stok
+Finished Good Qty,Qty Barang Jadi
+Inventory,Stok
+Inventory Account Currency,Mata Uang Akun Stok
+Inventory Settings,Pengaturan Stok
+Inventory Valuation,Penilaian Stok
+Invoice Portion,Bagian invoice
+Is Finished Item,Adalah Barang Jadi
+Is Phantom Item,Adalah Barang Fantom
+Is Sub Assembly Item,Adalah Barang Sub Rakitan
+Is Subcontracted Item,Adalah Barang Subkontrak
+Item Default,Bawaan Barang
+Item Defaults,Bawaan Barang
+Max Sample Quantity,Maks. Qty Sampel
+Month(s) after the end of the invoice month,Bulan setelah akhir bulan invoice
+No of Shift,Jumlah Shift
+No of Workstations,Jumlah Mesin
+Operating Cost Per BOM Quantity,Biaya Operasional Per Qty BOM
+Packed Qty,Qty Dikemas
+Parent Item,Barang Induk
+Picked Qty,Qty Diambil
+Picked Qty (in Stock UOM),Qty Diambil (dalam Satuan Stok)
+Process Loss Qty,Qty Susut Proses
+Production Plan Qty,Qty Rencana Produksi
+Purchase Defaults,Bawaan Pembelian
+Qty (Company),Qty (Perusahaan)
+Qty (Warehouse),Qty (Gudang)
+Qty as per Stock UOM,Qty sesuai Satuan Stok
+Qty as Per Stock UOM,Qty sesuai Satuan Stok
+Qty Consumed Per Unit,Qty Dikonsumsi Per Satuan
+Qty in Stock UOM,Qty dalam Satuan Stok
+Qty to Be Consumed,Qty yang Akan Dikonsumsi
+Quantity,Qty
+Quantity (Output Qty),Qty (Qty Output)
+Quantity and Rate,Qty dan Harga
+Quantity Difference,Selisih Qty
+Rate of Stock UOM,Harga per Satuan Stok
+Raw Material Item Code,Kode Barang Bahan Baku
+Re-order Qty,Qty Pemesanan Ulang
+Rejected Quantity,Qty Ditolak
+Reserve Stock,Reservasi Stok
+Returned Qty ,Qty Dikembalikan
+Returned Qty in Stock UOM,Qty Dikembalikan dalam Satuan Stok
+Sales Defaults,Bawaan Penjualan
+Sales Forecast Item,Barang Perkiraan Penjualan
+Sales Invoice No,No. Invoice Penjualan
+Sample Quantity,Qty Sampel
+Secondary Items,Barang Sekunder
+Secondary Items (as per BOM),Barang Sekunder (sesuai BOM)
+Secondary Items Cost,Biaya Barang Sekunder
+Secondary Items Cost (Company Currency),Biaya Barang Sekunder (Mata Uang Perusahaan)
+Select Items,Pilih Barang
+Set Operating Cost Based On BOM Quantity,Tetapkan Biaya Operasional Berdasarkan Qty BOM
+Shift Time (In Hours),Waktu Shift (Dalam Jam)
+Source Stock Entry (Manufacture),Mutasi Stok Sumber (Produksi)
+Stock Entry (Outward GIT),Mutasi Stok (Keluar GIT)
+Stock Levels,Tingkat Stok
+Stock Reserved,Stok Direservasi
+Stock Reserved Qty,Jumlah Stok Direservasi
+Stock Reserved Qty (in Stock UOM),Jumlah Direservasi Stok (dalam Satuan Stok)
+Subcontracted Item,Barang Subkontrak
+Subcontracted Quantity,Qty Subkontrak
+Total Purchase Cost (via Purchase Invoice),Total Biaya Pembelian (melalui Invoice Pembelian)
+Total Workstation Time (In Hours),Total Waktu Mesin (Dalam Jam)
+UOM Conversion Detail,Detil Satuan Konversi
+UOM Conversion Factor,Faktor Konversi Satuan
+Work Order Additional Item,Barang Tambahan Perintah Produksi
+Work Order Qty,Qty Perintah Produksi
+Workstation Cost,Biaya Mesin
+Workstation Status,Status Mesin
+"Allow users to log in without a password, using a login link sent to their email","Izinkan pengguna masuk tanpa password, menggunakan tautan masuk yang dikirim ke email mereka"
+Both login and password required,Masuk dan password keduanya diperlukan
+Disable Username/Password Login,Nonaktifkan login nama pengguna/password
+Failed to change password.,Gagal mengubah password.
+Forgot Password?,Lupa password?
+Generate Random Password,Buat password acak
+Incorrect User or Password,Pengguna atau password salah
+Login with username and password is not allowed.,Login dengan nama pengguna dan password tidak diizinkan.
+Logout From All Devices After Changing Password,Keluar dari semua perangkat setelah mengubah password
+Minimum Password Score,Skor Minimum password
+Most probably your password is too long.,Kemungkinan besar password Anda terlalu panjang.
+New password cannot be same as old password,Password baru tidak boleh sama dengan password lama
+Password cannot be filtered,Password tidak dapat difilter
+Password changed successfully.,Password berhasil diubah.
+Password for Base DN,Password untuk Base DN
+Password is required or select Awaiting Password,Password diperlukan atau pilih Menunggu password
+Password is required.,Password wajib diisi.
+Password missing in Email Account,Password tidak ditemukan di Akun Email
+Password not found for {0} {1} {2},Password tidak ditemukan untuk {0} {1} {2}
+Password requirements not met,Persyaratan password tidak terpenuhi
+Password size exceeded the maximum allowed size,Ukuran password melebihi ukuran maksimum yang diizinkan
+Password size exceeded the maximum allowed size.,Ukuran password melebihi ukuran maksimum yang diizinkan.
+Passwords do not match,Password tidak cocok
+Passwords do not match!,Password tidak cocok!
+Please enter your new password.,Silakan masukkan password baru Anda.
+Please enter your old password.,Silakan masukkan password lama Anda.
+Please select Minimum Password Score,Harap pilih Skor Minimum password
+Security Alert: Your password has been changed.,Peringatan Keamanan: password Anda telah diubah.
+Set Password,Atur password
+The user can view Sales Invoices but cannot modify any field values in them.,Pengguna dapat melihat Invoice Penjualan tetapi tidak dapat mengubah nilai kolom apa pun di dalamnya.
+This is a top-100 common password.,Ini adalah password top-100 yang umum.
+To generate password click {0},"Untuk membuat password, klik {0}"
+Update Password,Perbarui password
+Use ASCII encoding for password,Gunakan pengkodean ASCII untuk password
+Verify Password,Verifikasi password
+Your new password has been set successfully.,Password baru Anda telah berhasil diatur.
+Your old password is incorrect.,Password lama Anda tidak benar.
+(Total Workstation Time / Manufacturing Time) * 60,(Total Waktu Mesin / Waktu Manufaktur) * 60
+A Holiday List can be added to exclude counting these days for the Workstation.,Daftar Hari Libur dapat ditambahkan untuk mengecualikan penghitungan hari-hari ini untuk Mesin.
+"Account to track value added to stock via Stock Entry, Stock Reconciliation or Landed Cost Voucher","Akun untuk melacak nilai yang ditambahkan ke stok melalui Mutasi Stok, Rekonsiliasi Stok, atau Voucher Biaya Perolehan"
+Action if Quality Inspection is not submitted,Tindakan jika Inspeksi Mutu belum dikonfirmasi
+Adjustment based on Purchase Invoice rate,Penyesuaian berdasarkan harga Invoice Pembelian
+Against Sales Invoice Item,Terhadap Barang Invoice Penjualan
+All items have already been transferred for this Work Order.,Semua barang telah ditransfer untuk Perintah Produksi ini.
+Allow Editing of Items and Quantities in Work Order,Izinkan Pengeditan Barang dan Jumlah di Perintah Produksi
+Allow material consumptions without immediately manufacturing finished goods against a Work Order,Izinkan konsumsi material tanpa langsung memproduksi Barang Jadi terhadap Perintah Produksi
+Allow to edit stock UOM qty for Stock Entry,Izinkan mengedit qty Satuan Stok untuk Mutasi Stok
+"As there are sufficient Sub Assembly Items, Work Order is not required for Warehouse {0}.","Karena Barang Sub Rakitan mencukupi, Perintah Produksi tidak diperlukan untuk Gudang {0}."
+BOM {0} must be submitted,BOM {0} harus dikonfirmasi dulu
+Bill for rejected quantity in Purchase Invoice,Tagih untuk qty yang ditolak di Invoice Pembelian
+Can not close Work Order. Since {0} Job Cards are in Work In Progress state.,Tidak dapat menutup Perintah Produksi. Karena {0} Kartu Kerja berada dalam status Pekerjaan Dalam Proses.
+Cannot cancel transaction for Completed Work Order.,Tidak dapat membatalkan transaksi untuk Perintah Produksi yang Sudah Selesai.
+Cannot create Work Orders from a stopped Material Request,Tidak dapat membuat Perintah Produksi dari Permintaan Material yang dihentikan
+Cannot disassemble {0} qty against Stock Entry {1}. Only {2} qty available to disassemble.,Tidak dapat membongkar {0} qty terhadap Mutasi Stok {1}. Hanya {2} qty yang tersedia untuk dibongkar.
+Closed Work Order can not be stopped or Re-opened,Perintah Produksi yang Ditutup tidak dapat dihentikan atau dibuka kembali
+Completed Work Orders,Perintah Produksi Selesai
+Components can be returned only after Work Order {0} is Completed or Closed,Komponen hanya dapat dikembalikan setelah Perintah Produksi {0} Selesai atau Ditutup
+Create Purchase Invoice,Buat Invoice Pembelian
+Create Sales Invoice,Buat Invoice Penjualan
+Create Stock Entry,Buat Mutasi Stok
+Create Work Order,Buat Perintah Produksi
+Create Workstation,Buat Mesin
+Creating Opening Stock Entry...,Membuat Mutasi Stok Awal...
+Creating Purchase Invoices ...,Membuat Invoice Pembelian ...
+Creating Sales Invoices ...,Membuat Invoice Penjualan ...
+Creating Stock Entry,Membuat Mutasi Stok
+Default Workstation,Mesin Bawaan
+Duplicate Sales Invoices found,Invoice Penjualan duplikat ditemukan
+Enable if this item is provided by a customer and received via Stock Entry.,Aktifkan jika barang ini disediakan oleh pelanggan dan diterima melalui Mutasi Stok.
+Enabling the check box will fetch timesheet on select of a Project in Sales Invoice,"Dengan mengaktifkan kotak centang, Lembar Waktu akan diambil saat memilih Proyek di Invoice Penjualan."
+"Every work order, how far along it is, and what is late.","Setiap Perintah Produksi, seberapa jauh kemajuannya, dan mana yang terlambat."
+Fetch Timesheet in Sales Invoice,Ambil Lembar Waktu di Invoice Penjualan
+Finished Item {0} does not match with Work Order {1},Barang Jadi {0} tidak cocok dengan Perintah Produksi {1}
+For Work Order,Untuk Perintah Produksi
+Get Items from Material Requests against this Supplier,Dapatkan Barang dari Permintaan Material terhadap Pemasok ini
+Get Secondary Items,Ambil Barang Sekunder
+Get Stock,Ambil Stok
+Get Sub Assembly Items,Ambil Barang Sub Rakitan
+If this is unchecked Journal Entries will be saved in a Draft state and will have to be submitted manually,"Jika opsi ini tidak dicentang, Entri Jurnal akan disimpan dalam status draf dan harus dikonfirmasi dulu secara manual"
+In Words will be visible once you save the Sales Invoice.,Terbilang akan terlihat setelah Anda menyimpan Invoice Penjualan.
+Insufficient Stock for Batch,Stok Tidak Cukup untuk Batch
+Insufficient Stock for Product Bundle Items,Stok Tidak Mencukupi untuk Barang Bundel Produk
+Invalid Purchase Invoice,Invoice Pembelian Tidak Valid
+Invalid Sales Invoices,Invoice Penjualan Tidak Valid
+Is Delivery Note required to create Sales Invoice?,Apakah Surat Jalan wajib untuk membuat Invoice Penjualan?
+Is Purchase Order required for Purchase Invoice & Receipt creation?,Apakah Pesanan Pembelian wajib untuk pembuatan Invoice Pembelian & Penerimaan?
+Is Purchase Receipt required for Purchase Invoice creation?,Apakah Penerimaan Pembelian diperlukan untuk pembuatan Invoice Pembelian?
+Is Sales Order required to create Sales Invoice/Delivery Note?,Apakah Pesanan Penjualan diperlukan untuk membuat Invoice Penjualan/Surat Jalan?
+Issued Items Against Work Order,Barang yang Diterbitkan Melawan Perintah Produksi
+Kindly cancel the Manufacturing Entries first against the work order {0}.,Silakan batalkan terlebih dahulu Entri Manufaktur terhadap Perintah Produksi {0}.
+Make Purchase / Work Order,Buat Pembelian / Perintah Produksi
+Make Sales Invoice,Buat Invoice Penjualan
+Make Serial No / Batch from Work Order,Buat No. Serial / Batch dari Perintah Produksi
+Material Request used to make this Stock Entry,Permintaan Material yang digunakan untuk membuat Mutasi Stok ini
+Monthly Completed Work Order,Perintah Produksi Selesai Bulanan
+Monthly Completed Work Orders,Perintah Produksi Selesai Bulanan
+Monthly Total Work Orders,Total Perintah Produksi Bulanan
+New Purchase Invoice,Invoice Pembelian Baru
+New Sales Invoice,Invoice Penjualan Baru
+New Serial No cannot have Warehouse. Warehouse must be set by Stock Entry or Purchase Receipt,No. Seri baru tidak dapat memiliki Gudang. Gudang harus diatur oleh Mutasi Stok atau Nota Pembelian
+No Work Orders were created,Tidak ada Perintah Produksi yang dibuat
+No {0} linked to this Work Order.,Tidak ada {0} yang tertaut dengan Perintah Produksi ini.
+Once the Work Order is Closed. It can't be resumed.,"Setelah Perintah Produksi ditutup, tidak dapat dilanjutkan kembali."
+Only if the PDF is password protected,Hanya jika PDF dilindungi password
+Only one {0} entry can be created against the Work Order {1},Hanya satu entri {0} yang dapat dibuat terhadap Perintah Produksi {1}
+Only {0} {1} of {2} is pending in Work Order {3}.,Hanya {0} {1} dari {2} yang tertunda di Perintah Produksi {3}.
+Open Work Order Summary,Ringkasan Perintah Produksi Terbuka
+Open Work Order {0},Buka Perintah Produksi {0}
+Opening Purchase Invoice(s) have been created.,Invoice Pembelian Pembukaan telah dibuat.
+Opening Sales Invoice(s) have been created.,Invoice Penjualan Pembukaan telah dibuat.
+Operating Cost as per Work Order / BOM,Biaya Operasi sesuai Perintah Produksi / BOM
+Operation {0} does not belong to the work order {1},Operasi {0} bukan milik Perintah Produksi {1}
+Operation {0} is added multiple times in the work order {1},Operasi {0} ditambahkan beberapa kali dalam Perintah Produksi {1}
+Operation {0} is added multiple times in the work order {1}. Please select the operation row.,Operasi {0} ditambahkan beberapa kali dalam Perintah Produksi {1}. Silakan pilih baris operasi.
+Outgoing Bills (Sales Invoice),Tagihan Keluar (Invoice Penjualan)
+Overproduction Percentage For Work Order,Persentase Kelebihan Produksi untuk Perintah Produksi
+Overproduction for Sales and Work Order,Overproduksi untuk Penjualan dan Perintah Produksi
+PDF Password,Password PDF
+Password Required,Password Diperlukan
+Payment Requests made from Sales / Purchase Invoice will be put in Draft explicitly,Permintaan Pembayaran yang dibuat dari Invoice Penjualan / Pembelian akan secara eksplisit disimpan sebagai DRAF
+Pending Work Order,Perintah Produksi Tertunda
+"Per Day
+Shift Time (In Hours) * No of Workstations * No of Shift","Per Hari
+Waktu Shift (Dalam Jam) * Jumlah Mesin * Jumlah Shift"
+Plan a work order,Rencanakan Perintah Produksi
+Plan time logs outside Workstation working hours,Rencanakan Catatan Waktu di luar Jam Kerja Mesin
+"Planned Qty: Quantity, for which, Work Order has been raised, but is pending to be manufactured.","Qty Direncanakan: Qty, yang untuknya Perintah Produksi telah dibuat, tetapi masih tertunda untuk diproduksi."
+Planned Work Order,Perintah Produksi Direncanakan
+Please select a Work Order first.,Silakan pilih Perintah Produksi terlebih dahulu.
+Prevent Sales Invoice when Customer is Overdue,Cegah Invoice Penjualan saat Pelanggan Terlambat
+Process loss booked against the operations of this work order.,Susut Proses yang dipesan terhadap operasi Perintah Produksi ini.
+Purchase Invoice Advance,Uang Muka Invoice Pembelian
+Purchase Invoice Settings,Pengaturan Invoice Pembelian
+Purchase Invoice Trends,Pembelian Invoice Trends
+Purchase Invoice can be held after submitting.,Invoice Pembelian dapat ditahan setelah dikirim.
+Purchase Invoice cannot be made against an existing asset {0},Invoice Pembelian tidak dapat dilakukan terhadap aset yang ada {0}
+Purchase Invoice without any outstanding amount cannot be held.,Invoice Pembelian tanpa jumlah terutang tidak dapat ditahan.
+Purchase Invoices,Invoice Pembelian
+Quality Inspection {0} is not submitted for the item: {1},Inspeksi Mutu {0} belum dikonfirmasi untuk Barang: {1}
+References to Sales Invoices are Incomplete,Referensi ke Invoice Penjualan belum lengkap
+Repair Purchase Invoices,Invoice Pembelian Perbaikan
+Return Against Purchase Invoice,Retur Terhadap Invoice Pembelian
+Return Purchase Invoice cannot be held.,Invoice Pembelian Retur tidak dapat ditahan.
+Row #{0}: Cannot delete item {1} which has work order assigned to it.,Baris # {0}: Tidak dapat menghapus barang {1} yang memiliki Perintah Produksi yang ditetapkan untuknya.
+Row #{0}: Customer Provided Item {1} is not a part of Work Order {2},Baris #{0}: Barang yang Disediakan Pelanggan {1} bukan bagian dari Perintah Produksi {2}
+Row #{0}: Quality Inspection {1} is not submitted for the item: {2},Baris #{0}: Inspeksi Mutu {1} belum dikonfirmasi untuk barang: {2}
+"Row #{0}: Reference Document Type must be one of Purchase Order, Purchase Invoice or Journal Entry","Row # {0}: Dokumen Referensi Type harus menjadi salah satu Purchase Order, Invoice Pembelian atau Journal Entri"
+"Row #{0}: Reference Document Type must be one of Sales Order, Sales Invoice, Journal Entry or Dunning","Baris # {0}: Jenis Dokumen Referensi harus salah satu dari Pesanan Penjualan, Invoice Penjualan, Entri Jurnal atau Dunning"
+Row #{0}: Repair cost {1} exceeds available amount {2} for Purchase Invoice {3} and Account {4},Baris #{0}: Biaya perbaikan {1} melebihi jumlah yang tersedia {2} untuk Invoice Pembelian {3} dan Akun {4}
+Row #{0}: Source Warehouse {1} for item {2} must be same as Source Warehouse {3} in the Work Order.,Baris #{0}: Gudang Sumber {1} untuk barang {2} harus sama dengan Gudang Sumber {3} di Perintah Produksi.
+Row #{0}: Work Order exists against full or partial quantity of Item {1},Baris #{0}: Perintah Produksi sudah ada untuk sebagian atau seluruh qty Barang {1}
+Row #{0}: {1} {2} must be submitted,Baris #{0}: {1} {2} harus dikonfirmasi dulu
+Row {0} in {1} {2}: Work Order quantity after process loss {3} exceeds the remaining allowed quantity {4}.,Baris {0} di {1} {2}: Qty Perintah Produksi setelah susut proses {3} melebihi qty tersisa yang diizinkan {4}.
+Row {0}: Purchase Invoice {1} has no stock impact.,Baris {0}: Invoice Pembelian {1} tidak berpengaruh pada stok.
+Row {0}: Sales Invoice {1} is already created for {2},Baris {0}: Invoice Penjualan {1} sudah dibuat untuk {2}
+Row {0}: Workstation or Workstation Type is mandatory for an operation {1},Baris {0}: Mesin atau Jenis Mesin wajib diisi untuk operasi {1}
+Sales Invoice Advance,Uang Muka Invoice Penjualan
+Sales Invoice Payment,Pembayaran Invoice Penjualan
+Sales Invoice Reference,Referensi Invoice Penjualan
+Sales Invoice Timesheet,Penjualan Invoice Timesheet
+Sales Invoice Transactions,Transaksi Invoice Penjualan
+Sales Invoice Trends,Trend Invoice Penjualan
+Sales Invoice does not have Payments,Invoice Penjualan tidak memiliki Pembayaran
+Sales Invoice is already consolidated,Invoice Penjualan sudah dikonsolidasi
+Sales Invoice is not created using POS,Invoice Penjualan tidak dibuat menggunakan POS
+Sales Invoice is not submitted,Invoice Penjualan belum dikonfirmasi
+Sales Invoice isn't created by user {},Invoice Penjualan tidak dibuat oleh pengguna {}
+Sales Invoice mode is activated in POS. Please create Sales Invoice instead.,Mode Invoice Penjualan diaktifkan di POS. Silakan buat Invoice Penjualan sebagai gantinya.
+Sales Invoice {0} must be deleted before cancelling this Sales Order,Invoice Penjualan {0} harus dihapus sebelum membatalkan Pesanan Penjualan ini
+Sample Retention Stock Entry,Mutasi Stok Retensi Sampel
+Save the Work Order to view linked documents.,Simpan Perintah Produksi untuk melihat Dokumen Tertaut.
+Serial and Batch Bundle {0} is not submitted,Bundel Serial dan Batch {0} belum dikonfirmasi
+Set Landed Cost Based on Purchase Invoice Rate,Tetapkan Biaya Perolehan Berdasarkan Harga Invoice Pembelian
+Source Stock Entry {0} has no finished goods quantity,Mutasi Stok sumber {0} tidak memiliki jumlah Barang Jadi
+Statement PDF Password,Password PDF Rekening Koran
+Stock Entries already created for Work Order {0}: {1},Mutasi Stok sudah dibuat untuk Perintah Produksi {0}: {1}
+Stock Entry Item,Barang Mutasi Stok
+Stock Entry {0} created,Mutasi Stok {0} dibuat
+Stock Entry {0} is not submitted,Mutasi Stok {0} belum dikonfirmasi
+Stock has been unreserved for work order {0}.,Stok telah dibatalkan reservasinya untuk Perintah Produksi {0}.
+"Stopped Work Order cannot be cancelled, Unstop it first to cancel","Perintah Produksi yang Berhenti tidak dapat dibatalkan, Hapus terlebih dahulu untuk membatalkan"
+Supplier Invoice No exists in Purchase Invoice {0},Pemasok Invoice ada ada di Purchase Invoice {0}
+System will automatically create the serial numbers / batch for the Finished Good on submission of work order,Sistem akan secara otomatis membuat nomor serial / batch untuk Barang Jadi saat pengiriman Perintah Produksi.
+The following Purchase Invoices are not submitted:,Invoice Pembelian berikut belum dikonfirmasi:
+The following vouchers are not submitted: {0},Voucher berikut belum dikonfirmasi: {0}
+The rate at which this item was last purchased via a Purchase Invoice. Auto-updated by the system.,Harga saat barang ini terakhir dibeli melalui Invoice Pembelian. Diperbarui otomatis oleh sistem.
+This is a Template BOM and will be used to make the work order for {0} of the item {1},Ini adalah BOM Templat dan akan digunakan untuk membuat Perintah Produksi untuk {0} dari Barang {1}.
+This is done to handle accounting for cases when Purchase Receipt is created after Purchase Invoice,Ini dilakukan untuk menangani akuntansi untuk kasus-kasus ketika Tanda Terima Pembelian dibuat setelah Invoice Pembelian
+Updating Work Order status,Memperbarui Status Perintah Produksi
+Valuation rate for the item as per Sales Invoice (Only for Internal Transfers),Harga penilaian barang sesuai Invoice Penjualan (Hanya untuk Transfer Internal)
+WIP Work Orders,Perintah Produksi Barang dalam Proses
+Warn or stop if Item rate is changed in Delivery Notes and Sales Invoices generated from a Sales Order.,Peringatkan atau hentikan jika Harga Barang diubah pada Surat Jalan dan Invoice Penjualan yang dibuat dari Pesanan Penjualan.
+Warn or stop if Item rate is changed in Purchase Invoice or Purchase Receipt generated from a Purchase Order.,Peringatkan atau hentikan jika Harga Barang diubah pada Invoice Pembelian atau Penerimaan Pembelian yang dibuat dari Pesanan Pembelian.
+Work Order Analysis,Analisis Perintah Produksi
+Work Order Consumed Materials,Material Dikonsumsi Perintah Produksi
+Work Order Mismatch,Ketidakcocokan Perintah Produksi
+Work Order Not Finished,Perintah Produksi Belum Selesai
+Work Order Qty Analysis,Analisis Qty Perintah Produksi
+Work Order Stock Report,Laporan Stock Perintah Produksi
+Work Order Summary,Ringkasan Perintah Produksi
+Work Order cannot be created for following reason: <br> {0},Perintah Produksi tidak dapat dibuat karena alasan berikut:<br> {0}
+Work Order cannot be raised against a Item Template,Perintah Produksi tidak bisa dibuat untuk barang template
+Work Order has been {0},Perintah Produksi telah {0}
+Work Order must reference a row in Production Plan {0}.,Perintah Produksi harus mereferensikan baris di Rencana Produksi {0}.
+Work Order must reference only one Production Plan row.,Perintah Produksi hanya boleh mereferensikan satu baris Rencana Produksi.
+Work Order not created,Perintah Produksi tidak dibuat
+Work Order {0} created,Perintah Produksi {0} dibuat
+Work Order {0} has no produced qty,Perintah Produksi {0} tidak memiliki Qty Diproduksi
+Work Order {0} must be submitted,Perintah Produksi {0} harus dikonfirmasi dulu
+Work Order {0}: Job Card not found for the operation {1},Perintah Produksi {0}: Kartu Kerja tidak ditemukan untuk operasi {1}
+Work Orders,Perintah Produksi
+Work Orders in Progress,Perintah Produksi Sedang Berlangsung
+Workstation Dashboard,Dasbor Mesin
+Workstation Operating Component,Komponen Operasi Mesin
+Workstation Operating Component Account,Akun Komponen Operasi Mesin
+Workstation is closed on the following dates as per Holiday List: {0},Mesin ditutup pada tanggal berikut sesuai Hari Libur Daftar: {0}
+Workstations,Mesin
+Write down what goes into a product and make it with a work order.,Tulis apa saja yang dibutuhkan untuk sebuah produk dan buat dengan Perintah Produksi.
+Wrong Password,Password salah
+You can't make any changes to Job Card since Work Order is closed.,Anda tidak dapat membuat perubahan apa pun pada Kartu Kerja karena Perintah Produksi sudah ditutup.
+{0} ({1}) cannot be greater than planned quantity ({2}) in Work Order {3},{0} ({1}) tidak boleh lebih besar dari qty yang direncanakan ({2}) dalam Perintah Produksi {3}
+{0} against Sales Invoice {1},{0} terhadap Invoice Penjualan {1}
+{0} {1} has not been submitted so the action cannot be completed,{0} {1} belum dikonfirmasi sehingga tindakan tidak dapat diselesaikan
+<b>Example:</b> SAL-{first_name}-{date_of_birth.year} <br>This will generate a password like SAL-Jane-1972,<b>Contoh:</b> SAL-{first_name}-{date_of_birth.year} <br>Ini akan membuat password seperti SAL-Jane-1972
+Attendance not submitted for {0} as {1} is on leave.,Kehadiran untuk {0} belum dikonfirmasi karena {1} sedang cuti.
+"Note: Your salary slip is password protected, the password to unlock the PDF is of the format {0}.",Catatan: Slip gaji Anda dilindungi password; password untuk membuka kunci PDF memiliki format {0}.
+Unsubmitted Appraisals,Penilaian belum dikonfirmasi
+{0} Appraisal(s) are not submitted yet,{0} Penilaian belum dikonfirmasi
+Submit,Konfirmasi
+Submit,Konfirmasi,Button in list view actions menu
+Submit,Konfirmasi,Primary action in dialog
+Submit,Konfirmasi,Primary action of prompt dialog
+Submitted,Sudah Dikonfirmasi
+Submitting,Mengonfirmasi,Freeze message while submitting a document
+Permanently Submit {0}?,Konfirmasi {0}? Sesudah ini isinya tidak bisa diubah lagi.
+Permanently Cancel {0}?,Batalkan {0}? Ini tidak bisa dikembalikan.
+Submit this document to confirm,Tekan Konfirmasi supaya dokumen ini berlaku
+Submit this document to complete this step.,Konfirmasi dokumen ini untuk menyelesaikan langkah ini.
+Submit this Leave Application to confirm.,Konfirmasi Pengajuan Cuti ini.
+Submit this Work Order for further processing.,Konfirmasi Perintah Produksi ini supaya bisa dijalankan.
+Submit Now,Konfirmasi sekarang
+Submit After Import,Konfirmasi Setelah Impor
+Submit {0} documents?,Konfirmasi {0} dokumen?,Title of confirmation dialog
+Document has been submitted,Dokumen sudah dikonfirmasi
+submit,konfirmasi
+submitted,dikonfirmasi
+{0} must be submitted,{0} harus dikonfirmasi dulu
+{0} {1} must be submitted,{0} {1} harus dikonfirmasi dulu
+{0} {1} is not submitted,{0} {1} belum dikonfirmasi
+{0} {1} is linked with the following submitted documents: {2},{0} {1} terhubung dengan dokumen yang sudah dikonfirmasi: {2}
+Linked with submitted documents,Terhubung dengan dokumen yang sudah dikonfirmasi
+"Once submitted, submittable documents cannot be changed. They can only be Cancelled and Amended.","Dokumen yang sudah dikonfirmasi tidak bisa diubah, hanya bisa dibatalkan lalu diperbaiki."
+Delivery Note {0} is not submitted,Surat Jalan {0} belum dikonfirmasi
+Purchase Order {0} is not submitted,Pesanan Pembelian {0} belum dikonfirmasi
+Purchase Receipt {0} is not submitted,Penerimaan Barang {0} belum dikonfirmasi
+Sales Order {0} is not submitted,Pesanan Penjualan {0} belum dikonfirmasi
+Sales Invoice {0} has already been submitted,Invoice Penjualan {0} sudah dikonfirmasi
+Material Request must be submitted to create Work Orders,Permintaan Barang harus dikonfirmasi dulu untuk membuat Perintah Produksi
+Selected document must be in submitted state,Dokumen yang dipilih harus sudah dikonfirmasi
+Production Plan Already Submitted,Rencana Produksi sudah dikonfirmasi
+Re-open,Buka Lagi
+Reopen,Buka Lagi
+Amend,Perbaiki
+Amendment Not Allowed,Tidak Boleh Diperbaiki
+Hold,Tahan
+Resume,Lanjutkan
+Left,Sudah Keluar,Employee
+Left,Kiri,alignment
+Left,Sudah Keluar
+Open,Terbuka,Sales Order
+Open,Terbuka,Project
+Open,Terbuka,Task
+Open,Menunggu Persetujuan,Leave Application
+To Bill,Belum Ditagih
+To Deliver,Belum Dikirim
+To Receive,Belum Diterima
+To Deliver and Bill,Belum Dikirim dan Belum Ditagih
+To Receive and Bill,Belum Diterima dan Belum Ditagih
+To Pay,Belum Dibayar
+Unpaid,Belum Dibayar
+Pending,Menunggu
+Not Saved,Belum Disimpan
+Saved,Tersimpan
+Not Started,Belum Mulai
+In Process,Sedang Jalan
+Enabled,Aktif
+Issued,Dikeluarkan
+Delivered,Terkirim
+Received,Diterima
+Partially Received,Diterima Sebagian
+Partially Delivered,Terkirim Sebagian
+Partly Delivered,Terkirim Sebagian
+Partly Billed,Ditagih Sebagian
+Partially Billed,Ditagih Sebagian
+Partly Paid,Dibayar Sebagian
+Receive,Terima
+Discard,Buang
+Discard,Buang,Button in web form
+Edit,Ubah
+Edit,Ubah,Button in list view actions menu
+Edit,Ubah,Edit grid row
+Print,Cetak,Button in list view actions menu
+Refresh,Muat Ulang
+Add row,Tambah Baris
+Filter,Filter
+Edit Filter,Ubah Filter
+Sort,Urutkan
+Missing Fields,Ada yang Belum Diisi
+Mandatory fields required in {0},Yang wajib diisi di {0}
+Value missing for,Belum diisi:
+Value missing,Belum diisi
+Insufficient Stock,Stok Tidak Cukup
+Get Items,Ambil Barang
+Get Items From,Ambil Barang dari
+Get Items from BOM,Ambil Barang dari Resep Produk
+Get Items from Product Bundle,Ambil Barang dari Paket
+Get Current Stock,Ambil Stok Sekarang
+Get Sales Orders,Ambil Pesanan Penjualan
+Update Items,Ubah Barang
+Grand Total,Total Akhir
+Rounded Total,Total Dibulatkan
+Letter Head,Kop Surat
+Email ID,Alamat Email
+Email Signature,Tanda Tangan Email
+New Password,Password Baru
+Set New Password,Isi Password Baru
+Awaiting Password,Menunggu Password
+Awaiting password,Menunggu password
+Change Password,Ganti Password
+Maintain Stock,Catat Stok
+Is Stock Item,Barang Stok
+Qty To Manufacture,Jumlah yang Dibuat
+Item To Manufacture,Barang yang Dibuat
+Item to Manufacture,Barang yang Dibuat
+Manufacture,Produksi
+Manufactured,Diproduksi
+Manufactured Qty,Qty Sudah Dibuat
+Manufacturer,Pabrik Pembuat
+Manufacturer Part Number,Nomor Part Pabrik Pembuat
+Manufacturing Section,Bagian Produksi
+Manufacturing Time,Waktu Produksi
+Include Item In Manufacturing,Ikut Dipakai di Produksi
+Required By,Dibutuhkan Tanggal
+Stock Entry Type,Jenis Mutasi
+Stock Entry Child,Baris Mutasi Stok
+Stock Entry Detail,Baris Mutasi Stok
+Material Transfer,Pindah Barang
+Material Receipt,Barang Masuk
+Material Issue,Barang Keluar
+Material Requests,Permintaan Barang
+Material Request Item,Baris Permintaan Barang
+Material Request Type,Jenis Permintaan
+Default Material Request Type,Jenis Permintaan Bawaan
+Material Transferred for Manufacture,Bahan Dipindah untuk Produksi
+Material Transferred for Manufacturing,Bahan Dipindah untuk Produksi
+Invoices,Invoice
+Additional Discount per Stock Unit,Diskon Tambahan per Satuan Stok
+Adjustment Entry,Entri Penyesuaian
+Against Blanket Order,Dari Pesanan Payung
+Blanket Order,Pesanan Payung
+Blanket Order Rate,Harga Pesanan Payung
+Allow Zero Valuation Rate,Boleh Nilai Stok Nol
+Valuation Rate,Nilai per Satuan
+Last Purchase Rate,Harga Beli Terakhir
+Current Valuation Rate,Nilai per Satuan Sekarang
+Incoming Rate,Nilai per Satuan Masuk
+Account Head,Akun
+Background,Latar Belakang
+Branch,Cabang
+Bio,Tentang
+Bio / Cover Letter,Tentang / Surat Lamaran
+Components,Komponen
+Cost,Biaya
+Cost Center,Pusat Biaya
+Costing Dashboard,Ringkasan Biaya
+Customer Group,Grup Pelanggan
+Daily,Harian
+Daily time to send,Jam kirim harian
+Weekly time to send,Jam kirim mingguan
+Delivery Note Item,Barang Surat Jalan
+Sales Order Item,Barang Pesanan Penjualan
+Purchase Order Item,Barang Pesanan Pembelian
+Purchase Receipt Item,Barang yang Diterima
+Production Item,Barang yang Dibuat
+Production Plan Item,Barang Rencana Produksi
+Work Order Item,Bahan Perintah Produksi
+Work Order Operation,Operasi Perintah Produksi
+Packed Item,Barang Paket
+Packed Items,Barang Paket
+Product Bundle,Paket Barang
+Product Bundle Item,Isi Paket Barang
+Dock,Dock
+Document Number,Nomor Dokumen
+Driver,Pengemudi
+Edit Posting Date and Time,Ubah Tanggal dan Jam
+Posting Date,Tanggal Catat
+Posting Time,Jam Catat
+Email users for progress updates,Email pengguna untuk kabar kemajuan
+Employee Document,Dokumen Karyawan
+Employment,Kepegawaian
+Expected End date,Perkiraan Tanggal Selesai
+Expected Start date,Perkiraan Tanggal Mulai
+Actual End date (via Timesheet),Tanggal Selesai Sebenarnya (dari Catatan Jam Kerja)
+Expense Account,Akun Biaya
+Finished Good,Barang Jadi
+First email,Email pertama
+Second email,Email kedua
+Floating,Mengambang
+Frequency to collect progress,Seberapa sering kemajuan ditanya
+From time,Dari jam
+To time,Sampai jam
+Hours,Jam
+ID,ID
+Include Exploded Items,Rinci Sampai Bahan Baku
+Do Not Explode,Jangan Dirinci
+Exploded Items,Bahan Baku Terinci
+Use Multi-Level BOM,Pakai Resep Bertingkat
+Internal Transfer,Pindah Internal
+Is Default,Bawaan
+Is Current,Yang Sekarang
+Is Customer Provided Item,Barang dari Pelanggan
+Is Return,Retur
+Item Attribute,Atribut Barang
+Item Attributes,Atribut Barang
+Item Code,Kode Barang
+Item Tax,Pajak Barang
+Items,Barang
+Landed Cost Taxes and Charges,Pajak dan Biaya Tambahan Sampai Gudang
+Landed Cost Voucher Amount,Jumlah Biaya Tambahan Sampai Gudang
+Last Step,Langkah Terakhir
+Margin,Margin
+Mobile No,No. HP
+Naming Series,Seri Penamaan
+Net Total,Total Bersih
+Net Total (Company Currency),Total Bersih (Mata Uang Perusahaan)
+Open,Buka
+Opening Stock,Stok Awal
+Current Stock,Stok Sekarang
+Ordered Qty,Qty Dipesan
+Output Item,Barang Hasil
+Output Item BOM,Resep Barang Hasil
+Output Qty,Qty Hasil
+Overview Dashboard,Ringkasan
+Paid Amount,Jumlah Dibayar
+Parent Warehouse,Gudang Induk
+Party Account,Akun Pihak
+Payment Terms,Syarat Pembayaran
+Payment Term,Syarat Pembayaran
+Payment Terms Template,Template Syarat Pembayaran
+Payments,Pembayaran
+Pick List,Daftar Ambil Barang
+Against Pick List,Dari Daftar Ambil Barang
+Planned End Date,Rencana Tanggal Selesai
+Planned Start Date,Rencana Tanggal Mulai
+Planned Qty,Qty Rencana
+Demand Qty,Qty Permintaan
+Plant Floor,Lantai Produksi
+Preferred Email,Email Utama
+Preferred Contact Email,Email Kontak Utama
+Process Loss %,Susut Proses %
+Produce Item per Operation,Barang Dibuat per Operasi
+Production Plan,Rencana Produksi
+Progress updates,Kabar kemajuan
+Projected Qty,Perkiraan Qty
+Project User,Pengguna Proyek
+Purchase Order Item Supplied,Bahan dari Pemasok di Pesanan Pembelian
+Purchase Receipt Item Supplied,Bahan dari Pemasok di Penerimaan Barang
+Purchase Receipt No,No. Penerimaan Barang
+Return Against Purchase Receipt,Retur dari Penerimaan Barang
+Return Against Delivery Note,Retur dari Surat Jalan
+Reference Purchase Receipt,Penerimaan Barang Asal
+Purchase Taxes and Charges,Pajak dan Biaya Pembelian
+Sales Taxes and Charges,Pajak dan Biaya Penjualan
+Purchasing,Pembelian
+Put Away Rule,Aturan Penempatan
+Rejected Warehouse,Gudang Reject
+Report Settings,Pengaturan Laporan
+Reports to,Atasan
+Requested Qty,Qty Diminta
+Required Items,Bahan yang Dibutuhkan
+Reserve Warehouse,Gudang Cadangan
+Serial No,No. Seri
+Serial Number Series,Format No. Seri
+Show My Space,Tampilkan Ruang Saya
+Source Warehouse,Gudang Asal
+Default Source Warehouse,Gudang Asal Bawaan
+Set Source Warehouse,Gudang Asal
+Set Target Warehouse,Gudang Tujuan
+Set From Warehouse,Dari Gudang
+Target Warehouse,Gudang Tujuan
+Split view in reports,Layar terbagi di laporan
+Stock Reconciliation Item,Baris Stok Opname
+Stock Qty,Qty Stok
+Stock Uom,Satuan Stok
+Subcontracted Qty,Qty Subkontrak
+Supplied Qty,Qty Dipasok
+Supplier Name,Nama Pemasok
+Task Progress,Kemajuan Tugas
+Tax,Pajak
+Taxes,Pajak
+Tax Id,NPWP
+Tax ID,NPWP
+Terms & Conditions,Syarat & Ketentuan
+Terms and Conditions Details,Isi Syarat dan Ketentuan
+Time Zone,Zona Waktu
+To Warehouse (Optional),Ke Gudang (Opsional)
+Total Amount,Jumlah Total
+Total Billable amount (via Timesheet),Total Bisa Ditagih (dari Catatan Jam Kerja)
+Total Billed amount (via Sales Invoice),Total Ditagih (dari Invoice Penjualan)
+Total Sales amount (via Sales Order),Total Penjualan (dari Pesanan Penjualan)
+Total Costing Amount (via Timesheet),Total Biaya (dari Catatan Jam Kerja)
+Total Consumed Material Cost,Total Biaya Bahan Terpakai
+Total Quantity,Total Qty
+Transfer,Pindah
+Transferred Qty,Qty Dipindah
+Skip Material Transfer,Lewati Pindah Bahan
+User Agent,Peramban
+Variants,Varian
+Verified On,Diverifikasi Pada
+WIP Warehouse,Gudang Barang Dalam Proses
+WIP WH,Gudang Barang Dalam Proses
+Workstation Name,Nama Mesin
+Workstation Type,Jenis Mesin
+Workstation Working Hour,Jam Kerja Mesin
+Actual Qty,Qty Sebenarnya
+BOM No,Resep Produk
+Default BOM,Resep Produk Bawaan
+From BOM,Dari Resep Produk
+Default Scrap Warehouse,Gudang Skrap Bawaan
+Customer PO No.,No. PO Pelanggan
+WO No.,No. WO
+Open Work Orders,Perintah Produksi Terbuka
+Sales Invoice Item,Barang Invoice Penjualan
+Purchase Invoice Item,Barang Invoice Pembelian
+Workstation / Machine,Mesin
+Allow purchase invoice creation without purchase receipt,Izinkan membuat Invoice Pembelian tanpa Penerimaan Barang
+Company {0} has no top warehouse group. Ask a Super Admin to add one.,Perusahaan {0} belum punya gudang induk. Minta Super Admin menambahkannya.
+Please enter Delivery Date,Isi dulu Tanggal Pengiriman
+Item Price added for {0} in Price List - {1},Harga {0} disimpan ke Daftar Harga {1}
+Row #{0}: Quantity for Item {1} cannot be zero.,Baris {0}: Qty barang {1} tidak boleh nol.
+Error: Value missing for {0}: {1},{0} belum lengkap. Isi dulu: {1}
+Error: Data missing in table {0},Tabel {0} masih kosong. Isi minimal satu baris.
+Target warehouse is mandatory for row {0},Baris {0}: isi dulu Gudang Tujuan
+Source warehouse is mandatory for row {0},Baris {0}: isi dulu Gudang Asal
+Source and target warehouse cannot be same for row {0},Baris {0}: Gudang Asal dan Gudang Tujuan tidak boleh sama
+Cannot cancel because submitted Stock Entry {0} exists,Tidak bisa dibatalkan: batalkan dulu Mutasi Stok {0}.
+Cannot delete or cancel because {0} {1} is linked with {2} {3} {4},{0} {1} tidak bisa dihapus atau dibatalkan karena masih dipakai di {2} {3} {4}
+Could not find {0},Tidak ditemukan: {0}
+Item Code required at Row No {0},Baris {0}: isi dulu Kode Barang
+User {0} does not have doctype access via role permission for document {1},Akun {0} tidak punya izin untuk {1}. Minta Admin kalau memang perlu.
+You can disable this {0} instead of deleting it.,"{0} ini tidak perlu dihapus, cukup dinonaktifkan."
+{0} units of {1} needed in {2} to complete this transaction.,Stok tidak cukup: kurang {0} {1} di {2}.
+{0} units of {1} needed in {2} on {3} {4} to complete this transaction.,Stok tidak cukup: kurang {0} {1} di {2} pada {3} {4}.
+{0} units of {1} needed in {2} on {3} {4} for {5} to complete this transaction.,Stok tidak cukup: kurang {0} {1} di {2} pada {3} {4} untuk {5}.
+Expected Delivery Date should be after Sales Order Date,Tanggal Pengiriman harus sesudah tanggal pesanan
+Item {0} is disabled,Barang {0} dinonaktifkan
+Error,Ada yang Salah
+Are you sure?,Anda yakin?
+This form has been modified after you have loaded it,Dokumen ini baru saja diubah orang lain. Muat ulang dulu halamannya.
+{0} {1} has been modified. Please refresh.,{0} {1} baru saja diubah orang lain. Muat ulang dulu halamannya.
+Attach,Lampirkan
+You do not have enough permissions to complete the action,Akun Anda tidak punya izin untuk ini.
+Overdue,Lewat Jatuh Tempo,Sales Invoice
+Overdue,Lewat Jatuh Tempo,Purchase Invoice
+Assign,Tugaskan
+Last Edited By You,Terakhir diubah oleh Anda
+Last Edited By {0},Terakhir diubah oleh {0}
+Upload,Unggah
+Item Type,Jenis Barang
+Delivery Schedule Item,Baris Jadwal Pengiriman
+submitted this document,mengonfirmasi dokumen ini
+{0} submitted this document,{0} mengonfirmasi dokumen ini
+{0} submitted this document {1},{0} mengonfirmasi dokumen ini {1},Form timeline
+You submitted this document,Anda mengonfirmasi dokumen ini,Form timeline
+You submitted this document {0},Anda mengonfirmasi dokumen ini {0},Form timeline
+Already amended as {0},Sudah diperbaiki sebagai {0}
+{0} cannot be amended because it is not cancelled. Please cancel the document before creating an amendment.,"{0} belum dibatalkan. Batalkan dulu, baru bisa diperbaiki."
+ERPNext will make a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.,Setiap barang masuk dan keluar dicatat di Kartu Stok. Jangan dicentang untuk jasa.
+Sets 'Target Warehouse' in each row of the items table.,Mengisi Gudang Tujuan di setiap baris barang.
+Sets 'Source Warehouse' in each row of the items table.,Mengisi Gudang Asal di setiap baris barang.
+This Item is a Variant of {0} (Template).,Barang ini varian dari {0} (template).
+"Quotations, orders, invoices and payments for this customer will show up here.","Penawaran, pesanan, invoice, dan pembayaran pelanggan ini muncul di sini."
+"Quotations, orders, bills and payments for this supplier will show up here.","Penawaran, pesanan, tagihan, dan pembayaran pemasok ini muncul di sini."
+The items ordered most often from this supplier.,Barang yang paling sering dipesan dari pemasok ini.
+No purchase orders from this supplier yet.,Belum ada pesanan pembelian ke pemasok ini.
+Supplier Specific Items,Barang Khusus Pemasok
+"When buying from this supplier, only these items can be selected.",Dari pemasok ini hanya barang berikut yang bisa dipilih.
+No limits set. Every item can be bought from this supplier.,Tidak dibatasi. Semua barang bisa dibeli dari pemasok ini.
+No limits set. Every item can be sold to this customer.,Tidak dibatasi. Semua barang bisa dijual ke pelanggan ini.
+No,No,Daily Input
+Back to default,Kembali ke default
+Click a date to change it.,Klik tanggal untuk mengubahnya.
+Change {0},Ubah {0}
+Group {0},Group {0}
+Group A,Group A
+Group B,Group B
+Group C,Group C
+Budi replaced by Andi,Budi diganti Andi
+Schedule saved,Jadwal tersimpan
+{0}: {1} groups.,{0}: {1} group.
+{0}: no group.,{0}: tidak ada group.
+Use the default,Pakai jadwal default
+{0} changed dates in {1} go back to the standard rotation. Other months and the names stay.,{0} tanggal yang diubah di {1} kembali ke jadwal default. Bulan lain dan nama-nama tidak berubah.
+Back to the standard rotation,Kembali ke jadwal default
+Shift Change,Perubahan Shift
+A date of the Shift Calendar that differs from the rotation.,Tanggal di Kalender Shift yang beda dari polanya.
+The Shift Calendar starts on {0}.,Kalender Shift mulai {0}.
+Prices per Region,Harga per Daerah
+Own prices for a region or customer,Harga khusus daerah atau pelanggan
+Sales List,Daftar Penjualan
+"Every sale of a month, paid or not","Semua penjualan sebulan, lunas atau belum"
+Send to Gudang Pluit,Kirim ke Gudang Pluit
+The prices could not be loaded.,Harga tidak bisa dimuat.
+Price list,Daftar harga
+Pick a region or customer,Pilih daerah atau pelanggan
+New price list,Daftar harga baru
+Pick a price list above. A customer without one buys at the normal price ({0}).,Pilih daftar harga di atas. Pelanggan tanpa daftar sendiri pakai harga normal ({0}).
+"No regional prices yet: every customer buys at the normal price ({0}). Make one with New price list, for example Harga Bandung.","Belum ada harga daerah: semua pelanggan pakai harga normal ({0}). Buat lewat Daftar harga baru, misalnya Harga Bandung."
+Customers with these prices: {0},Pelanggan dengan harga ini: {0}
+No customer has these prices yet.,Belum ada pelanggan dengan harga ini.
+Pick customers,Pilih pelanggan
+Search an item,Cari barang
+Show,Tampilkan
+All,Semua
+Own price,Harga khusus
+Normal price,Harga normal
+"Type only the prices that differ, they are saved by themselves. Empty = the normal price.","Isi harga yang beda saja, langsung tersimpan sendiri. Kosong = harga normal."
+Unit,Satuan
+Price here,Harga di sini
+Nothing matches. Try another word.,Tidak ada yang cocok. Coba kata lain.
+No item has a normal price yet. Fill it in Item Price first.,Belum ada barang yang punya harga normal. Isi dulu di Harga Barang.
+{0} to {1} of {2},{0} sampai {1} dari {2}
+Previous,Sebelumnya
+Next,Berikutnya
+Price of {0} per {1},Harga {0} per {1}
+"Type a number, with a comma for decimals: 24,5","Isi dengan angka, pakai koma untuk desimal: 24,5"
+"Saved: {0} per {1}, {2}","Tersimpan: {0} per {1}, {2}"
+Name,Nama
+"A region or one customer, for example Harga Bandung.","Nama daerah atau satu pelanggan, misalnya Harga Bandung."
+Customers who buy at {0},Pelanggan yang pakai {0}
+Customers,Pelanggan
+"A customer has one price list: picked here, it leaves its old one. Taken off, it buys at the normal price.",Satu pelanggan punya satu daftar harga: dipilih di sini berarti keluar dari daftar lamanya. Dihapus dari sini berarti pakai harga normal.
+Customers saved,Pelanggan tersimpan
+Pick a price list.,Pilih daftar harga.
+Pick an item.,Pilih barang.
+The price must be above 0. Leave it empty to use the normal price.,Harga harus lebih dari 0. Kosongkan untuk pakai harga normal.
+Give the price list a name.,Isi nama daftar harganya.
+There is already a price list with this name.,Sudah ada daftar harga dengan nama ini.
+The From date must be on or before the To date.,Tanggal Dari harus sebelum atau sama dengan tanggal Sampai.
+Invoice,Invoice
+Price,Harga
+Not paid yet,Belum dibayar
+From,Dari
+To,Sampai
+day,pagi
+night,malam
+off,libur
+{0} is below 0.,{0} kurang dari 0.
+{0} is empty.,{0} belum diisi.
+More than one item is named {0}: use its code.,Ada lebih dari satu barang bernama {0}: pakai kodenya.
+{0} has several colours or types: use the code of one.,{0} punya beberapa warna atau jenis: pakai kode salah satunya.
+No unit {0}.,Tidak ada satuan {0}.
+No price list {0}.,Tidak ada daftar harga {0}.
+Already in the app.,Sudah ada di aplikasi.
+An address needs a city.,Alamat harus ada kotanya.
+The group must be one of: {0}.,Grupnya harus salah satu dari: {0}.
+The price of {0} follows the machine.,Harga {0} ikut mesinnya.
+No new price.,Harga baru kosong.
+The price must be above 0.,Harga harus lebih dari 0.
+{0} is not sold per {1}.,{0} tidak dijual per {1}.
+was {0},tadinya {0}
+{0} has no stock.,{0} tidak punya stok.
+No warehouse {0}.,Tidak ada gudang {0}.
+Not counted.,Tidak dihitung.
+No cost known for {0}: fill Cost per Unit.,Harga modal {0} belum ada: isi kolom Harga Modal per Satuan.
+Pick what to import.,Pilih dulu mau impor apa.
+The same as row {0}.,Sama dengan baris {0}.
+The import page could not be loaded.,Halaman impor tidak bisa dimuat.
+"Customers, items, prices, stock counts","Pelanggan, barang, harga, hitungan stok"
+Skipped,Dilewati
+"New customers with phone, address and price list.","Pelanggan baru, lengkap dengan telepon, alamat, dan daftar harga."
+New suppliers with phone and address.,"Pemasok baru, lengkap dengan telepon dan alamat."
+Suppliers,Pemasok
+Materials and packing,Bahan dan kemasan
+New items without colours or types.,Barang baru yang tidak punya pilihan warna atau jenis.
+Selling prices,Harga jual
+"The template lists every item, only the new price is left to fill.","Template sudah berisi semua barang, tinggal isi harga barunya."
+Stock count,Hitungan stok
+"The template lists the stock now, only what you counted is left to fill.","Template sudah berisi stok sekarang, tinggal isi hasil hitungan."
+What do you want to import?,Mau impor apa?
+Download the template and fill it in Excel,"Unduh template, lalu isi di Excel"
+Choose the filled file,Pilih file yang sudah diisi
+"Check, then save","Cek dulu, baru simpan"
+Download template,Unduh template
+Pick one above first.,Pilih salah satu di atas dulu.
+Choose another file,Ganti file
+Choose file,Pilih file
+Saving...,Menyimpan...
+Reading the file...,Membaca file...
+Saved: {0} rows.,Tersimpan: {0} baris.
+"The stock count is a draft. Check it, then submit it: only then the stock changes.","Hitungan stok ini masih draf. Cek dulu, lalu konfirmasi: baru stoknya berubah."
+"Refused rows are left out. Fix them in Excel and choose the file again, or save the rest.","Baris yang ditolak tidak ikut. Betulkan di Excel lalu pilih filenya lagi, atau simpan sisanya saja."
+Save {0} rows,Simpan {0} baris
+New,Baru,Import
+Changed,Berubah,Import
+Type your question first.,Tulis dulu pertanyaannya.
+The question is too long: at most {0} characters.,Pertanyaannya terlalu panjang: maksimal {0} huruf.
+That was a lot of questions. Try again in an hour.,Pertanyaannya sudah banyak. Coba lagi satu jam lagi.
+The assistant has reached today's limit. Try again tomorrow.,Asisten sudah mencapai batas hari ini. Coba lagi besok.
+The assistant is not switched on yet.,Asisten belum aktif.
+The assistant is busy. Try again in a moment.,Asisten sedang sibuk. Coba lagi sebentar lagi.
+The assistant cannot answer now. Tell the IT team: the reason is in the Error Log.,Asisten tidak bisa menjawab sekarang. Beri tahu tim IT: alasannya ada di Error Log.
+The assistant cannot answer that. Ask it in another way.,Asisten tidak bisa menjawab itu. Coba tanya dengan kata lain.
+How do I record the output of a shift?,Cara mencatat hasil satu shift?
+How do I record rejects?,Cara mencatat reject?
+What if I typed a wrong number?,Kalau salah ketik angka bagaimana?
+How do I enter a customer's order?,Cara memasukkan pesanan pelanggan?
+How do I send goods and make the invoice?,Cara kirim barang lalu buat invoice?
+How do I set a different price for a region?,Cara membuat harga khusus per daerah?
+The assistant is not switched on yet. Only a Super Admin sees this.,Asisten belum aktif. Tulisan ini hanya terlihat oleh Super Admin.
+"Make an API key in the Claude Console, with a monthly spend limit.","Buat API key di Claude Console, dengan batas biaya per bulan."
+"Put it in the site config as {0}, then clear the cache.","Simpan di site config sebagai {0}, lalu bersihkan cache."
+Hello! Ask me how to do something in this app.,Halo! Tanya saja cara mengerjakan sesuatu di aplikasi ini.
+Looking it up...,Sedang mencari jawabannya...
+Assistant,Asisten
+New chat,Obrolan baru
+Type your question,Tulis pertanyaan
+Send,Kirim
+Answers come from AI and can be wrong. Do not type customer data or prices.,Dijawab oleh AI dan bisa salah. Jangan tulis data pelanggan atau harga.
+Ask the assistant,Tanya asisten
+Cheque/Reference No,No. Cek / Referensi
+Party Type,Jenis Pihak
+Party Name,Nama Pihak
+Accounts and Transaction Details,Akun dan Rincian Transaksi
+Is Return (Credit Note),Retur (Nota Kredit)
+Submitting...,Mengonfirmasi...
+{0} has been submitted successfully,{0} sudah dikonfirmasi
+Select Items to Manufacture,Pilih Barang yang Dibuat
+Select BOM and Qty for Production,Pilih Resep dan Qty yang Dibuat
+Create,Buat

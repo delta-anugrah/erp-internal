@@ -23,17 +23,22 @@ def buat_perusahaan(nama: str, abbr: str) -> str:
 	from erp_internal.setup import pastikan_setup
 
 	if not frappe.db.exists("Company", nama):
-		frappe.get_doc(
-			{
-				"doctype": "Company",
-				"company_name": nama,
-				"abbr": abbr,
-				"country": "Indonesia",
-				"default_currency": "IDR",
-				"create_chart_of_accounts_based_on": "Standard Template",
-				"chart_of_accounts": "Standard",
-			}
-		).insert(ignore_permissions=True)
+		# ERPNext names a new company's accounts in the session's language; the tests look for the English names.
+		bahasa, frappe.local.lang = frappe.local.lang, "en"
+		try:
+			frappe.get_doc(
+				{
+					"doctype": "Company",
+					"company_name": nama,
+					"abbr": abbr,
+					"country": "Indonesia",
+					"default_currency": "IDR",
+					"create_chart_of_accounts_based_on": "Standard Template",
+					"chart_of_accounts": "Standard",
+				}
+			).insert(ignore_permissions=True)
+		finally:
+			frappe.local.lang = bahasa
 	if not frappe.db.get_value("Company", nama, "erp_aktif"):
 		frappe.db.set_value("Company", nama, "erp_aktif", 1)
 	pastikan_setup()
@@ -325,7 +330,7 @@ def lampirkan(doctype: str, nama: str) -> str:
 
 def buat_perkiraan(company: str, items: list[str], dari: date, periode: int, tanggal: date | None = None):
 	"""A new draft Monthly Sales Forecast of `items` from `dari` for `periode` months, posted on `tanggal`
-	(default today), its parent warehouse the company's root warehouse. Its demand rows are left empty
+	(default today), its parent warehouse filled by `forecast.isi_gudang`. Its demand rows are left empty
 	(`forecast.isi` generates them)."""
 	from frappe.utils import getdate, today
 
@@ -339,7 +344,6 @@ def buat_perkiraan(company: str, items: list[str], dari: date, periode: int, tan
 			"frequency": "Monthly",
 			"from_date": dari,
 			"demand_number": periode,
-			"parent_warehouse": akar_gudang(company),
 			"selected_items": [{"item_code": k} for k in items],
 		}
 	).insert(ignore_permissions=True)

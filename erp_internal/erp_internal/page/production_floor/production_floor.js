@@ -57,7 +57,7 @@ frappe.pages["production-floor"].on_page_load = function (wrapper) {
 		const r = page.body[0].getBoundingClientRect();
 		if (r.width) Object.assign(host.style, { top: `${Math.max(0, r.top)}px`, left: `${Math.max(0, r.left)}px` });
 	};
-	Object.assign(host.style, { position: "fixed", right: "0", bottom: "0" });
+	Object.assign(host.style, { position: "fixed", right: "0" }); // bottom: erp_internal.bundle.css (the phone tab bar)
 	wrapper.fit();
 	$(window).on("resize", () => wrapper.fit());
 	// Desk hides the sidebar and moves the page body whenever it likes after the show: follow the layout itself.
