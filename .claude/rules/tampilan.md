@@ -45,7 +45,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   Daily Input (page `daily-input`, in place of the Production Entry list), Plan vs Actual, Machine Capacity, Shift Calendar (page `shift-calendar`) first (what Produksi reads), then Admin's (Workstation
   (`KHUSUS_ADMIN`: Produksi reads it but its menu leaves it out, `test_mesin_bukan_untuk_produksi`), Order
   Readiness, BOM, Sales Forecast, Item Lead Time), then MPS and MRP (Super Admin only). What Samuel did not ask for sits in
-  `KHUSUS_SUPER_ADMIN` and closes its lists (Abel 2026-12-01): Sales Invoice and Payment Entry in Selling, Material
+  `KHUSUS_SUPER_ADMIN` and closes its lists (Abel 2026-12-01; Sales Invoice and Payment Entry are Admin's since 2026-12-29, step "Bill the Customer"): Material
   Request and Purchase Invoice in Buying (after Expense Entry and Monthly Expenses), everything but Employee
   in HR (2026-12-29), so no lower profile's home has a gap; `menu_samping` builds `erp_sembunyi` from both tables; `SIDEBAR["Setup"]` and `PINTASAN["Home"]` hold
   Admin's four first (Users, Stock Reconciliation, Reject Reason, Missing Data (`kelengkapan.py`)), then the

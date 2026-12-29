@@ -45,7 +45,7 @@ class TestAlurProduksi(IntegrationTestCase):
 				["default_wip_warehouse", "default_fg_warehouse", "default_scrap_warehouse"],
 			),
 			(
-				gudang(self.pabrik, "Gudang Produksi"),
+				None,  # no transfer to a production warehouse (setup.GUDANG_PENSIUN)
 				gudang(self.pabrik, "Gudang Barang Jadi"),
 				gudang(self.pabrik, "Gudang Reject"),
 			),

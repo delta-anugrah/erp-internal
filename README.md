@@ -295,7 +295,7 @@ tools/manual_pdf.mjs [operator|admin]` then builds `docs/manual/pdf/` (both fold
   erp_internal.mesin_barang.muat` reads `erp_internal/data/mesin_barang.json` and makes a Machine Capacity row per
   template + Jenis and machine ("( n )" = the mould's cavities) (54 rows) and their BOMs (`docs/impor.md`, tested by `tests/test_mesin_barang.py`). Machines 1, 7, 9-13 are inactive (`mesin.json` `aktif`).
 - Production (`erp_internal/planning/`, module Planning): the company's Work Orders default to its Gudang
-  Produksi / Barang Jadi / Reject and items to their group's warehouse (`setup._produksi`). A draft monthly Sales
+  Barang Jadi / Reject (no material transfer, Gudang Produksi is retired: `setup.GUDANG_PENSIUN`) and items to their group's warehouse (`setup._produksi`). A draft monthly Sales
   Forecast gets "Fill from History" (`planning/forecast.py`: the last 3 full months of Sales History and submitted
   orders, rounded up), then MPS → MRP → Work Order; the Order Readiness report shows what is short and when to
   start (`planning/rumus.py`, design §10). It needs read permission on the chosen Company (and Warehouse);
@@ -331,20 +331,20 @@ opens by itself; several can be open at once. Frappe's own System app keeps its 
 | Menu group | Links |
 |---|---|
 | Every Day | Production Floor, Daily Input, Order Readiness |
-| Selling | Sales Order (SO), Delivery Note (DO), Customer |
+| Selling | Sales Order (SO), Delivery Note (DO), Sales Invoice, Payment Entry, Customer |
 | Buying | Purchase Order (PO), Purchase Receipt, Supplier |
 | Manufacturing | Work Order (WO), Plan vs Actual, Shift Calendar |
 | Stock | Item, Stock Balance, Stock Ledger, Stock Entry |
 | Costs | Expense Entry, Monthly Expenses |
 | Data & Settings (folded) | Item Price, BOM, Brand, Stock Reconciliation, Workstation ("Mesin"), Machine Capacity, Reject Reason, Item Lead Time, Sales History, Sales Forecast, Project, Employee, User, Missing Data, Missing Documents |
-| Super Admin (folded, Super Admin only) | attendance and leave, invoices and payments, Material Request, MPS, MRP, Company, Warehouse, the business settings, Download Backups (`docs/cadangan-pc.md`), All apps, System |
+| Super Admin (folded, Super Admin only) | attendance and leave, Purchase Invoice, Material Request, MPS, MRP, Company, Warehouse, the business settings, Download Backups (`docs/cadangan-pc.md`), All apps, System |
 
 The old module homes still open by URL, but nothing links to them. Each is a grid of cards to its module's links
 (`tampilan.IKON`, `SIDEBAR`, `PINTASAN`), with the link's icon, its title, a count where it has one, and one line saying
 what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.js`).
 
 The Super Admin links are `tampilan.KHUSUS_SUPER_ADMIN`: the business settings, and what Samuel did not ask for
-(no invoices or payments for now, no material requests or MRP, attendance by fingerprint; Abel 2026-12-01 and 2026-12-29). They
+(no supplier invoices, no material requests or MRP, attendance by fingerprint; Abel 2026-12-01 and 2026-12-29). They
 still open by URL and from other forms' Create buttons.
 
 The menu folds to a rail of group icons and opens again with the 32 px arrow at the panel's bottom edge; the browser

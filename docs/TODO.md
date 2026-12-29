@@ -5,15 +5,21 @@
 Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 
 - [x] Plan (`docs/superpowers/plans/2026-12-29-beranda-menu-kata-plan.md`), then steps 1 to 4 of the spec on local.
-- [ ] Abel: Gudang Produksi is still in use on local (the company's default WIP warehouse, one finished Work Order, two
-      Stock Entries, `setup.GUDANG_PABRIK`), so it was not switched off. Production was not looked at.
+- [x] Gudang Produksi retired (Abel 2026-12-29): `setup.GUDANG_PENSIUN` disables it on migrate and clears the company's
+      default, unless it holds stock or serves an open Work Order. Old documents stay. The next release does the same on
+      the server: check its stock and open Work Orders there first.
+- [x] Step 5 "Tagih" (Sales Invoice, Payment Entry) in Admin's menu and on Beranda (Abel 2026-12-29).
+- [ ] The Admin's two Excel files are read; gaps and questions: `docs/menunggu-samuel.md`, "From the factory's Admin".
+      Nothing of it is built before Abel picks.
 - [ ] Before the release: list the language stored on the server's accounts (one stored as English keeps English).
 - [ ] Frappe's lists cut the last column (amount, status) at 390 px on nine lists: Frappe's own fault, not patched.
-- [ ] Later, on Abel's word: step 5 (guides, manual, pictures, videos). Do not send the current videos to Samuel.
+- [ ] Later, on Abel's word: step 5 of the spec (guides, manual, pictures, videos; they still show invoices as unused and five warehouses). Do not send the current videos to Samuel.
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-12-29, Beranda, menu and words): 417 integration + 13 unit tests, all OK (then `test_tampilan` 32 OK with the hashed CSS); `cek_layar` 3 users OK;
+Last full run (2026-12-29 evening, step "Tagih" and Gudang Produksi retired): 419 integration + 13 unit tests, all OK;
+`beranda.mjs` 245 checks, `cek_layar` 3 users OK, `e2e_samuel` 15/15.
+Run before it (2026-12-29, Beranda, menu and words): 417 integration + 13 unit tests, all OK (then `test_tampilan` 32 OK with the hashed CSS); `cek_layar` 3 users OK;
 `tools/e2e_samuel.mjs` 15/15; `jadwal_shift` OK; `beranda.mjs` 243 checks; `lantai.mjs` all OK (60.0 fps).
 Run before it (2026-12-28, Shift Calendar): 402 integration + 13 unit tests, all OK.
 Run before it (2026-12-01 afternoon, after the menu trim): 393 integration + 13 unit tests, all OK.
@@ -207,7 +213,7 @@ Lusin/Gross and knows no variant codes.
       users' language set to English, then back to Indonesian: the Apps tile check reads English titles). Still
       open: nothing (PR #26 merged 2026-12-01, 042f194; videos re-recorded 2026-12-02).
 - [ ] Warehouses (Abel 2026-12-01 asked if one is enough): advice given is four in use (Bahan Baku, Barang Jadi,
-      Reject, Pluit), Gudang Produksi unused since `skip_transfer`; waiting for his choice.
+      Reject, Pluit), Gudang Produksi unused since `skip_transfer`; he agreed 2026-12-29, see Now.
 - [ ] Ask Abel whether the Admin manual also says "Tim IT" instead of Super Admin (shot `adm-10` retaken
       2026-12-01 with the role Auditor, `admin.pdf` rebuilt).
 - [ ] The new admin's onboarding (test everything together first).

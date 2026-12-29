@@ -44,6 +44,7 @@ Abel picked option A of the mock-up, each group in its own card, with a switch t
   | 2 Cek dan beli bahan | Order Readiness, Purchase Order, Purchase Receipt, Supplier |
   | 3 Produksi | Daily Input, Production Floor, Work Order, Plan vs Actual, Shift Calendar |
   | 4 Kirim | Delivery Note |
+  | 5 Tagih | Sales Invoice, Payment Entry (added the same day, see the end) |
 - **The switch** ("Tampilan: Kelompok | Alur kerja", top right) shows for Admin and Super Admin. The choice belongs to
   the account, is kept on the server, so it follows the user to another device, and starts on Alur kerja.
 - **Produksi** gets six large buttons (Input Harian, Lantai Produksi, Perintah Produksi, Rencana vs Aktual, Kalender
@@ -151,7 +152,9 @@ show the old menu and words, so they are not sent to Samuel.
 
 File names, how the boot carries the table, caching of the numbers, exact spacing (follow the mock-up), icons.
 
-## Open
+## Changed after the design (Abel, 2026-12-29)
 
-Gudang Produksi has not been used since production takes material straight from Gudang Bahan Baku. Switching it off is
-Abel's choice; it is not part of this work until he says so.
+- Invoices to customers are made in the app: Sales Invoice and Payment Entry leave the Super Admin group for Penjualan,
+  as step 5 "Tagih". That makes 20 daily links. Purchase Invoice stays with Super Admin.
+- Gudang Produksi is retired (`setup.GUDANG_PENSIUN`): migrate disables it and takes it off the company's default, unless
+  it holds stock or serves an open Work Order.

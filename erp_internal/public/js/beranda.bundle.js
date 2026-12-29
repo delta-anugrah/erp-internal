@@ -1,7 +1,7 @@
 import { el, panggil } from "./panggil.js";
 
 // Beranda (page `beranda`, spec 2026-12-29): the user's links (`frappe.boot.erp_menu`, tampilan.MENU) as cards, in
-// groups or as the four steps of the work (`erp_alur`), and the rarely used ones on a view of their own
+// groups or as the five steps of the work (`erp_alur`), and the rarely used ones on a view of their own
 // (/desk/beranda/pengaturan). Numbers come after the page (erp_internal/beranda.py). Text goes in through textContent.
 frappe.provide("erp.beranda");
 

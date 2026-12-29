@@ -27,6 +27,7 @@ HITUNG = {
 		"per_received": ("<", 100),
 	},
 	"Delivery Note": _DRAF,
+	"Sales Invoice": {"docstatus": 1, "outstanding_amount": (">", 0)},
 	"Purchase Receipt": _DRAF,
 	"Work Order": {"docstatus": 1, "status": "In Process"},
 	"Customer": {"disabled": 0},

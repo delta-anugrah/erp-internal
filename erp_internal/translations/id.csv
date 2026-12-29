@@ -563,6 +563,8 @@ Check and Buy Materials,Cek dan Beli Bahan
 Produce,Produksi
 "Run the machines, record the output.","Jalankan mesin, catat hasilnya."
 Ship,Kirim
+Bill the Customer,Tagih
+"Send the invoice, record the payment.","Kirim invoice, catat pembayarannya."
 The finished goods go to the customer.,Barang jadi dikirim ke pelanggan.
 Item Price,Harga Barang
 Selling and buying prices,Harga jual dan harga beli

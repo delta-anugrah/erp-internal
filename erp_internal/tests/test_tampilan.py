@@ -352,7 +352,7 @@ class TestTampilan(IntegrationTestCase):
 		# The spec's table (2026-12-29): Admin's groups and links, Super Admin's extra group, Produksi's six.
 		admin = {
 			"harian": ["production-floor", "daily-input", "Order Readiness"],
-			"penjualan": ["Sales Order", "Delivery Note", "Customer"],
+			"penjualan": ["Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Customer"],
 			"pembelian": ["Purchase Order", "Purchase Receipt", "Supplier"],
 			"produksi": ["Work Order", "Plan vs Actual", "shift-calendar"],
 			"stok": ["Item", "Stock Balance", "Stock Ledger", "Stock Entry"],
@@ -378,7 +378,7 @@ class TestTampilan(IntegrationTestCase):
 		for b in boot.values():
 			for i in (i for m in b.erp_menu for i in m["items"]):
 				self.assertTrue(i["icon"] and i["ket"], i["link_to"])
-		self.assertEqual([len(a["link"]) for a in boot[ADMIN].erp_alur], [2, 4, 5, 1])
+		self.assertEqual([len(a["link"]) for a in boot[ADMIN].erp_alur], [2, 4, 5, 1, 2])
 		self.assertEqual(boot[PRODUKSI].erp_shell, ["Manufacturing"])
 		# Forms no sidebar lists open under their module, not Build or Accounts (SHELL_DOKUMEN).
 		for p, b in boot.items():

@@ -180,11 +180,12 @@ SATUAN_PECAHAN = ("Kg", "Gram", SATUAN_KEMASAN)  # every other UOM takes whole n
 PENGATURAN_VARIAN = {"allow_different_uom": 1}  # Item Variant Settings
 GUDANG_PABRIK = (
 	"Gudang Bahan Baku",
-	"Gudang Produksi",
 	"Gudang Barang Jadi",
 	"Gudang Reject",
 	"Gudang Pluit",
 )
+# Retired: Work Orders skip the material transfer (BAWAAN_WO), so nothing passes through it (Abel 2026-12-29).
+GUDANG_PENSIUN = ("Gudang Produksi",)
 # Where finished goods are sold from (Samuel 2026-11-23): a Delivery Note picks one, Order Readiness counts both.
 GUDANG_JUAL = ("Gudang Barang Jadi", "Gudang Pluit")
 
@@ -213,7 +214,6 @@ INDUK_PAJAK = "Duties and Taxes"  # the chart's group for tax accounts
 
 # Production. v16 keeps the Work Order's default warehouses on the Company.
 GUDANG_PRODUKSI = {
-	"default_wip_warehouse": "Gudang Produksi",
 	"default_fg_warehouse": "Gudang Barang Jadi",
 	"default_scrap_warehouse": "Gudang Reject",
 }
@@ -534,10 +534,25 @@ def _gudang_pabrik(company: str) -> None:
 		elif frappe.db.get_value("Warehouse", wh, "disabled"):
 			frappe.db.set_value("Warehouse", wh, "disabled", 0)
 
+	pensiun = {gudang(company, nama) for nama in GUDANG_PENSIUN}
 	for wh in frappe.get_all("Warehouse", {"company": company, "is_group": 0, "disabled": 0}, pluck="name"):
 		# A warehouse with stock history stays; disabling it would hide stock that exists.
-		if wh not in milik and not frappe.db.exists("Stock Ledger Entry", {"warehouse": wh}):
+		if wh not in milik | pensiun and not frappe.db.exists("Stock Ledger Entry", {"warehouse": wh}):
 			frappe.db.set_value("Warehouse", wh, "disabled", 1)
+	for wh in pensiun:
+		_pensiunkan_gudang(company, wh)
+
+
+def _pensiunkan_gudang(company: str, wh: str) -> None:
+	"""Disable `wh` and take it off the company's defaults. One that holds stock or serves an open Work Order stays."""
+	if frappe.db.exists("Bin", {"warehouse": wh, "actual_qty": ("!=", 0)}) or frappe.db.exists(
+		"Work Order",
+		{"wip_warehouse": wh, "docstatus": 1, "status": ("not in", ("Completed", "Closed"))},
+	):
+		return
+	if frappe.db.get_value("Company", company, "default_wip_warehouse") == wh:
+		frappe.db.set_value("Company", company, "default_wip_warehouse", None)
+	frappe.db.set_value("Warehouse", wh, "disabled", 1)
 
 
 def _tata_form() -> None:

@@ -62,7 +62,7 @@ MENU = (
 		"kunci": "penjualan",
 		"label": "Selling",
 		"ikon": "receipt",
-		"link": ("Sales Order", "Delivery Note", "Customer"),
+		"link": ("Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Customer"),
 	},
 	{
 		"kunci": "pembelian",
@@ -114,7 +114,7 @@ MENU = (
 					"Shift Type",
 				),
 			),
-			("Invoicing", ("Sales Invoice", "Purchase Invoice", "Payment Entry")),
+			("Invoicing", ("Purchase Invoice",)),
 			(
 				"Planning",
 				("Material Request", "Master Production Schedule", "Material Requirements Planning Report"),
@@ -161,6 +161,7 @@ ALUR = (
 		("daily-input", "production-floor", "Work Order", "Plan vs Actual", "shift-calendar"),
 	),
 	("Ship", "The finished goods go to the customer.", ("Delivery Note",)),
+	("Bill the Customer", "Send the invoice, record the payment.", ("Sales Invoice", "Payment Entry")),
 )
 # Menu links that are no document: the Apps screen (a bare /desk opens Beranda) and Frappe's own area.
 LINK_URL = {
@@ -212,7 +213,7 @@ SIDEBAR = {
 		"Delivery Note",
 		"Sales History",
 		"Item Price",
-		"Sales Invoice",  # Super Admin only from here (KHUSUS_SUPER_ADMIN): no invoices for now (Samuel)
+		"Sales Invoice",  # invoices are made in the app (Abel 2026-12-29)
 		"Payment Entry",
 	],
 	"Buying": [
@@ -651,10 +652,8 @@ KHUSUS_SUPER_ADMIN = (
 	"HR Settings",
 	"backups",  # the whole database to download; its Page roles already limit it to System Manager
 	# What Samuel did not ask for (Abel 2026-12-01: Admin and Produksi see only what was asked, Super Admin the
-	# rest): no invoices or payments for now, no material requests or MRP, attendance by fingerprint (no check-ins
+	# rest): no supplier invoices, no material requests or MRP, attendance by fingerprint (no check-ins
 	# or shift types typed in). Still open by URL and from other forms.
-	"Sales Invoice",
-	"Payment Entry",
 	"Purchase Invoice",
 	"Material Request",
 	"Material Requirements Planning Report",

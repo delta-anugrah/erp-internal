@@ -2,6 +2,7 @@
 Gudang Reject, consuming material for both, while only the good pieces count toward the Work Order."""
 
 import frappe
+from frappe import _
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
@@ -37,7 +38,7 @@ class TestHasilProduksi(IntegrationTestCase):
 		cls.jadi = gudang(cls.pabrik, "Gudang Barang Jadi")
 		cls.reject = gudang(cls.pabrik, "Gudang Reject")
 		cls.sumber = gudang(cls.pabrik, "Gudang Bahan Baku")
-		cls.produksi = gudang(cls.pabrik, "Gudang Produksi")
+		cls.produksi = gudang(cls.pabrik, "Gudang Pluit")  # any other one: the app itself transfers nothing
 
 	def setUp(self):
 		frappe.db.savepoint("hasil_produksi")
@@ -55,6 +56,7 @@ class TestHasilProduksi(IntegrationTestCase):
 				"company": self.pabrik,
 				"erp_mesin": self.mesin,
 				"skip_transfer": skip_transfer,
+				"wip_warehouse": None if skip_transfer else self.produksi,
 			}
 		).insert()
 		wo.submit()
@@ -144,7 +146,9 @@ class TestHasilProduksi(IntegrationTestCase):
 		wo = self.order()
 		pe = buat_hasil(wo, good=10, rejects={"Bubble": 1})
 		stop_unstop(wo, "Stopped")
-		with self.assertRaisesRegex(frappe.ValidationError, "Re-open Work Order"):
+		with self.assertRaisesRegex(
+			frappe.ValidationError, _("Re-open Work Order {0} first.").split("{0}")[0]
+		):
 			pe.cancel()
 		self.assertEqual(frappe.db.get_value("Stock Entry", pe.manufacture_entry, "docstatus"), 1)
 
@@ -188,7 +192,7 @@ class TestHasilProduksi(IntegrationTestCase):
 
 		wo = self.order()
 		frappe.set_user(buat_pengguna("_uji.pe.admin@example.com", ADMIN, ADMIN, self.pabrik))
-		with self.assertRaisesRegex(frappe.ValidationError, "Daily Input"):
+		with self.assertRaisesRegex(frappe.ValidationError, _("Daily Input")):
 			frappe.get_doc(make_stock_entry(wo, "Manufacture", 5)).insert()
 		frappe.set_user("Administrator")
 		self.assertTrue(frappe.get_doc(make_stock_entry(wo, "Manufacture", 5)).insert().name)
@@ -196,7 +200,9 @@ class TestHasilProduksi(IntegrationTestCase):
 	def test_entri_pe_batal_lewat_pe(self):
 		wo = self.order()
 		pe = buat_hasil(wo, good=10)
-		with self.assertRaisesRegex(frappe.ValidationError, f"Cancel Production Entry {pe.name} instead"):
+		with self.assertRaisesRegex(
+			frappe.ValidationError, _("Cancel Production Entry {0} instead.").format(pe.name)
+		):
 			frappe.get_doc("Stock Entry", pe.manufacture_entry).cancel()
 		pe.reload()
 		pe.cancel()

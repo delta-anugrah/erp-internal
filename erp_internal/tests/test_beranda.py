@@ -139,6 +139,7 @@ class TestBeranda(IntegrationTestCase):
 				"Sales Order": 1,
 				"Purchase Order": 1,
 				"Delivery Note": 1,
+				"Sales Invoice": 0,
 				"Purchase Receipt": 1,
 				"Work Order": 0,
 				"Customer": 0,

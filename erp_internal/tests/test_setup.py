@@ -19,7 +19,7 @@ from erp_internal.setup import (
 	pastikan_setup,
 	perusahaan,
 )
-from erp_internal.tests.utils import buat_pengguna, buat_perusahaan
+from erp_internal.tests.utils import buat_barang, buat_pengguna, buat_perusahaan
 
 
 class TestSetup(IntegrationTestCase):
@@ -65,12 +65,33 @@ class TestSetup(IntegrationTestCase):
 		wh = gudang(self.pabrik, "Gudang Pluit")
 		self.assertEqual(frappe.db.get_value("Warehouse", wh, ["disabled", "is_group"]), (0, 0))
 
+	def test_gudang_pensiun(self):
+		# Disabled and off the company's defaults; one that still holds stock stays as it is.
+		from erp_internal.setup import _gudang_pabrik
+
+		wh = gudang(self.pabrik, "Gudang Produksi")
+		if not frappe.db.exists("Warehouse", wh):
+			frappe.get_doc(
+				{"doctype": "Warehouse", "warehouse_name": "Gudang Produksi", "company": self.pabrik}
+			).insert()
+		barang = buat_barang("_UJI-PENSIUN", "Bahan Baku")
+		isi = frappe.get_doc({"doctype": "Bin", "item_code": barang, "warehouse": wh}).insert()
+		for qty, disabled, bawaan in ((5, 0, wh), (0, 1, None)):
+			frappe.db.set_value("Warehouse", wh, "disabled", 0)
+			frappe.db.set_value("Company", self.pabrik, "default_wip_warehouse", wh)
+			isi.db_set("actual_qty", qty)
+			_gudang_pabrik(self.pabrik)
+			self.assertEqual(frappe.db.get_value("Warehouse", wh, "disabled"), disabled, qty)
+			self.assertEqual(
+				frappe.db.get_value("Company", self.pabrik, "default_wip_warehouse"), bawaan, qty
+			)
+
 	def test_satu_perusahaan_dapat_semua(self):
 		# One company gets the factory and the office (Samuel, 2026-10-28): warehouses and production
 		# defaults, and this year's holiday list.
 		self.assertEqual(
-			frappe.db.get_value("Company", self.pabrik, "default_wip_warehouse"),
-			gudang(self.pabrik, "Gudang Produksi"),
+			frappe.db.get_value("Company", self.pabrik, "default_fg_warehouse"),
+			gudang(self.pabrik, "Gudang Barang Jadi"),
 		)
 		self.assertEqual(
 			frappe.db.get_value("Company", self.pabrik, "default_holiday_list"),

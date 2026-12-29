@@ -111,7 +111,7 @@ Workflow skill: `/setup-bench` (`.claude/skills/setup-bench/SKILL.md`).
   Reason, Shift Group, Company and Plan vs Actual; six links in its menu; `test_peran`), Admin (manager roles, Work Orders,
   BOMs, stock, delivery notes, users, opening stock, reject reasons and Missing Data under Data & Settings
   (the business settings pages and Download Backups, `tampilan.KHUSUS_SUPER_ADMIN`, are Super Admin's menu only, Abel
-  2026-11-25; the same table hides what Samuel did not ask for: Sales/Purchase Invoice, Payment Entry, Material
+  2026-11-25; the same table hides what Samuel did not ask for: Purchase Invoice, Material
   Request, MRP, MPS, Warehouse, Company and HR's attendance and leave links, Abel 2026-12-01 and 2026-12-29; `KHUSUS_ADMIN` Workstation, "Mesin", is Admin and
   Super Admin only); role `ERP Admin`; views
   Production Entry, never changes it), Super Admin (was Developer: Admin plus
@@ -129,7 +129,7 @@ Workflow skill: `/setup-bench` (`.claude/skills/setup-bench/SKILL.md`).
   `public/js/user.js` shows a user without System Manager only Role Profiles on the Roles & Permissions tab;
   `test_pengguna` tries every path. ERPNext v16.61 itself refuses a non-System Manager linking an Employee to a Super Admin or changing its status; Admin still edits that Employee.
 - A report that reads with `get_all` checks the caller's Company/Warehouse permission itself (Order Readiness).
-- Warehouse Pluit (Samuel 2026-11-23): `setup.GUDANG_PABRIK` has five warehouses, `GUDANG_JUAL` (Gudang Barang Jadi,
+- Warehouse Pluit (Samuel 2026-11-23): `setup.GUDANG_PABRIK` has four warehouses (Gudang Produksi retired 2026-12-29, `GUDANG_PENSIUN`), `GUDANG_JUAL` (Gudang Barang Jadi,
   Gudang Pluit) are where goods are sold from. `_gudang_kirim` makes Delivery Note `set_warehouse` required (Property
   Setter), `pengiriman.ikut_gudang` (Delivery Note `validate`) sets every line to it, and Order Readiness' Stock sums
   `GUDANG_JUAL` when no warehouse is picked (`_stok` takes a list). Any Delivery Note a test or tool makes sets `set_warehouse`.
