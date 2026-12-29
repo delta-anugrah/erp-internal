@@ -2,7 +2,7 @@
 judul: Manual Ringkas Admin
 aplikasi: ERP Internal PT Delta Anugrah
 peran: Admin
-versi: sesudah v0.0.5
+versi: v0.0.6
 edisi: Edisi 1, Desember 2026
 tinggi_gambar: 70mm
 ---

@@ -1,7 +1,7 @@
 # Manual book
 
 `admin-ringkas.md` is the short one for the Admin (10 pages, Abel 2026-12-29): one order from start to paid, fixing mistakes,
-prices, stock and costs, with the screens after v0.0.5. Its pictures are in `ringkas/` (committed, taken by hand from the sample
+prices, stock and costs, with the screens of v0.0.6. Its pictures are in `ringkas/` (committed, taken by hand from the sample
 data). Build: `node tools/manual_pdf.mjs admin-ringkas`. When a screen or label it names changes, change it too. The two
 long manuals below still describe v0.0.5 and older.
 

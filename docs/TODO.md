@@ -24,8 +24,8 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
       251 checks. Import: 500 customers or suppliers a file (16 s), prices faster (1000 in 12 s).
 - [ ] Abel: Console organization, link the Max credit (US$100 a month; expires each month), spend limit, API key into
       `erp_claude_kunci` (README "The assistant"). Then try real questions, before it goes to the server.
-- [x] Short manual for the Admin (Abel 2026-12-29): `docs/manual/admin-ringkas.md`, 10 pages. After the release put the version
-      on its cover (`versi` at the top of the file).
+- [x] Short manual for the Admin (Abel 2026-12-29): `docs/manual/admin-ringkas.md`, 10 pages, cover v0.0.6 (`versi` at
+      the top of the file: change it with each release that changes its screens).
 - [ ] Frappe's own bug, not patched (found 2026-12-29): the first page after login of the same user on two devices in the same
       instant can answer 500 (`sessions.update_user_metadata`, MariaDB 1020 loses the savepoint). A reload cures it. Look again
       at the next Frappe version.

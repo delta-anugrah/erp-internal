@@ -23,17 +23,22 @@ def buat_perusahaan(nama: str, abbr: str) -> str:
 	from erp_internal.setup import pastikan_setup
 
 	if not frappe.db.exists("Company", nama):
-		frappe.get_doc(
-			{
-				"doctype": "Company",
-				"company_name": nama,
-				"abbr": abbr,
-				"country": "Indonesia",
-				"default_currency": "IDR",
-				"create_chart_of_accounts_based_on": "Standard Template",
-				"chart_of_accounts": "Standard",
-			}
-		).insert(ignore_permissions=True)
+		# ERPNext names a new company's accounts in the session's language; the tests look for the English names.
+		bahasa, frappe.local.lang = frappe.local.lang, "en"
+		try:
+			frappe.get_doc(
+				{
+					"doctype": "Company",
+					"company_name": nama,
+					"abbr": abbr,
+					"country": "Indonesia",
+					"default_currency": "IDR",
+					"create_chart_of_accounts_based_on": "Standard Template",
+					"chart_of_accounts": "Standard",
+				}
+			).insert(ignore_permissions=True)
+		finally:
+			frappe.local.lang = bahasa
 	if not frappe.db.get_value("Company", nama, "erp_aktif"):
 		frappe.db.set_value("Company", nama, "erp_aktif", 1)
 	pastikan_setup()
