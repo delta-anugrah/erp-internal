@@ -7,7 +7,18 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from erp_internal import jadwal_shift
-from erp_internal.jadwal_shift import DAY, GROUP, MULAI, NIGHT, OFF, get_data, giliran, save_members
+from erp_internal.jadwal_shift import (
+	DAY,
+	GROUP,
+	MULAI,
+	NIGHT,
+	OFF,
+	get_data,
+	giliran,
+	reset_month,
+	save_day,
+	save_members,
+)
 from erp_internal.setup import pastikan_setup
 from erp_internal.tampilan import ADMIN, KHUSUS_ADMIN, PRODUKSI, SIDEBAR
 from erp_internal.tests.utils import buat_pengguna, buat_perusahaan
@@ -30,6 +41,7 @@ class TestJadwalShift(IntegrationTestCase):
 	def setUp(self):
 		for nama in GROUP:
 			frappe.db.set_value("Shift Group", nama, "members", None)
+		frappe.db.delete("Shift Change")
 		self.addCleanup(frappe.set_user, "Administrator")
 
 	def masuk(self, profil: str) -> None:
@@ -77,15 +89,56 @@ class TestJadwalShift(IntegrationTestCase):
 		self.assertRaises(frappe.ValidationError, save_members, "B", "BUDI")
 		save_members("A", "Budi\nAndi")  # its own names are no clash
 
+	def test_ubah_hari(self):
+		self.masuk(ADMIN)
+		save_day("2027-01-05", DAY, NIGHT, OFF, "  Budi diganti   Andi ")
+		data = get_data("2027-01")
+		hari = data["hari"][4]
+		self.assertTrue(hari["diubah"])
+		self.assertEqual(hari["group"], {"A": DAY, "B": NIGHT, "C": OFF})
+		self.assertEqual(hari["pola"], {g: giliran(g, date(2027, 1, 5)) for g in GROUP})
+		self.assertEqual(hari["note"], "Budi diganti Andi")
+		self.assertEqual([h["diubah"] for h in data["hari"]].count(True), 1)
+		for g in data["group"]:  # the totals follow the change
+			self.assertEqual(g["day"], [h["group"][g["nama"]] for h in data["hari"]].count(DAY))
+		# Saved again: the same record. The rotation's own shifts without a note: nothing stored.
+		save_day("2027-01-05", OFF, OFF, OFF)
+		self.assertEqual(frappe.db.count("Shift Change"), 1)
+		save_day("2027-01-05", *hari["pola"].values())
+		self.assertEqual(frappe.db.count("Shift Change"), 0)
+
+	def test_ubah_hari_ditolak(self):
+		self.masuk(ADMIN)
+		self.assertRaises(frappe.ValidationError, save_day, "2027-01-05", "pagi", DAY, OFF)
+		self.assertRaises(frappe.ValidationError, save_day, "2026-12-31", OFF, OFF, OFF)
+
+	def test_kembali_ke_default(self):
+		self.masuk(ADMIN)
+		for tanggal in ("2027-01-31", "2027-02-01", "2027-02-28", "2027-03-01"):
+			save_day(tanggal, OFF, OFF, OFF)
+		self.assertRaises(frappe.ValidationError, reset_month, "")
+		self.assertEqual(reset_month("2027-02"), 2)
+		self.assertFalse(any(h["diubah"] for h in get_data("2027-02")["hari"]))
+		self.assertEqual(
+			frappe.get_all("Shift Change", pluck="date", order_by="date"),
+			[date(2027, 1, 31), date(2027, 3, 1)],
+		)
+
 	def test_produksi_hanya_lihat(self):
 		self.masuk(PRODUKSI)
 		self.assertFalse(get_data("2027-01")["boleh_ubah"])
+		pola = [giliran(g, date(2027, 1, 5)) for g in GROUP]
+		for isi in (pola, [OFF, OFF, OFF]):
+			self.assertRaises(frappe.PermissionError, save_day, "2027-01-05", *isi)
+		self.assertRaises(frappe.PermissionError, reset_month, "2027-01")
 		self.assertRaises(frappe.PermissionError, save_members, "A", "Budi")
 
 	def test_tanpa_hak(self):
 		frappe.set_user("Guest")
 		self.assertRaises(frappe.PermissionError, get_data, "2027-01")
 		self.assertRaises(frappe.PermissionError, save_members, "A", "Budi")
+		self.assertRaises(frappe.PermissionError, save_day, "2027-01-05", OFF, OFF, OFF)
+		self.assertRaises(frappe.PermissionError, reset_month, "2027-01")
 
 	def test_group_tetap(self):
 		# The rotation needs exactly these three: setup makes them, nobody adds or deletes one, names survive.

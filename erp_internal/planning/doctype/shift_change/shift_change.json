@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:date",
+ "creation": "2026-12-29 17:45:00.000000",
+ "description": "A date of the Shift Calendar that differs from the rotation.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "group_a",
+  "group_b",
+  "group_c",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "group_a",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Group A",
+   "options": "day\nnight\noff",
+   "reqd": 1
+  },
+  {
+   "fieldname": "group_b",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Group B",
+   "options": "day\nnight\noff",
+   "reqd": 1
+  },
+  {
+   "fieldname": "group_c",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Group C",
+   "options": "day\nnight\noff",
+   "reqd": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Note",
+   "length": 140
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-29 17:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Planning",
+ "name": "Shift Change",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Manufacturing Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Manufacturing User"
+  },
+  {
+   "read": 1,
+   "role": "ERP User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
