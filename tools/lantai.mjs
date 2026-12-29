@@ -46,7 +46,7 @@
 //   strip        back to the floor from a Work Order form (sidebar link, browser back): host left edge = page body's
 //                left edge (no empty strip), no dialog
 //   hidden       page left / tab hidden: no get_data on a nudge; on return the change shows within 3 s
-//   id           operator@example.com in Indonesian: "Lantai Produksi" and the status names (switched back after)
+//   id           operator@example.com in Indonesian: "Lantai Produksi" and the status names (back to English after)
 //   hud          the info bar: company name, a ticking clock, 14 machines, status chips and KPIs equal to get_data(),
 //                a table row selects like a scene click, nothing covers the panel, camera +/−, the table's fold is
 //                remembered; at 390 px two compact rows, the table collapsed, the bottom sheet on top
@@ -106,7 +106,20 @@ for (const m of MATI) bench("execute", "frappe.db.set_value", "--args", JSON.str
 const pulihkanMati = () => {
 	for (const m of MATI) bench("execute", "frappe.db.set_value", "--args", JSON.stringify(["Workstation", m, { disabled: 1, status: "Off" }]));
 };
-process.on("exit", pulihkanMati);
+// The labels are checked in English; Indonesian is the site's default. The user's own setting is put back at the end.
+const OPERATOR = "operator@example.com";
+const bahasaOperator = (lang) => {
+	bench("execute", "frappe.db.set_value", "--args", JSON.stringify(["User", OPERATOR, "language", lang]));
+	bench("execute", "frappe.clear_cache", "--kwargs", JSON.stringify({ user: OPERATOR }));
+};
+const bahasaAwal = JSON.parse(
+	bench("execute", "frappe.get_all", "--kwargs", JSON.stringify({ doctype: "User", filters: { name: OPERATOR }, pluck: "language" })).trim().split("\n").pop()
+)[0];
+bahasaOperator("en");
+process.on("exit", () => {
+	bahasaOperator(bahasaAwal);
+	pulihkanMati();
+});
 process.on("SIGINT", () => process.exit(130));
 
 const browser = await chromium.launch({ args: ARGS_GL });
@@ -677,7 +690,9 @@ if (jalankan("pilih")) await kasus("pilih", async () => {
 	await q.evaluate(() => erp.lantai.aktif.pilih("Mesin 03"));
 	await q.waitForTimeout(900);
 	const ph = await panelDari(q);
-	cek(ph && Math.abs(ph.kotak.bawah - 844) <= 1 && ph.kotak.l >= 380, `pilih: phone panel is not a bottom sheet ${JSON.stringify(ph?.kotak)}`);
+	// The sheet ends where the floor ends, above Desk's phone tab bar (`hud` checks that nothing covers it).
+	const bawah = await q.evaluate(() => erp.lantai.aktif.host.getBoundingClientRect().bottom);
+	cek(ph && Math.abs(ph.kotak.bawah - bawah) <= 1 && ph.kotak.l >= 380, `pilih: phone panel is not a bottom sheet ${JSON.stringify(ph?.kotak)}`);
 	await q.screenshot({ path: join(HASIL, "lantai-pilih-hp.png") });
 	await hp.close();
 });

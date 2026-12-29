@@ -9,7 +9,8 @@ From `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` (sites must exist: `
 3. `cd ~/Desktop/Projects/pabrik-plastik/erp-internal && uvx ruff@0.17.6 check erp_internal && uvx ruff@0.17.6 format --check erp_internal`
    (the version CI pins in `.github/workflows/ci.yml`).
 4. If JS changed: `bench build --app erp_internal`.
-5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so); if the Production Floor
+5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so) and
+   `node tools/beranda.mjs` (parts `superadmin admin produksi lebar harian`; its NOTE lines are Frappe's own faults); if the Production Floor
    page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
    changed: `node tools/e2e_samuel.mjs` (each profile's flow, all steps PASS) and `node tools/lantai.mjs` (its wo/xss
    cases make a Work Order through the machine lock).
@@ -22,3 +23,18 @@ From `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` (sites must exist: `
 8. Run the `docs-sync` agent with the changed files; update `docs/TODO.md` and `docs/PROGRESS.md`.
 
 Write results exactly as run; a step not run is "not run" with the reason.
+
+## Mistakes already made
+
+- 2026-12-29: a short English word translated in `id.csv` ("No", "Left", "Open", "Overdue", "Check") changed every Frappe and ERPNext
+  screen where it means something else. Give such a word a context, and look at the screens in Indonesian, not only at the tests.
+- 2026-12-29: `beranda.mjs` opened search results with Enter in Chromium only; in Safari a click on them did nothing. Anything that closes
+  on `focusout` needs a real mouse click in WebKit.
+- 2026-12-29: `lantai.mjs` run beside the full server suite failed on load (`perf`, page timeouts). Run them one after the other, and rerun
+  a failed case alone before calling it load: two of the five failures were real.
+- 2026-12-29: `sed` with a line break in the replacement joined the lines, so a comment swallowed the code after it. Use Edit for more
+  than one line, then read the diff.
+- 2026-12-29: Playwright's `networkidle` returns at once after a move inside the desk, so `beranda.mjs` left reports half loaded and blamed
+  the next page. Wait for the requests themselves (`tenang`).
+- 2026-12-29: `page.evaluate(() => frappe.set_route(x))` returns a promise the browser may collect; Playwright then says "Execution context was
+  destroyed" though nothing reloaded. Write `void frappe.set_route(x)`.

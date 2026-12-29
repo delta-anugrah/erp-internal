@@ -42,6 +42,7 @@ const langkah = (nama, ok, catatan = "") => {
 	console.log(`${ok ? "PASS" : "FAIL"} ${nama}${catatan ? `: ${catatan}` : ""}`);
 };
 const dibuat = []; // [user, doctype, name]: cancelled and deleted at the end
+const sesi = []; // every login, so `selesai` runs for a flow that broke half way too
 
 const browser = await chromium.launch();
 
@@ -58,8 +59,15 @@ async function masuk(email) {
 	const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: email, pwd: SANDI } });
 	if (!r.ok()) throw new Error(`login as ${email} failed (${r.status()})`);
 	await page.goto(`${URL}/desk`);
+	await page.waitForFunction(() => window.frappe?.boot?.lang);
+	// The checks read English; Indonesian is the default. `selesai` puts the user's own back.
+	const bahasa = await page.evaluate(() => frappe.boot.lang);
+	const s = { context, page, galat, email, bahasa };
+	sesi.push(s);
+	await page.evaluate(() => frappe.xcall("erp_internal.bahasa.ganti", { lang: "en" }));
+	await page.goto(`${URL}/desk`);
 	await page.waitForLoadState("networkidle");
-	return { context, page, galat, email };
+	return s;
 }
 
 // Two screenshots of what is shown: 1440 px and 390 px wide.
@@ -170,9 +178,12 @@ async function bukaLaporan(page, nama) {
 	return page.evaluate(() => document.body.innerText);
 }
 
-async function selesai(sesi, nama) {
-	if (sesi.galat.length) langkah(`${nama}: no console error`, false, sesi.galat.slice(0, 3).join(" | "));
-	else langkah(`${nama}: no console error`, true);
+async function selesai(sesi) {
+	await sesi.page.goto(`${URL}/desk`);
+	await sesi.page.waitForFunction(() => window.frappe?.boot?.lang);
+	await sesi.page.evaluate((lang) => frappe.xcall("erp_internal.bahasa.ganti", { lang }), sesi.bahasa);
+	if (sesi.galat.length) langkah(`${sesi.email}: no console error`, false, sesi.galat.slice(0, 3).join(" | "));
+	else langkah(`${sesi.email}: no console error`, true);
 }
 
 // --- Produksi: a day in Daily Input -------------------------------------------------------------------------
@@ -364,15 +375,13 @@ async function superAdmin() {
 	return s;
 }
 
-const sesi = [];
 for (const [nama, jalan] of [
 	["Produksi", produksi],
 	["Admin", admin],
 	["Super Admin", superAdmin],
 ]) {
 	try {
-		const s = await jalan();
-		sesi.push([nama, s]);
+		await jalan();
 	} catch (e) {
 		langkah(`${nama}: flow ran`, false, e.message);
 	}
@@ -391,8 +400,8 @@ for (const [s, dt, nama] of dibuat.reverse()) {
 	if (!d.ok) langkah(`cleanup: delete ${dt} ${nama}`, false, d.e);
 }
 
-for (const [nama, s] of sesi) {
-	await selesai(s, nama);
+for (const s of sesi) {
+	await selesai(s);
 	await s.context.close();
 }
 await browser.close();

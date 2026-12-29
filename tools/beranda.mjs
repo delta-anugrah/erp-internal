@@ -40,6 +40,8 @@ function login(profil) {
 		const c = await browser.newContext();
 		const r = await c.request.post(`${URL}/api/method/login`, { form: { usr: SUREL[profil], pwd: SANDI } });
 		if (!r.ok()) throw new Error(`login ${profil}: ${r.status()}`);
+		// Frappe makes the session's token on the first desk page; two first pages at once end in a 500 (tabSessions, 1020).
+		await c.request.get(`${URL}/desk`);
 		return { rumah: (await r.json()).home_page, state: await c.storageState() };
 	})());
 }
@@ -52,6 +54,9 @@ async function masuk(profil, viewport = { width: 1280, height: 900 }) {
 	// "Filter missing": Frappe's report page, left while it still loads.
 	page.on("pageerror", (e) => /Filter missing/.test(e) || page.galat.push(String(e).slice(0, 200)));
 	page.rumah = rumah;
+	page.jalan = new Set();
+	page.on("request", (r) => page.jalan.add(r));
+	for (const e of ["requestfinished", "requestfailed"]) page.on(e, (r) => page.jalan.delete(r));
 	return page;
 }
 const kirim = (page, metode, isi) =>
@@ -64,13 +69,20 @@ const kirim = (page, metode, isi) =>
 			}).then((r) => r.status),
 		[metode, isi]
 	);
+// No request for half a second. `networkidle` only covers a page load, not a move inside the desk: a report left while
+// it loads shows its message on the next page.
+const tenang = async (page, batas = 15000) => {
+	const habis = Date.now() + batas;
+	for (let sepi = 0; sepi < 5 && Date.now() < habis; sepi = page.jalan.size ? 0 : sepi + 1) await page.waitForTimeout(100);
+};
 const beranda = (page) => page.waitForSelector(".erp-b h1");
 const buka = async (page, jalan) => {
 	await page.goto(URL + jalan, { waitUntil: "domcontentloaded" });
 	await page.waitForFunction(() => window.frappe?.boot && window.cur_page);
 };
-// Inside the desk, without loading it again.
-const ke = (page, jalan) => page.evaluate((j) => frappe.set_route(j), jalan);
+// Inside the desk, without loading it again. The promise of set_route is not returned: the browser may collect it, and
+// Playwright then reports a navigation that never was ("Execution context was destroyed").
+const ke = (page, jalan) => page.evaluate((j) => void frappe.set_route(j), jalan);
 
 // What is wrong with the visible part of `akar`: runs in the page. `ukuran` also checks text and button sizes.
 function ukur([akar, ukuran]) {
@@ -94,7 +106,7 @@ function ukur([akar, ukuran]) {
 		if (teks && e.scrollWidth > e.clientWidth + 1 && e.clientWidth && g.overflowX !== "visible" && !/auto|scroll/.test(g.overflowX)) salah.push(`cut text: ${nama(e)}`);
 		if (!ukuran) continue;
 		if (teks && parseFloat(g.fontSize) < (e.matches(".erp-b-ket") ? 15 : 16)) salah.push(`small text ${g.fontSize}: ${nama(e)}`);
-		if (e.matches("a, button, input") && b.height < 44) salah.push(`low button ${b.height}: ${nama(e)}`);
+		if (e.matches("a, button, input, select") && b.height < (e.matches(".erp-ih-sel, .erp-ih-tautan") ? 36 : 44)) salah.push(`low button ${b.height}: ${nama(e)}`);
 		if (teks) {
 			let p = e, latar;
 			for (; p; p = p.parentElement) { const w = warna(getComputedStyle(p).backgroundColor); if (w.a > 0.99) { latar = w.c; break; } }
@@ -176,11 +188,11 @@ async function alur(profil) {
 		// Every link opens a page of its own, without a refusal.
 		p.galat.length = 0;
 		for (const h of semua) {
-			await p.evaluate((h) => frappe.set_route(h), h);
+			await ke(p, h);
 			const ok = await p
 				.waitForFunction((h) => decodeURIComponent(location.pathname).startsWith(decodeURIComponent(h).split("?")[0]) && !document.querySelector("#page-beranda")?.checkVisibility(), h, { timeout: 20000 })
 				.then(() => true, () => false);
-			await p.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+			await tenang(p);
 			const tolak = await p.evaluate(() => [...document.querySelectorAll(".message-page, .msgprint-dialog.show, .modal.show .msgprint")].filter((e) => e.checkVisibility()).map((e) => e.innerText.trim().slice(0, 100)));
 			cek(ok && !tolak.length, `${profil}: ${h} -> ${p.url()} ${tolak}`);
 		}
@@ -250,7 +262,8 @@ async function ukuran(p, profil) {
 		for (const w of LEBAR) {
 			await p.setViewportSize({ width: w, height: 900 });
 			await p.waitForTimeout(400);
-			await cekUkur(`${j} ${w}px`, akar, false);
+			// The floor's own page has its sizes checked by lantai.mjs.
+			await cekUkur(`${j} ${w}px`, akar, j !== "production-floor");
 			await p.screenshot({ path: join(HASIL, `beranda-${profil}-${j}-${w}.png`) });
 		}
 	}

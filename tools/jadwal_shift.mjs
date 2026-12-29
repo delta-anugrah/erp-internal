@@ -44,6 +44,15 @@ async function periksa(profil, surel) {
 	await page.goto(`${URL}/desk/manufacturing`);
 	await page.waitForFunction(() => window.frappe?.boot?.lang);
 	const bahasa_awal = await page.evaluate(() => frappe.boot.lang);
+	// Runs when this block ends, after an error too: the user's own language comes back.
+	await using _pulih = {
+		[Symbol.asyncDispose]: async () => {
+			await page.goto(`${URL}/desk`);
+			await page.waitForFunction(() => window.frappe?.boot?.lang);
+			await bahasa_ke(bahasa_awal);
+			await context.close();
+		},
+	};
 	await bahasa_ke("en");
 
 	const judul = page.locator(".erp-js-judul");
@@ -216,9 +225,7 @@ async function periksa(profil, surel) {
 		}
 		await page.setViewportSize({ width: 1440, height: 900 });
 	}
-	await bahasa_ke(bahasa_awal);
 	cek(!galat.length, `console errors: ${galat.join(" | ").slice(0, 600)}`);
-	await context.close();
 }
 
 // Separate logins, side by side.

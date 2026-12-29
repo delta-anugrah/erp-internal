@@ -84,6 +84,9 @@ erp.jadwal_shift.pasang = function (wrapper) {
 			el("p", "erp-js-catatan", __("Off means the group rests. The machines keep running.")),
 			ringkasan(d)
 		);
+		// On a phone the month is wider than its box: start at today's column.
+		const kini = isi.querySelector(".erp-js-hari-ini");
+		if (kini) kini.closest(".erp-js-kotak").scrollLeft = kini.offsetLeft - 8;
 	}
 
 	function kalender(d) {
@@ -114,7 +117,9 @@ erp.jadwal_shift.pasang = function (wrapper) {
 				sel.appendChild(el("div", `erp-js-giliran erp-js-${j}`, `${nama} ${label(j).toLowerCase()}`));
 		}
 		kosong(7 - baris.cells.length);
-		return tabel;
+		const kotak = el("div", "erp-js-kotak");
+		kotak.appendChild(tabel);
+		return kotak;
 	}
 
 	function ringkasan(d) {

@@ -187,6 +187,8 @@ erp.beranda.pasang = function (wrapper) {
 		inp.setAttribute("aria-label", __("Search the menu"));
 		inp.autocomplete = "off";
 		const hasil = el("div", "erp-b-hasil");
+		// Safari does not focus a clicked link: without this the results close before the click lands.
+		hasil.addEventListener("mousedown", (e) => e.preventDefault());
 		hasil.hidden = true;
 		k.append(ikon("search"), inp, hasil);
 		const saring = () => {
