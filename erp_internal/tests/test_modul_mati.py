@@ -32,6 +32,9 @@ CONTOH_MATI = (
 	"Appraisal",
 	"Expense Claim",
 	"Overtime Slip",
+	"Shift Schedule",
+	"Shift Request",
+	"Attendance Request",
 )
 # HR's used DocTypes stay open for Admin (and Developer).
 HR_TETAP = ("Employee", "Attendance", "Employee Checkin", "Leave Application", "Shift Type", "Holiday List")

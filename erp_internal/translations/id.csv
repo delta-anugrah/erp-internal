@@ -447,40 +447,40 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "{0}: pick the machine, the price follows it.","{0}: pilih mesinnya, harganya ikut mesin."
 {0} has no price on {1}. Machines: {2},{0} tidak punya harga di {1}. Mesin: {2}
 "{0}: on {1} the price is {2}, not {3}.","{0}: di {1} harganya {2}, bukan {3}."
-"Goods in and moves between warehouses","Barang masuk dan pindah gudang"
-"Goods sent to customers","Barang yang dikirim ke pelanggan"
-"Products, materials and packing","Produk, bahan, dan kemasan"
-"Brand codes and their inserts","Kode merk dan jumlah insertnya"
+Goods in and moves between warehouses,Pindah antar gudang
+Goods sent to customers,Barang yang dikirim
+"Products, materials and packing","Produk, bahan, kemasan"
+Brand codes and their inserts,Kode merek dan insert
 "The factory and Pluit warehouses","Gudang pabrik dan Pluit"
-"Stock per item and warehouse","Stok per barang dan gudang"
-"Every stock movement","Semua pergerakan stok"
+Stock per item and warehouse,Sisa barang sekarang
+Every stock movement,Riwayat keluar masuk
 "Documents without a photo yet","Dokumen yang belum ada fotonya"
 "Your customers","Daftar pelanggan"
-"Customer orders","Pesanan pelanggan"
+Customer orders,Pesanan dari pelanggan
 "Bills to customers","Tagihan ke pelanggan"
 "Money in and out","Uang masuk dan keluar"
-"Monthly sales per item","Penjualan bulanan per barang"
+Monthly sales per item,Penjualan per bulan
 "Your suppliers","Daftar pemasok"
 "Materials to buy","Bahan yang perlu dibeli"
 "Orders to suppliers","Pesanan ke pemasok"
-"Goods received from suppliers","Barang diterima dari pemasok"
+Goods received from suppliers,Barang yang datang
 "Bills from suppliers","Tagihan dari pemasok"
-"Wages, electricity and other costs","Gaji, listrik, dan biaya lain"
-"All costs of a month","Semua biaya dalam sebulan"
-"Live view of every machine","Status semua mesin secara langsung"
-"What to make, on which machine","Barang apa dibuat di mesin mana"
-"Output per shift, like the Excel sheet","Hasil per shift, seperti Excel harian"
-"Target against output","Target dibanding hasil"
-"Speed and material per machine","Kecepatan dan bahan per mesin"
-"The machines and their details","Data mesin dan rinciannya"
+"Wages, electricity and other costs","Listrik, upah, lainnya"
+All costs of a month,Total biaya sebulan
+Live view of every machine,Lihat semua mesin
+"What to make, on which machine","Bikin apa, di mesin mana"
+"Output per shift, like the Excel sheet",Catat hasil tiap shift
+Target against output,Target dan hasilnya
+Speed and material per machine,Kecepatan dan bahan tiap mesin
+The machines and their details,Daftar mesin
 "Workstation","Mesin"
 "Production plan per month","Rencana produksi per bulan"
 "Materials the plan needs","Bahan yang dibutuhkan rencana"
-"Can each order ship on time","Apakah pesanan bisa dikirim tepat waktu"
-"The recipe of each product","Resep tiap produk"
-"Expected sales","Perkiraan penjualan"
-"Days to make or buy an item","Lama hari membuat atau membeli barang"
-"Office projects","Proyek kantor"
+Can each order ship on time,Barang cukup atau kurang
+The recipe of each product,Bahan untuk tiap produk
+Expected sales,Perkiraan bulan depan
+Days to make or buy an item,Berapa hari membuat barang
+Office projects,Proyek kantor dan tugasnya
 "Tasks given to you","Tugas untuk kamu"
 "Hours worked on projects","Jam kerja di proyek"
 "Staff records","Data karyawan"
@@ -491,18 +491,18 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "Who works which shift","Siapa kerja di shift mana"
 "Days off","Hari libur"
 "Leave days given","Jatah cuti"
-"Accounts and roles","Akun dan peran"
+Accounts and roles,Akun dan hak akses
 "Company details","Data perusahaan"
-"Opening stock and stock counts","Stok awal dan stock opname"
+Opening stock and stock counts,Stok awal dan hitung ulang
 "Stock options","Pengaturan stok"
 "Selling options","Pengaturan penjualan"
 "Buying options","Pengaturan pembelian"
 "Production options","Pengaturan produksi"
-"Why pieces are rejected","Alasan barang reject"
+Why pieces are rejected,Kenapa barang ditolak
 "Accounting options","Pengaturan akuntansi"
 "Project options","Pengaturan proyek"
 "HR options","Pengaturan HR"
-"Data still to fill in","Data yang belum diisi"
+Data still to fill in,Data yang masih kosong
 "Backups and the PC backup installer","Backup dan installer backup PC"
 "PC Backup Installer","Installer Backup PC"
 "Download Backups","Unduh Backup"
@@ -520,7 +520,6 @@ Line {0}: {1} has no selling price.,Baris {0}: {1} belum punya harga jual.
 "Confirm","Konfirmasi","Title of confirmation dialog"
 Shift Calendar,Kalender Shift
 Only for the Seal Cap machines: {0}.,Khusus mesin Seal Cap: {0}.
-"Seal Cap: who works day, night or is off","Seal Cap: siapa masuk pagi, malam, libur"
 The shift calendar could not be loaded.,Kalender shift tidak bisa dimuat.
 Day,Pagi,Shift
 Night,Malam,Shift
@@ -543,3 +542,58 @@ Pick a month.,Pilih bulan.
 {0} is already in group {1}.,{0} sudah ada di group {1}.
 Shift Group,Group Shift
 The people of a group in the Shift Calendar.,Orang di tiap group pada Kalender Shift.
+Every Day,Setiap Hari
+Costs,Biaya
+Data & Settings,Data & Pengaturan
+Super Admin,Super Admin
+Items and Prices,Barang dan Harga
+Sales and Projects,Penjualan dan Proyek
+People,Orang
+Completeness Check,Cek Kelengkapan
+All apps,Semua Aplikasi
+The Apps screen,Layar pilihan aplikasi
+Frappe's own settings,Pengaturan bawaan sistem
+Sales Order (SO),Pesanan Penjualan (SO)
+Purchase Order (PO),Pesanan Pembelian (PO)
+Work Order (WO),Perintah Produksi (WO)
+Delivery Note (DO),Surat Jalan (DO)
+Take the Order,Terima Pesanan
+The customer orders goods.,Pelanggan pesan barang.
+Check and Buy Materials,Cek dan Beli Bahan
+"Enough or short? If short, buy.","Cukup atau kurang? Kalau kurang, beli."
+Produce,Produksi
+"Run the machines, record the output.","Jalankan mesin, catat hasilnya."
+Ship,Kirim
+The finished goods go to the customer.,Barang jadi dikirim ke pelanggan.
+Item Price,Harga Barang
+Selling and buying prices,Harga jual dan harga beli
+"Who works, who is off","Siapa masuk, siapa libur"
+"Good morning, {0}","Selamat pagi, {0}"
+"Good day, {0}","Selamat siang, {0}"
+"Good afternoon, {0}","Selamat sore, {0}"
+"Good evening, {0}","Selamat malam, {0}"
+What would you like to do?,Mau mengerjakan apa?
+Follow the steps from left to right. The blue button is the one used most.,Ikuti urutannya dari kiri ke kanan. Tombol biru paling sering dipakai.
+View,Tampilan
+Groups,Kelompok
+Workflow,Alur Kerja
+Search the menu,Cari menu
+No menu named like that.,Tidak ada menu dengan nama itu.
+More,Lainnya
+"Machines, prices, recipes, employees, users. Rarely opened, so kept together here.","Mesin, harga, resep, karyawan, pengguna. Jarang dibuka, jadi dikumpulkan di sini."
+"Invoices, attendance and the settings of the whole system.","Invoice, absensi, dan pengaturan seluruh sistem."
+Back to Home,Kembali ke Beranda
+"Fill in once, rarely changed.","Isi sekali, jarang diubah."
+Account menu,Menu akun
+{0} machines running,{0} mesin jalan
+{0} shifts not recorded yesterday,{0} shift kemarin belum diisi
+Yesterday is complete,Kemarin sudah lengkap
+"{0} ready, {1} short","{0} siap, {1} kurang"
+not delivered yet,belum dikirim
+not received yet,belum diterima
+not confirmed yet,belum dikonfirmasi
+in process,sedang jalan
+in the list,di daftar
+The view could not be saved.,Tampilan tidak bisa disimpan.
+Unknown view: {0},Tampilan tidak dikenal: {0}
+Home could not be drawn. These are your menus:,Beranda tidak bisa ditampilkan. Ini menu Anda:

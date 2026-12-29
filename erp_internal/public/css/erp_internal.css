@@ -564,3 +564,222 @@ a.erp-perbaiki {
 .erp-stok-red { color: var(--red-600); }
 .erp-stok-orange { color: var(--orange-600); }
 .erp-stok-green { color: var(--green-600); }
+
+
+/* Beranda (page `beranda`, public/js/beranda.bundle.js), after the mock-up Abel approved on 2026-12-29. Text is 16 px
+   or more (a card's second line 15 px), buttons at least 44 px high. */
+.erp-b {
+	--b-latar: #f3f5f8;
+	--b-kartu: #fff;
+	--b-teks: #16202c;
+	--b-redup: #505b69;
+	--b-garis: #d3d9e1;
+	--b-biru: #1f4782;
+	--b-biru-teks: #fff;
+	--b-aksen: #1f4782;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	max-width: 1280px;
+	min-height: 100vh;
+	margin: 0 auto;
+	padding: clamp(16px, 3vw, 40px);
+	color: var(--b-teks);
+	font-size: 16px;
+	line-height: 1.4;
+}
+[data-theme="dark"] .erp-b {
+	--b-latar: transparent;
+	--b-kartu: #1f2733;
+	--b-teks: #eef2f7;
+	--b-redup: #b3bdca;
+	--b-garis: #3a4655;
+	--b-aksen: #9cc1ff;
+}
+[data-theme="light"] #page-beranda { background: #f3f5f8; }
+#page-beranda .page-body,
+#page-beranda .layout-main-section { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.erp-b *,
+.erp-b *::before { box-sizing: border-box; }
+.erp-b [hidden] { display: none !important; }
+.erp-b h1,
+.erp-b h2,
+.erp-b p { margin: 0; color: inherit; }
+.erp-b h1 { font-size: 30px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.erp-b h2 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.erp-b .erp-b-redup { color: var(--b-redup); font-size: 17px; }
+.erp-b a { color: inherit; text-decoration: none; }
+.erp-b button { font: inherit; color: inherit; cursor: pointer; }
+.erp-b a:focus-visible,
+.erp-b button:focus-visible,
+.erp-b input:focus-visible { outline: 3px solid #4d8df0; outline-offset: 2px; }
+
+.erp-b-kepala { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.erp-b-merek { display: flex; align-items: center; gap: 12px; min-height: 46px; font-size: 19px; font-weight: 700; }
+.erp-b-merek img { height: 40px; width: auto; }
+.erp-b-cari { position: relative; flex: 1 1 260px; max-width: 520px; margin-left: auto; }
+.erp-b-cari > .erp-b-ikon { position: absolute; left: 14px; top: 13px; color: var(--b-redup); }
+.erp-b-cari input {
+	width: 100%;
+	height: 46px;
+	padding: 0 14px 0 44px;
+	border: 1px solid var(--b-garis);
+	border-radius: 12px;
+	background: var(--b-kartu);
+	color: inherit;
+	font-size: 16px;
+}
+.erp-b-cari input::placeholder { color: #67727f; font-weight: 400; }
+[data-theme="dark"] .erp-b-cari input::placeholder { color: #98a4b3; }
+.erp-b-hasil {
+	position: absolute;
+	z-index: 10;
+	top: 52px;
+	left: 0;
+	right: 0;
+	display: grid;
+	gap: 6px;
+	padding: 10px;
+	border: 1px solid var(--b-garis);
+	border-radius: 14px;
+	background: var(--b-kartu);
+	box-shadow: 0 12px 32px rgba(16, 24, 40, 0.18);
+}
+.erp-b-akun {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 46px;
+	padding: 0 16px;
+	border: 1px solid var(--b-garis);
+	border-radius: 12px;
+	background: var(--b-kartu);
+}
+.erp-b-kepala > .erp-b-merek:nth-last-child(2) { margin-right: auto; } /* Produksi: no search between */
+
+.erp-b-judul { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+.erp-b-judul > div:first-child { display: grid; gap: 6px; flex: 1 1 300px; }
+.erp-b-pindah { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.erp-b-pindah > span { margin-right: 8px; }
+.erp-b-pindah button {
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px solid var(--b-garis);
+	border-radius: 10px;
+	background: var(--b-kartu);
+	font-size: 16px;
+	font-weight: 600;
+}
+.erp-b-pindah button[aria-pressed="true"] { background: var(--b-biru); border-color: var(--b-biru); color: var(--b-biru-teks); }
+
+.erp-b-deret { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
+.erp-b-deret:empty { display: none; }
+.erp-b-kotak {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-width: 0;
+	padding: 20px;
+	border: 1px solid var(--b-garis);
+	border-radius: 16px;
+	background: var(--b-kartu);
+}
+.erp-b-isi { display: grid; gap: 12px; }
+.erp-b-isi-besar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.erp-b-isi-kecil { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); }
+.erp-b-isi-baris { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.erp-b-isi-operator { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.erp-b-isi-operator > a { grid-column: span 2; }
+.erp-b-isi-operator > a:nth-child(n + 3) { grid-column: span 1; }
+
+.erp-b-kartu {
+	display: flex;
+	gap: 14px;
+	min-width: 0;
+	min-height: 54px;
+	padding: 14px 16px;
+	border: 1px solid var(--b-garis);
+	border-radius: 14px;
+	background: var(--b-kartu);
+	overflow-wrap: anywhere;
+}
+.erp-b .erp-b-kartu:hover { border-color: var(--b-aksen); box-shadow: 0 2px 10px rgba(31, 71, 130, 0.14); }
+.erp-b-ikon { flex: none; line-height: 0; color: var(--b-aksen); }
+.erp-b-ikon svg { width: 20px; height: 20px; stroke: currentColor; }
+.erp-b-teks { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.erp-b-nama { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.erp-b-ket { font-size: 15px; color: var(--b-redup); line-height: 1.35; }
+.erp-b-angka { font-size: 24px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.erp-b-angka:empty { display: none; }
+
+.erp-b-besar { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; min-height: 124px; padding: 20px; }
+.erp-b-besar .erp-b-nama { font-size: 21px; font-weight: 700; }
+.erp-b-besar .erp-b-ket { font-size: 16px; }
+.erp-b-besar .erp-b-ikon svg { width: 34px; height: 34px; }
+.erp-b-besar .erp-b-kalimat { grid-column: 2; font-size: 16px; line-height: 1.3; }
+.erp-b-besar.erp-b-lain { grid-template-columns: auto 1fr auto; min-height: 92px; }
+.erp-b-besar.erp-b-lain .erp-b-ikon:last-child svg { width: 22px; height: 22px; }
+.erp-b-isi-operator > a:nth-child(-n + 2) { min-height: 168px; }
+
+.erp-b-kecil { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; min-height: 150px; }
+.erp-b-kecil .erp-b-teks { grid-column: 1 / -1; grid-row: 1; }
+.erp-b-kecil .erp-b-ikon { grid-row: 2; align-self: end; }
+.erp-b-kecil .erp-b-ikon svg { width: 30px; height: 30px; }
+.erp-b-kecil .erp-b-angka { grid-row: 2; align-self: end; }
+
+.erp-b-tombol { align-items: center; }
+.erp-b-tombol .erp-b-teks { flex: 1; }
+.erp-b-tombol .erp-b-angka { font-size: 20px; }
+.erp-b-tombol { flex-wrap: wrap; }
+.erp-b-tombol .erp-b-teks { flex: 1 1 60%; }
+.erp-b-tombol .erp-b-kalimat { flex: 1 0 100%; padding-left: 34px; font-size: 16px; font-weight: 600; line-height: 1.3; }
+
+.erp-b-baris { align-items: center; min-height: 84px; }
+.erp-b-baris .erp-b-ikon svg { width: 28px; height: 28px; }
+
+.erp-b .erp-b-utama { background: var(--b-biru); border-color: var(--b-biru); color: var(--b-biru-teks); }
+.erp-b .erp-b-utama .erp-b-ikon,
+.erp-b .erp-b-utama .erp-b-ket { color: inherit; }
+
+.erp-b-alur { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.erp-b-alur > li { flex: 1 1 250px; }
+.erp-b-langkah { display: flex; align-items: center; gap: 12px; }
+.erp-b-no {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--b-biru);
+	color: var(--b-biru-teks);
+	font-size: 19px;
+	font-weight: 700;
+}
+.erp-b .erp-b-alur .erp-b-redup { font-size: 16px; }
+.erp-b-balik { display: inline-flex; align-items: center; gap: 10px; align-self: start; min-height: 44px; color: var(--b-aksen) !important; font-weight: 600; }
+.erp-b-polos ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.erp-b-polos li a { display: flex; align-items: center; min-height: 44px; color: var(--b-aksen); text-decoration: underline; }
+
+@media (max-width: 767px) {
+	.erp-b { gap: 20px; padding-bottom: 96px; } /* room for the phone's tab bar */
+	.erp-b h1 { font-size: 26px; }
+	.erp-b-cari { order: 3; flex-basis: 100%; max-width: none; }
+	.erp-b-akun { margin-left: auto; padding: 0 12px; }
+	.erp-b-kotak { padding: 16px; }
+	.erp-b-isi-operator > a,
+	.erp-b-isi-operator > a:nth-child(n + 3) { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+	.erp-b-isi-operator > a:nth-child(n + 3) { grid-column: span 2; }
+}
+
+/* The left menu: 16 px text for eyes that are not young any more, and names in full (Abel 2026-12-29). */
+body.erp-menu { --sidebar-width: 272px; }
+body.erp-menu .body-sidebar .standard-sidebar-item .sidebar-item-label.sidebar-item-label { font-size: 16px; line-height: 1.25; }
+body.erp-menu .body-sidebar-container.expanded .sidebar-items .item-anchor,
+body.erp-menu .desk-mobile-sheet-sidebar .item-anchor { height: auto; min-height: 32px; padding-top: 4px; padding-bottom: 4px; }
+body.erp-menu .body-sidebar-container.expanded .sidebar-items .sidebar-item-label,
+body.erp-menu .desk-mobile-sheet-sidebar .sidebar-item-label { white-space: normal; }
+body.erp-menu .desk-mobile-sheet-sidebar .item-anchor { min-height: 44px; }

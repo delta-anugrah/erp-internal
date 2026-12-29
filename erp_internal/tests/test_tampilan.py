@@ -12,12 +12,15 @@ from frappe.utils import add_days, today
 from erp_internal.setup import gudang
 from erp_internal.tampilan import (
 	ADMIN,
+	ALUR,
 	APLIKASI,
 	IKON,
 	IKON_LINK,
-	IKON_MODUL,
 	IKON_RUMAH,
-	MENU_ATAS,
+	KHUSUS_SUPER_ADMIN,
+	LINK_URL,
+	MENU,
+	MENU_PRODUKSI,
 	MODUL_BOLEH,
 	MODUL_MATI,
 	PINTASAN,
@@ -143,6 +146,21 @@ def get_workspaces_pengguna(u: str) -> list[dict]:
 	finally:
 		frappe.set_user("Administrator")
 		bersih()
+
+
+def boot_menu(u: str) -> frappe._dict:
+	"""That user's boot after `tampilan.menu_samping`."""
+	from frappe.boot import get_bootinfo
+
+	from erp_internal.tampilan import menu_samping
+
+	frappe.set_user(u)
+	try:
+		boot = get_bootinfo()
+		menu_samping(boot)
+	finally:
+		frappe.set_user("Administrator")
+	return boot
 
 
 def jejak_modified() -> dict:
@@ -325,42 +343,73 @@ class TestTampilan(IntegrationTestCase):
 			for link, ikon in IKON_LINK.items():
 				if link in items:
 					self.assertEqual(items[link]["icon"], ikon, f"{shell}: {link}")
-			# The home row is a house, and no link repeats its module's header icon (the accordion shows both).
+			# The home row is a house.
 			rumah = next(iter(items.values()))
 			self.assertEqual(rumah["icon"], IKON_RUMAH, shell)
-			if shell in IKON_MODUL:
-				for link, i in items.items():
-					self.assertNotEqual(i["icon"], IKON_MODUL[shell], f"{shell}: {link}")
 
-	def test_menu_samping_per_profil(self):
-		# One menu for ERP and HR (Abel 2026-11-03): IKON order, only the profile's modules.
-		from frappe.boot import get_bootinfo
+	def test_menu_per_profil(self):
+		# The spec's table (2026-12-29): Admin's groups and links, Super Admin's extra group, Produksi's six.
+		admin = {
+			"harian": ["production-floor", "daily-input", "Order Readiness"],
+			"penjualan": ["Sales Order", "Delivery Note", "Customer"],
+			"pembelian": ["Purchase Order", "Purchase Receipt", "Supplier"],
+			"produksi": ["Work Order", "Plan vs Actual", "shift-calendar"],
+			"stok": ["Item", "Stock Balance", "Stock Ledger", "Stock Entry"],
+			"biaya": ["Expense Entry", "Monthly Expenses"],
+			"data": [
+				*("Item Price", "BOM", "Brand", "Stock Reconciliation"),
+				*("Workstation", "Machine Capacity", "Reject Reason", "Item Lead Time"),
+				*("Sales History", "Sales Forecast", "Project"),
+				*("Employee", "User"),
+				*("Missing Data", "Missing Documents"),
+			],
+		}
+		boot = {p: boot_menu(pengguna_profil(p, "menu")) for p in PROFIL_PERAN}
+		menu = {
+			p: {m["kunci"]: [i["link_to"] for i in m["items"]] for m in b.erp_menu} for p, b in boot.items()
+		}
+		self.assertEqual(list(menu[ADMIN].items()), list(admin.items()))
+		super_ = menu[SUPER_ADMIN].pop("super")
+		self.assertEqual(list(menu[SUPER_ADMIN].items()), list(admin.items()))
+		self.assertEqual(set(super_), {*KHUSUS_SUPER_ADMIN, *LINK_URL})
+		self.assertEqual(menu[PRODUKSI], {"produksi": list(MENU_PRODUKSI)})
+		self.assertEqual(boot[PRODUKSI].erp_menu[0]["label"], "")  # a plain list, no group header
+		for b in boot.values():
+			for i in (i for m in b.erp_menu for i in m["items"]):
+				self.assertTrue(i["icon"] and i["ket"], i["link_to"])
+		self.assertEqual([len(a["link"]) for a in boot[ADMIN].erp_alur], [2, 4, 5, 1])
+		self.assertEqual(boot[PRODUKSI].erp_shell, ["Manufacturing"])
+		# Forms no sidebar lists open under their module, not Build or Accounts (SHELL_DOKUMEN).
+		for p, b in boot.items():
+			kanonik = b.canonical_shell["DocType"]
+			self.assertEqual(kanonik["Production Entry"], "Manufacturing", p)
+			self.assertEqual(kanonik["Reject Reason"], "Manufacturing" if p == PRODUKSI else "Setup", p)
 
-		from erp_internal.tampilan import menu_samping
+	def test_menu_tanpa_hak(self):
+		# A group with nothing the user may open is not there, nor a step of the workflow.
+		u = buat_pengguna("_uji.menu.gudang@example.com", None, None, None)
+		doc = frappe.get_doc("User", u)
+		doc.add_roles("Stock User")
+		boot = boot_menu(u)
+		menu = {m["kunci"]: [i["link_to"] for i in m["items"]] for m in boot.erp_menu}
+		self.assertIn("Stock Balance", menu["stok"])
+		self.assertNotIn("biaya", menu)
+		self.assertNotIn("super", menu)
+		for m in boot.erp_menu:
+			for i in m["items"]:
+				if i["link_type"] == "DocType":
+					self.assertTrue(frappe.has_permission(i["link_to"], "read", user=u), i["link_to"])
+		for a in boot.erp_alur:
+			self.assertTrue(a["link"], a["label"])
 
-		semua = ["Stock", "Selling", "Buying", "Manufacturing", "Projects", "Shift & Attendance", "Setup"]
-		harap = {SUPER_ADMIN: semua, ADMIN: semua, PRODUKSI: ["Manufacturing"]}
-		for profil, shells in harap.items():
-			frappe.set_user(pengguna_profil(profil, "menu"))
-			try:
-				boot = get_bootinfo()
-				menu_samping(boot)
-			finally:
-				frappe.set_user("Administrator")
-			self.assertEqual([m["shell"] for m in boot.erp_menu], shells, profil)
-			# Production Floor and Daily Input are menu entries of their own, not under Manufacturing.
-			self.assertEqual(boot.erp_menu_atas, list(MENU_ATAS), profil)
-			m = {m["shell"]: m for m in boot.erp_menu}
-			self.assertEqual(
-				m["Manufacturing"], {"shell": "Manufacturing", "label": "Manufacturing", "icon": "factory"}
-			)
-			if "Setup" in m:
-				self.assertEqual(m["Setup"]["label"], "Settings")
-			# Forms no sidebar lists open under their module, not Build or Accounts (SHELL_DOKUMEN).
-			kanonik = boot.canonical_shell["DocType"]
-			self.assertEqual(kanonik["Production Entry"], "Manufacturing", profil)
-			self.assertEqual(kanonik["Reject Reason"], "Setup" if "Setup" in m else "Manufacturing", profil)
-		self.assertEqual(set(IKON_MODUL), set(IKON))
+	def test_menu_satu_tabel(self):
+		# Every link has a module (SIDEBAR) that gives its route and permission, once in the whole menu.
+		semua = [t for m in MENU for _nama, link in m.get("bagian") or ((None, m["link"]),) for t in link]
+		self.assertEqual(len(semua), len(set(semua)))
+		kenal = {t for link in SIDEBAR.values() for t in link} | set(LINK_URL)
+		self.assertEqual(set(semua) - kenal, set())
+		self.assertEqual({t for _l, _k, link in ALUR for t in link} - set(semua), set())
+		self.assertEqual(set(MENU_PRODUKSI) - set(semua), set())
 
 	def test_kartu_pintasan(self):
 		# Home cards (Abel 2026-11-25): every shortcut has its line, and the boot gives each an icon and the line.
@@ -433,7 +482,8 @@ class TestTampilan(IntegrationTestCase):
 		# Every icon we name exists in Frappe's Lucide sprite.
 		with open(frappe.get_app_path("frappe", "public", "icons", "lucide", "icons.svg")) as f:
 			sprite = f.read()
-		for ikon in {*IKON_MODUL.values(), *IKON_LINK.values(), IKON_RUMAH}:
+		menu = {m["ikon"] for m in MENU} | {u["icon"] for u in LINK_URL.values()}
+		for ikon in {*menu, *IKON_LINK.values(), IKON_RUMAH}:
 			self.assertIn(f'id="icon-{ikon}"', sprite, ikon)
 
 	def test_production_floor_in_manufacturing(self):
@@ -449,7 +499,6 @@ class TestTampilan(IntegrationTestCase):
 	def test_halaman_input_harian(self):
 		roles = {r.role for r in frappe.get_doc("Page", "daily-input").roles}
 		self.assertEqual(roles, {"ERP User", "Manufacturing User", "Manufacturing Manager", "System Manager"})
-		self.assertIn("daily-input", MENU_ATAS)
 		self.assertIn("daily-input", SIDEBAR["Manufacturing"])
 		self.assertNotIn("Production Entry", SIDEBAR["Manufacturing"])
 

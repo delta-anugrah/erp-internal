@@ -45,23 +45,136 @@ IKON = {
 # A kept module shown under another name, on its rail button and its sidebar header.
 LABEL = {"Accounts": "Invoicing", "Setup": "Settings", "Shift & Attendance": "HR"}
 
-# Dock entry → its icon as a header of the one labelled sidebar (Abel, 2026-11-03: nobody knew what the bare rail
-# icons meant, so every module is a named, collapsible header with its links under it). Keys are IKON's.
-IKON_MODUL = {
-	"Stock": "warehouse",
-	"Selling": "receipt",
-	"Buying": "shopping-cart",
-	"Manufacturing": "factory",
-	"Projects": "folder-kanban",
-	"Shift & Attendance": "users",
-	"Setup": "settings",
-}
 IKON_RUMAH = "house"  # each module's home row
-# Sidebar links shown as menu entries of their own, above the module headers, instead of under their module
-# (Abel, 2026-11-03: the Production Floor is a place, not a Manufacturing document; Daily Input, Samuel's sheet,
-# 2026-11-23, is the screen Produksi uses every day). They stay in SIDEBAR, so their
-# module's home and route (`/desk/manufacturing/production-floor`) are unchanged.
-MENU_ATAS = ("production-floor", "daily-input")
+# The menu (Abel 2026-12-29, spec docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md): one table for the
+# left menu, Beranda and its Data & Settings view, grouped by the work instead of by ERPNext's modules. `link` holds
+# SIDEBAR links (or a key of LINK_URL); `bagian` splits a group for Beranda's own view of it; `lipat` starts the group
+# folded in the left menu. `menu_samping` resolves it against the user's own sidebars, so nobody gets a link they may
+# not open. Group "super" is for System Manager only.
+MENU = (
+	{
+		"kunci": "harian",
+		"label": "Every Day",
+		"ikon": "sun",
+		"link": ("production-floor", "daily-input", "Order Readiness"),
+	},
+	{
+		"kunci": "penjualan",
+		"label": "Selling",
+		"ikon": "receipt",
+		"link": ("Sales Order", "Delivery Note", "Customer"),
+	},
+	{
+		"kunci": "pembelian",
+		"label": "Buying",
+		"ikon": "shopping-cart",
+		"link": ("Purchase Order", "Purchase Receipt", "Supplier"),
+	},
+	{
+		"kunci": "produksi",
+		"label": "Manufacturing",
+		"ikon": "factory",
+		"link": ("Work Order", "Plan vs Actual", "shift-calendar"),
+	},
+	{
+		"kunci": "stok",
+		"label": "Stock",
+		"ikon": "warehouse",
+		"link": ("Item", "Stock Balance", "Stock Ledger", "Stock Entry"),
+	},
+	{"kunci": "biaya", "label": "Costs", "ikon": "coins", "link": ("Expense Entry", "Monthly Expenses")},
+	{
+		"kunci": "data",
+		"label": "Data & Settings",
+		"ikon": "settings",
+		"lipat": 1,
+		"bagian": (
+			("Items and Prices", ("Item Price", "BOM", "Brand", "Stock Reconciliation")),
+			("Manufacturing", ("Workstation", "Machine Capacity", "Reject Reason", "Item Lead Time")),
+			("Sales and Projects", ("Sales History", "Sales Forecast", "Project")),
+			("People", ("Employee", "User")),
+			("Completeness Check", ("Missing Data", "Missing Documents")),
+		),
+	},
+	{
+		"kunci": "super",
+		"label": "Super Admin",
+		"ikon": "shield",
+		"lipat": 1,
+		"bagian": (
+			(
+				"HR",
+				(
+					"Attendance",
+					"Leave Application",
+					"Shift Assignment",
+					"Holiday List",
+					"Leave Allocation",
+					"Employee Checkin",
+					"Shift Type",
+				),
+			),
+			("Invoicing", ("Sales Invoice", "Purchase Invoice", "Payment Entry")),
+			(
+				"Planning",
+				("Material Request", "Master Production Schedule", "Material Requirements Planning Report"),
+			),
+			(
+				"Settings",
+				(
+					"Company",
+					"Warehouse",
+					"Stock Settings",
+					"Selling Settings",
+					"Buying Settings",
+					"Manufacturing Settings",
+					"Accounts Settings",
+					"Projects Settings",
+					"HR Settings",
+				),
+			),
+			("System", ("backups", "apps", "system")),
+		),
+	},
+)
+# Produksi's menu and its six large buttons on Beranda, without groups.
+MENU_PRODUKSI = (
+	"daily-input",
+	"production-floor",
+	"Work Order",
+	"Plan vs Actual",
+	"shift-calendar",
+	"Machine Capacity",
+)
+# Beranda's "Workflow" layout: step → its sentence and links, the first one its blue button. The groups of MENU not
+# named here (Stock, Costs, Data & Settings) follow below the steps.
+ALUR = (
+	("Take the Order", "The customer orders goods.", ("Sales Order", "Customer")),
+	(
+		"Check and Buy Materials",
+		"Enough or short? If short, buy.",
+		("Order Readiness", "Purchase Order", "Purchase Receipt", "Supplier"),
+	),
+	(
+		"Produce",
+		"Run the machines, record the output.",
+		("daily-input", "production-floor", "Work Order", "Plan vs Actual", "shift-calendar"),
+	),
+	("Ship", "The finished goods go to the customer.", ("Delivery Note",)),
+)
+# Menu links that are no document: the Apps screen (a bare /desk opens Beranda) and Frappe's own area.
+LINK_URL = {
+	"apps": {"label": "All apps", "icon": "layout-grid", "url": "/desk/desktop"},
+	"system": {"label": "System", "icon": "monitor-cog", "url": "/desk/build"},
+}
+# A link → its name on the menu and the cards, with the abbreviation everyone uses (id.csv puts the same one in the
+# Indonesian page titles; ERPNext's English titles stay).
+NAMA_MENU = {
+	"Sales Order": "Sales Order (SO)",
+	"Purchase Order": "Purchase Order (PO)",
+	"Work Order": "Work Order (WO)",
+	"Delivery Note": "Delivery Note (DO)",
+}
 
 # DocType of ours that no sidebar lists → the shells its form opens under, first one the user has wins. Without it
 # Frappe's map (`canonical_shell`) sent the Production Entry form to Build for Produksi and to Accounts for Admin
@@ -88,16 +201,17 @@ SIDEBAR = {
 		"Delivery Note",
 		"Item",
 		"Brand",  # Seal Cap brand codes with their mould inserts (Admin keeps the count)
-		"Warehouse",
 		"Stock Balance",
 		"Stock Ledger",
-		"Missing Documents",  # Admin and Super Admin only (the report's roles): last, so no gap
+		"Missing Documents",  # Admin and Super Admin only (the report's roles)
+		"Warehouse",  # Super Admin only (KHUSUS_SUPER_ADMIN): last, so no gap
 	],
 	"Selling": [
 		"Customer",
 		"Sales Order",
 		"Delivery Note",
 		"Sales History",
+		"Item Price",
 		"Sales Invoice",  # Super Admin only from here (KHUSUS_SUPER_ADMIN): no invoices for now (Samuel)
 		"Payment Entry",
 	],
@@ -118,33 +232,33 @@ SIDEBAR = {
 		"Machine Capacity",
 		"shift-calendar",
 		"Workstation",  # Admin only from here (KHUSUS_ADMIN): last, so a Produksi user's home has no gap
-		"Master Production Schedule",
 		"Order Readiness",
 		"BOM",
 		"Sales Forecast",
 		"Item Lead Time",
-		"Material Requirements Planning Report",  # Super Admin only (KHUSUS_SUPER_ADMIN)
+		"Master Production Schedule",  # Super Admin only from here (KHUSUS_SUPER_ADMIN)
+		"Material Requirements Planning Report",
 	],
 	"Accounts": ["Sales Invoice", "Purchase Invoice", "Payment Entry"],
 	"Projects": ["Project", "Task", "Timesheet"],
 	"Shift & Attendance": [
 		"Employee",
-		"Attendance",
+		"Attendance",  # Super Admin only from here (KHUSUS_SUPER_ADMIN): attendance is by fingerprint
 		"Leave Application",
 		"Shift Assignment",
 		"Holiday List",
 		"Leave Allocation",
-		"Employee Checkin",  # Super Admin only from here (KHUSUS_SUPER_ADMIN): attendance is by fingerprint
+		"Employee Checkin",
 		"Shift Type",
 	],
 	"Leaves": ["Leave Application", "Leave Allocation", "Holiday List"],
 	"Setup": [
 		"User",
-		"Company",
 		"Stock Reconciliation",
 		"Reject Reason",
 		"Missing Data",  # Admin and Super Admin only (the report's roles)
 		# Super Admin only from here (KHUSUS_SUPER_ADMIN): last, so an Admin's home has no gap (Abel 2026-12-01)
+		"Company",
 		"Stock Settings",
 		"Selling Settings",
 		"Buying Settings",
@@ -187,6 +301,7 @@ IKON_LINK = {
 	"Item Lead Time": "hourglass",
 	"Item": "package",
 	"Brand": "award",
+	"Item Price": "tag",
 	"Stock Entry": "arrow-left-right",
 	"Delivery Note": "truck",
 	"Purchase Order": "clipboard-list",  # its base icon is Buying's own header icon
@@ -320,6 +435,10 @@ DOCTYPE_MATI = (
 	"Employee Health Insurance",
 	"Overtime Type",
 	"Overtime Slip",
+	# Forms the search bar offered next to our Shift Calendar (Abel 2026-12-29)
+	"Shift Schedule",
+	"Shift Request",
+	"Attendance Request",
 )
 # Reports of an open module that read only DOCTYPE_MATI's records though their ref_doctype stays open.
 LAPORAN_MATI = ("Vehicle Expenses",)
@@ -391,10 +510,10 @@ PINTASAN = {
 		_p("Delivery Note"),
 		_p("Item"),
 		_p("Brand"),
-		_p("Warehouse"),
 		_p("Stock Balance", jenis="Report"),
 		_p("Stock Ledger", jenis="Report"),
 		_p("Missing Documents", jenis="Report"),
+		_p("Warehouse"),
 	),
 	"Selling": (
 		_p("Customer"),
@@ -408,6 +527,7 @@ PINTASAN = {
 		),
 		_p("Delivery Note"),
 		_p("Sales History"),
+		_p("Item Price"),
 		_p(
 			"Sales Invoice",
 			"Unpaid Sales Invoices",
@@ -447,11 +567,11 @@ PINTASAN = {
 		_p("Machine Capacity"),
 		_p("shift-calendar", "Shift Calendar", "Page"),
 		_p("Workstation"),  # Admin only from here (SIDEBAR's order)
-		_p("Master Production Schedule"),
 		_p("Order Readiness", jenis="Report"),
 		_p("BOM"),
 		_p("Sales Forecast"),
 		_p("Item Lead Time"),
+		_p("Master Production Schedule"),
 		_p("Material Requirements Planning Report", "MRP", "Report"),
 	),
 	"Accounting": (_p("Sales Invoice"), _p("Purchase Invoice"), _p("Payment Entry")),
@@ -496,10 +616,10 @@ PINTASAN = {
 	),
 	"Home": (
 		_p("User", "Users"),
-		_p("Company"),
 		_p("Stock Reconciliation", "Opening Stock & Stock Count"),
 		_p("Reject Reason"),
 		_p("Missing Data", jenis="Report"),
+		_p("Company"),
 		_p("Stock Settings", doc_view=""),
 		_p("Selling Settings", doc_view=""),
 		_p("Buying Settings", doc_view=""),
@@ -540,6 +660,15 @@ KHUSUS_SUPER_ADMIN = (
 	"Material Requirements Planning Report",
 	"Employee Checkin",
 	"Shift Type",
+	# No request from Samuel names these (Abel 2026-12-29): they come back with the fingerprint machine.
+	"Attendance",
+	"Leave Application",
+	"Shift Assignment",
+	"Holiday List",
+	"Leave Allocation",
+	"Warehouse",
+	"Company",
+	"Master Production Schedule",
 )
 # Links only Admin and Super Admin see (Abel 2026-12-01): the machines' own records, which Produksi reads for the
 # Production Floor but has no use for in its menu.
@@ -551,6 +680,7 @@ KETERANGAN = {
 	"Delivery Note": "Goods sent to customers",
 	"Item": "Products, materials and packing",
 	"Brand": "Brand codes and their inserts",
+	"Item Price": "Selling and buying prices",
 	"Warehouse": "The factory and Pluit warehouses",
 	"Stock Balance": "Stock per item and warehouse",
 	"Stock Ledger": "Every stock movement",
@@ -572,7 +702,7 @@ KETERANGAN = {
 	"daily-input": "Output per shift, like the Excel sheet",
 	"Plan vs Actual": "Target against output",
 	"Machine Capacity": "Speed and material per machine",
-	"shift-calendar": "Seal Cap: who works day, night or is off",
+	"shift-calendar": "Who works, who is off",
 	"Workstation": "The machines and their details",
 	"Master Production Schedule": "Production plan per month",
 	"Material Requirements Planning Report": "Materials the plan needs",
@@ -604,6 +734,8 @@ KETERANGAN = {
 	"HR Settings": "HR options",
 	"backups": "Backups and the PC backup installer",
 	"Missing Data": "Data still to fill in",
+	"apps": "The Apps screen",
+	"system": "Frappe's own settings",
 }
 
 # DocType → fields and sections of features not in use, hidden by Property Setter: accounting dimensions
@@ -801,9 +933,9 @@ def saring_modul_mati(bootinfo) -> None:
 
 
 def menu_samping(bootinfo) -> None:
-	"""extend_bootinfo: `erp_menu`, the user's modules in IKON order as {shell, label, icon}, for the one labelled
-	sidebar (`public/js/menu_samping.js`), and `erp_menu_atas`, the MENU_ATAS links this user's menu has. ERP and HR share it. A module whose sidebar Frappe left out of this
-	user's boot (blocked, or nothing they can open) is skipped. Boot must never fail."""
+	"""extend_bootinfo: what the left menu (`public/js/menu_samping.js`) and Beranda draw. `erp_menu`: MENU's groups
+	(`menu_pengguna`); `erp_alur`: ALUR's steps; `erp_shell`: the modules whose pages show our menu, those with a link
+	in this user's boot. Boot must never fail."""
 	try:
 		sidebars = bootinfo.get("module_sidebars") or {}
 		peran = set(frappe.get_roles())
@@ -814,20 +946,21 @@ def menu_samping(bootinfo) -> None:
 		for s in sidebars.values():
 			if s and s.get("items") and sembunyi:
 				s["items"] = [i for i in s["items"] if i.get("link_to") not in sembunyi]
-		bootinfo.erp_menu = [
-			{"shell": shell, "label": LABEL.get(shell, shell), "icon": IKON_MODUL[shell]}
+		bootinfo.erp_shell = [
+			shell
 			for shell in IKON
 			if any(
 				i.get("type") == "Link" and i.get("link_type") != "Workspace"
 				for i in (sidebars.get(shell) or {}).get("items") or []
 			)
 		]
-		ada = {
-			i.get("link_to")
-			for m in bootinfo.erp_menu
-			for i in (sidebars.get(m["shell"]) or {}).get("items") or []
-		}
-		bootinfo.erp_menu_atas = [t for t in MENU_ATAS if t in ada]
+		bootinfo.erp_menu = menu_pengguna(sidebars, bootinfo.erp_shell, peran)
+		ada = {i["link_to"] for m in bootinfo.erp_menu for i in m["items"]}
+		bootinfo.erp_alur = [
+			{"label": label, "ket": ket, "link": [t for t in link if t in ada]}
+			for label, ket, link in ALUR
+			if ada & set(link)
+		]
 		per_doctype = (bootinfo.get("canonical_shell") or {}).get("DocType")
 		if per_doctype is not None:
 			for doctype, shells in SHELL_DOKUMEN.items():
@@ -845,6 +978,46 @@ def menu_samping(bootinfo) -> None:
 		bootinfo.erp_pintasan = kartu
 	except Exception:
 		frappe.log_error("erp_internal: menu_samping")
+
+
+def menu_pengguna(sidebars: dict, shells: list[str], peran: set[str]) -> list[dict]:
+	"""MENU for one user: `{kunci, label, icon, lipat, items}` per group that has a link. An item is the user's own
+	sidebar row (Frappe left out what they may not open) of the first of `shells` that has it, plus `erp_shell`,
+	`ket` (its card's line) and `bagian`. Produksi gets MENU_PRODUKSI as one group without a label."""
+	per_link = {}
+	for shell in shells:
+		for i in sidebars[shell]["items"]:
+			if i.get("type") == "Link" and i.get("link_type") not in ("Workspace", "Dashboard"):
+				per_link.setdefault(i.get("link_to"), {**i, "erp_shell": shell})
+
+	def item(link: str, bagian: str | None) -> dict | None:
+		if link in LINK_URL:
+			i = {"type": "Link", "link_type": "URL", "link_to": link, **LINK_URL[link]}
+		elif link in per_link:
+			i = {**per_link[link], "label": NAMA_MENU.get(link) or NAMA_LINK.get(link, link)}
+		else:
+			return None
+		return {**i, "ket": KETERANGAN.get(link), "bagian": bagian}
+
+	if PERAN_USER in peran and not peran & {PERAN_ADMIN, "System Manager"}:
+		grup = ({"kunci": "produksi", "label": "", "ikon": "factory", "link": MENU_PRODUKSI},)
+	else:
+		grup = [m for m in MENU if m["kunci"] != "super" or "System Manager" in peran]
+	hasil = []
+	for m in grup:
+		bagian = m.get("bagian") or ((None, m["link"]),)
+		items = [i for nama, link in bagian for i in (item(t, nama) for t in link) if i]
+		if items:
+			hasil.append(
+				{
+					"kunci": m["kunci"],
+					"label": m["label"],
+					"icon": m["ikon"],
+					"lipat": m.get("lipat", 0),
+					"items": items,
+				}
+			)
+	return hasil
 
 
 # App → the name and icon its Apps screen tile and its rail's top slot show (Abel, 2026-10-28). Each icon is a

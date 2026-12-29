@@ -172,10 +172,8 @@ permission_query_conditions = {
 # application home page (will override Website Settings)
 # home_page = "login"
 
-# website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
+# Login opens Beranda (page `beranda`); a bare /desk goes there too (public/js/menu_samping.js).
+role_home_page = {"ERP Admin": "desk/beranda", "ERP User": "desk/beranda"}
 
 # Generators
 # ----------
@@ -227,6 +225,7 @@ extend_bootinfo = [
 	"erp_internal.tampilan.saring_aplikasi",
 	"erp_internal.tampilan.merek_aplikasi",
 	"erp_internal.tampilan.menu_samping",
+	"erp_internal.beranda.boot",
 	"erp_internal.tampilan.saring_modul_mati",
 	"erp_internal.lampiran.boot",
 	"erp_internal.surel.boot",  # erp_tanpa_email: public/js/surel.js hides what needs email
