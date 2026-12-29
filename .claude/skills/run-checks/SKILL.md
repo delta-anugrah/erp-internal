@@ -11,7 +11,7 @@ From `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` (sites must exist: `
 4. If JS changed: `bench build --app erp_internal`.
 5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so) and
    `node tools/beranda.mjs` (parts `superadmin admin produksi lebar harian`; its NOTE lines are Frappe's own faults); if the Production Floor
-   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
+   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If Prices per Region, Import from Excel, Sales List or the Stock Entry list changed: `node tools/admin_mudah.mjs`; the assistant: `node tools/asisten.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
    changed: `node tools/e2e_samuel.mjs` (each profile's flow, all steps PASS) and `node tools/lantai.mjs` (its wo/xss
    cases make a Work Order through the machine lock).
 6. If shell scripts or Makefiles changed: `for f in deploy/*.sh deploy/server/*.sh tools/*.sh; do bash -n "$f" || echo "FAIL $f"; done` (bash -n reads only its first file) and `shellcheck -x deploy/*.sh deploy/server/*.sh tools/setup_lokal.sh`,
@@ -47,3 +47,11 @@ Write results exactly as run; a step not run is "not run" with the reason.
   erp.localhost clear-cache` cured it, a restart of `bench start` after a `hooks.py` change should prevent it.
 - 2026-12-29: three tests in `test_hasil_produksi` passed in the full run but failed alone: they matched English messages while the
   site speaks Indonesian. Match with `_()`, and run a changed module alone too.
+- 2026-12-29: a probe that searched the whole error answer for an English message always found it: in developer mode the traceback
+  holds the source line. Read `_server_messages` only, and run a new probe against the old code too: it must fail there.
+- 2026-12-29: every menu link has a `.nested-container` of its own, so "is this group open" needs `:scope > .nested-container`.
+- 2026-12-29: two parallel logins of the same user answered HTTP 500 in a browser check (likely a database deadlock). Log in one at a time.
+- 2026-12-29: a new Item Price without `valid_from` got today's date (Frappe refills defaults on insert), so an order dated earlier missed
+  the price. Test a new price with an older document date too.
+- 2026-12-29: `frappe.local.__dict__` raises AttributeError; keep a per-request cache in `frappe.flags`.
+- 2026-12-29: Esc closed the assistant only while something inside it had focus, and a disabled field takes none. Test keys in the disabled state too.

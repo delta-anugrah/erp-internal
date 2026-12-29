@@ -3,6 +3,19 @@
 Cara memasukkan data lama (barang, pelanggan, pemasok, stok awal) sekaligus lewat file CSV, bukan diketik satu-satu.
 Contoh file yang sudah dites ada di `erp_internal/tests/data/` (`test_impor.py` mengimpornya sungguhan).
 
+## Cara gampang untuk Admin: halaman Impor dari Excel
+
+Menu **Data & Pengaturan → Impor dari Excel** (sejak 2026-12-29). Bisa untuk pelanggan, pemasok, bahan dan kemasan, harga
+jual, dan hitungan stok:
+
+1. Pilih jenisnya, lalu **Unduh template**.
+2. Isi di Excel. Judul kolom jangan diubah.
+3. **Pilih file**, lalu periksa hasilnya: baris baru, berubah, sama, dilewati, atau ditolak beserta alasannya.
+4. **Simpan**. Baris yang ditolak tidak ikut disimpan.
+
+Hitungan stok menjadi draf Stok Opname: stok baru berubah sesudah draf itu dikonfirmasi. Sisa halaman ini untuk cara
+lain: Data Import bawaan Frappe (hanya Super Admin), impor Kapasitas Mesin (bagian 6, Admin bisa), dan skrip untuk data Samuel.
+
 ## Urutan
 
 Harus berurutan, karena yang belakang menunjuk yang depan:

@@ -250,7 +250,9 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 13002, a Redis from an earlier run is still up: `lsof -nP -iTCP:11002 -iTCP:13002 -sTCP:LISTEN`, stop those
 `redis-server` processes, start again.
 
-`tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
+`tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/admin_mudah.mjs` checks Prices per
+Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/asisten.mjs` checks the
+assistant's chat with faked answers (no API key, no cost). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
 PO print): `ERP_SANDI=<password> node tools/e2e_samuel.mjs`, exit code 1 on a failed step. It deletes what it made
 where ERPNext allows; each run leaves a cancelled Production Entry, its cancelled Stock Entries and a cancelled
@@ -325,18 +327,19 @@ steps of the work (each user's choice is kept), with Data & Settings and Super A
 gets six big buttons. The Apps screen is `/desk/desktop`.
 
 On ERP and HR pages the left side is one labelled menu instead of Frappe's icon rail (`erp_internal/public/js/menu_samping.js`,
-`tampilan.menu_samping`): Beranda, then the groups of `tampilan.MENU`, the same table Beranda draws. The lit link's group
-opens by itself; several can be open at once. Frappe's own System app keeps its rail.
+`tampilan.menu_samping`): Beranda, then the groups of `tampilan.MENU`, the same table Beranda draws. Only the lit link's
+group is open; one opened by hand stays until another link lights up. A page that takes more than 0.4 s shows "Loading..."
+(`public/js/memuat.js`). Frappe's own System app keeps its rail.
 
 | Menu group | Links |
 |---|---|
 | Every Day | Production Floor, Daily Input, Order Readiness |
-| Selling | Sales Order (SO), Delivery Note (DO), Sales Invoice, Payment Entry, Customer |
+| Selling | Sales Order (SO), Delivery Note (DO), Sales Invoice, Payment Entry, Sales List, Customer |
 | Buying | Purchase Order (PO), Purchase Receipt, Supplier |
 | Manufacturing | Work Order (WO), Plan vs Actual, Shift Calendar |
 | Stock | Item, Stock Balance, Stock Ledger, Stock Entry |
 | Costs | Expense Entry, Monthly Expenses |
-| Data & Settings (folded) | Item Price, BOM, Brand, Stock Reconciliation, Workstation ("Mesin"), Machine Capacity, Reject Reason, Item Lead Time, Sales History, Sales Forecast, Project, Employee, User, Missing Data, Missing Documents |
+| Data & Settings (folded) | Item Price, Prices per Region, BOM, Brand, Stock Reconciliation, Workstation ("Mesin"), Machine Capacity, Reject Reason, Item Lead Time, Sales History, Sales Forecast, Project, Employee, User, Import from Excel, Missing Data, Missing Documents |
 | Super Admin (folded, Super Admin only) | attendance and leave, Purchase Invoice, Material Request, MPS, MRP, Company, Warehouse, the business settings, Download Backups (`docs/cadangan-pc.md`), All apps, System |
 
 The old module homes still open by URL, but nothing links to them. Each is a grid of cards to its module's links
@@ -346,6 +349,24 @@ what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.js`).
 The Super Admin links are `tampilan.KHUSUS_SUPER_ADMIN`: the business settings, and what Samuel did not ask for
 (no supplier invoices, no material requests or MRP, attendance by fingerprint; Abel 2026-12-01 and 2026-12-29). They
 still open by URL and from other forms' Create buttons.
+
+**Prices per Region** keeps one price list per region or special customer: type only the prices that differ, then pick the
+customers. **Import from Excel** takes customers, suppliers, materials, selling prices and a stock count (`docs/impor.md`).
+**Shift Calendar**: click a date to change it, "Back to default" brings a month back.
+
+### The assistant
+
+A chat bubble at the bottom right answers "how do I ..." questions. It uses the Claude API and knows only the guide
+`erp_internal/asisten.md` and the kind of page that is open: no customers, prices or documents are sent, except what the
+user types. It is off until the site has a key:
+
+1. In the Claude Console, make an organization, set a monthly spend limit, and make an API key. The monthly credit of a
+   Claude Max plan is claimed by linking that organization in claude.ai, Settings > Billing.
+2. `bench --site <site> set-config erp_claude_kunci <key>`, then `bench --site <site> clear-cache`. The key is a secret:
+   never commit it or paste it in a chat.
+
+The model needs 30-day data retention in that organization (the Console's default). Limits: 30 questions a user an hour, 150 a
+site a day. When the credit is gone the chat says so and the rest of the app keeps working.
 
 The menu folds to a rail of group icons and opens again with the 32 px arrow at the panel's bottom edge; the browser
 remembers the choice (`erp_internal/public/css/erp_internal.bundle.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).

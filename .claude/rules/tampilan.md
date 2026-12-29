@@ -1,5 +1,5 @@
 ---
-paths: ["erp_internal/tampilan.py", "erp_internal/beranda.py", "erp_internal/public/js/beranda.bundle.js", "erp_internal/public/js/menu_samping.js", "erp_internal/translations/id.csv", "erp_internal/setup.py", "erp_internal/pengguna.py", "erp_internal/tests/test_tampilan.py", "tools/cek_layar.mjs", "erp_internal/contoh.py", "erp_internal/planning/**", "erp_internal/daily_input.py", "erp_internal/lampiran.py", "erp_internal/kelengkapan.py"]
+paths: ["erp_internal/tampilan.py", "erp_internal/beranda.py", "erp_internal/public/js/beranda.bundle.js", "erp_internal/public/js/menu_samping.js", "erp_internal/public/js/memuat.js", "erp_internal/translations/id.csv", "erp_internal/setup.py", "erp_internal/pengguna.py", "erp_internal/tests/test_tampilan.py", "tools/cek_layar.mjs", "erp_internal/contoh.py", "erp_internal/planning/**", "erp_internal/daily_input.py", "erp_internal/lampiran.py", "erp_internal/kelengkapan.py"]
 ---
 # Navigation in Frappe v16 (what `tampilan.py` changes; built on v16.53, pinned v16.61 since 2026-11-30)
 
@@ -129,8 +129,11 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   lipat, items}`), `erp_alur` (the steps) and `erp_shell` (the shells that show the menu). `public/js/menu_samping.js`
   (in `erp_internal.bundle.js`, needs `bench build`) patches Frappe's `Sidebar` on those shells and on Accounts/Leaves
   (`MODUL_TANPA_IKON`): Beranda first, then one `Section Break` per group (icon drawn by us, open/closed state under one
-  key `erp_menu_2`, `lipat` starts folded), each link routed into its own shell (`TypeLink.get_path`); the lit link's group
-  opens by itself (`make_sidebar`). Produksi's list has no groups. `Sidebar.dock_enabled` returns false there, so Frappe
+  key `erp_menu_2`, `lipat` starts folded), each link routed into its own shell (`TypeLink.get_path`); only the lit link's
+  group is open (`satu_grup`, Abel 2026-12-29): one opened by hand stays until another link is lit, and a page the menu does not
+  list keeps the last group. `public/js/memuat.js` (same bundle) wraps `frappe.router.route`: a "Loading..." sign when a move
+  takes over 0.4 s, until the new page holds something; Daily Input and the Shift Calendar call `erp_internal.memuat` too,
+  with `aria-busy` on their root. `cek_layar` checks both. Produksi's list has no groups. `Sidebar.dock_enabled` returns false there, so Frappe
   runs dock-less: search, notifications and the user menu sit in the sidebar, the header reads "Delta Anugrah" and offers
   no app or module switch, and folding leaves a rail of group icons (our CSS hides the links). Every patch falls back to
   Frappe's own code on an error. Frappe's System app (Build) keeps its rail. Every icon we name must exist in the sprite
@@ -147,6 +150,10 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   label changes the Data Import template (`docs/impor.md`).
 - Our work pages (Beranda, Daily Input, Shift Calendar): text of 16 px, buttons of 44 px, number cells 36 px with a mouse
   and 44 px on a touch screen; wide tables scroll in their own box. `tools/beranda.mjs lebar` measures six widths.
+- `public/js/menu_buat.js` (Abel 2026-12-29) cuts the Create menus of Sales Order, Delivery Note and Sales Invoice to the steps in
+  use (it wraps `Form.add_custom_button`): a new ERPNext entry stays away until it is added there.
+- `public/js/asisten.js` (`.erp-as*`, Abel 2026-12-29): the assistant's bubble sits 68 px above the bottom, clear of a list's
+  "Load More"; not on the Production Floor, not in print. Its text goes in through `textContent` only.
 - Sales Forecast's required Parent Warehouse is hidden (`sales_forecast.js`) and filled on the server
   (`planning/forecast.isi_gudang`): the company's top group.
 - Our CSS is one bundle, `public/css/erp_internal.bundle.css` (`hooks.app_include_css`): run `bench build --app erp_internal` and

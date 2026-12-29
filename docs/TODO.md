@@ -11,13 +11,29 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 - [x] Step 5 "Tagih" (Sales Invoice, Payment Entry) in Admin's menu and on Beranda (Abel 2026-12-29).
 - [ ] The Admin's two Excel files are read; gaps and questions: `docs/menunggu-samuel.md`, "From the factory's Admin".
       Nothing of it is built before Abel picks.
+- [x] A Sales Invoice is confirmed without a photo (Abel 2026-12-29). The guides `panduan/admin.md`, `panduan/penjualan.md` and
+      `manual/admin.md` still say one is required: change them with step 5 of the spec.
+- [x] Language switch cleared the cache before the commit, so a page could stay in the old language (`bahasa.ganti`).
+- [x] Left menu: only the lit link's group is open; "Loading..." on every slow page (Abel 2026-12-29).
+- [x] Shift Calendar: a date can be edited, "Back to default" for the month (Abel 2026-12-29). What they really need to change:
+      `docs/pertanyaan-admin.md`.
+- [x] Easier for the Admin (Abel 2026-12-29): Prices per Region, Import from Excel, Sales List, the invoice takes its
+      Delivery Note's number, Send to Gudang Pluit, short Create menus.
+- [x] Assistant (chat) built, tested with faked answers only.
+- [ ] Abel: Console organization, link the Max credit (US$100 a month; expires each month), spend limit, API key into
+      `erp_claude_kunci` (README "The assistant"). Then try real questions, before it goes to the server.
+- [ ] Train the Admin 2026-12-30 on the local site (the server is still v0.0.5) and ask `docs/pertanyaan-admin.md`.
+- [ ] After those answers: returns, print layouts for their paper, reject back to material, the customer's own resin,
+      supplier bills.
 - [ ] Before the release: list the language stored on the server's accounts (one stored as English keeps English).
 - [ ] Frappe's lists cut the last column (amount, status) at 390 px on nine lists: Frappe's own fault, not patched.
 - [ ] Later, on Abel's word: step 5 of the spec (guides, manual, pictures, videos; they still show invoices as unused and five warehouses). Do not send the current videos to Samuel.
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-12-29 evening, step "Tagih" and Gudang Produksi retired): 419 integration + 13 unit tests, all OK;
+Last full run (2026-12-29 18:35, Admin shortcuts, import, assistant): 445 integration + 13 unit tests, all OK; `beranda.mjs` all parts
+OK, `cek_layar` 3 users OK, `e2e_samuel` 15/15, `admin_mudah` 247 checks, `jadwal_shift` and `asisten` OK (faked answers).
+Run before it (2026-12-29 evening, step "Tagih" and Gudang Produksi retired): 419 integration + 13 unit tests, all OK;
 `beranda.mjs` 245 checks, `cek_layar` 3 users OK, `e2e_samuel` 15/15.
 Run before it (2026-12-29, Beranda, menu and words): 417 integration + 13 unit tests, all OK (then `test_tampilan` 32 OK with the hashed CSS); `cek_layar` 3 users OK;
 `tools/e2e_samuel.mjs` 15/15; `jadwal_shift` OK; `beranda.mjs` 243 checks; `lantai.mjs` all OK (60.0 fps).
@@ -61,7 +77,7 @@ Before that (2026-11-02, after the simpler User role): `bench --site erp-test.lo
 - [ ] Samuel: swaps per person? used for pay? (`docs/menunggu-samuel.md`)
 - [ ] Retake the manual shots that show Manufacturing's menu or home (`op-08-beranda-produksi` first).
 
-## Next: Excel import for Admin, no terminal (discussion 2026-11-28, nothing built yet)
+## Excel import for Admin, no terminal (discussion 2026-11-28; built 2026-12-29 as page Import from Excel)
 
 Found on erp.localhost: Data Import is System Manager only (Admin cannot open it, not just missing from the menu);
 Admin may create Item, Customer, Supplier, Stock Reconciliation, Sales History, Item Price, Brand; Expense Entry has
@@ -71,9 +87,8 @@ Lusin/Gross and knows no variant codes.
 
 - [ ] Abel: ask Samuel which Excel files he still keeps outside the ERP (customers, suppliers, opening stock, sales
       history of a year or more, pigment list, packing list) and get a sample of each, as he uses it.
-- [ ] Abel: decide whether Admin gets Data Import (risk: "Update Existing Records" overwrites many records, no undo)
-      or it stays Super Admin only.
-- [ ] Then: design per file (Data Import vs custom import), check the v16.61 Data Import wizard in the browser and
+- [x] Data Import stays Super Admin only; the Admin has our own page (customers, suppliers, materials, prices, stock count).
+- [ ] Sales history from Excel is still only through Data Import. Check the v16.61 Data Import wizard in the browser and
       drop the "Belum dicek di situs" note in `docs/impor.md`.
 
 ## Next: Samuel's requests of 2026-11-23 (decisions in `docs/menunggu-samuel.md`, 2026-11-23 table)

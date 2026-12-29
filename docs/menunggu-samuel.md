@@ -33,7 +33,7 @@ He asked for a calendar of 3 groups on 2 shifts for the "tutup gas" machines: th
 | Question | Default until he answers |
 |---|---|
 | The names of the 4 people per group | made-up names on dev; empty on the server, Admin types them |
-| Swaps or absences per person? | not possible |
+| Swaps or absences per person? | not possible; the Admin can change a date's groups (Abel 2026-12-29) |
 | Only to look at, or also to count pay per person? | only to look at |
 
 ## Answers and new requests (Mas Samuel, WhatsApp 2026-11-23), items 1-7 built
@@ -83,23 +83,24 @@ Defaults in force until Abel or Samuel say otherwise: the spec's "Calls made" 1-
 
 ## From the factory's Admin (WhatsApp with Abel, 2026-12-29, and two Excel files read the same day)
 
-Works in Excel today. Except the invoice step and Gudang Produksi, nothing is built from this yet.
+Works in Excel today. Built 2026-12-29: the invoice step, and points 1 (number only), 2, 4 and 5 below. Questions to ask:
+`docs/pertanyaan-admin.md`.
 
 | What the Admin does or said | In the app now | Gap |
 |---|---|---|
 | Inventory: material stock, material use, material purchases | Stock Balance, Daily Input (uses material by the recipe), Purchase Order, Purchase Receipt | compare columns with the Excel |
-| Sales: delivery note, invoice/faktur, sales list | Delivery Note, Sales Invoice and Payment Entry in the Admin's menu; no plain sales list | **Abel 2026-12-29: invoices are made in the app**, which replaces Samuel's "no invoices for now" (above); done the same day: step "Tagih" |
-| Goods are made in Dadap and carried to Jembatan 3, where sales go out; two stocks, the main one in Dadap | Gudang Barang Jadi and Gudang Pluit; moving is a manual Stock Entry (Material Transfer) | Jembatan 3 = Gudang Pluit (Abel 2026-12-29); who records the move and when; do sales ever leave Dadap directly |
+| Sales: delivery note, invoice/faktur, sales list | Delivery Note, Sales Invoice and Payment Entry in the Admin's menu; Sales List since 2026-12-29 | **Abel 2026-12-29: invoices are made in the app**, which replaces Samuel's "no invoices for now" (above); done the same day: step "Tagih" |
+| Goods are made in Dadap and carried to Jembatan 3, where sales go out; two stocks, the main one in Dadap | Gudang Barang Jadi and Gudang Pluit; moving is a Stock Entry, with a "Send to Gudang Pluit" button | Jembatan 3 = Gudang Pluit (Abel 2026-12-29); who records the move and when; do sales ever leave Dadap directly |
 
 What the Excel files (November and December 2026: seal caps for one customer, household goods for many) show:
 
 | In the Excel | In the app now | Suggested |
 |---|---|---|
-| Delivery note and invoice share one running number; both go on what looks like pre-printed paper; a receipt ("Tanda Terima") lists several invoices handed over at once | separate automatic numbers, ERPNext's print layouts, no Tanda Terima | 1: own number and print layouts, after a photo of the paper |
-| Prices differ per region (Jakarta, Tangerang, Bandung), per customer and for cash; some discounts and shipping costs | two selling price lists, none per customer | 2: price list per region, set on the customer |
+| Delivery note and invoice share one running number; both go on what looks like pre-printed paper; a receipt ("Tanda Terima") lists several invoices handed over at once | invoice number follows the Delivery Note (since 2026-12-29), ERPNext's print layouts, no Tanda Terima | 1: done: the invoice takes its Delivery Note's number. Open: print layouts and Tanda Terima, after a photo of the paper |
+| Prices differ per region (Jakarta, Tangerang, Bandung), per customer and for cash; some discounts and shipping costs | a price list per region or customer (Prices per Region) | 2: done: page Prices per Region. Open: cash price, discounts, shipping costs |
 | Returns on about a third of the household invoices, taken off the same invoice at a lower price | no return step (Samuel said no customer returns: this contradicts it) | 3: ask Samuel and the Admin, then a return step |
-| Goods move Dadap to Jembatan 3 every 2 or 3 days under a numbered note; material use is booked at that moment | manual Stock Entry; material use booked at Daily Input | 4: a short "Kirim ke Jembatan 3" step; keep material use at Daily Input |
-| Monthly sales list; for seal caps also per customer order with deliveries and invoices | no such list | 5: one report |
+| Goods move Dadap to Jembatan 3 every 2 or 3 days under a numbered note; material use is booked at that moment | Stock Entry from the "Send to Gudang Pluit" button; material use booked at Daily Input | 4: done: button "Send to Gudang Pluit"; material use stays at Daily Input |
+| Monthly sales list; for seal caps also per customer order with deliveries and invoices | report Sales List | 5: done; per customer order: not yet |
 | Rejects come back as material | stay in Gudang Reject | 6: a step back to material |
 | The seal cap customer supplies the resin and bills it weekly by usage (pieces x weight) | resin is bought and received like any other | 7: decide after asking whose the resin is until used |
 | Supplier bills are marked paid | Purchase Invoice is Super Admin's only | 8: ask whether the Admin tracks it here |
