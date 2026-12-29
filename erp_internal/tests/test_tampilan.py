@@ -4,6 +4,7 @@
 import json
 
 import frappe
+from frappe import _
 from frappe.desk.doctype.dock.dock import get_app_dock, resolve_app_dock
 from frappe.desk.doctype.sidebar.sidebar import resolve_sidebar
 from frappe.tests import IntegrationTestCase
@@ -492,7 +493,7 @@ class TestTampilan(IntegrationTestCase):
 		items = [i for i in resolve_sidebar("Manufacturing", "Administrator").items if i["type"] == "Link"]
 		self.assertEqual(
 			(items[1]["link_to"], items[1]["label"], items[1]["link_type"]),
-			("production-floor", "Production Floor", "Page"),
+			("production-floor", _("Production Floor"), "Page"),
 		)
 		self.assertEqual(pintasan_aktif("Manufacturing")[0]["link_to"], "production-floor")
 

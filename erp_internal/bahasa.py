@@ -1,4 +1,4 @@
-"""The language switch: each user picks English (the default) or Indonesian for themselves."""
+"""The language switch: each user picks Indonesian (the default) or English for themselves."""
 
 import frappe
 from frappe import _

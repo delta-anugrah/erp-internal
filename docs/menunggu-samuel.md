@@ -80,3 +80,13 @@ Defaults in force until Abel or Samuel say otherwise: the spec's "Calls made" 1-
 | 6 | Roles: admin and user only | done: Role Profiles User, Admin, Developer (plan Revision 4); renamed Produksi, Admin, Super Admin 2026-11-23 |
 | 7 | "host" (meaning still to confirm) | server, Task 7/8 |
 | 4 (2026-10-28 17:40) | Machines often switch products; material price changes per purchase batch; minimum stock is what he wants the software to work out; reject is internal only (bad or broken pieces), never from customers | machine per Work Order (`erp_mesin`), so switching is fine; material cost follows each purchase through stock valuation, so only grams per pcs and PP/HDPE are needed; minimum stock to be suggested from the sales history (Excel, row 2; done 2026-10-29: `safety_stock` = half an average month, `penjualan.STOK_MIN_BULAN`); reject goes to Gudang Reject at production, no customer-return flow |
+
+## From the factory's Admin (WhatsApp with Abel, 2026-12-29, first answers; files still to come)
+
+Works in Excel today. The files for November and December follow; nothing is built from this yet.
+
+| What the Admin does or said | In the app now | Gap |
+|---|---|---|
+| Inventory: material stock, material use, material purchases | Stock Balance, Daily Input (uses material by the recipe), Purchase Order, Purchase Receipt | compare columns with the Excel |
+| Sales: delivery note, invoice/faktur, sales list | Delivery Note in the Admin's menu; Sales Invoice for Super Admin only; no plain sales list in the menu | contradicts Samuel's "no invoices for now" (above): ask who makes them and whether they move into the app |
+| Goods are made in Dadap and carried to Jembatan 3, where sales go out; two stocks, the main one in Dadap | Gudang Barang Jadi and Gudang Pluit; moving is a manual Stock Entry (Material Transfer) | confirm Jembatan 3 = Gudang Pluit; who records the move and when; do sales ever leave Dadap directly |

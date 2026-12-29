@@ -13,10 +13,10 @@ from frappe.utils import cint, get_time, getdate, today
 
 from erp_internal import tampilan
 
-# System Settings. The UI is English by default (each user may switch to Indonesian); dates, numbers,
-# time zone and currency stay Indonesian.
+# System Settings. The UI is Indonesian by default (each user may switch to English); an account with a language
+# stored on it keeps that one. Dates, numbers, time zone and currency are Indonesian in both.
 PENGATURAN_SISTEM = {
-	"language": "en",
+	"language": "id",
 	"time_zone": "Asia/Jakarta",
 	"country": "Indonesia",
 	"date_format": "dd-mm-yyyy",

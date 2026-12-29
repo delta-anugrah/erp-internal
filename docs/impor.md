@@ -29,6 +29,10 @@ Template kosong bisa diunduh dari tombol **Download Template** di form yang sama
 yang diberikan untuk pengguna berbahasa Inggris. Kalau kamu memakai tampilan bahasa Indonesia, judul kolom di
 template ikut berbahasa Indonesia; dua-duanya diterima.
 
+> **Unduh ulang template lama.** Sejak 2026-12-29 banyak judul kolom berubah (misalnya "Kode Item" jadi "Kode
+> Barang"). File yang dibuat dari template lama bisa tidak terbaca kolomnya: unduh template baru, lalu pindahkan
+> isinya. Impor Kapasitas Mesin tetap menerima judul lamanya.
+
 ## Aturan menulis angka dan tanggal
 
 - Angka ditulis polos, **tanpa titik ribuan**: `15000`, bukan `15.000`. Pecahan boleh `2.5` atau `2,5`.
@@ -135,7 +139,7 @@ Cek setelah impor: total per bulan di **Sales History** (Report view, group by M
 ## 6. Kapasitas mesin (`kapasitas.xlsx`)
 
 Kapasitas per produk per mesin (waktu siklus, cavity, berat, bahan) dari Excel Samuel, tanpa Data Import. Buka
-**Machine Capacity** (menu Manufacturing), tombol **Import from Excel**: lampirkan file `.xlsx` atau `.csv`
+**Kapasitas Mesin** (Machine Capacity; menu Data & Pengaturan), tombol **Import from Excel**: lampirkan file `.xlsx` atau `.csv`
 (maksimal 2 MB dan 2000 baris), klik **Preview**, cek tabelnya, lalu **Apply**. Sebelum Apply tidak ada yang
 ditulis. Yang boleh: Manufacturing Manager (profil Admin dan Super Admin). Contoh file yang dites ada di
 `erp_internal/tests/data/kapasitas.xlsx` (dibuat ulang dengan `tools/contoh_kapasitas.py`; `test_impor_kapasitas.py`
@@ -261,7 +265,7 @@ yang membaca file dari Samuel apa adanya:
 - `erp_internal/data/merek_epp.json`: 21 kode merek Seal Cap (pelanggan EPP, daftar "List Insert EPP - Delta" dari
   Samuel 2026-11-23) dengan jumlah insert cetakan dan KET-nya. `muat` membuat satu Brand per kode (APP, BEN, DBI, ...,
   ZPU) dengan kolom `Inserts (pcs)` dan KET sebagai Description. Dua nilai itu hanya diisi saat Brand baru dibuat:
-  jumlah yang sudah diubah Admin (menu Stock, Brand) tidak ditimpa `muat` berikutnya.
+  jumlah yang sudah diubah Admin (menu Data & Pengaturan, Merek) tidak ditimpa `muat` berikutnya.
 - `erp_internal/data/seal_cap.json`: tabel Seal Cap EPP dari Samuel 2026-11-24 ("Merk Segel Gas PT. Empat Putra
   Pangestu"): 17 baris merk, warna, plastik, isi plastik, isi per karung; harga pigmen 350.000/kg; nama pelanggan.
   Harga Seal Cap per mesin ada di kode (`seal_cap.HARGA_MESIN`: Mesin 04 Rp24, Mesin 14 Rp23 per pcs).

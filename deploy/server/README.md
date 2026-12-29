@@ -133,7 +133,7 @@ A set is three files sharing one prefix: `…-database.sql.gz`, `…-files.tgz`,
 config (it holds the database password) stays on the server; the encryption key is kept with the secrets (below).
 
 A third copy: the admin PC pulls every set from R2 at 03:00 with its own read-only key, installed once from the
-app (Settings > Download Backups > PC Backup Installer, Super Admin). Nothing changes on the server:
+app (menu Super Admin > Download Backups > PC Backup Installer). Nothing changes on the server:
 `docs/cadangan-pc.md`.
 
 **Monthly restore drill**, on a scratch stack (another folder, another compose project, its own `.env` with

@@ -280,7 +280,7 @@ NAMA_LINK = {
 
 # A SIDEBAR link → its icon (Frappe's lucide set, `/assets/frappe/icons/lucide/icons.svg`), set on every sidebar
 # that shows it. Our own links and the ERPNext ones whose sidebar row has none, so no link shows the plain list
-# icon (Abel, 2026-10-29). A link whose base icon already fits (BOM's tree) is left out; none repeats its module's `IKON_MODUL` icon.
+# icon (Abel, 2026-10-29). A link whose base icon already fits (BOM's tree) is left out; none repeats its group's icon in `MENU`.
 IKON_LINK = {
 	"production-floor": "gauge",
 	"Sales History": "history",

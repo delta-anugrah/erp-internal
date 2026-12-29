@@ -23,7 +23,12 @@ def execute(filters=None):
 
 def kolom() -> list[dict]:
 	return [
-		{"label": _("Check"), "fieldname": "label", "fieldtype": "Data", "width": 180},
+		{
+			"label": _("Check", context="Missing Data"),
+			"fieldname": "label",
+			"fieldtype": "Data",
+			"width": 180,
+		},
 		# Only for the Dynamic Link beside it; the document's name says enough.
 		{
 			"label": _("Document Type"),

@@ -4,12 +4,18 @@
 
 Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 
-- [ ] Plan (`docs/superpowers/plans/`), then steps 1 to 4 of the spec on local.
+- [x] Plan (`docs/superpowers/plans/2026-12-29-beranda-menu-kata-plan.md`), then steps 1 to 4 of the spec on local.
+- [ ] Abel: Gudang Produksi is still in use on local (the company's default WIP warehouse, one finished Work Order, two
+      Stock Entries, `setup.GUDANG_PABRIK`), so it was not switched off. Production was not looked at.
+- [ ] Before the release: list the language stored on the server's accounts (one stored as English keeps English).
+- [ ] Frappe's lists cut the last column (amount, status) at 390 px on nine lists: Frappe's own fault, not patched.
 - [ ] Later, on Abel's word: step 5 (guides, manual, pictures, videos). Do not send the current videos to Samuel.
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-12-28, Shift Calendar): 402 integration + 13 unit tests, all OK.
+Last full run (2026-12-29, Beranda, menu and words): 417 integration + 13 unit tests, all OK; `cek_layar` 3 users OK;
+`tools/e2e_samuel.mjs` 15/15; `jadwal_shift` OK; `beranda.mjs` 243 checks; `lantai.mjs` all OK (60.0 fps).
+Run before it (2026-12-28, Shift Calendar): 402 integration + 13 unit tests, all OK.
 Run before it (2026-12-01 afternoon, after the menu trim): 393 integration + 13 unit tests, all OK.
 Run before it (2026-12-01, after Super Admin was hidden from Admin): 392 integration + 13 unit tests, all OK.
 Run before it (2026-11-30, pins raised to frappe/erpnext v16.61.0, hrms v16.60.1): 391 integration + 13 unit
