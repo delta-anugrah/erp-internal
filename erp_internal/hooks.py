@@ -235,6 +235,7 @@ extend_bootinfo = [
 	"erp_internal.beranda.boot",
 	"erp_internal.tampilan.saring_modul_mati",
 	"erp_internal.lampiran.boot",
+	"erp_internal.asisten.boot",  # erp_asisten: the chat bubble (public/js/asisten.js)
 	"erp_internal.surel.boot",  # erp_tanpa_email: public/js/surel.js hides what needs email
 ]
 
