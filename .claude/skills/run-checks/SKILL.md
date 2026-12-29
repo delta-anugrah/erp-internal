@@ -26,6 +26,8 @@ Write results exactly as run; a step not run is "not run" with the reason.
 
 ## Mistakes already made
 
+- 2026-12-30: the short manual and the assistant's guide left out "Buat Resep Produk", because the flow had only been checked with
+  sample products that already had a recipe. Check a guide by clicking it from empty data, as the role that reads it.
 - 2026-12-29: 446 tests passed on `erp-test.localhost` and two failed in CI, whose site is new each time: the default language had
   become Indonesian, so a new company got Indonesian account names, and `Create` had no row in `id.csv`. After a change to
   `PENGATURAN_SISTEM` or to anything a new company or site gets, only CI's fresh site proves it: wait for it before calling the tests done.

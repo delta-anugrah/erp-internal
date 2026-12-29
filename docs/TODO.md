@@ -29,7 +29,10 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 - [ ] Frappe's own bug, not patched (found 2026-12-29): the first page after login of the same user on two devices in the same
       instant can answer 500 (`sessions.update_user_metadata`, MariaDB 1020 loses the savepoint). A reload cures it. Look again
       at the next Frappe version.
-- [ ] Train the Admin 2026-12-30 on the local site (the server is still v0.0.5) and ask `docs/pertanyaan-admin.md`.
+- [ ] Found while clicking the training sheet (2026-12-30): the New Item Price dialog does not fill the unit (ERPNext's own script
+      error `fields_dict`); a Work Order made from an order shows "Nos" instead of the item's unit; Beranda's Pelanggan tile stretches
+      over a whole row at 1200 px.
+- [ ] Train the Admin 2026-12-30 on the local site with `docs/manual/latihan-admin.md` and ask `docs/pertanyaan-admin.md`.
 - [ ] After those answers: returns, print layouts for their paper, reject back to material, the customer's own resin,
       supplier bills.
 - [ ] Before the release: list the language stored on the server's accounts (one stored as English keeps English).

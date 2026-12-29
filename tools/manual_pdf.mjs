@@ -1,5 +1,5 @@
 // Builds the user manuals of docs/manual/ into PDFs (A4, cover, contents, header/footer).
-//   node tools/manual_pdf.mjs [operator|admin|admin-ringkas ...]   -> docs/manual/pdf/<name>.pdf
+//   node tools/manual_pdf.mjs [operator|admin|admin-ringkas|latihan-admin ...]   -> docs/manual/pdf/<name>.pdf
 // Needs Playwright's Chromium (cd tools && npm install && npx playwright install chromium).
 // No Markdown library is installed, so md() below handles only what the manuals use:
 // front matter, #-###, paragraphs, **bold**, `code`, [links](#x), ![images](gambar/x.png),
@@ -12,7 +12,7 @@ import { chromium } from "playwright";
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MANUAL = join(REPO, "docs", "manual");
 const KELUAR = join(MANUAL, "pdf");
-const SEMUA = ["operator", "admin", "admin-ringkas"];
+const SEMUA = ["operator", "admin", "admin-ringkas", "latihan-admin"];
 const PERUSAHAAN = "PT Delta Anugrah";
 const FONT = `-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif`;
 
