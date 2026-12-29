@@ -121,10 +121,10 @@ def _kelompok(bagian: list[str]) -> bool:
 	return 1 <= len(bagian[0]) <= 3 and all(len(b) == 3 for b in bagian[1:])
 
 
-def _berkas(file_url) -> "frappe.model.document.Document":
-	"""The File of `file_url` that the caller may read, as a `.xlsx` or `.csv`. Needs write on Machine Capacity."""
+def _berkas(file_url, doctype: str = "Machine Capacity") -> "frappe.model.document.Document":
+	"""The File of `file_url` that the caller may read, as a `.xlsx` or `.csv`. Needs create and write on `doctype`."""
 	for ptype in ("create", "write"):
-		frappe.has_permission("Machine Capacity", ptype, throw=True)
+		frappe.has_permission(doctype, ptype, throw=True)
 	if not isinstance(file_url, str) or not file_url.lower().endswith(BERKAS_BOLEH):
 		frappe.throw(_("Only .xlsx and .csv files can be imported."))
 	# One answer for "no such file" and "not yours", so the URL of someone else's file is not confirmed.
@@ -189,13 +189,14 @@ def _tabel(doc, isi: bytes):
 		yield baris[:MAKS_KOLOM]
 
 
-def _kepala(sel: list, asing: list | None) -> dict[int, str]:
-	"""The column index → key map of a candidate header row; unknown headers go to `asing`."""
+def _kepala(sel: list, asing: list | None, peta: dict[str, str]) -> dict[int, str]:
+	"""The column index → key map of a candidate header row, by `peta` (normal header → key); unknown headers go to
+	`asing`."""
 	kolom, tak_dikenal = {}, []
 	for i, h in enumerate(sel):
 		if h is None or not str(h).strip():
 			continue
-		kunci = PETA.get(normal(h))
+		kunci = peta.get(normal(h))
 		if kunci and kunci not in kolom.values():
 			kolom[i] = kunci
 		else:
@@ -205,7 +206,7 @@ def _kepala(sel: list, asing: list | None) -> dict[int, str]:
 	return kolom
 
 
-def _baca(doc, asing: list | None = None) -> list[dict]:
+def _baca(doc, asing: list | None = None, peta: dict[str, str] = PETA) -> list[dict]:
 	kolom, calon, hasil = {}, 0, []
 	for no, sel in enumerate(_tabel(doc, _isi(doc)), start=1):
 		# The hard limit counts every row, blank ones too: a sheet of millions of empty rows must not run on.
@@ -217,7 +218,7 @@ def _baca(doc, asing: list | None = None) -> list[dict]:
 			# The header is the first of the first rows that names enough known columns: a title row may sit
 			# above it.
 			calon += 1
-			kolom = _kepala(sel, asing)
+			kolom = _kepala(sel, asing, peta)
 			if len(kolom) < MIN_KOLOM_KEPALA:
 				kolom = {}
 				if calon >= BARIS_KEPALA:

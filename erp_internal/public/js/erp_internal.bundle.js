@@ -14,6 +14,7 @@ import "./pintasan";
 import "./angka";
 import "./judul_penuh";
 import "./memuat"; // "Loading..." while a page is on its way and the screen would be blank
+import "./menu_buat"; // the sales forms' Create menu without what nobody uses
 import "./surel"; // no outgoing email: no Email buttons (erp_internal/surel.py)
 
 frappe.provide("erp_internal");

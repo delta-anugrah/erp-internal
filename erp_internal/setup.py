@@ -192,9 +192,15 @@ GUDANG_JUAL = ("Gudang Barang Jadi", "Gudang Pluit")
 # The sales and purchasing flow: a Delivery Note is made directly (Samuel 2026-11-02; Sales Orders came back 2026-11-23 but stay optional before a delivery),
 # every purchase receipt starts from an order; stock never goes negative and is valued FIFO.
 PENGATURAN_ALUR = {
-	"Selling Settings": {"so_required": "No", "dn_required": "No"},
+	# No price made by itself from a typed rate: with the fallback below it would copy the normal price into a region's list.
+	"Stock Settings": {
+		"allow_negative_stock": 0,
+		"valuation_method": "FIFO",
+		"auto_insert_price_list_rate_if_missing": 0,
+	},
+	# A region's or customer's price list holds only what differs (harga_daerah.py): the rest at the normal price.
+	"Selling Settings": {"so_required": "No", "dn_required": "No", "fallback_to_default_price_list": 1},
 	"Buying Settings": {"po_required": "Yes", "pr_required": "No"},
-	"Stock Settings": {"allow_negative_stock": 0, "valuation_method": "FIFO"},
 }
 # DocTypes the Data Import tool may take although v16 ships them with `allow_import` off: the opening stock
 # is imported as a Stock Reconciliation (docs/impor.md, `test_impor_stok_awal`).
@@ -361,7 +367,8 @@ TATA_FORM = {
 	"Stock Reconciliation": {"pindah": {"set_warehouse": "purpose"}},
 	"Work Order": {"sembunyi": ("allow_alternative_item",)},
 	"Item": {"sembunyi": ("allow_alternative_item",)},
-	"Customer": {"sembunyi": ("default_currency",)},
+	# The New Customer dialog asks which price list the customer buys at (harga_daerah.py).
+	"Customer": {"sembunyi": ("default_currency",), "cepat": ("default_price_list",)},
 	"Supplier": {"sembunyi": ("default_currency",)},
 	"Employee": {"sembunyi": ("middle_name", "salutation")},
 	# The New User dialog asks for the password (Abel 2026-11-27). The form keeps it in its hidden Change Password

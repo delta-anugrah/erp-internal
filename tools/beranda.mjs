@@ -26,7 +26,7 @@ mkdirSync(HASIL, { recursive: true });
 const LEBAR = [360, 390, 768, 1024, 1280, 1440];
 const SUREL = { superadmin: "superadmin@example.com", admin: "admin@example.com", produksi: "operator@example.com" };
 // Links per profile: Beranda's own, Data & Settings, Super Admin (tampilan.MENU).
-const JUMLAH = { superadmin: [20, 15, 23], admin: [20, 15, 0], produksi: [6, 0, 0] };
+const JUMLAH = { superadmin: [21, 17, 23], admin: [21, 17, 0], produksi: [6, 0, 0] };
 
 const gagal = [], catatan = [];
 let lulus = 0;
@@ -106,7 +106,8 @@ function ukur([akar, ukuran]) {
 		if (teks && e.scrollWidth > e.clientWidth + 1 && e.clientWidth && g.overflowX !== "visible" && !/auto|scroll/.test(g.overflowX)) salah.push(`cut text: ${nama(e)}`);
 		if (!ukuran) continue;
 		if (teks && parseFloat(g.fontSize) < (e.matches(".erp-b-ket") ? 15 : 16)) salah.push(`small text ${g.fontSize}: ${nama(e)}`);
-		if (e.matches("a, button, input, select") && b.height < (e.matches(".erp-ih-sel, .erp-ih-tautan") ? 36 : 44)) salah.push(`low button ${b.height}: ${nama(e)}`);
+		const tinggi = (e.matches(".erp-js-ubah") ? e.closest("td").getBoundingClientRect() : b).height; // its ::after makes the whole date the button
+		if (e.matches("a, button, input, select") && tinggi < (e.matches(".erp-ih-sel, .erp-ih-tautan") ? 36 : 44)) salah.push(`low button ${tinggi}: ${nama(e)}`);
 		if (teks) {
 			let p = e, latar;
 			for (; p; p = p.parentElement) { const w = warna(getComputedStyle(p).backgroundColor); if (w.a > 0.99) { latar = w.c; break; } }

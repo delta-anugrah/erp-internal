@@ -62,7 +62,7 @@ MENU = (
 		"kunci": "penjualan",
 		"label": "Selling",
 		"ikon": "receipt",
-		"link": ("Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Customer"),
+		"link": ("Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Sales List", "Customer"),
 	},
 	{
 		"kunci": "pembelian",
@@ -89,10 +89,11 @@ MENU = (
 		"ikon": "settings",
 		"lipat": 1,
 		"bagian": (
-			("Items and Prices", ("Item Price", "BOM", "Brand", "Stock Reconciliation")),
+			("Items and Prices", ("Item Price", "region-prices", "BOM", "Brand", "Stock Reconciliation")),
 			("Manufacturing", ("Workstation", "Machine Capacity", "Reject Reason", "Item Lead Time")),
 			("Sales and Projects", ("Sales History", "Sales Forecast", "Project")),
 			("People", ("Employee", "User")),
+			("Excel", ("import-excel",)),
 			("Completeness Check", ("Missing Data", "Missing Documents")),
 		),
 	},
@@ -161,7 +162,11 @@ ALUR = (
 		("daily-input", "production-floor", "Work Order", "Plan vs Actual", "shift-calendar"),
 	),
 	("Ship", "The finished goods go to the customer.", ("Delivery Note",)),
-	("Bill the Customer", "Send the invoice, record the payment.", ("Sales Invoice", "Payment Entry")),
+	(
+		"Bill the Customer",
+		"Send the invoice, record the payment.",
+		("Sales Invoice", "Payment Entry", "Sales List"),
+	),
 )
 # Menu links that are no document: the Apps screen (a bare /desk opens Beranda) and Frappe's own area.
 LINK_URL = {
@@ -185,6 +190,7 @@ SHELL_DOKUMEN = {
 	"Reject Reason": ("Setup", "Manufacturing"),
 	"Expense Category": ("Buying",),
 	"Shift Group": ("Manufacturing",),
+	"Shift Change": ("Manufacturing",),
 }
 
 # Sidebar → the `link_to` values kept, in this order, after the module's home Workspace (always first,
@@ -205,6 +211,7 @@ SIDEBAR = {
 		"Stock Balance",
 		"Stock Ledger",
 		"Missing Documents",  # Admin and Super Admin only (the report's roles)
+		"import-excel",  # customers, suppliers, items, prices, stock counts (Abel 2026-12-29)
 		"Warehouse",  # Super Admin only (KHUSUS_SUPER_ADMIN): last, so no gap
 	],
 	"Selling": [
@@ -213,6 +220,8 @@ SIDEBAR = {
 		"Delivery Note",
 		"Sales History",
 		"Item Price",
+		"region-prices",  # one price list per region or special customer (Abel 2026-12-29)
+		"Sales List",
 		"Sales Invoice",  # invoices are made in the app (Abel 2026-12-29)
 		"Payment Entry",
 	],
@@ -276,6 +285,8 @@ NAMA_LINK = {
 	"production-floor": "Production Floor",
 	"daily-input": "Daily Input",
 	"shift-calendar": "Shift Calendar",
+	"region-prices": "Prices per Region",
+	"import-excel": "Import from Excel",
 	"backups": "Download Backups",
 }
 
@@ -303,6 +314,9 @@ IKON_LINK = {
 	"Item": "package",
 	"Brand": "award",
 	"Item Price": "tag",
+	"region-prices": "map-pin",
+	"import-excel": "file-up",
+	"Sales List": "scroll-text",
 	"Stock Entry": "arrow-left-right",
 	"Delivery Note": "truck",
 	"Purchase Order": "clipboard-list",  # its base icon is Buying's own header icon
@@ -514,6 +528,7 @@ PINTASAN = {
 		_p("Stock Balance", jenis="Report"),
 		_p("Stock Ledger", jenis="Report"),
 		_p("Missing Documents", jenis="Report"),
+		_p("import-excel", "Import from Excel", "Page"),
 		_p("Warehouse"),
 	),
 	"Selling": (
@@ -529,6 +544,8 @@ PINTASAN = {
 		_p("Delivery Note"),
 		_p("Sales History"),
 		_p("Item Price"),
+		_p("region-prices", "Prices per Region", "Page"),
+		_p("Sales List", jenis="Report"),
 		_p(
 			"Sales Invoice",
 			"Unpaid Sales Invoices",
@@ -680,6 +697,9 @@ KETERANGAN = {
 	"Item": "Products, materials and packing",
 	"Brand": "Brand codes and their inserts",
 	"Item Price": "Selling and buying prices",
+	"region-prices": "Own prices for a region or customer",
+	"import-excel": "Customers, items, prices, stock counts",
+	"Sales List": "Every sale of a month, paid or not",
 	"Warehouse": "The factory and Pluit warehouses",
 	"Stock Balance": "Stock per item and warehouse",
 	"Stock Ledger": "Every stock movement",

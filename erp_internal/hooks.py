@@ -79,8 +79,11 @@ doctype_js = {
 	"Sales Forecast": "public/js/sales_forecast.js",
 	"Work Order": "public/js/work_order.js",
 	"Sales Order": "public/js/sales_order.js",  # a Seal Cap line's price follows its machine
+	"Customer": "public/js/customer.js",  # only selling price lists to pick from
 	"User": "public/js/user.js",  # no email: no Reset Password, Create User Email, Send Welcome Email (surel.py)
 }
+
+doctype_list_js = {"Stock Entry": "public/js/stock_entry_list.js"}  # "Send to Gudang Pluit"
 
 # proyek.py: an employee submits only their own timesheet (IZIN_TAMBAHAN gives the Employee role submit).
 # pengguna.py: an Admin hands out only Admin and Produksi roles and leaves Super Admin accounts alone.
@@ -90,6 +93,8 @@ doc_events = {
 	"Sales Forecast": {"before_validate": "erp_internal.planning.forecast.isi_gudang"},
 	# pengiriman.py: every Delivery Note line ships from the note's warehouse.
 	"Delivery Note": {"validate": "erp_internal.pengiriman.ikut_gudang"},
+	# pengiriman.py: an invoice made from one Delivery Note has its number.
+	"Sales Invoice": {"autoname": "erp_internal.pengiriman.nomor_invoice"},
 	# production_floor.py: the Production Floor page refreshes the machine that changed. Work Order uses on_change:
 	# ERPNext sets produced_qty and status with db_set, which runs only before_change/on_change, and on_change also
 	# runs after save, submit, cancel and update-after-submit. Workstation keeps on_update: Job Card writes its status
@@ -242,6 +247,8 @@ override_whitelisted_methods = {
 	"frappe.desk.page.workspace_restore.workspace_restore.restore_workspace_edits": (
 		"erp_internal.ruang_kerja.restore_workspace_edits"
 	),
+	# harga_daerah.py: a line keeps no old price when the customer or the unit changes.
+	"erpnext.stock.get_item_details.apply_price_list": "erp_internal.harga_daerah.apply_price_list",
 	# The Employee form asks for Salary Structure, which the Payroll lock refuses.
 	"hrms.overrides.employee_master.get_assignable_masters": "erp_internal.tampilan.master_karyawan",
 }
