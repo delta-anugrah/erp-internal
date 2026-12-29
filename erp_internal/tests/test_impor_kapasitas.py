@@ -67,6 +67,8 @@ class TestImporKapasitas(IntegrationTestCase):
 		# Each test starts from the fixtures only: the class's rollback comes too late for rows a test makes.
 		frappe.db.savepoint("impor_kapasitas")
 		self.addCleanup(frappe.db.rollback, save_point="impor_kapasitas")
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		frappe.local.lang = "en"  # messages are matched in English
 
 	def terapkan(self, url=None):
 		return terapkan(url or self.url, company=self.pabrik)
