@@ -104,7 +104,7 @@ What the Excel files (November and December 2026: seal caps for one customer, ho
 | The seal cap customer supplies the resin and bills it weekly by usage (pieces x weight) | resin is bought and received like any other | 7: decide after asking whose the resin is until used |
 | Supplier bills are marked paid | Purchase Invoice is Super Admin's only | 8: ask whether the Admin tracks it here |
 
-Open: `lampiran.WAJIB_LAMPIRAN` wants a photo before a Sales Invoice is confirmed, odd for one the app itself makes.
+A Sales Invoice no longer needs a photo before it is confirmed (Abel 2026-12-29); one may still be attached.
 Seal cap weight: 0.86 g in the Excel now (0.9177 g before), 0.88 g in our BOM. The Excel's seal cap material balance is
 wrong from 9 December (71 formulas skip rows, about 1,913 kg too high): count by hand before the opening stock. Two
 technicians swap day and night weekly there; the Shift Calendar has three groups, 4 days on and 2 off.

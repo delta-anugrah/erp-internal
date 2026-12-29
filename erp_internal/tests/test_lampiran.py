@@ -1,6 +1,9 @@
 """Real documents attached before submit (spec section 7) and the Missing Documents report."""
 
+import re
+
 import frappe
+from frappe import _
 from frappe.tests import IntegrationTestCase
 from frappe.utils import getdate, today
 
@@ -49,7 +52,10 @@ class TestLampiran(IntegrationTestCase):
 
 	def test_tanpa_lampiran_ditolak(self):
 		so = buat_order(self.pabrik, self.pelanggan, self.kode, 5, self.hari, self.hari, submit=False)
-		with self.assertRaisesRegex(frappe.ValidationError, "real document"):
+		with self.assertRaisesRegex(
+			frappe.ValidationError,
+			re.escape(_("Attach a photo or scan of the real document before you submit.")),
+		):
 			so.submit()
 		so.reload()  # a refused submit leaves its in-memory timestamp ahead of the database's
 		lampirkan("Sales Order", so.name)
@@ -61,6 +67,7 @@ class TestLampiran(IntegrationTestCase):
 		self.assertFalse(wajib(frappe._dict(doctype="Stock Entry", purpose="Manufacture")))
 		self.assertFalse(wajib(frappe._dict(doctype="Delivery Note")))
 		self.assertFalse(wajib(frappe._dict(doctype="Work Order")))
+		self.assertFalse(wajib(frappe._dict(doctype="Sales Invoice")))
 
 	def test_laporan_surat_jalan_tanpa_lampiran(self):
 		dn = self.surat_jalan_diajukan()  # submitted without an attachment

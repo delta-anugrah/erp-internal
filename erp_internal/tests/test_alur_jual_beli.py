@@ -89,8 +89,7 @@ class TestAlurJualBeli(IntegrationTestCase):
 		si.set("taxes", [])
 		si.set_taxes()
 		si.insert()
-		lampirkan("Sales Invoice", si.name)
-		si.submit()
+		si.submit()  # made in the app: no photo needed (Abel 2026-12-29)
 		self.assertEqual(si.grand_total, 1_110_000)
 		self.assertEqual(si.items[0].sales_order, so.name)
 
