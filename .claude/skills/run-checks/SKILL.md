@@ -40,5 +40,10 @@ Write results exactly as run; a step not run is "not run" with the reason.
   destroyed" though nothing reloaded. Write `void frappe.set_route(x)`.
 - 2026-12-29: every browser check starts with an empty cache, so none saw that a returning browser kept the old CSS beside the new JS
   (Beranda's logo filled the screen). Every included file needs a hashed name (`*.bundle.css`, `*.bundle.js`).
+- 2026-12-29: `until ! pgrep -f "tools/beranda.mjs"` never ended, because `pgrep -f` also matched the waiting shell itself. Wait on the PID
+  (`while kill -0 <pid>`).
+- 2026-12-29: after `bench build` Beranda lost all its styles: `/desk` asked for the old `css/erp_internal.css` (404) and `frappe.boot.erp_beranda`
+  was undefined. The likely cause is a `bench start` worker older than the last `hooks.py` change refilling the hooks cache; `bench --site
+  erp.localhost clear-cache` cured it, a restart of `bench start` after a `hooks.py` change should prevent it.
 - 2026-12-29: three tests in `test_hasil_produksi` passed in the full run but failed alone: they matched English messages while the
   site speaks Indonesian. Match with `_()`, and run a changed module alone too.

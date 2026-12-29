@@ -605,9 +605,7 @@ a.erp-perbaiki {
 	display: flex;
 	flex-direction: column;
 	gap: 28px;
-	max-width: 1280px;
 	min-height: 100vh;
-	margin: 0 auto;
 	padding: clamp(16px, 3vw, 40px);
 	color: var(--b-teks);
 	font-size: 16px;
@@ -697,7 +695,8 @@ a.erp-perbaiki {
 }
 .erp-b-pindah button[aria-pressed="true"] { background: var(--b-biru); border-color: var(--b-biru); color: var(--b-biru-teks); }
 
-.erp-b-deret { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
+/* Full width, two groups side by side at most, so a group's tiles fit in one row on a wide screen (Abel 2026-12-29). */
+.erp-b-deret { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(440px, 34%)), 1fr)); gap: 20px; }
 .erp-b-deret:empty { display: none; }
 .erp-b-kotak {
 	display: flex;
@@ -711,8 +710,10 @@ a.erp-perbaiki {
 }
 .erp-b-isi { display: grid; gap: 12px; }
 .erp-b-isi-besar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
-.erp-b-isi-kecil { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); }
-.erp-b-isi-baris { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.erp-b-isi-kecil,
+.erp-b-isi-baris { display: flex; flex-wrap: wrap; } /* flex: a tile left on the last row fills it */
+.erp-b-isi-kecil > a { flex: 1 1 136px; } /* room for "Pembayaran" on one line */
+.erp-b-isi-baris > a { flex: 1 1 280px; }
 .erp-b-isi-operator { grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .erp-b-isi-operator > a { grid-column: span 2; }
 .erp-b-isi-operator > a:nth-child(n + 3) { grid-column: span 1; }
