@@ -50,7 +50,8 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = "/assets/erp_internal/css/erp_internal.css"  # public/css: avatar cursor, sidebar fold arrow, Settings version
+# A bundle, not a plain /assets path: its built name carries a hash, so a browser never pairs an old copy with new JS.
+app_include_css = "erp_internal.bundle.css"  # public/css: avatar cursor, sidebar fold arrow, our pages
 app_include_js = "erp_internal.bundle.js"  # public/js: language, menu, version, no-email (surel.js)
 
 # The app version under the login card (erp_internal/versi.py; Desk shows it in the Settings dialog, public/js/versi.js),

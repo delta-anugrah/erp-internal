@@ -88,5 +88,5 @@ Works in Excel today. The files for November and December follow; nothing is bui
 | What the Admin does or said | In the app now | Gap |
 |---|---|---|
 | Inventory: material stock, material use, material purchases | Stock Balance, Daily Input (uses material by the recipe), Purchase Order, Purchase Receipt | compare columns with the Excel |
-| Sales: delivery note, invoice/faktur, sales list | Delivery Note in the Admin's menu; Sales Invoice for Super Admin only; no plain sales list in the menu | contradicts Samuel's "no invoices for now" (above): ask who makes them and whether they move into the app |
-| Goods are made in Dadap and carried to Jembatan 3, where sales go out; two stocks, the main one in Dadap | Gudang Barang Jadi and Gudang Pluit; moving is a manual Stock Entry (Material Transfer) | confirm Jembatan 3 = Gudang Pluit; who records the move and when; do sales ever leave Dadap directly |
+| Sales: delivery note, invoice/faktur, sales list | Delivery Note in the Admin's menu; Sales Invoice for Super Admin only; no plain sales list in the menu | **Abel 2026-12-29: invoices are made in the app**, which replaces Samuel's "no invoices for now" (above). To do: Admin's menu, after seeing the Excel |
+| Goods are made in Dadap and carried to Jembatan 3, where sales go out; two stocks, the main one in Dadap | Gudang Barang Jadi and Gudang Pluit; moving is a manual Stock Entry (Material Transfer) | Jembatan 3 = Gudang Pluit (Abel 2026-12-29); who records the move and when; do sales ever leave Dadap directly |

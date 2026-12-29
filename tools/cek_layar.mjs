@@ -167,12 +167,12 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 			);
 		}
 		if (nama === "desk") {
-			// The avatar at the top right opens the user menu, so it shows a pointer (public/css/erp_internal.css).
+			// The avatar at the top right opens the user menu, so it shows a pointer (public/css/erp_internal.bundle.css).
 			const kursor = await page.locator(".desktop-avatar .avatar").first().evaluate((e) => getComputedStyle(e).cursor);
 			cek(kursor === "pointer", `avatar cursor: ${kursor}`);
 		}
 		if (nama === "rumah") {
-			// The sidebar folds and opens with its edge arrow (visible: public/css/erp_internal.css), and the
+			// The sidebar folds and opens with its edge arrow (visible: public/css/erp_internal.bundle.css), and the
 			// choice survives a reload the way Frappe keeps it.
 			const lebar = () => page.evaluate(() => Math.round(document.querySelector(".body-sidebar").getBoundingClientRect().width));
 			const panah = page.locator(".sidebar-collapse-arrow");
@@ -181,7 +181,7 @@ for (const [profil, harap] of Object.entries(PROFIL)) {
 			await panah.click();
 			await page.waitForTimeout(700);
 			const tutup = await lebar();
-			// Folded, the menu is a rail of module icons only (public/css/erp_internal.css), and the arrow is a
+			// Folded, the menu is a rail of module icons only (public/css/erp_internal.bundle.css), and the arrow is a
 			// 32 px button nothing covers (Abel, 2026-10-29).
 			const ikon_lipat = await page.evaluate(() => ({
 				kepala: [...document.querySelectorAll(".section-item .section-break .sidebar-item-icon")].filter((e) => e.offsetParent).length,

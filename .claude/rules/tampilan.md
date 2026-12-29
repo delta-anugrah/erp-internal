@@ -61,7 +61,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   `add_to_apps_screen` (hooks.py; title Production Floor, `public/images/aplikasi-lantai.svg`, sequence 3), shown by
   `production_floor.boleh_buka` (the Page's own roles; never raises in boot). It has no dock, so `saring_aplikasi`
   skips it. Its route names the shell, `/desk/manufacturing/production-floor`: without it Frappe kept the user's home
-  shell (`/desk/accounts/...`). Tile titles wrap to two lines (`erp_internal.css`, `.icons .icon-title`: Frappe's
+  shell (`/desk/accounts/...`). Tile titles wrap to two lines (`erp_internal.bundle.css`, `.icons .icon-title`: Frappe's
   desktop.css loads later). `test_tile_production_floor`, `cek_layar` (tile, its href).
 - Sidebar icons (Abel, 2026-10-29): `IKON_LINK` (link → lucide icon name, `/assets/frappe/icons/lucide/icons.svg`) gives
   every shown link an icon on every sidebar. `_baris_sidebar` sets it as the row's override only where it differs from
@@ -149,8 +149,10 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   and 44 px on a touch screen; wide tables scroll in their own box. `tools/beranda.mjs lebar` measures six widths.
 - Sales Forecast's required Parent Warehouse is hidden (`sales_forecast.js`) and filled on the server
   (`planning/forecast.isi_gudang`): the company's top group.
-- Our CSS is one plain file, `public/css/erp_internal.css` (`hooks.app_include_css`, served as-is: no build, no
-  `bench start` restart, only `clear-cache` after a hooks change). It gives the Apps screen avatar a pointer and
+- Our CSS is one bundle, `public/css/erp_internal.bundle.css` (`hooks.app_include_css`): run `bench build --app erp_internal` and
+  `clear-cache` after a change. Until 2026-12-29 it was a plain `/assets` path, which a browser keeps for 12 hours: after a release the
+  new JS met the old CSS and Beranda's logo filled the screen (Abel's Chrome; the checks start with an empty cache and never saw it).
+  Never include a plain path: `test_berkas_tampilan_bernama_hash`. It gives the Apps screen avatar a pointer and
   keeps the sidebar's fold arrow visible on a desktop, and styles the version line at the foot of the Settings
   dialog (`public/js/versi.js`, in the same bundle as `menu_samping.js`: wraps `SettingsDialog.render_sidebar`), and
   the module home cards (`.erp-kartu`: icon and count on top, title and `KETERANGAN` line below, min-height 132px,

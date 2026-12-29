@@ -39,7 +39,7 @@ The full description is in CLAUDE.md's "Where things are"; the design and its tw
   `panel.kotak()` (host-relative, cached, re-measured by a ResizeObserver or `ukurKotak()`, never per frame); the bundle joins
   them into `halangan`. `adegan.aturRuang()` fits the default view into the free area (`setViewOffset` on a scaled virtual frame, never above 1x) beside the
   KPI row and the larger free side of the left column (machine table + attention card): to its right, or below it; an open panel only moves the centre; do not call `saveState()` for it (it would overwrite home with the current view). `lantai.mjs label-rapi` checks it at three window sizes.
-- **On a phone** the floor ends above Desk's tab bar (`body.has-mobile-nav`, `erp_internal.css`), and an open panel hides the
+- **On a phone** the floor ends above Desk's tab bar (`body.has-mobile-nav`, `erp_internal.bundle.css`), and an open panel hides the
   attention and machine cards. A taller bar or button takes room from the selected machine's label: after any size change run
   `lantai.mjs hud label-rapi pilih` (2026-12-29: the 44 px back button and the uncovered panel broke these unnoticed).
 - One WebGL context for the whole session: leaving the page pauses, coming back resumes; never create a second canvas.

@@ -38,3 +38,5 @@ Write results exactly as run; a step not run is "not run" with the reason.
   the next page. Wait for the requests themselves (`tenang`).
 - 2026-12-29: `page.evaluate(() => frappe.set_route(x))` returns a promise the browser may collect; Playwright then says "Execution context was
   destroyed" though nothing reloaded. Write `void frappe.set_route(x)`.
+- 2026-12-29: every browser check starts with an empty cache, so none saw that a returning browser kept the old CSS beside the new JS
+  (Beranda's logo filled the screen). Every included file needs a hashed name (`*.bundle.css`, `*.bundle.js`).

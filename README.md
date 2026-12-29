@@ -348,7 +348,7 @@ The Super Admin links are `tampilan.KHUSUS_SUPER_ADMIN`: the business settings, 
 still open by URL and from other forms' Create buttons.
 
 The menu folds to a rail of group icons and opens again with the 32 px arrow at the panel's bottom edge; the browser
-remembers the choice (`erp_internal/public/css/erp_internal.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).
+remembers the choice (`erp_internal/public/css/erp_internal.bundle.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).
 
 A Produksi user's menu is a plain list of six links: Daily Input, Production Floor, Work Order, Plan vs Actual, Shift Calendar, Machine Capacity (`MENU_PRODUKSI`). A direct URL to another permitted
 doctype or report still opens. Unused modules (`tampilan.MODUL_MATI`) and HR's unused DocTypes (`tampilan.DOCTYPE_MATI`:

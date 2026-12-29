@@ -497,6 +497,12 @@ class TestTampilan(IntegrationTestCase):
 		)
 		self.assertEqual(pintasan_aktif("Manufacturing")[0]["link_to"], "production-floor")
 
+	def test_berkas_tampilan_bernama_hash(self):
+		# A plain /assets path stays in the browser for hours: new JS then meets old CSS after a release.
+		for hook in ("app_include_css", "app_include_js"):
+			for berkas in frappe.get_hooks(hook, app_name="erp_internal"):
+				self.assertRegex(berkas, r"^[\w.]+\.bundle\.(css|js)$")
+
 	def test_halaman_input_harian(self):
 		roles = {r.role for r in frappe.get_doc("Page", "daily-input").roles}
 		self.assertEqual(roles, {"ERP User", "Manufacturing User", "Manufacturing Manager", "System Manager"})
