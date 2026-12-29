@@ -311,6 +311,10 @@ IZIN_TAMBAHAN = (
 	# them, Produksi (permlevel 0 only) does not.
 	("Work Order", "Manufacturing Manager", 1, ("read", "write")),
 	("Work Order", "Manufacturing User", 1, ("read", "write")),
+	# Excel export for Admin only (Abel 2026-12-30), also of the reports on them (Sales List, Missing Documents).
+	("Purchase Order", tampilan.PERAN_ADMIN, 0, ("read", "export")),
+	("Sales Invoice", tampilan.PERAN_ADMIN, 0, ("read", "export")),
+	("Delivery Note", tampilan.PERAN_ADMIN, 0, ("read", "export")),
 )
 # Grants of IZIN_TAMBAHAN taken back (same shape): `_cabut_izin` clears exactly these rights. The old User read
 # these for the delivery note and Material Receipt forms, now Admin's (Samuel, 2026-11-23).

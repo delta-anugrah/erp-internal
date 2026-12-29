@@ -10,7 +10,8 @@ Pesanan Penjualan → cek dan beli bahan → Perintah Produksi → Input Harian 
 - **Buat** (Create): membuat dokumen berikutnya dari dokumen yang terbuka, isinya ikut terbawa.
 - **Ubah Barang** (Update Items): mengubah jumlah atau tanggal pesanan yang sudah dikonfirmasi.
 - **+** di samping **Lampiran** (Attachments) di sisi kiri form: menambah foto. Foto baru bisa ditambah sesudah Simpan.
-- Ikon printer: mencetak.
+- Ikon printer: mencetak. Untuk PDF, pilih Simpan sebagai PDF di jendela cetak browser.
+- Excel (Admin): centang baris di daftar, Tindakan > Ekspor. Di laporan: ⋯ > Ekspor.
 - Mengganti bahasa: klik nama di kepala menu kiri, pilih Bahasa Indonesia atau English.
 
 # Foto dokumen

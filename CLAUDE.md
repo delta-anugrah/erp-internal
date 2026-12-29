@@ -124,7 +124,7 @@ Workflow skill: `/setup-bench` (`.claude/skills/setup-bench/SKILL.md`).
   System Manager; its Module Profile blocks only `MODUL_MATI`). `patches/profil_tiga.py` renamed the old User,
   Admin and Developer profiles (`NAMA_LAMA`), keeping their users. Produksi does not see a Work Order's material
   rates (`setup.HARGA_TERSEMBUNYI`: Work Order Item `rate`, `amount` on permlevel 1, read by the Manufacturing
-  roles through `IZIN_TAMBAHAN`). A changed profile's users are resaved at migrate (`tampilan._pengguna_profil`). `pengguna.py`
+  roles through `IZIN_TAMBAHAN`). `ERP Admin` also gets `export` on Purchase Order, Sales Invoice and Delivery Note there (Abel 2026-12-30). A changed profile's users are resaved at migrate (`tampilan._pengguna_profil`). `pengguna.py`
   keeps an Admin from handing out any role outside Admin and Produksi or touching a Super Admin account (User
   validate/has_permission, Has Role insert), and its lists and link searches leave out Administrator, Super Admin
   accounts and the Super Admin Role/Module Profiles (`permission_query_conditions`: `daftar_user`,

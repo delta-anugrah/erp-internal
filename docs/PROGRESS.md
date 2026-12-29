@@ -2,6 +2,17 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-12-30, Admin exports orders, invoices and delivery notes to Excel
+
+- `setup.IZIN_TAMBAHAN`: `ERP Admin` gets read and `export` on Purchase Order, Sales Invoice and Delivery Note, so Sales
+  List and Missing Documents export too. These DocTypes now carry Custom DocPerms: ERPNext's later changes to their
+  standard permissions no longer arrive by themselves.
+- Run as the local Admin user: xlsx of the four lists and both reports opened; the Produksi user is refused. Not clicked
+  in the browser. The server-made PDF was not tested (no wkhtmltopdf on this Mac); printing through the browser needs none.
+- Full run 13 + 448 tests OK (another session's run on the same code); an earlier run had 5 database deadlocks because two
+  sessions tested on `erp-test.localhost` at once.
+- Next: goes out with the next release (migrate applies it).
+
 ## 2026-12-28 afternoon, guide videos checked against their scripts
 
 - Frames of all 16 videos compared with the scripts: A2 (item groups), A6 (price stayed 0) and A9 (month without data)

@@ -32,6 +32,11 @@ Halaman **Daily Input** (menu paling atas, di bawah Production Floor) bisa dibac
 mengunduh `input-harian-<dari>-<sampai>.xlsx`, satu sheet dengan susunan lembar Excel Samuel. Cara bacanya ada di
 `produksi.md` "Input harian".
 
+## Excel dari daftar dan laporan
+Admin bisa mengunduh Excel Sales Order, Purchase Order, Sales Invoice dan Delivery Note: centang baris di daftarnya,
+**Actions > Export**. Produksi tidak bisa mengunduh keempat dokumen ini. Di laporan (Sales List, Missing Documents, dan
+lainnya): **⋯ > Export**.
+
 ## Dokumen asli dilampirkan
 
 Dokumen kertas harus ada foto atau scan-nya sebelum di-Submit: Sales Order, Sales Invoice, Purchase Order, Purchase
