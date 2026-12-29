@@ -15,6 +15,7 @@ import "./angka";
 import "./judul_penuh";
 import "./memuat"; // "Loading..." while a page is on its way and the screen would be blank
 import "./menu_buat"; // the sales forms' Create menu without what nobody uses
+import "./harga_barang"; // the New Item Price dialog fills the item's unit
 import "./asisten"; // the chat bubble that explains how to use the app (erp_internal/asisten.py)
 import "./surel"; // no outgoing email: no Email buttons (erp_internal/surel.py)
 

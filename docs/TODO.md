@@ -29,7 +29,10 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 - [ ] Frappe's own bug, not patched (found 2026-12-29): the first page after login of the same user on two devices in the same
       instant can answer 500 (`sessions.update_user_metadata`, MariaDB 1020 loses the savepoint). A reload cures it. Look again
       at the next Frappe version.
-- [ ] Train the Admin 2026-12-30 on the local site (the server is still v0.0.5) and ask `docs/pertanyaan-admin.md`.
+- [x] Found while clicking the training sheet, fixed 2026-12-30, not in v0.0.6: the New Item Price dialog fills the item's unit
+      (`harga_barang.js`); a Work Order made from an order takes the item's unit instead of Nos (`kapasitas.satuan_barang`);
+      Beranda's tiles fill their rows evenly at every width.
+- [ ] Train the Admin 2026-12-30 on the local site with `docs/manual/latihan-admin.md` and ask `docs/pertanyaan-admin.md`.
 - [ ] After those answers: returns, print layouts for their paper, reject back to material, the customer's own resin,
       supplier bills.
 - [ ] Before the release: list the language stored on the server's accounts (one stored as English keeps English).
@@ -145,6 +148,12 @@ Lusin/Gross and knows no variant codes.
 - [x] `v0.0.5` (Abel 2026-11-30): Frappe's Flow AI agents locked (`MODUL_MATI`, PR #24); deployed 2026-11-30 20:45
       (backup `20261130_204110` incl. R2, pull, migrate, ping 200, login `v0.0.5`, Flow Session locked to
       Administrator). Rollback = `.env.v0.0.4` on the server (no schema change).
+- [x] `v0.0.6` (Abel 2026-12-29): the Admin's new pages, Indonesian by default, the assistant (PR #29); deployed 2026-12-30 00:40
+      (backup `20261230_003842` incl. R2, pull, migrate, ping 200, login `v0.0.6`, Gudang Produksi disabled, 156 items). The
+      assistant's key is not on the server. Rollback = tag v0.0.5 in `ERP_IMAGE` and restoring that backup (the schema moved).
+- [ ] Error Log on the server: "module 'erp_internal.production_floor' has no attribute '__module__'", 359 times since 2026-12-19, from
+      guests opening `/api/method/erp_internal.production_floor` (no such function; harmless). The last one came through a foreign
+      domain that points at our server's address: let the proxy answer only our own domain.
 - [ ] Pins: check Frappe/ERPNext security advisories monthly (the popup is hidden now); raise them through a PR
       with the full run, as on 2026-11-30.
 - [x] Server `~/erp` files from the tag `v0.0.2` (2026-11-27): `Makefile`, `setup.sh`, `akun.sh`, `README.md`,

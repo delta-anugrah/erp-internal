@@ -63,6 +63,17 @@ class TestPeran(IntegrationTestCase):
 		for hak in ("create", "write", "submit", "cancel", "amend", "delete"):
 			self.assertFalse(frappe.has_permission("Production Entry", hak, user=u), hak)
 
+	def test_admin_ekspor_dokumen(self):
+		# Admin downloads its orders, invoices and delivery notes as Excel (Abel 2026-12-30); Produksi never does.
+		admin = buat_pengguna("_uji.peran.ekspor.admin@example.com", ADMIN, ADMIN, self.pabrik)
+		produksi = buat_pengguna("_uji.peran.ekspor.produksi@example.com", PRODUKSI, PRODUKSI, self.pabrik)
+		for dt in ("Sales Order", "Purchase Order", "Sales Invoice", "Delivery Note"):
+			with self.subTest(dt=dt):
+				for hak in ("export", "print", "create", "submit"):
+					self.assertTrue(frappe.has_permission(dt, hak, user=admin), hak)
+				for hak in ("read", "export"):
+					self.assertFalse(frappe.has_permission(dt, hak, user=produksi), hak)
+
 	def test_izin_dicabut(self):
 		# Only the listed rights go: a right someone else set stays on the row; a row left with none is deleted.
 		from erp_internal import setup

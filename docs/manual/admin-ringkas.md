@@ -195,6 +195,7 @@ Satu file maksimal 500 baris untuk pelanggan atau pemasok, dan 2.000 baris untuk
 | Jadwal shift Seal Cap | **Kalender Shift** | Klik tanggal untuk mengubah. **Kembali ke default** mengembalikan satu bulan. |
 | Status mesin | **Lantai Produksi** | Klik mesinnya, pilih statusnya. |
 | Pelanggan baru | **Pelanggan** | Klik **Tambah**. |
+| Produk baru | **Barang**, **Harga Barang**, **Kapasitas Mesin** | Isi ketiganya. Di Kapasitas Mesin, sesudah **Simpan** klik **Buat Resep Produk**. |
 | Karyawan baru pakai aplikasi | **Pengguna** | Isi email, nama, Profil Peran, dan password awal. |
 
 ### Kebiasaan yang disarankan

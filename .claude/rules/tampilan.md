@@ -99,6 +99,8 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
 - Admin's modules add `Setup`, shown as "Settings" (`LABEL`; its links are under Data & Settings in the menu): users, opening stock and the reject reasons, and the Missing Data report (the business settings pages and Frappe's Download Backups page `backups` (`docs/cadangan-pc.md`), `KHUSUS_SUPER_ADMIN`, show only for System Manager: `menu_samping` drops them from the boot sidebars and sends `erp_sembunyi`, `pintasan.js` removes their home cards and editor blocks; DocPerms unchanged, the URL still opens; `test_pengaturan_khusus_super_admin`, Abel 2026-11-25); its home is
   ERPNext's `Home` Workspace (`PINTASAN["Home"]`). System Settings and Build stay with System Manager (`setup.PENGATURAN_SISTEM` sets `disable_system_update_notification` 1, so they never see Frappe's "New updates are available" popup: versions change only through `versi.json` and an image, 2026-11-30); Frappe's own
   Apps tile (`check_app_permission`) shows for Super Admin only.
+- Excel export: `setup.IZIN_TAMBAHAN` gives `ERP Admin` read and `export` on Purchase Order, Sales Invoice and Delivery
+  Note (ERPNext's manager roles have none), so their reports export too; `test_peran.test_admin_ekspor_dokumen`.
 - User management: `setup.IZIN_TAMBAHAN` gives `ERP Admin` User read/write/create on permlevel 0 and 1 (roles sit on
   1). `pengguna.py` limits it: only roles in `PERAN_BOLEH_ADMIN` (Guest, All and Desk User pass; Administrator never does, though Frappe lists it in `AUTOMATIC_ROLES`), nothing that controls a Super Admin's or
   Administrator's access (`FIELD_AKSES`, roles, password, rename), and no sight of them in lists or link searches
@@ -152,6 +154,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   and 44 px on a touch screen; wide tables scroll in their own box. `tools/beranda.mjs lebar` measures six widths.
 - `public/js/menu_buat.js` (Abel 2026-12-29) cuts the Create menus of Sales Order, Delivery Note and Sales Invoice to the steps in
   use (it wraps `Form.add_custom_button`): a new ERPNext entry stays away until it is added there.
+- `public/js/harga_barang.js` fills the unit in the New Item Price dialog, where ERPNext's own `add_fetch` does not work.
 - `public/js/asisten.js` (`.erp-as*`, Abel 2026-12-29): the assistant's bubble sits 68 px above the bottom, clear of a list's
   "Load More"; not on the Production Floor, not in print. Its text goes in through `textContent` only.
 - Sales Forecast's required Parent Warehouse is hidden (`sales_forecast.js`) and filled on the server

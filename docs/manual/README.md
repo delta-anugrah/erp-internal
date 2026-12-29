@@ -2,7 +2,12 @@
 
 `admin-ringkas.md` is the short one for the Admin (10 pages, Abel 2026-12-29): one order from start to paid, fixing mistakes,
 prices, stock and costs, with the screens of v0.0.6. Its pictures are in `ringkas/` (committed, taken by hand from the sample
-data). Build: `node tools/manual_pdf.mjs admin-ringkas`. When a screen or label it names changes, change it too. The two
+data). Build: `node tools/manual_pdf.mjs admin-ringkas`. When a screen or label it names changes, change it too. 
+`latihan-admin.md` is the training sheet for the Admin's first day (Abel 2026-12-30): master data from nothing, one order to paid,
+corrections, a checklist. Every step was clicked as the Admin on the sample site. Pictures in `latihan/`. Build:
+`node tools/manual_pdf.mjs latihan-admin`.
+
+The two
 long manuals below still describe v0.0.5 and older.
 
 Two user manuals in Indonesian for staff starting from zero: `operator.md` (role Produksi) and `admin.md` (role

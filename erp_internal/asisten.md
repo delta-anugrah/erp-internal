@@ -10,7 +10,8 @@ Pesanan Penjualan → cek dan beli bahan → Perintah Produksi → Input Harian 
 - **Buat** (Create): membuat dokumen berikutnya dari dokumen yang terbuka, isinya ikut terbawa.
 - **Ubah Barang** (Update Items): mengubah jumlah atau tanggal pesanan yang sudah dikonfirmasi.
 - **+** di samping **Lampiran** (Attachments) di sisi kiri form: menambah foto. Foto baru bisa ditambah sesudah Simpan.
-- Ikon printer: mencetak.
+- Ikon printer: mencetak. Untuk PDF, pilih Simpan sebagai PDF di jendela cetak browser.
+- Excel (Admin): centang baris di daftar, Tindakan > Ekspor. Di laporan: ⋯ > Ekspor.
 - Mengganti bahasa: klik nama di kepala menu kiri, pilih Bahasa Indonesia atau English.
 
 # Foto dokumen
@@ -104,7 +105,7 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 
 - [[Stock Balance]]: stok sekarang per gudang. [[Stock Ledger]]: riwayat keluar masuk.
 - Hitung ulang stok: [[Stock Reconciliation]] atau impor Excel Hitungan stok.
-- Barang baru: [[Item]]. Resep: [[BOM]], biasanya dibuat sendiri dari [[Machine Capacity]].
+- Produk baru: buat di [[Item]], isi harganya di [[Item Price]] (Satuan terisi sendiri dari barangnya), isi [[Machine Capacity]], Simpan, lalu klik **Buat Resep Produk** di sana. Resep tidak jadi sendiri: tanpa klik itu [[BOM]] kosong dan Perintah Produksi tidak bisa dibuat.
 - [[Missing Data]]: data yang belum lengkap, tiap baris ada tautan untuk membetulkannya.
 - [[Plan vs Actual]]: target dibanding hasil per mesin.
 

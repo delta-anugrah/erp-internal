@@ -131,7 +131,7 @@ def _blok(wo, boleh_isi: bool) -> dict:
 		"work_order": wo.name,
 		"po_no": (wo.sales_order and frappe.db.get_value("Sales Order", wo.sales_order, "po_no")) or wo.name,
 		"qty": flt(wo.qty),
-		"uom": wo.stock_uom or item.stock_uom,
+		"uom": item.stock_uom,  # not the order's: one made before satuan_barang can say Nos
 		"item_code": wo.production_item,
 		"item_name": item.item_name,
 		# A Seal Cap's brand code is its Merk attribute (its variants carry no Brand: a template save would copy its own).
