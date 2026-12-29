@@ -90,6 +90,17 @@ class TestBahasa(IntegrationTestCase):
 		ganti("en")
 		self.assertEqual(frappe.db.get_value("User", u, "language"), "en")
 
+	def test_cache_kosong_sesudah_commit(self):
+		# A request that runs while the language changes caches the old boot again: the clearing comes after the commit.
+		u = buat_pengguna("_uji.bahasa@example.com", "Produksi", None, None)
+		frappe.set_user(u)
+		self.addCleanup(frappe.set_user, "Administrator")
+		self.addCleanup(frappe.cache.hdel, "bootinfo", u)
+		ganti("en")
+		frappe.cache.hset("bootinfo", u, {"lang": "id"})
+		frappe.db.after_commit.run()
+		self.assertIsNone(frappe.cache.hget("bootinfo", u))
+
 	def test_bahasa_lain_ditolak(self):
 		self.assertRaises(frappe.ValidationError, ganti, "fr")
 
