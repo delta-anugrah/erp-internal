@@ -1,9 +1,12 @@
 // Sales Forecast: the "Fill from History" button (erp_internal.planning.forecast.isi_dari_riwayat).
 // Each item gets the average of the last full months of Sales History and submitted orders; people check and
-// edit the numbers before submitting.
+// edit the numbers before submitting. Parent Warehouse is hidden here.
 
 frappe.ui.form.on("Sales Forecast", {
 	refresh(frm) {
+		// Always the company's top warehouse group: the server fills it on save (forecast.isi_gudang).
+		frm.toggle_reqd("parent_warehouse", false);
+		frm.toggle_display("parent_warehouse", false);
 		if (frm.doc.docstatus !== 0 || frm.is_new()) {
 			return;
 		}

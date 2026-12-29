@@ -1,11 +1,14 @@
 """Fill from History: the average of the last full months of Sales History and submitted orders."""
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, add_months, get_first_day, getdate, today
 
-from erp_internal.planning.forecast import isi, isi_dari_riwayat
+from erp_internal.planning.forecast import gudang_induk, isi, isi_dari_riwayat
 from erp_internal.tests.utils import (
+	akar_gudang,
 	buat_barang,
 	buat_order,
 	buat_pelanggan,
@@ -49,6 +52,34 @@ class TestForecast(IntegrationTestCase):
 		for row in doc.items:
 			per_item.setdefault(row.item_code, set()).add(row.demand_qty)
 		return hasil, per_item
+
+	def test_gudang_induk_terisi(self):
+		a = self.barang("_UJI-FG")
+		induk = akar_gudang(self.pabrik)
+		self.assertEqual(gudang_induk(self.pabrik), induk)
+		doc = buat_perkiraan(self.pabrik, [a], m(-1), 1)
+		self.assertEqual(doc.parent_warehouse, induk)
+		# A group chosen by hand stays; one left from the company chosen before does not.
+		lain = frappe.get_doc(
+			{
+				"doctype": "Warehouse",
+				"warehouse_name": "_Uji Grup",
+				"company": self.pabrik,
+				"is_group": 1,
+				"parent_warehouse": induk,
+			}
+		).insert(ignore_if_duplicate=True)
+		doc.parent_warehouse = lain.name
+		doc.save()
+		self.assertEqual(doc.parent_warehouse, lain.name)
+		doc.parent_warehouse = akar_gudang(self.pabrik2)
+		doc.save()
+		self.assertEqual(doc.parent_warehouse, induk)
+
+	def test_gudang_induk_tidak_ada(self):
+		with patch("erp_internal.planning.forecast.gudang_induk", return_value=None):
+			with self.assertRaisesRegex(frappe.ValidationError, self.pabrik):
+				buat_perkiraan(self.pabrik, [self.barang("_UJI-FH")], m(-1), 1)
 
 	def test_rata_rata_dari_riwayat(self):
 		a = self.barang("_UJI-FA")

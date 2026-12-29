@@ -85,6 +85,8 @@ doctype_js = {
 # pengguna.py: an Admin hands out only Admin and Produksi roles and leaves Super Admin accounts alone.
 doc_events = {
 	"Timesheet": {"before_submit": "erp_internal.proyek.cek_pemilik_timesheet"},
+	# forecast.py: the hidden Parent Warehouse is always the company's top group.
+	"Sales Forecast": {"before_validate": "erp_internal.planning.forecast.isi_gudang"},
 	# pengiriman.py: every Delivery Note line ships from the note's warehouse.
 	"Delivery Note": {"validate": "erp_internal.pengiriman.ikut_gudang"},
 	# production_floor.py: the Production Floor page refreshes the machine that changed. Work Order uses on_change:

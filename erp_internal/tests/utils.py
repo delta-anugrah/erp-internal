@@ -325,7 +325,7 @@ def lampirkan(doctype: str, nama: str) -> str:
 
 def buat_perkiraan(company: str, items: list[str], dari: date, periode: int, tanggal: date | None = None):
 	"""A new draft Monthly Sales Forecast of `items` from `dari` for `periode` months, posted on `tanggal`
-	(default today), its parent warehouse the company's root warehouse. Its demand rows are left empty
+	(default today), its parent warehouse filled by `forecast.isi_gudang`. Its demand rows are left empty
 	(`forecast.isi` generates them)."""
 	from frappe.utils import getdate, today
 
@@ -339,7 +339,6 @@ def buat_perkiraan(company: str, items: list[str], dari: date, periode: int, tan
 			"frequency": "Monthly",
 			"from_date": dari,
 			"demand_number": periode,
-			"parent_warehouse": akar_gudang(company),
 			"selected_items": [{"item_code": k} for k in items],
 		}
 	).insert(ignore_permissions=True)
