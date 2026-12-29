@@ -26,6 +26,9 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
       `erp_claude_kunci` (README "The assistant"). Then try real questions, before it goes to the server.
 - [x] Short manual for the Admin (Abel 2026-12-29): `docs/manual/admin-ringkas.md`, 10 pages. After the release put the version
       on its cover (`versi` at the top of the file).
+- [ ] Frappe's own bug, not patched (found 2026-12-29): the first page after login of the same user on two devices in the same
+      instant can answer 500 (`sessions.update_user_metadata`, MariaDB 1020 loses the savepoint). A reload cures it. Look again
+      at the next Frappe version.
 - [ ] Train the Admin 2026-12-30 on the local site (the server is still v0.0.5) and ask `docs/pertanyaan-admin.md`.
 - [ ] After those answers: returns, print layouts for their paper, reject back to material, the customer's own resin,
       supplier bills.
@@ -35,7 +38,10 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
-Last full run (2026-12-29 18:35, Admin shortcuts, import, assistant): 445 integration + 13 unit tests, all OK; `beranda.mjs` all parts
+Last full run (2026-12-29 21:30, before the manual and training): 446 integration + 13 unit tests, all OK; `cek_layar` 3 users,
+`jadwal_shift`, `admin_mudah` 247, `e2e_samuel` 15/15, `beranda.mjs` 251, `denah.test.mjs` OK; `asisten` (27) and `lantai.mjs status`
+failed beside the server tests, then OK (causes in the checks' comments).
+Run before it (2026-12-29 18:35, Admin shortcuts, import, assistant): 445 integration + 13 unit tests, all OK; `beranda.mjs` all parts
 OK, `cek_layar` 3 users OK, `e2e_samuel` 15/15, `admin_mudah` 247 checks, `jadwal_shift` and `asisten` OK (faked answers).
 Run before it (2026-12-29 evening, step "Tagih" and Gudang Produksi retired): 419 integration + 13 unit tests, all OK;
 `beranda.mjs` 245 checks, `cek_layar` 3 users OK, `e2e_samuel` 15/15.

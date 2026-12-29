@@ -720,7 +720,9 @@ if (jalankan("status")) await kasus("status", async () => {
 		await tunggu(p, () => !erp.lantai.aktif.host.shadowRoot.querySelector(".panel .status button.sibuk"), null, 5000);
 		await ctx.unroute("**/api/method/erp_internal.production_floor.set_status");
 		cek((await ambilNilai(p, "Workstation", NAMA, "status")) === "Problem", `status: server status after the click is ${await ambilNilai(p, "Workstation", NAMA, "status")}`);
-		const l = await labelDari(p, NAMA);
+		// On a busy computer the floor's own refresh comes a moment after the button is free again.
+		let l;
+		for (let i = 0; i < 20 && (l = await labelDari(p, NAMA))?.chipStatus !== "Problem"; i++) await p.waitForTimeout(150);
 		cek(l?.chipStatus === "Problem", `status: the label chip reads ${l?.chipStatus}`);
 		const pn = await panelDari(p);
 		cek(pn?.tombol.find((t) => t.status === "Problem")?.aktif, "status: the panel does not mark Problem as current");

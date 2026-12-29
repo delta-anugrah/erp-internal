@@ -33,12 +33,14 @@ const JAWAB = [
 
 const browser = await chromium.launch();
 
-// One login at a time: two of the same user at once can end in a database deadlock (HTTP 500).
+// One login and first page at a time: two of the same user at once can end in a database deadlock (HTTP 500, Frappe's
+// `update_user_metadata`; a reload cures it).
 let antre = Promise.resolve();
 const masuk = (page, email) =>
 	(antre = antre.then(async () => {
 		const r = await page.request.post(`${URL}/api/method/login`, { form: { usr: email, pwd: SANDI } });
 		if (!r.ok()) throw new Error(`login as ${email} failed (${r.status()})`);
+		await page.request.get(`${URL}/desk`);
 	}));
 
 async function jalan(email, { lebar, tema }) {

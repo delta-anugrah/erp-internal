@@ -26,6 +26,8 @@ Write results exactly as run; a step not run is "not run" with the reason.
 
 ## Mistakes already made
 
+- 2026-12-29: reported `asisten.mjs` as passed from the last lines of its log while it had failed. Report a check only from its
+  exit code, after it ended.
 - 2026-12-29: Import from Excel allowed 2000 customers a file, about 70 s on the Mac against the server's 120 s limit, after which
   nothing is saved. Time a new upload or batch with a file at its own limit before calling it done.
 - 2026-12-29: `npx playwright install webkit` in the repo root fetched another version's browser. Run it in `tools/`. And log in once
