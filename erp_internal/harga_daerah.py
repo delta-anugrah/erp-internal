@@ -176,10 +176,13 @@ def save_price(daftar: str, items: str | list, satuan: str, harga: str | float |
 	tulis_harga(daftar, items, satuan, None if kosong else nilai)
 
 
-def tulis_harga(daftar: str, items: list[str], satuan: str, nilai: float | None) -> None:
-	"""Set or (None) remove the price of each item in `daftar`; Item Price's own checks and permissions apply."""
+def tulis_harga(
+	daftar: str, items: list[str], satuan: str, nilai: float | None, ada: dict | None = None
+) -> None:
+	"""Set or (None) remove the price of each item in `daftar`; Item Price's own checks and permissions apply. `ada`:
+	`_harga(daftar)` when the caller has it already."""
 	kosong = nilai is None
-	ada = _harga(daftar)
+	ada = _harga(daftar) if ada is None else ada
 	for item in items:
 		lama = ada.get((item, satuan))
 		if kosong:

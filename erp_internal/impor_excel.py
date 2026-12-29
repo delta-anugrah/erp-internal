@@ -16,6 +16,8 @@ from erp_internal.harga_daerah import _harga, harga_normal, tulis_harga
 from erp_internal.planning.impor_kapasitas import Tolak, _baca, _berkas, _pesan, _teks, angka, normal
 from erp_internal.seal_cap import HARGA_MESIN
 
+# About 35 ms a row with its contact and address: 2000 would pass the server's 120 s limit and save nothing.
+MAKS_MITRA = 500
 SAMA, BARU, UBAH, TOLAK, LEWAT = "Unchanged", "New", "Changed", "Refused", "Skipped"
 
 
@@ -139,14 +141,15 @@ def _baris_harga(b: dict) -> tuple:
 		"UOM Conversion Detail", {"parenttype": "Item", "parent": item.name, "uom": satuan}
 	):
 		raise Tolak(_("{0} is not sold per {1}.").format(item.item_name, satuan))
-	lama = _lokal(f"harga:{daftar}", lambda: _harga(daftar)).get((item.name, satuan))
+	ada = _lokal(f"harga:{daftar}", lambda: _harga(daftar))
+	lama = ada.get((item.name, satuan))
 	b["_kunci"] = (item.name, satuan, daftar)
 	if lama and flt(lama.price_list_rate) == nilai:
 		return SAMA, "", None
 	return (
 		UBAH if lama else BARU,
 		_("was {0}").format(frappe.format(lama.price_list_rate, "Currency")) if lama else "",
-		lambda: tulis_harga(daftar, [item.name], satuan, nilai),
+		lambda: tulis_harga(daftar, [item.name], satuan, nilai, ada),
 	)
 
 
@@ -206,6 +209,7 @@ JENIS = {
 			"daftar": DAFTAR,
 		},
 		"periksa": lambda b: _mitra(b, "Customer"),
+		"maks": MAKS_MITRA,
 	},
 	"supplier": {
 		"doctype": "Supplier",
@@ -214,6 +218,7 @@ JENIS = {
 			**_KOLOM_MITRA,
 		},
 		"periksa": lambda b: _mitra(b, "Supplier"),
+		"maks": MAKS_MITRA,
 	},
 	"item": {
 		"doctype": "Item",
@@ -345,7 +350,10 @@ def _periksa(jenis: str, file_url: str, tulis: bool) -> dict:
 	asing: list[str] = []
 	hasil, lihat, stok = [], {}, []
 	frappe.flags.pop("erp_impor", None)
-	for i, b in enumerate(_baca(_berkas(file_url, j["doctype"]), asing, peta)):
+	isi = _baca(_berkas(file_url, j["doctype"]), asing, peta)
+	if len(isi) > j.get("maks", len(isi)):
+		frappe.throw(_("The file has more than {0} rows.").format(j["maks"]))
+	for i, b in enumerate(isi):
 		baris = {"no": b["no"], "sel": [_teks(b.get(k)) for k in j["kolom"]], "alasan": ""}
 		hasil.append(baris)
 		titik = f"impor_excel_{i}"

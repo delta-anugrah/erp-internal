@@ -7,7 +7,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from openpyxl import Workbook, load_workbook
 
-from erp_internal.impor_excel import JENIS, pratinjau, template, terapkan
+from erp_internal.impor_excel import JENIS, MAKS_MITRA, pratinjau, template, terapkan
 from erp_internal.setup import gudang
 from erp_internal.tampilan import ADMIN, PRODUKSI
 from erp_internal.tests.test_impor_kapasitas import buat_berkas
@@ -66,6 +66,13 @@ class TestImporExcel(IntegrationTestCase):
 		self.assertEqual((doc.mobile_no, doc.default_price_list), ("0812-3456-7890", NORMAL))
 		self.assertEqual(frappe.db.get_value("Address", doc.customer_primary_address, "city"), "Bandung")
 		self.assertEqual(hasil(terapkan("customer", url))[0], "Unchanged")
+
+	def test_terlalu_banyak(self):
+		url = berkas(
+			["Nama Pelanggan", "Telepon"], *([f"_Uji Banyak {i}", ""] for i in range(MAKS_MITRA + 1))
+		)
+		self.assertRaisesRegex(frappe.ValidationError, str(MAKS_MITRA), terapkan, "customer", url)
+		self.assertFalse(frappe.db.exists("Customer", {"customer_name": "_Uji Banyak 0"}))
 
 	def test_supplier_dan_barang(self):
 		url = berkas(["Nama Supplier", "Telepon"], ["_Uji Supplier Impor", 81234567890])

@@ -5,7 +5,8 @@
 //
 //   ERP_SANDI=<password> node tools/admin_mudah.mjs    # ERP_URL defaults to http://erp.localhost:8002
 //
-// Runs as Super Admin, plus one refusal as Produksi. Everything it makes has a name from `UJI` and is deleted at the end,
+// The pages open as Super Admin, or as ERP_USER (admin@example.com), in ERP_BROWSER (chromium, webkit, firefox); Super
+// Admin makes and deletes the records. Plus one refusal as Produksi. Everything it makes has a name from `UJI` and is deleted at the end,
 // and before the start when an earlier run broke off. Needs openpyxl of the bench's Python (ERP_PYTHON to use another).
 // Screenshots go to tools/hasil/mudah-*.png (ERP_HASIL for another folder).
 
@@ -13,7 +14,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import * as playwright from "playwright";
 
 const URL = (process.env.ERP_URL || "http://erp.localhost:8002").replace(/\/$/, "");
 const SANDI = process.env.ERP_SANDI;
@@ -40,7 +41,7 @@ const gagal = [];
 let lulus = 0;
 const cek = (ok, pesan) => (ok ? lulus++ : (gagal.push(pesan), console.log(`FAIL ${pesan}`)), ok);
 
-const browser = await chromium.launch();
+const browser = await playwright[process.env.ERP_BROWSER || "chromium"].launch();
 // One login for all windows: Frappe ends the oldest session when a user has too many.
 async function masuk(usr) {
 	const context = await browser.newContext();
@@ -63,9 +64,10 @@ async function masuk(usr) {
 }
 
 const sa = await masuk("superadmin@example.com");
+const pelaku = process.env.ERP_USER ? await masuk(process.env.ERP_USER) : sa; // whose pages are checked
 const daftar = async (doctype, filters, fields = ["name"]) => (await sa.panggil("frappe.client.get_list", { doctype, filters, fields, limit_page_length: 500 })).message || [];
 const nilai = async (doctype, filters, fieldname) => (await sa.panggil("frappe.client.get_value", { doctype, filters, fieldname })).message || {};
-const bahasa_ke = (lang) => sa.panggil("erp_internal.bahasa.ganti", { lang }, true);
+const bahasa_ke = (lang) => pelaku.panggil("erp_internal.bahasa.ganti", { lang }, true);
 async function buat(doc) {
 	const r = await sa.panggil("frappe.client.insert", { doc }, true);
 	if (!r.message) throw new Error(`could not make ${doc.doctype}: ${r.pesan.slice(0, 300)}`);
@@ -97,12 +99,13 @@ async function bersih() {
 }
 
 // A window of its own, with the console errors it saw. `sengaja` is true while the script causes one on purpose.
-async function jendela(nama, status = sa.status) {
+async function jendela(nama, status = pelaku.status) {
 	const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, storageState: status, acceptDownloads: true });
 	const page = await context.newPage();
 	page.setDefaultTimeout(15000);
 	const j = { nama, context, page, galat: [], sengaja: false };
-	page.on("console", (m) => m.type() === "error" && !j.sengaja && j.galat.push(`${m.text()} ${m.location().url || ""}`));
+	// "minimal-ui": WebKit's remark on Frappe's own viewport tag.
+	page.on("console", (m) => m.type() === "error" && !j.sengaja && !m.text().includes("minimal-ui") && j.galat.push(`${m.text()} ${m.location().url || ""}`));
 	page.on("pageerror", (e) => j.galat.push(String(e)));
 	j.foto = (n) => page.screenshot({ path: join(HASIL, `mudah-${n}.png`), fullPage: true });
 	j.cek = (ok, pesan) => cek(ok, `${nama}: ${pesan}`);
@@ -423,7 +426,9 @@ async function kirimPluit(j) {
 	const d = await page.evaluate(() => (({ stock_entry_type, purpose, from_warehouse, to_warehouse, company }) => ({ stock_entry_type, purpose, from_warehouse, to_warehouse, company }))(cur_frm.doc));
 	j.cek(d.stock_entry_type === "Material Transfer" && d.purpose === "Material Transfer", `type ${JSON.stringify(d)}`);
 	j.cek(/^Gudang Barang Jadi - /.test(d.from_warehouse) && /^Gudang Pluit - /.test(d.to_warehouse), `both warehouses are not filled: ${JSON.stringify(d)}`);
-	// A line takes both warehouses, also when it is typed after the form opened.
+	// A line takes both warehouses, also when it is typed after the form opened. Nobody types within its first second,
+	// while its own requests still run (in WebKit a line set then stays without them).
+	await page.waitForTimeout(1500);
 	const baris = await page.evaluate(async () => {
 		const r = cur_frm.doc.items?.[0] || cur_frm.add_child("items");
 		await frappe.model.set_value(r.doctype, r.name, "item_code", "CTH-EMBER-10L");
@@ -680,7 +685,7 @@ try {
 } catch (e) {
 	cek(false, String(e).slice(0, 600));
 } finally {
-	await bahasa_ke(sa.bahasa);
+	await bahasa_ke(pelaku.bahasa);
 	const sisa = await bersih().catch((e) => [String(e)]);
 	cek(!sisa.length, `not deleted: ${sisa.join("; ")}`);
 	await browser.close();

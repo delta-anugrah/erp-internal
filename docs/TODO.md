@@ -20,6 +20,8 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 - [x] Easier for the Admin (Abel 2026-12-29): Prices per Region, Import from Excel, Sales List, the invoice takes its
       Delivery Note's number, Send to Gudang Pluit, short Create menus.
 - [x] Assistant (chat) built, tested with faked answers only.
+- [x] Admin pages checked as the Admin role in Chromium and WebKit (Safari's engine), 247 checks each; `beranda.mjs` full run
+      251 checks. Import: 500 customers or suppliers a file (16 s), prices faster (1000 in 12 s).
 - [ ] Abel: Console organization, link the Max credit (US$100 a month; expires each month), spend limit, API key into
       `erp_claude_kunci` (README "The assistant"). Then try real questions, before it goes to the server.
 - [ ] Train the Admin 2026-12-30 on the local site (the server is still v0.0.5) and ask `docs/pertanyaan-admin.md`.

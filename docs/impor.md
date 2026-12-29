@@ -13,6 +13,9 @@ jual, dan hitungan stok:
 3. **Pilih file**, lalu periksa hasilnya: baris baru, berubah, sama, dilewati, atau ditolak beserta alasannya.
 4. **Simpan**. Baris yang ditolak tidak ikut disimpan.
 
+Batas satu file: 2 MB, 500 baris untuk pelanggan atau pemasok, 2000 baris untuk yang lain. Lebih dari itu, pecah jadi
+beberapa file.
+
 Hitungan stok menjadi draf Stok Opname: stok baru berubah sesudah draf itu dikonfirmasi. Sisa halaman ini untuk cara
 lain: Data Import bawaan Frappe (hanya Super Admin), impor Kapasitas Mesin (bagian 6, Admin bisa), dan skrip untuk data Samuel.
 

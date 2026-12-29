@@ -251,7 +251,7 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 `redis-server` processes, start again.
 
 `tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/admin_mudah.mjs` checks Prices per
-Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/asisten.mjs` checks the
+Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `ERP_USER=admin@example.com` opens the pages as the Admin, `ERP_BROWSER=webkit` in Safari's engine. `tools/asisten.mjs` checks the
 assistant's chat with faked answers (no API key, no cost). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
 PO print): `ERP_SANDI=<password> node tools/e2e_samuel.mjs`, exit code 1 on a failed step. It deletes what it made

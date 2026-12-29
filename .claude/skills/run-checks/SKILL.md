@@ -26,6 +26,10 @@ Write results exactly as run; a step not run is "not run" with the reason.
 
 ## Mistakes already made
 
+- 2026-12-29: Import from Excel allowed 2000 customers a file, about 70 s on the Mac against the server's 120 s limit, after which
+  nothing is saved. Time a new upload or batch with a file at its own limit before calling it done.
+- 2026-12-29: `npx playwright install webkit` in the repo root fetched another version's browser. Run it in `tools/`. And log in once
+  per user: four scripts logging in as the same user at once ended each other's session.
 - 2026-12-29: a short English word translated in `id.csv` ("No", "Left", "Open", "Overdue", "Check") changed every Frappe and ERPNext
   screen where it means something else. Give such a word a context, and look at the screens in Indonesian, not only at the tests.
 - 2026-12-29: `beranda.mjs` opened search results with Enter in Chromium only; in Safari a click on them did nothing. Anything that closes
