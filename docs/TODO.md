@@ -1,5 +1,12 @@
 # TODO
 
+## Now (2026-12-29): Beranda, shorter menu, plain words
+
+Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
+
+- [ ] Plan (`docs/superpowers/plans/`), then steps 1 to 4 of the spec on local.
+- [ ] Later, on Abel's word: step 5 (guides, manual, pictures, videos). Do not send the current videos to Samuel.
+
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
 Last full run (2026-12-28, Shift Calendar): 402 integration + 13 unit tests, all OK.

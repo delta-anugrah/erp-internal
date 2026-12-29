@@ -136,6 +136,9 @@ clear message when a company has no such group. Existing forecasts are not chang
 1. Menu table and Beranda. 2. Words and default language. 3. The forecast's warehouse. 4. Responsive pass. 5. Guides,
 manual pictures and PDFs, video scripts. Videos are recorded again only when Abel says "rekam".
 
+Step 5 is postponed (Abel 2026-12-29): this work ends after step 4. Until step 5 is done the guides, manual and videos
+show the old menu and words, so they are not sent to Samuel.
+
 - Server tests: links per role, the switch (saved per user, refused for Produksi, bad value refused), each number against
   known records and against a user without the right, the words table, the forecast.
 - Browser checks: `cek_layar`, `jadwal_shift`, `lantai` and `e2e_samuel` updated and passing, plus a new Beranda check at
