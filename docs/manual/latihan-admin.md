@@ -57,11 +57,11 @@ Cukup sekali untuk tiap barang, pemasok, dan pelanggan. Untuk semuanya: buka men
 
 ### 2.2 Harga jual: menu Harga Barang
 
-1. Kode Barang `LAT-EMBER`, Satuan `Pcs`.
+1. Kode Barang `LAT-EMBER`. Satuan terisi sendiri: pastikan `Pcs`.
 2. Daftar Harga `Harga Pola 2026`. Ini harga normal untuk semua pelanggan.
 3. Harga `25000`. **Simpan**.
 
-![Satuan dan Daftar Harga harus diisi sendiri.](latihan/harga.jpg)
+![Pastikan Satuan dan Daftar Harga sudah benar.](latihan/harga.jpg)
 
 ### 2.3 Mesin dan bahannya: menu Kapasitas Mesin
 

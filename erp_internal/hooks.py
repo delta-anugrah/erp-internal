@@ -115,6 +115,7 @@ doc_events = {
 		"before_validate": [
 			"erp_internal.seal_cap.mesin_dari_so",
 			"erp_internal.planning.kapasitas.pilih_bom",
+			"erp_internal.planning.kapasitas.satuan_barang",
 		],
 		"validate": [
 			"erp_internal.planning.kapasitas.mesin_aktif",

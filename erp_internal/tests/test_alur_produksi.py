@@ -12,6 +12,7 @@ from erp_internal.tests.utils import (
 	buat_bom,
 	buat_perkiraan,
 	buat_perusahaan,
+	buat_wo,
 	lama_produksi,
 	riwayat,
 	stok_awal,
@@ -61,6 +62,13 @@ class TestAlurProduksi(IntegrationTestCase):
 			),
 			gudang(self.pabrik, "Gudang Bahan Baku"),
 		)
+
+	def test_satuan_ikut_barang(self):
+		# "Create > Work Order" on a Sales Order puts the site's default unit there (kapasitas.satuan_barang).
+		item = buat_barang("_UJI-SATUAN-WO", "Barang Jadi")
+		buat_bom(item, {buat_barang("_UJI-SATUAN-PP", "Bahan Baku", satuan="Kg"): 0.05}, company=self.pabrik)
+		wo = buat_wo(item, None, company=self.pabrik, stock_uom="Nos")
+		self.assertEqual(frappe.db.get_value("Work Order", wo, "stock_uom"), "Pcs")
 
 	def test_forecast_sampai_barang_jadi(self):
 		from erpnext.manufacturing.doctype.sales_forecast.sales_forecast import create_mps

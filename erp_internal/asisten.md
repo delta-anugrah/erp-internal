@@ -104,7 +104,7 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 
 - [[Stock Balance]]: stok sekarang per gudang. [[Stock Ledger]]: riwayat keluar masuk.
 - Hitung ulang stok: [[Stock Reconciliation]] atau impor Excel Hitungan stok.
-- Produk baru: buat di [[Item]], isi harganya di [[Item Price]] (Satuan wajib diisi), isi [[Machine Capacity]], Simpan, lalu klik **Buat Resep Produk** di sana. Resep tidak jadi sendiri: tanpa klik itu [[BOM]] kosong dan Perintah Produksi tidak bisa dibuat.
+- Produk baru: buat di [[Item]], isi harganya di [[Item Price]] (Satuan terisi sendiri dari barangnya), isi [[Machine Capacity]], Simpan, lalu klik **Buat Resep Produk** di sana. Resep tidak jadi sendiri: tanpa klik itu [[BOM]] kosong dan Perintah Produksi tidak bisa dibuat.
 - [[Missing Data]]: data yang belum lengkap, tiap baris ada tautan untuk membetulkannya.
 - [[Plan vs Actual]]: target dibanding hasil per mesin.
 

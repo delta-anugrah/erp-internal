@@ -407,6 +407,13 @@ def pilih_bom(doc, method=None) -> None:
 		doc.set_work_order_operations()
 
 
+def satuan_barang(doc, method=None) -> None:
+	"""A draft Work Order counts in its item's own unit. ERPNext's "Create > Work Order" on a Sales Order leaves the site's
+	default unit (Nos) there, and `fetch_if_empty` then never replaces it."""
+	if doc.docstatus == 0 and doc.production_item:
+		doc.stock_uom = frappe.get_cached_value("Item", doc.production_item, "stock_uom")
+
+
 # A submitted order's machine may change only while it still runs (a machine breaks down); a Completed, Stopped
 # or Closed order keeps the machine its output was made on.
 STATUS_GANTI_MESIN = ("Not Started", "In Process")

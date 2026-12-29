@@ -152,6 +152,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   and 44 px on a touch screen; wide tables scroll in their own box. `tools/beranda.mjs lebar` measures six widths.
 - `public/js/menu_buat.js` (Abel 2026-12-29) cuts the Create menus of Sales Order, Delivery Note and Sales Invoice to the steps in
   use (it wraps `Form.add_custom_button`): a new ERPNext entry stays away until it is added there.
+- `public/js/harga_barang.js` fills the unit in the New Item Price dialog, where ERPNext's own `add_fetch` does not work.
 - `public/js/asisten.js` (`.erp-as*`, Abel 2026-12-29): the assistant's bubble sits 68 px above the bottom, clear of a list's
   "Load More"; not on the Production Floor, not in print. Its text goes in through `textContent` only.
 - Sales Forecast's required Parent Warehouse is hidden (`sales_forecast.js`) and filled on the server
