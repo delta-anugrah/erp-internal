@@ -66,6 +66,9 @@ def execute(filters=None):
 	# The report reads with frappe.qb (no User Permissions), so the company filter is the only fence.
 	frappe.has_permission("Production Entry", "read", throw=True)
 	frappe.has_permission("Company", "read", doc=f.company, throw=True)
+	# Frappe checked the filters before this: Production may select an Item, not read it, and that check leaves a
+	# "no permission" message behind although it passed.
+	frappe.clear_messages()
 	f.from_date, f.to_date = _tanggal(f)
 	if f.from_date > f.to_date:
 		frappe.throw(_("From Date cannot be after To Date."))
@@ -367,7 +370,7 @@ def _kelompok(cells: list, group_by: str, mode: str, nomor: dict, kol: dict) -> 
 	for r in sorted(grup.values(), key=urut):
 		jumlah = r["good"] + r["reject"]
 		r["persen_reject"] = r["reject"] * 100 / jumlah if jumlah else 0
-		r["capai"] = r["good"] * 100 / r["target"] if r["target"] else None
+		r["capai"] = flt(r["good"] * 100 / r["target"], 1) if r["target"] else None
 		r["catatan"] = _(CATATAN_TANPA_KAPASITAS) if mode == "Capacity" and r["target"] is None else None
 		hasil.append(r)
 	return hasil

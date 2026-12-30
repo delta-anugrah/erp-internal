@@ -2,19 +2,18 @@
 
 Untuk **Admin**. Admin melihat hasil produksi yang dicatat Produksi (`user.md`; mengisinya tidak bisa), dan
 mengerjakan: perintah produksi (Work Order), surat jalan dan bahan masuk (`gudang.md`), barang, pemasok, resep
-(BOM), stok awal dan stok opname, HR, akun pengguna, data perusahaan, dan data yang belum lengkap. Akun pengguna,
-Company, stok awal dan opname, Reject Reason, dan laporan data yang belum lengkap ada di menu **Settings** di kiri; barang, pemasok dan BOM di modulnya (Stock, Buying,
-Manufacturing); HR di menu **HR**.
+(BOM), stok awal dan stok opname, akun pengguna, dan data yang belum lengkap. Isi menu kiri dan halaman yang
+tidak ada di menu: `../manual/admin.md` Bab 3.4 dan 3.5.
 
 Ada tiga peran (**Role Profile**):
 
 | Peran | Untuk siapa | Bisa |
 |---|---|---|
 | **Produksi** | orang pabrik | cuma mencatat hasil produksi dan status mesin; lihat Work Order, Machine Capacity, Shift Calendar, Plan vs Actual (`user.md`) |
-| **Admin** | pemilik dan kepala | lihat hasil produksi; Work Order, BOM, stok, surat jalan, data induk, penjualan, pembelian, proyek, HR, akun pengguna, Company |
-| **Super Admin** | tim IT | semuanya kecuali modul yang dikunci, termasuk Build, System Settings, halaman pengaturan usaha (Stock/Selling/Buying/... Settings), dan **Finish** di Work Order |
+| **Admin** | pemilik dan kepala | lihat hasil produksi; Work Order, BOM, stok, surat jalan, data induk, penjualan sampai invoice dan pembayaran, pembelian, biaya, akun pengguna |
+| **Super Admin** | tim IT | semuanya kecuali modul yang dikunci, termasuk Company, Warehouse, Download Backups, Build, System Settings, halaman pengaturan usaha (Stock/Selling/Buying/... Settings, lewat alamat), dan **Finish** di Work Order |
 
-Ganti bahasa: klik judul menu di pojok kiri atas menu samping (nama bagian yang terbuka, misalnya **Produksi**), pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
+Ganti bahasa: klik **Delta Anugrah** di pojok kiri atas menu samping, pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
 di tampilan bahasa Inggris.
 
 Modul yang tidak dipakai (CRM, Assets, Quality, Support, Payroll, dan lain-lain) dikunci, begitu juga bagian HR yang
@@ -27,7 +26,7 @@ Versi aplikasi (misalnya `v0.0.1`) ada di bawah kotak login dan di bagian bawah 
 versinya kalau melaporkan masalah.
 
 ## Rekap harian: cetak dan Excel
-Halaman **Daily Input** (menu paling atas, di bawah Production Floor) bisa dibaca Admin tanpa kotak isian. Tombol
+Halaman **Daily Input** (menu **Every Day**) bisa dibaca Admin tanpa kotak isian. Tombol
 **Print** membuka rekap minggu yang tampil sebagai halaman cetak (A4 mendatar) di jendela baru; tombol **Excel**
 mengunduh `input-harian-<dari>-<sampai>.xlsx`, satu sheet dengan susunan lembar Excel Samuel. Cara bacanya ada di
 `produksi.md` "Input harian".
@@ -35,25 +34,26 @@ mengunduh `input-harian-<dari>-<sampai>.xlsx`, satu sheet dengan susunan lembar 
 ## Excel dari daftar dan laporan
 Admin bisa mengunduh Excel Sales Order, Purchase Order, Sales Invoice dan Delivery Note: centang baris di daftarnya,
 **Actions > Export**. Produksi tidak bisa mengunduh keempat dokumen ini. Di laporan (Sales List, Missing Documents, dan
-lainnya): **⋯ > Export**.
+lainnya): **⋯ > Export**. Asisten (tombol tanya biru) juga menjawab pertanyaan soal data dan bisa memberi hasilnya
+sebagai Excel atau PDF (`../manual/admin.md` Bab 3.6).
 
 ## Dokumen asli dilampirkan
 
-Dokumen kertas harus ada foto atau scan-nya sebelum di-Submit: Sales Order, Sales Invoice, Purchase Order, Purchase
+Dokumen kertas harus ada foto atau scan-nya sebelum di-Submit: Sales Order, Purchase Order, Purchase
 Receipt, Purchase Invoice, Payment Entry, Stock Entry **Material Receipt**, dan Expense Entry **Once**. Tanpa lampiran, sistem menolak
 ("Attach a photo or scan of the real document before you submit.") dan formnya menampilkan catatan oranye. Catatan
-produksi (Production Entry, Work Order, BOM, Stock Entry Manufacture dan Repack), stok opname, dan Delivery Note
+produksi (Production Entry, Work Order, BOM, Stock Entry Manufacture dan Repack), stok opname, Sales Invoice, dan Delivery Note
 tidak diwajibkan; surat jalan dilampiri setelah ditandatangani. Dokumen hasil Amend membawa lampirannya; dokumen yang
 dibuat dari dokumen lain (Sales Order ke Delivery Note, Purchase Order ke Purchase Receipt) mulai tanpa lampiran.
 
-Laporan **Stock → Missing Documents** menampilkan dokumen yang sudah di-Submit tapi belum ada lampirannya, plus semua
+Laporan **Data & Settings → Missing Documents** menampilkan dokumen yang sudah di-Submit tapi belum ada lampirannya, plus semua
 surat jalan yang belum dilampiri. Tindak lanjutnya dari situ.
 
 ![Missing Documents](gambar/admin-2.png)
 
 ## Biaya bulanan
 
-Menu **Buying → Expense Entry** mencatat biaya pabrik; cuma Admin dan Super Admin yang bisa membuka dan melihatnya.
+Menu **Costs → Expense Entry** mencatat biaya pabrik; cuma Admin dan Super Admin yang bisa membuka dan melihatnya.
 Isi **Date**, **Category** (Gaji Operator, Gaji Karyawan Tetap, Listrik, Bensin, Lainnya; kategori baru bisa
 ditambah di Expense Category), **Amount** (Rupiah), dan **Repeat**:
 
@@ -69,7 +69,7 @@ berarti masih berjalan. Dua biaya Per machine shift dengan kategori yang sama ti
 ("End the earlier one first"). Gaji naik: isi Until di catatan lama, lalu buat catatan baru mulai hari berikutnya,
 jadi bulan lalu tetap pakai tarif lama.
 
-Laporan **Buying → Monthly Expenses** (pilih Company dan Month, tanggal mana saja di bulan itu) menampilkan satu baris
+Laporan **Costs → Monthly Expenses** (pilih Company dan Month, tanggal mana saja di bulan itu) menampilkan satu baris
 per kategori dan Total. Di bawah Gaji Operator ada satu baris per mesin: jumlah shift, hari 24 jam (dua shift), dan
 hari 12 jam (satu shift).
 
@@ -103,13 +103,13 @@ setelah Save, sistem memberi catatan oranye kalau kemasannya belum ada stok di G
 Buka **Stock → Item → SEAL-CAP** (template), klik **Create → Single Variant**, pilih **Merk** dan **Warna** (nilai baru
 ditambahkan dulu di Item Attribute Merk atau Warna). Di varian baru, isi tabel **Packing** (plastik dan isinya, Karung
 dan isi per karung), lalu Save: BOM kapasitas di Mesin 04 dan 14 dibuat ulang di belakang layar. Kalau mau, buat juga
-record **Brand** dengan kode itu (jumlah insert). Warna baru yang butuh pigmen perlu varian PIGMEN-nya (Data belum
+record **Brand** (`/desk/brand`, tidak ada di menu) dengan kode itu (jumlah insert). Warna baru yang butuh pigmen perlu varian PIGMEN-nya (Data belum
 lengkap menunjukkannya). Harga jual tidak perlu: harganya ikut mesin di Sales Order.
 
 ## Data belum lengkap
 
 Selama data belum lengkap, aplikasi tetap jalan, tapi ada yang tidak dihitung. Supaya kelihatan, ada catatan oranye
-di form, dan semuanya terkumpul di laporan **Settings → Missing Data** (cuma Admin dan Super Admin). Tiap catatan
+di form, dan semuanya terkumpul di laporan **Data & Settings → Missing Data** (cuma Admin dan Super Admin). Tiap catatan
 punya link (tulisan tebal bergaris bawah) yang langsung membuka tempat membetulkannya.
 
 | Yang belum ada | Akibatnya | Link membuka |
@@ -130,7 +130,7 @@ laporan, filter **Item** menyaring ke satu barang dan variannya.
 ## Akun pengguna
 
 ### Tambah orang
-1. **Settings → Users → + Add User**.
+1. **Data & Settings → User → + Add User**.
 2. Isi **Email** dan **First Name**, lalu **Role Profiles**: `Produksi` atau `Admin`, dan **Set New Password**:
    sandi pertamanya (beri tahu orangnya langsung, jangan lewat grup). Selama server belum punya email, wajib diisi:
    tanpa sandi orangnya tidak bisa masuk, dan email selamat datang tidak dikirim. **Save**.
@@ -143,7 +143,7 @@ laporan, filter **Item** menyaring ke satu barang dan variannya.
 - Lupa sandi: buka usernya, **Password → Change Password**, ketik sandi baru, lalu beri tahu orangnya langsung.
   Halaman login menulis "Lupa password? Minta Admin untuk mengganti password Anda." Selama server belum punya email,
   semua yang butuh email disembunyikan: **Reset Password**, **Send Welcome Email**, **Create User Email**, tombol
-  **Email** di form, Activity dan print, "Login with Email Link". Begitu Super Admin memasang Email Account sebagai
+  **Email** di form, Activity, print, dan pesan hijau sesudah Submit, "Login with Email Link". Begitu Super Admin memasang Email Account sebagai
   Default Outgoing, semuanya muncul lagi sendiri.
 - Semua tidak bisa masuk (sandi Administrator juga lupa), atau sandi akun Super Admin perlu diganti oleh yang bukan
   Super Admin: di komputer atau server jalankan `make akun`, centang peran akunnya (Administrator, Super Admin,
@@ -158,14 +158,16 @@ pilihan Profil Peran milik Admin: yang tampil cuma Admin dan Produksi.
 
 ## Pengaturan usaha
 
-Di **Settings**: **Users**, **Company**, **Opening Stock & Stock Count** (Stock Reconciliation: stok awal dan stok
-opname, `docs/panduan/gudang.md`), **Reject Reason**, dan laporan **Missing Data** (di atas).
+Di **Data & Settings**: harga, resep, mesin, **Stock Reconciliation** (stok awal dan stok opname, `gudang.md`), impor
+Excel, laporan **Missing Data** dan **Missing Documents**, dan **User**. **Reject Reason** tidak ada di menu, bukanya
+lewat `/desk/reject-reason`. **Company** cuma ada di menu Super Admin.
 
 Halaman pengaturan usaha (**Stock Settings**, **Selling Settings**, **Buying Settings**, **Manufacturing Settings**,
-**Accounts Settings**, **Projects Settings**, **HR Settings**) dan halaman **Download Backups** (unduh backup dan
-installer backup ke PC admin, `docs/cadangan-pc.md`) cuma muncul di menu Super Admin. Sistem sudah diatur
+**Accounts Settings**, **Projects Settings**, **HR Settings**) tidak ada di menu siapa pun. **Download Backups** (unduh
+backup dan installer backup ke PC admin, `docs/cadangan-pc.md`) cuma muncul di menu Super Admin. Sistem sudah diatur
 (pesanan dulu baru terima barang (pembelian); surat jalan boleh langsung; stok tidak boleh minus; produksi boleh
 lebih 10 %) dan setelan itu dipasang lagi tiap pembaruan, jadi perubahan di sana bisa balik sendiri. Perlu
 mengubahnya? Minta ke Super Admin.
 
-Perusahaan tidak PKP: template PPN ada, tapi tidak dipakai bawaan. Faktur hanya untuk mencatat, dan belum dipakai: menunya cuma ada di Super Admin.
+Perusahaan tidak PKP: template PPN ada, tapi tidak dipakai bawaan. Invoice penjualan dan pembayaran dibuat di
+aplikasi (`penjualan.md`). Tagihan dari pemasok belum dipakai.

@@ -120,6 +120,11 @@ class TestBahasa(IntegrationTestCase):
 		pesan |= {i["item_label"] for i in frappe.get_hooks("standard_navbar_items", app_name="erp_internal")}
 		self.assertEqual(sorted(pesan - set(baris_csv())), [])
 
+	def test_tombol_password_beda_kata(self):
+		# user.js removes "Reset Password" by its translated label: the same word on "Change Password" removed that too.
+		kata = baris_csv()
+		self.assertNotEqual(kata["Reset Password"], kata["Change Password"])
+
 	def test_layar_diterjemahkan(self):
 		# Shortcut labels and counts, and renamed modules, are shown through _() / __() as well.
 		from erp_internal.tampilan import (

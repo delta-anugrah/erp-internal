@@ -251,7 +251,8 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 `redis-server` processes, start again.
 
 `tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/admin_mudah.mjs` checks Prices per
-Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `ERP_USER=admin@example.com` opens the pages as the Admin, `ERP_BROWSER=webkit` in Safari's engine. `tools/asisten.mjs` checks the
+Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/teks_penuh.mjs` checks the hover box of cut-off texts and the message
+after Submit (reads only), `tools/mode_latihan.mjs` Training Mode from tick to sign-out (its head says what it needs). `ERP_USER=admin@example.com` opens the pages as the Admin, `ERP_BROWSER=webkit` in Safari's engine. `tools/asisten.mjs` checks the
 assistant's chat with faked answers (no API key, no cost). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
 PO print): `ERP_SANDI=<password> node tools/e2e_samuel.mjs`, exit code 1 on a failed step. It deletes what it made
@@ -270,7 +271,7 @@ captions must match the video's script.
 `docs/manual/gambar/` on `erp.localhost`: `ERP_SANDI=<password> node tools/manual_gambar.mjs [id or prefix …]`. It
 needs `bench start` and the sample data; it deletes the drafts it saves, cancels the Production Entries it submits, and
 puts back machine statuses and each user's language. Never run it during a video take on the same bench. `node
-tools/manual_pdf.mjs [operator|admin]` then builds `docs/manual/pdf/` (both folders gitignored).
+tools/manual_pdf.mjs [operator|admin|super-admin]` then builds `docs/manual/pdf/` (both folders gitignored).
 
 ## Factory flow and data import
 
@@ -339,34 +340,53 @@ group is open; one opened by hand stays until another link lights up. A page tha
 | Manufacturing | Work Order (WO), Plan vs Actual, Shift Calendar |
 | Stock | Item, Stock Balance, Stock Ledger, Stock Entry |
 | Costs | Expense Entry, Monthly Expenses |
-| Data & Settings (folded) | Item Price, Prices per Region, BOM, Brand, Stock Reconciliation, Workstation ("Mesin"), Machine Capacity, Reject Reason, Item Lead Time, Sales History, Sales Forecast, Project, Employee, User, Import from Excel, Missing Data, Missing Documents |
-| Super Admin (folded, Super Admin only) | attendance and leave, Purchase Invoice, Material Request, MPS, MRP, Company, Warehouse, the business settings, Download Backups (`docs/cadangan-pc.md`), All apps, System |
+| Data & Settings (folded) | Item Price, Prices per Region, BOM, Machine Capacity, Workstation ("Mesin"); Stock Reconciliation, Import from Excel, Sales Forecast, Item Lead Time; Missing Data, Missing Documents, User |
+| Super Admin (folded, Super Admin only) | Company, Warehouse, Download Backups (`docs/cadangan-pc.md`), All apps, System |
+
+Pages nobody uses are in no group (Abel 2026-12-30): brands, reject reasons, sales history, projects, employees, attendance
+and leave, supplier invoices, material requests, MPS, MRP and the business settings. They still open by URL, from their
+module's home and from other forms.
+
+**Lists and forms** (`public/js/daftar.js`, `public/js/isian.js`): a click on any column header sorts, reports too; two or
+three quick filters above each list (`setup.TATA_FORM` `saring`); no comments or likes. Every dropdown has an arrow and a
+search box, every empty field says what to fill in. ERPNext's 240 other units and its own item groups are out of the
+dropdowns; switch a unit on again in its form and it stays.
 
 The old module homes still open by URL, but nothing links to them. Each is a grid of cards to its module's links
 (`tampilan.IKON`, `SIDEBAR`, `PINTASAN`), with the link's icon, its title, a count where it has one, and one line saying
 what it is for (`tampilan.KETERANGAN`, drawn by `public/js/pintasan.js`).
 
-The Super Admin links are `tampilan.KHUSUS_SUPER_ADMIN`: the business settings, and what Samuel did not ask for
-(no supplier invoices, no material requests or MRP, attendance by fingerprint; Abel 2026-12-01 and 2026-12-29). They
-still open by URL and from other forms' Create buttons.
+What only a Super Admin finds in the module homes is `tampilan.KHUSUS_SUPER_ADMIN`.
 
 **Prices per Region** keeps one price list per region or special customer: type only the prices that differ, then pick the
 customers. **Import from Excel** takes customers, suppliers, materials, selling prices and a stock count (`docs/impor.md`).
 **Shift Calendar**: click a date to change it, "Back to default" brings a month back.
 
+### Training mode
+
+A Super Admin ticks **Training Mode** on an account (Users). That account signs in at the same address with its own
+password, but works on separate practice data that starts from zero, with "TRAINING MODE" on every screen. Untick it and
+the account sees the real data again after signing in. Server: `deploy/server/README.md` "Training mode". On a computer
+the practice data has its own address: `tools/situs_latihan.sh buat` once, later `ulang` for back to zero
+(`http://latihan.localhost:8002`).
+
 ### The assistant
 
-A chat bubble at the bottom right answers "how do I ..." questions. It uses the Claude API and knows only the guide
-`erp_internal/asisten.md` and the kind of page that is open: no customers, prices or documents are sent, except what the
-user types. It is off until the site has a key:
+A chat bubble at the bottom right answers questions about the app ("how do I ...") and about its data ("which orders still
+have to be sent?"). It uses the Claude API with the guide `erp_internal/asisten.md` and three read-only tools
+(`erp_internal/asisten_data.py`): search listed columns of listed document types, run one of eight reports, offer the result
+as Excel or PDF. Everything runs with the rights of the person who asks. **What it looks up is sent to Anthropic**: the rows
+needed for the answer, so customer names, prices, amounts and notes can be among them. Never sent: users, passwords, settings,
+logs, addresses, phone numbers and employee records. It is off until the site has a key:
 
 1. In the Claude Console, make an organization, set a monthly spend limit, and make an API key. The monthly credit of a
    Claude Max plan is claimed by linking that organization in claude.ai, Settings > Billing.
 2. `bench --site <site> set-config erp_claude_kunci <key>`, then `bench --site <site> clear-cache`. The key is a secret:
    never commit it or paste it in a chat.
 
-The model needs 30-day data retention in that organization (the Console's default). Limits: 30 questions a user an hour, 150 a
-site a day. When the credit is gone the chat says so and the rest of the app keeps working.
+The model needs 30-day data retention in that organization (the Console's default). Limits: 30 questions a user an hour (none per
+day, Abel 2026-12-30), 60 downloads a user an hour, 6 rounds of look-ups and 95 seconds an answer. `logs/erp_asisten.log` keeps the tokens of
+each question, never its text. When the credit is gone the chat says so and the rest of the app keeps working.
 
 The menu folds to a rail of group icons and opens again with the 32 px arrow at the panel's bottom edge; the browser
 remembers the choice (`erp_internal/public/css/erp_internal.bundle.css` keeps the arrow visible). On a phone, tapping the page title opens it as a bottom sheet (Frappe v16.61).
@@ -384,8 +404,8 @@ Three Role Profiles (`erp_internal/tampilan.py` `PROFIL_PERAN`), all in the one 
   stock moves are made by the system), sets a machine's status on the Production Floor, and reads Work Orders,
   machines, Machine Capacity, the Shift Calendar and Plan vs Actual; six links in its menu. Guide: `docs/panduan/user.md`.
 - **Admin**: the manager roles (Work Orders, items, suppliers, BOMs, stock, delivery notes, raw material in, stock
-  reconciliation, selling, buying, projects, HR), users and the business
-  settings (menu Data & Settings). `erp_internal/pengguna.py` lets an Admin give only the Admin and Produksi roles and
+  reconciliation, selling, buying, projects, HR), users (menu Data &
+  Settings; the business settings pages are Super Admin's, by URL). `erp_internal/pengguna.py` lets an Admin give only the Admin and Produksi roles and
   never change a Super Admin's account; its User lists and link searches leave out Administrator and Super Admin
   accounts, and its Role/Module Profile choices show only Admin and Produksi (`daftar_user`, `daftar_profil_peran`,
   `daftar_profil_modul`); the Module Profile follows the Role Profile on save (`pengguna.profil_modul`), and an

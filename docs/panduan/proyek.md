@@ -4,8 +4,10 @@ Untuk **Admin**. Peran **Produksi** tidak membuka Projects (Mas Samuel: Produksi
 hasil produksi); bagian "Untuk User" di bawah berlaku untuk akun yang diberi peran Projects User dan Employee. Alurnya: **proyek → tugas → timesheet harian**. Dari timesheet kelihatan
 berapa jam yang sudah dipakai tiap tugas.
 
-Ganti bahasa: klik judul menu di pojok kiri atas menu samping (nama bagian yang terbuka, misalnya **Produksi**), pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
+Ganti bahasa: klik **Delta Anugrah** di pojok kiri atas menu samping, pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
 di tampilan bahasa Inggris.
+
+> Belum dipakai pabrik dan tidak ada di menu; bukanya lewat `/desk/projects`.
 
 > Gambar layar menyusul: diambil di `erp.localhost` setelah situs uji jadi (lihat `docs/TODO.md`).
 

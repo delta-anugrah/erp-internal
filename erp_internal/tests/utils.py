@@ -15,6 +15,7 @@ def sebelum_tes() -> None:
 	before_tests()
 	pastikan_setup()
 	frappe.db.commit()  # nosemgrep
+	frappe.local.lang = "en"  # setup saves the site as Indonesian; the tests match English messages
 
 
 def buat_perusahaan(nama: str, abbr: str) -> str:
@@ -41,7 +42,9 @@ def buat_perusahaan(nama: str, abbr: str) -> str:
 			frappe.local.lang = bahasa
 	if not frappe.db.get_value("Company", nama, "erp_aktif"):
 		frappe.db.set_value("Company", nama, "erp_aktif", 1)
+	bahasa = frappe.local.lang
 	pastikan_setup()
+	frappe.local.lang = bahasa  # saving System Settings switches the session to Indonesian
 	return nama
 
 

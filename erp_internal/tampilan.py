@@ -51,6 +51,10 @@ IKON_RUMAH = "house"  # each module's home row
 # SIDEBAR links (or a key of LINK_URL); `bagian` splits a group for Beranda's own view of it; `lipat` starts the group
 # folded in the left menu. `menu_samping` resolves it against the user's own sidebars, so nobody gets a link they may
 # not open. Group "super" is for System Manager only.
+# Short on purpose (Abel 2026-12-30): a page nobody uses, or reached from another form's dropdown, is in no group. It
+# still opens by its address and from its module's home: brands, reject reasons, sales history, projects, employees,
+# attendance and leave (fingerprint), supplier invoices, material requests, the production plan and MRP, and the
+# business settings, which `setup` writes again on every migrate.
 MENU = (
 	{
 		"kunci": "harian",
@@ -89,12 +93,12 @@ MENU = (
 		"ikon": "settings",
 		"lipat": 1,
 		"bagian": (
-			("Items and Prices", ("Item Price", "region-prices", "BOM", "Brand", "Stock Reconciliation")),
-			("Manufacturing", ("Workstation", "Machine Capacity", "Reject Reason", "Item Lead Time")),
-			("Sales and Projects", ("Sales History", "Sales Forecast", "Project")),
-			("People", ("Employee", "User")),
-			("Excel", ("import-excel",)),
-			("Completeness Check", ("Missing Data", "Missing Documents")),
+			("Items and Machines", ("Item Price", "region-prices", "BOM", "Machine Capacity", "Workstation")),
+			(
+				"Stock and Planning",
+				("Stock Reconciliation", "import-excel", "Sales Forecast", "Item Lead Time"),
+			),
+			("Checks and Accounts", ("Missing Data", "Missing Documents", "User")),
 		),
 	},
 	{
@@ -102,40 +106,7 @@ MENU = (
 		"label": "Super Admin",
 		"ikon": "shield",
 		"lipat": 1,
-		"bagian": (
-			(
-				"HR",
-				(
-					"Attendance",
-					"Leave Application",
-					"Shift Assignment",
-					"Holiday List",
-					"Leave Allocation",
-					"Employee Checkin",
-					"Shift Type",
-				),
-			),
-			("Invoicing", ("Purchase Invoice",)),
-			(
-				"Planning",
-				("Material Request", "Master Production Schedule", "Material Requirements Planning Report"),
-			),
-			(
-				"Settings",
-				(
-					"Company",
-					"Warehouse",
-					"Stock Settings",
-					"Selling Settings",
-					"Buying Settings",
-					"Manufacturing Settings",
-					"Accounts Settings",
-					"Projects Settings",
-					"HR Settings",
-				),
-			),
-			("System", ("backups", "apps", "system")),
-		),
+		"bagian": (("System", ("Company", "Warehouse", "backups", "apps", "system")),),
 	},
 )
 # Produksi's menu and its six large buttons on Beranda, without groups.
@@ -763,6 +734,8 @@ KETERANGAN = {
 # Employee. Each was read from the v16 JSON: it exists and is not required (`test_sembunyi_aman`).
 SEMBUNYI = {
 	"Item": (
+		"accounting",  # the tabs Accounting and Tax (Abel 2026-12-30)
+		"item_tax_section_break",
 		"is_fixed_asset",
 		"asset_category",
 		"asset_naming_series",

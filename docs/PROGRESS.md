@@ -2,6 +2,59 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-12-30 morning, training mode per account, whole texts on hover, no Email after Submit
+
+- **Training mode** (`latihan.py`; Abel: no new address, a tick by the developer per account): ticked accounts work on a second site of the
+  same stack, reached through a cookie that the web server reads. `tools/mode_latihan.mjs` 14 of 14 through an nginx with the same map;
+  the server's nginx template with the map: `nginx -t` OK and files come from the right site. **Not run:** `make latihan` in the real image
+  and anything on the server. An earlier version of this morning (a login button to a second address) is gone.
+- Found by that browser check, not by the unit tests: the first page on the training site signed in and at once dropped its own session,
+  because Frappe had queued the unknown real session's cookies for deletion.
+- **Practice book**, edition 2, written for the cloud: all 50 steps clicked on a training site from zero, new pictures. Step 1.2 opened
+  PIGMEN-MRH, which such a site does not have: now PIGMEN-PTH (ratio 1). Step 4.6 no longer signs in with the new account: accounts made
+  in training cannot sign in.
+- **Hover** (`judul_penuh.js`): our own box after 0.15 s in place of the browser's late `title`; also texts cut without "..." and filled-in fields.
+- **Email** is gone from the message after Submit (`surel.js`); no outgoing email is set, so it could not work.
+- Full `run-tests --app erp_internal`: 475 integration + 13 unit OK (31 min); `test_latihan` 10 and `test_bahasa` 11 again on the
+  final code, `teks_penuh.mjs` OK. Not run: `make latihan` on the server's image, `admin_mudah.mjs`.
+
+## 2026-12-30 morning, the assistant has no daily limit
+
+- Abel: no limit on questions per day. `BATAS_SITUS` (150 a site a day) and its message are gone; 30 a user an hour stays. The money
+  limit is now only the spend limit in the Claude Console: set it before the assistant goes to the server.
+
+- The Item form no longer shows the tabs Accounting and Tax (`tampilan.SEMBUNYI`, for every role; the data stays). Seen in the browser on
+  `erp.localhost`; `test_tampilan` 32 and `test_setup` 14 OK. Manual pictures of the full Item form may still show both tabs: retake them.
+
+- A chosen Price List shows its currency, "Harga Pola 2026 (IDR)" (`isian.js`, display only; the stored name is unchanged).
+
+- Prices per Region: "✓ Tersimpan" in green under the price box, where the red refusal also stands; the grey line on top is gone.
+  The picture of step 1.5 and the PDF still show the old line. `admin_mudah.mjs` is changed for it but not run yet.
+
+## 2026-12-30 night, fields, lists, menus, the assistant and three manuals
+
+Asked by Abel before training the Admin and the operator.
+
+- **Fields** (`isian.js`): every link and select field is a searchable dropdown with an arrow, every input has a placeholder; "create new"
+  stays, except for Item Group and UOM. Ambiguous words replaced in `id.csv`.
+- **Lists** (`daftar.js`): every column header sorts, a short filter menu, no comments or likes (the database held none). Stock Balance opens
+  at once instead of as a prepared report. Default unit Pcs; unused units hidden.
+- **Menus**: Data & Settings 12 links in three groups, Super Admin 5.
+- **Assistant** (`asisten_data.py`): a larger window with bubbles; answers questions about the data with the asker's own permissions, read only,
+  and offers the result as Excel or PDF. 20 questions with the real key: 19 right or rightly refused, one bug (stock as a file) fixed.
+- **Manuals**: `admin.md` and `operator.md` rewritten for these screens, `latihan-lengkap.md` new (both roles, from nothing to paid, clicked by
+  `tools/latihan_lengkap.mjs`). Older guides corrected; the video scripts still show the recorded screens.
+  2026-12-30: `admin.md` is for the Admin only, 103 to 55 pages (Super Admin part now `super-admin.md`, 5 pages; 34 pictures dropped, the rest
+  smaller, chapters follow on). Chapter numbers unchanged.
+- Found on the way and fixed: in Indonesian the Admin had no button to set another user's password ("Reset Password" and "Change Password" were the
+  same word, **also in v0.0.6 on the server**); a false "no permission" message for Production in Plan vs Actual; the calendar showed English names; a
+  list for several values lay over Save (now a "Selesai" button); a sorted report moved its Total row.
+- Tests: all 43 Python modules OK, one module at a time on fresh sites of this computer (not `--app` on `erp-test`, not CI). On a copy of
+  `erp.localhost`: `admin_mudah`, `cek_layar`, `beranda` (119 + 104), `jadwal_shift`, `asisten`, `e2e_samuel` 15/15, `lantai`, and
+  `latihan_lengkap` all 50 steps.
+- Not tested: the assistant's PDF inside the server's image, many people asking at once, the browser's own print window, Safari. Nothing committed.
+- Mistake: hiding the unit Nos broke "Buat Resep Produk", because it was the site's default unit; found by clicking the practice book.
+
 ## 2026-12-30, Admin exports orders, invoices and delivery notes to Excel
 
 - `setup.IZIN_TAMBAHAN`: `ERP Admin` gets read and `export` on Purchase Order, Sales Invoice and Delivery Note, so Sales
@@ -12,6 +65,14 @@ Newest first. One entry per working session: what changed, test results as run, 
 - Full run 13 + 448 tests OK (another session's run on the same code); an earlier run had 5 database deadlocks because two
   sessions tested on `erp-test.localhost` at once.
 - Next: goes out with the next release (migrate applies it).
+
+## 2026-12-29, the page is "Kalender Shift" in Indonesian
+
+- Abel: the Shift Calendar page had the same Indonesian name as HR's Shift Assignment ("Jadwal Shift"); now "Kalender
+  Shift" (`id.csv`, manuals, guides, scripts). HR's menu keeps its name. The rename (ea18527) came after PR #28's merge.
+- P2 (9:00) and A7 (6:49) retaken with voice over the takes in `ulang-2026-12-28/`: framing OK, a frame every 10 s
+  matches the narration, sound not listened to. `test_bahasa` 6 OK, `test_jadwal_shift` 9 OK, `jadwal_shift.mjs` OK.
+- Next: PR with the rename, then a release: the server's v0.0.5 has neither this page nor the trimmed Admin menu.
 
 ## 2026-12-28 afternoon, guide videos checked against their scripts
 

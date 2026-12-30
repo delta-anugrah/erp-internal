@@ -11,8 +11,7 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 - [x] Step 5 "Tagih" (Sales Invoice, Payment Entry) in Admin's menu and on Beranda (Abel 2026-12-29).
 - [ ] The Admin's two Excel files are read; gaps and questions: `docs/menunggu-samuel.md`, "From the factory's Admin".
       Nothing of it is built before Abel picks.
-- [x] A Sales Invoice is confirmed without a photo (Abel 2026-12-29). The guides `panduan/admin.md`, `panduan/penjualan.md` and
-      `manual/admin.md` still say one is required: change them with step 5 of the spec.
+- [x] A Sales Invoice is confirmed without a photo (Abel 2026-12-29). The guides say so too since 2026-12-30.
 - [x] Language switch cleared the cache before the commit, so a page could stay in the old language (`bahasa.ganti`).
 - [x] Left menu: only the lit link's group is open; "Loading..." on every slow page (Abel 2026-12-29).
 - [x] Shift Calendar: a date can be edited, "Back to default" for the month (Abel 2026-12-29). What they really need to change:
@@ -32,12 +31,27 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 - [x] Found while clicking the training sheet, fixed 2026-12-30, not in v0.0.6: the New Item Price dialog fills the item's unit
       (`harga_barang.js`); a Work Order made from an order takes the item's unit instead of Nos (`kapasitas.satuan_barang`);
       Beranda's tiles fill their rows evenly at every width.
-- [ ] Train the Admin 2026-12-30 on the local site with `docs/manual/latihan-admin.md` and ask `docs/pertanyaan-admin.md`.
+- [ ] Training mode on the server (Abel 2026-12-30): release v0.0.7, new `docker-compose.yml` and `Makefile` in `~/erp`, `make latihan`, then the
+      tick on the accounts (`deploy/server/README.md` "Training mode"). Needs Abel's yes. Code and local check done.
+- [ ] The assistant makes data from the chat (Abel 2026-12-30), after training mode is on the server: "make an order for shop X" gives a
+      draft that the Admin checks and submits. Suggested limits: drafts only, with the asker's own rights, never submit, cancel or
+      delete. Try it on the training site first.
+- [ ] Train the Admin in the cloud with Training Mode (not on the local site, Abel 2026-12-30) with `docs/manual/latihan-lengkap.md` (Admin and operator) and ask `docs/pertanyaan-admin.md`.
+- [x] Dropdowns, placeholders, sort on every column, short filters, no comments or likes, shorter menus, the assistant on data with
+      Excel/PDF, three manuals (Abel 2026-12-30, night): `docs/PROGRESS.md`. Goes out with the next release (v0.0.7 on the manuals' covers).
+- [ ] **v0.0.6 on the server:** in Indonesian the Admin has no "Ganti Password" on another user's page. Fixed here; until the next release switch the
+      app to English for it.
+- [ ] Small things seen, not fixed: "Tools"-like English in some ERPNext messages ("sudah Stopped", "File Format"), the narrow Qty column in the
+      window that makes a Work Order from an order, Production's own Profile page opens with empty fields, Order Readiness needs scrolling at 1280 px.
+- [ ] Assistant, before it goes to the server: tell Samuel which data goes to Anthropic (customer and supplier names, prices, amounts, notes,
+      technicians' names), and check that the server's image can make a PDF.
+- [ ] Watch the searchable link fields: Frappe marks `enable_combobox_link_field` as Beta. Off again: System Settings.
+- [ ] Rejects have a form (`/desk/production-entry`) that no menu shows; "Retur" still stands in the Delivery Note's Create menu. Abel decides.
 - [ ] After those answers: returns, print layouts for their paper, reject back to material, the customer's own resin,
       supplier bills.
 - [ ] Before the release: list the language stored on the server's accounts (one stored as English keeps English).
 - [ ] Frappe's lists cut the last column (amount, status) at 390 px on nine lists: Frappe's own fault, not patched.
-- [ ] Later, on Abel's word: step 5 of the spec (guides, manual, pictures, videos; they still show invoices as unused and five warehouses). Do not send the current videos to Samuel.
+- [ ] Later, on Abel's word: new recordings of the videos (scripts and `tools/rekam_demo.mjs` together; they still show invoices as unused and five warehouses). Do not send the current videos to Samuel.
 
 Order follows the plan (`docs/superpowers/plans/2026-10-27-erp-internal-plan.md`, Revisions 4, 2 and 3 first).
 
@@ -261,7 +275,7 @@ Lusin/Gross and knows no variant codes.
       `v0.0.2`): all 133 retaken (the last five at 04:55; `manual_gambar` opens a User form through
       `/desk/setup/user` first, since on v16.61 `set_route("Form", "User", …)` reloads into Frappe's Users shell) and
       both PDFs rebuilt. Shot `adm-08-profil-modul` (tab with only Profil Peran) retaken 12-01 midday and
-      `admin.pdf` rebuilt. Next: Abel reads `docs/manual/pdf/operator.pdf` and `admin.pdf`.
+      `admin.pdf` rebuilt. Next: Abel reads the PDFs in `../manual-book/` (2026-12-30).
 - [ ] v16.61: a User form opened by link (not from Settings > Users) lands in Frappe's Users shell with the System
       rail, also for Admin. Consider `tampilan.SHELL_DOKUMEN` User → Setup, then check as Admin (found 2026-12-01).
 - [x] The Company form's logo field is hidden by ERPNext v16 (IT sets the logo), so the Settings home card now says

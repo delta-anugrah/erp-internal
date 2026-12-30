@@ -183,7 +183,7 @@ class TestKapasitas(IntegrationTestCase):
 		frappe.db.set_value("Workstation", mati, "disabled", 1)
 		self.assertEqual(mesin_item(self.barang), [])
 		self.assertEqual(cari_mesin("Workstation", "", "name", 0, 20, {"item": self.barang}), [])
-		with self.assertRaisesRegex(frappe.ValidationError, "none in use"):
+		with self.assertRaisesRegex(frappe.ValidationError, frappe._("none in use")):
 			self.order_draft(self.mesin_a).insert()
 
 	def test_order_jalan_terus_setelah_barisnya_dimatikan(self):

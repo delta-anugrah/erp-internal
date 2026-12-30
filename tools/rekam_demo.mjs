@@ -819,7 +819,7 @@ async function blokKosong(hari) {
 
 // --- forms: what a person does on a Desk form ----------------------------------------------------------------------
 const kolom = (nama) => page.locator(`.frappe-control[data-fieldname="${nama}"]:visible`).first();
-const pilihan = () => page.locator('.awesomplete [role="listbox"]:not([hidden]) [role="option"]:visible');
+const pilihan = () => page.locator('[role="option"]:visible');
 // Opens a menu link; when its module's section is folded, clicks the section header first.
 async function menu(href) {
 	const link = page.locator(`.body-sidebar a[href="${href}"]`).first();
@@ -2097,11 +2097,11 @@ async function lengkapP2() {
 		// 22
 		await teks("Hari sebelumnya: gunakan Tambah tanggal");
 		await klik(blok.locator(".erp-ih-tambah button").first());
-		const tgl = blok.locator('.erp-ih-tambah input[type="date"]').first();
+		const tgl = blok.locator('.erp-ih-tanggal input').first();
 		await tgl.waitFor({ state: "visible", timeout: 10000 });
 		await tidur(800);
-		await tgl.fill(kemarin);
-		await tgl.dispatchEvent("change");
+		await tgl.fill(kemarin.split("-").reverse().join("-"));
+		await tgl.press("Enter");
 		const kemarin1 = blok.locator(`input[data-key="${kemarin}|Shift 1"]`);
 		await kemarin1.waitFor({ state: "visible", timeout: 15000 });
 		await tidur(800);
@@ -2754,7 +2754,7 @@ async function lengkapA2() {
 			await tungguSuara();
 			await zoom(null);
 			// 7
-			await teks("Varian baru: Buat, lalu Varian tunggal");
+			await teks("Varian baru: Buat, lalu Satu Varian");
 			await menuGrup("Create", "Single Variant");
 			const dialog = page.locator(".modal.show .modal-content").first();
 			await dialog.waitFor({ state: "visible", timeout: 15000 });
@@ -3401,7 +3401,7 @@ async function lengkapA5() {
 			await klik(page.locator(".page-actions .primary-action:visible").first());
 			await tunggu(1500);
 			if (await page.locator(".modal.show").isVisible().catch(() => false)) {
-				const btn = page.locator(".modal.show").getByRole("button", { name: /Sunting Formulir Lengkap|Edit Full Form/ }).first();
+				const btn = page.locator(".modal.show").getByRole("button", { name: /Buka Isian Lengkap|Edit Full Form/ }).first();
 				if (await btn.isVisible().catch(() => false)) await btn.click(); // under the caption band
 			}
 			await page.waitForFunction(() => window.cur_frm?.doctype === "Supplier" && cur_frm.doc.__islocal, null, { timeout: 30000 });
@@ -4920,7 +4920,7 @@ async function lengkapH1() {
 			await lalu();
 			await klik(page.locator(".page-actions .primary-action:visible").first());
 			await tunggu(1500);
-			const lengkap = page.locator(".modal.show").getByRole("button", { name: /Sunting Formulir Lengkap|Edit Full Form/ }).first();
+			const lengkap = page.locator(".modal.show").getByRole("button", { name: /Buka Isian Lengkap|Edit Full Form/ }).first();
 			if (await lengkap.isVisible().catch(() => false)) await lengkap.click(); // under the caption band
 			await page.waitForFunction(() => window.cur_frm?.doctype === "Employee" && cur_frm.doc.__islocal, null, { timeout: 30000 });
 			await tunggu(1200);

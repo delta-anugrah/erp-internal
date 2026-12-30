@@ -109,7 +109,7 @@ export function buatPanel(root, { saatStatus, saatTutup, diam = () => true, saat
 		b.type = "button";
 		b.dataset.status = s;
 		el(b, "span", "titik");
-		el(b, "span").textContent = __(s);
+		el(b, "span").textContent = __(s, null, "Workstation");
 		b.addEventListener("click", () => ubah(s));
 		tombol[s] = b;
 	}

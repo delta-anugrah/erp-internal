@@ -1,5 +1,5 @@
 // Builds the user manuals of docs/manual/ into PDFs (A4, cover, contents, header/footer).
-//   node tools/manual_pdf.mjs [operator|admin|admin-ringkas|latihan-admin ...]   -> docs/manual/pdf/<name>.pdf
+//   node tools/manual_pdf.mjs [operator|admin|super-admin|latihan-lengkap|admin-ringkas|latihan-admin ...]   -> docs/manual/pdf/<name>.pdf
 // Needs Playwright's Chromium (cd tools && npm install && npx playwright install chromium).
 // No Markdown library is installed, so md() below handles only what the manuals use:
 // front matter, #-###, paragraphs, **bold**, `code`, [links](#x), ![images](gambar/x.png),
@@ -12,7 +12,7 @@ import { chromium } from "playwright";
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MANUAL = join(REPO, "docs", "manual");
 const KELUAR = join(MANUAL, "pdf");
-const SEMUA = ["operator", "admin", "admin-ringkas", "latihan-admin"];
+const SEMUA = ["operator", "admin", "super-admin", "latihan-lengkap", "admin-ringkas", "latihan-admin"];
 const PERUSAHAAN = "PT Delta Anugrah";
 const FONT = `-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif`;
 
@@ -133,7 +133,7 @@ const depan = (teks) => {
 
 // Header and footer are CSS page margin boxes (Chromium 131+), not Playwright's templates, because
 // only CSS can leave them off the cover (@page :first).
-const css = (judul, v, tinggi = "120mm") => `
+const css = (judul, v, tinggi = "120mm", sambung = false) => `
 @page { size: A4; margin: 22mm 18mm 20mm 18mm;
 	@top-left { content: "${judul}"; font: 7.5pt ${FONT}; color: #6b7682; vertical-align: bottom; padding-bottom: 4mm; }
 	@top-right { content: "${PERUSAHAAN}"; font: 7.5pt ${FONT}; color: #6b7682; vertical-align: bottom; padding-bottom: 4mm; }
@@ -160,6 +160,7 @@ body { margin: 0; font-family: ${FONT}; font-size: 10.5pt; line-height: 1.5; col
 h1, h2, h3 { color: #10263d; line-height: 1.25; break-after: avoid; }
 h2 { font-size: 17pt; margin: 0 0 5mm; padding-bottom: 2mm; border-bottom: 2px solid var(--biru); break-before: page; }
 h2.pertama { break-before: auto; }
+${sambung ? "h2 { break-before: auto; margin-top: 11mm; }" : ""}
 h3 { font-size: 12.5pt; margin: 7mm 0 2mm; color: var(--biru); }
 p { margin: 0 0 3mm; orphans: 3; widows: 3; }
 ul, ol { margin: 0 0 3mm; padding-left: 7mm; }
@@ -227,7 +228,7 @@ const halaman = (nama) => {
 		})
 		.join("\n");
 	const v = meta.versi || versi(); // a manual ahead of the release names its own
-	const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(judul)}</title><style>${css(judul.replace(/["\\]/g, ""), v, meta.tinggi_gambar)}</style></head>
+	const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(judul)}</title><style>${css(judul.replace(/["\\]/g, ""), v, meta.tinggi_gambar, meta.bab_menyambung === "ya")}</style></head>
 <body>
 <section class="sampul">
 	<div class="perusahaan">${PERUSAHAAN}</div>

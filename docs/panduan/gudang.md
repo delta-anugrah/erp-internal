@@ -1,12 +1,11 @@
 # Panduan Gudang
 
 Untuk **Admin**: bahan baku masuk, surat jalan, pindah gudang dan stok opname (Stock Reconciliation). Akun
-**Produksi** tidak membuka menu Stock (Mas Samuel, 2026-11-23). Pabrik punya lima gudang:
+**Produksi** tidak membuka menu Stock (Mas Samuel, 2026-11-23). Pabrik punya empat gudang:
 
 | Gudang | Isinya |
 |---|---|
-| Gudang Bahan Baku | biji plastik, pewarna, bahan penolong |
-| Gudang Produksi | bahan yang sedang dipakai di mesin |
+| Gudang Bahan Baku | biji plastik, pigmen, kemasan, bahan penolong |
 | Gudang Barang Jadi | produk siap kirim |
 | Gudang Reject | produk cacat |
 | Gudang Pluit | produk siap kirim yang disimpan di Pluit |
@@ -16,7 +15,7 @@ keduanya.
 
 Stok tidak boleh minus: kalau sistem bilang stok kurang, cek dulu barangnya, jangan dipaksa.
 
-Ganti bahasa: klik judul menu di pojok kiri atas menu samping (nama bagian yang terbuka, misalnya **Produksi**), pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
+Ganti bahasa: klik **Delta Anugrah** di pojok kiri atas menu samping, pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
 di tampilan bahasa Inggris.
 
 ## Harian
@@ -39,7 +38,7 @@ Seal Cap: sebelum hasil produksinya dicatat, `BB-SEAL-CAP` (Kg), pigmen warnanya
 ### Kirim barang ke pelanggan
 Sales Order dipakai Admin sejak 2026-11-23 (Mas Samuel: PO dan Sales Order, cetak format PO Samuel). Surat
 jalan boleh tetap langsung tanpa Sales Order:
-1. **Stock → Delivery Note → + Add Delivery Note**.
+1. **Selling → Delivery Note (DO) → + Add Delivery Note**.
 2. **Customer**: pelanggannya (pelanggan baru dibuat Admin).
 3. **Set Source Warehouse** (wajib): pilih `Gudang Barang Jadi` atau `Gudang Pluit`, sesuai tempat barangnya
    diambil. Semua baris barang ikut gudang itu. Kosong berarti tidak bisa di-Save.
@@ -55,14 +54,15 @@ suratnya dan **Attach** foto surat jalan yang sudah ditandatangani (bisa setelah
 oranye "Attach the signed delivery note." selama belum ada.
 
 ### Surat yang belum dilampiri
-**Stock → Missing Documents** (Admin dan Super Admin): daftar dokumen yang sudah di-Submit tapi belum ada foto atau
-scan-nya (semua surat jalan, plus pesanan, faktur, penerimaan dan pembayaran), yang terbaru di atas. Klik
+**Data & Settings → Missing Documents** (Admin dan Super Admin): daftar dokumen yang sudah di-Submit tapi belum ada foto atau
+scan-nya (semua surat jalan, plus pesanan, penerimaan dan pembayaran), yang terbaru di atas. Klik
 dokumennya, **Attach**, dan hilang dari daftar.
 
 ### Pindah barang antar gudang
+Ke Pluit: **Stock → Stock Entry**, tombol **Send to Gudang Pluit** di atas daftar; gudangnya sudah terisi. Selain itu:
 1. **Stock → Stock Entry → + Add Stock Entry**, **Stock Entry Type** `Material Transfer`.
-2. Isi **Default Source Warehouse** dan **Default Target Warehouse** (misalnya Bahan Baku ke Produksi, atau
-   Barang Jadi ke Pluit kalau barang jadi dipindah ke Pluit).
+2. Isi **Default Source Warehouse** dan **Default Target Warehouse** (misalnya Pluit ke
+   Barang Jadi).
 3. Di **Items**: barang dan jumlah. **Save**, **Submit**.
 
 ![Stock Entry](gambar/gudang-1.png)
@@ -74,7 +74,7 @@ dokumennya, **Attach**, dan hilang dari daftar.
 ## Bulanan: stok opname
 
 1. Hitung fisik.
-2. **Settings → Opening Stock & Stock Count → + Add Stock Reconciliation**, **Purpose** `Stock Reconciliation`.
+2. **Data & Settings → Stock Reconciliation → + Add Stock Reconciliation**, **Purpose** `Stock Reconciliation`.
 3. Isi per baris: barang, gudang, **Quantity** hasil hitung. **Save**, **Submit**: sistem menyamakan stoknya.
 
 Selisih besar? Laporkan dulu ke atasan sebelum Submit.

@@ -426,19 +426,25 @@ def test_pengaturan_indonesia(self):
 	self.assertEqual(frappe.db.get_single_value("Website Settings", "disable_signup"), 1)
 	self.assertEqual(frappe.db.get_single_value("OAuth Settings", "enable_dynamic_client_registration"), 0)
 
+
 def test_gudang_pabrik(self):
-	aktif = frappe.get_all("Warehouse", {"company": self.pabrik, "is_group": 0, "disabled": 0}, pluck="warehouse_name")
+	aktif = frappe.get_all(
+		"Warehouse", {"company": self.pabrik, "is_group": 0, "disabled": 0}, pluck="warehouse_name"
+	)
 	self.assertEqual(set(aktif), set(GUDANG_PABRIK))
 	self.assertEqual(gudang(self.pabrik, "Gudang Barang Jadi"), "Gudang Barang Jadi - _UP")
 
+
 def test_kantor_tanpa_gudang_pabrik(self):
 	self.assertFalse(frappe.db.exists("Warehouse", gudang(self.kantor, "Gudang Barang Jadi")))
+
 
 def test_grup_satuan_dan_jenis(self):
 	self.assertTrue(all(frappe.db.exists("Item Group", g) for g in GRUP_BARANG))
 	self.assertTrue(all(frappe.db.exists("UOM", s) for s in SATUAN))
 	self.assertIn(self.pabrik, perusahaan("Pabrik"))
 	self.assertNotIn(self.kantor, perusahaan("Pabrik"))
+
 
 def test_idempoten(self):
 	hitung = lambda: {dt: frappe.db.count(dt) for dt in ("Warehouse", "Item Group", "UOM", "Custom Field")}
@@ -491,9 +497,16 @@ The tables:
 - `IKON`: desktop icon label → the bagian that see it. System Manager always sees it.
 
   ```python
-  {"Stock": ("Gudang", "Penjualan", "Pembelian", "Produksi"), "Selling": ("Penjualan",), "Buying": ("Pembelian",),
-   "Manufacturing": ("Produksi",), "Invoicing": ("Penjualan", "Pembelian"), "Projects": ("Manajer Proyek", "Karyawan"),
-   "Shift & Attendance": ("HR", "Karyawan"), "Leaves": ("HR", "Karyawan")}
+  {
+  	"Stock": ("Gudang", "Penjualan", "Pembelian", "Produksi"),
+  	"Selling": ("Penjualan",),
+  	"Buying": ("Pembelian",),
+  	"Manufacturing": ("Produksi",),
+  	"Invoicing": ("Penjualan", "Pembelian"),
+  	"Projects": ("Manajer Proyek", "Karyawan"),
+  	"Shift & Attendance": ("HR", "Karyawan"),
+  	"Leaves": ("HR", "Karyawan"),
+  }
   ```
 
   Every other standard Desktop Icon of erpnext or hrms gets `hidden` = 1 and roles = [System Manager].
@@ -525,14 +538,40 @@ The tables:
 
 ```python
 IZIN = {
-	"Gudang": (["Item", "Stock Entry", "Stock Reconciliation", "Delivery Note", "Purchase Receipt"], ["Sales Order", "Purchase Order", "Work Order", "Employee"]),
-	"Penjualan": (["Customer", "Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry"], ["Purchase Order", "Work Order", "Stock Reconciliation"]),
-	"Pembelian": (["Supplier", "Material Request", "Purchase Order", "Purchase Invoice"], ["Sales Order", "Work Order"]),
-	"Produksi": (["BOM", "Item Lead Time", "Sales Forecast", "Master Production Schedule", "Work Order", "Stock Entry"], ["Sales Invoice", "Purchase Order"]),
-	"HR": (["Employee", "Shift Type", "Holiday List", "Attendance", "Leave Allocation"], ["Sales Order", "Stock Entry"]),
-	"Karyawan": (["Employee Checkin", "Leave Application", "Timesheet"], ["Employee", "Sales Order", "Stock Entry"]),
+	"Gudang": (
+		["Item", "Stock Entry", "Stock Reconciliation", "Delivery Note", "Purchase Receipt"],
+		["Sales Order", "Purchase Order", "Work Order", "Employee"],
+	),
+	"Penjualan": (
+		["Customer", "Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry"],
+		["Purchase Order", "Work Order", "Stock Reconciliation"],
+	),
+	"Pembelian": (
+		["Supplier", "Material Request", "Purchase Order", "Purchase Invoice"],
+		["Sales Order", "Work Order"],
+	),
+	"Produksi": (
+		[
+			"BOM",
+			"Item Lead Time",
+			"Sales Forecast",
+			"Master Production Schedule",
+			"Work Order",
+			"Stock Entry",
+		],
+		["Sales Invoice", "Purchase Order"],
+	),
+	"HR": (
+		["Employee", "Shift Type", "Holiday List", "Attendance", "Leave Allocation"],
+		["Sales Order", "Stock Entry"],
+	),
+	"Karyawan": (
+		["Employee Checkin", "Leave Application", "Timesheet"],
+		["Employee", "Sales Order", "Stock Entry"],
+	),
 	"Manajer Proyek": (["Project", "Task", "Timesheet"], ["Sales Order", "Employee"]),
 }
+
 
 def test_izin_per_bagian(self):
 	for bagian, (boleh, tidak) in IZIN.items():
@@ -542,8 +581,11 @@ def test_izin_per_bagian(self):
 		for dt in tidak:
 			self.assertFalse(frappe.has_permission(dt, "create", user=u), f"{bagian} tidak boleh buat {dt}")
 
+
 def test_ikon(self):
-	for icon in frappe.get_all("Desktop Icon", {"standard": 1, "app": ("in", ["erpnext", "hrms"])}, ["name", "label", "hidden"]):
+	for icon in frappe.get_all(
+		"Desktop Icon", {"standard": 1, "app": ("in", ["erpnext", "hrms"])}, ["name", "label", "hidden"]
+	):
 		roles = {r.role for r in frappe.get_doc("Desktop Icon", icon.name).roles}
 		if icon.label in IKON:
 			self.assertEqual(icon.hidden, 0, icon.label)
@@ -551,15 +593,18 @@ def test_ikon(self):
 		else:
 			self.assertEqual((icon.hidden, roles), (1, {"System Manager"}), icon.label)
 
+
 def test_sidebar(self):
 	for nama, link in SIDEBAR.items():
 		items = frappe.get_doc("Workspace Sidebar", nama).items
 		self.assertEqual([i.link_to for i in items if i.type == "Link"], link, nama)
 
+
 def test_profil_modul(self):
 	for profil, boleh in MODUL_BOLEH.items():
 		blok = {b.module for b in frappe.get_doc("Module Profile", profil).block_modules}
 		self.assertEqual(blok, set(modul_aplikasi()) - set(boleh), profil)
+
 
 def test_penjualan_tetap_bisa_buat_order(self):
 	# a Module Profile must not break link fields on a kept form
@@ -567,10 +612,18 @@ def test_penjualan_tetap_bisa_buat_order(self):
 	u = buat_pengguna("_uji.penjualan.pabrik@example.com", "Penjualan", "Pabrik", pabrik)
 	frappe.set_user(u)
 	self.addCleanup(frappe.set_user, "Administrator")
-	so = frappe.get_doc({"doctype": "Sales Order", "company": pabrik, "customer": buat_pelanggan("_Uji Pelanggan"),
-		"transaction_date": today(), "delivery_date": add_days(today(), 7),
-		"items": [{"item_code": buat_barang("_UJI-EMBER", "Barang Jadi"), "qty": 10, "rate": 10000}]})
+	so = frappe.get_doc(
+		{
+			"doctype": "Sales Order",
+			"company": pabrik,
+			"customer": buat_pelanggan("_Uji Pelanggan"),
+			"transaction_date": today(),
+			"delivery_date": add_days(today(), 7),
+			"items": [{"item_code": buat_barang("_UJI-EMBER", "Barang Jadi"), "qty": 10, "rate": 10000}],
+		}
+	)
 	so.insert()
+
 
 def test_idempoten(self):
 	terapkan()
@@ -1060,24 +1113,42 @@ Controller rules:
 
 ```python
 def test_bulan_acuan_sebelum_bulan_berjalan(self):
-	self.assertEqual(bulan_acuan(date(2026, 11, 20), date(2026, 12, 1)), [date(2026, 8, 1), date(2026, 9, 1), date(2026, 10, 1)])
+	self.assertEqual(
+		bulan_acuan(date(2026, 11, 20), date(2026, 12, 1)),
+		[date(2026, 8, 1), date(2026, 9, 1), date(2026, 10, 1)],
+	)
+
 
 def test_bulan_acuan_dari_mundur(self):
-	self.assertEqual(bulan_acuan(date(2026, 11, 20), date(2026, 10, 15)), [date(2026, 7, 1), date(2026, 8, 1), date(2026, 9, 1)])
+	self.assertEqual(
+		bulan_acuan(date(2026, 11, 20), date(2026, 10, 15)),
+		[date(2026, 7, 1), date(2026, 8, 1), date(2026, 9, 1)],
+	)
+
 
 def test_bulan_acuan_lewat_tahun(self):
-	self.assertEqual(bulan_acuan(date(2027, 1, 5), date(2027, 2, 1)), [date(2026, 10, 1), date(2026, 11, 1), date(2026, 12, 1)])
+	self.assertEqual(
+		bulan_acuan(date(2027, 1, 5), date(2027, 2, 1)),
+		[date(2026, 10, 1), date(2026, 11, 1), date(2026, 12, 1)],
+	)
+
 
 def test_rata_rata_bulan_kosong_nol(self):
 	b = [date(2026, 8, 1), date(2026, 9, 1), date(2026, 10, 1)]
 	self.assertAlmostEqual(rata_rata({date(2026, 9, 1): 300, date(2026, 10, 1): 400}, b), 233.3333, places=3)
 
+
 def test_bulatkan(self):
-	self.assertEqual([bulatkan(x) for x in (233.34, 233.0, 233.0000000001, 0, -5, 0.0000001)], [234, 233, 233, 0, 0, 0])
+	self.assertEqual(
+		[bulatkan(x) for x in (233.34, 233.0, 233.0000000001, 0, -5, 0.0000001)], [234, 233, 233, 0, 0, 0]
+	)
+
 
 def test_ada_riwayat(self):
 	b = [date(2026, 9, 1)]
-	self.assertEqual([ada_riwayat({}, b), ada_riwayat({b[0]: 0}, b), ada_riwayat({b[0]: 5}, b)], [False, False, True])
+	self.assertEqual(
+		[ada_riwayat({}, b), ada_riwayat({b[0]: 0}, b), ada_riwayat({b[0]: 5}, b)], [False, False, True]
+	)
 ```
 
 - [ ] **Step 2: Run them.** Expected: FAIL (ImportError). Not recorded: tests and code were written in one pass.
@@ -1290,25 +1361,50 @@ Report:
 ```python
 H = date(2026, 11, 20)
 
+
 def test_contoh_spesifikasi(self):
 	kurang = hitung_kurang(stok=100, terbuka=300, perkiraan=1000, dipesan=300, produksi=50, safety=20)
 	self.assertEqual(kurang, 870)
-	j = hitung_jadwal(kurang, lama=5.35, terbuka=300, terdekat=date(2026, 11, 25), stok=100, produksi=50, awal=date(2026, 11, 1), hari_ini=H)
+	j = hitung_jadwal(
+		kurang,
+		lama=5.35,
+		terbuka=300,
+		terdekat=date(2026, 11, 25),
+		stok=100,
+		produksi=50,
+		awal=date(2026, 11, 1),
+		hari_ini=H,
+	)
 	self.assertEqual(j, {"tanggal_butuh": date(2026, 11, 25), "mulai": date(2026, 11, 19), "status": "Telat"})
 
+
 def test_aman(self):
-	self.assertEqual(hitung_jadwal(0, None, 0, None, 500, 0, date(2026, 11, 1), H), {"tanggal_butuh": None, "mulai": None, "status": "Aman"})
+	self.assertEqual(
+		hitung_jadwal(0, None, 0, None, 500, 0, date(2026, 11, 1), H),
+		{"tanggal_butuh": None, "mulai": None, "status": "Aman"},
+	)
+
 
 def test_isi_lama_produksi(self):
-	self.assertEqual(hitung_jadwal(10, None, 10, H, 0, 0, date(2026, 11, 1), H)["status"], "Isi lama produksi")
+	self.assertEqual(
+		hitung_jadwal(10, None, 10, H, 0, 0, date(2026, 11, 1), H)["status"], "Isi lama produksi"
+	)
+
 
 def test_mulai_minggu_ini_dan_terjadwal(self):
-	self.assertEqual(hitung_jadwal(10, 2, 10, date(2026, 11, 25), 0, 0, date(2026, 11, 1), H)["status"], "Mulai minggu ini")
-	self.assertEqual(hitung_jadwal(10, 2, 10, date(2026, 12, 15), 0, 0, date(2026, 11, 1), H)["status"], "Terjadwal")
+	self.assertEqual(
+		hitung_jadwal(10, 2, 10, date(2026, 11, 25), 0, 0, date(2026, 11, 1), H)["status"], "Mulai minggu ini"
+	)
+	self.assertEqual(
+		hitung_jadwal(10, 2, 10, date(2026, 12, 15), 0, 0, date(2026, 11, 1), H)["status"], "Terjadwal"
+	)
+
 
 def test_kurang_cuma_dari_perkiraan(self):
 	# orders are covered, so the need date is the month start, or today once it has started
-	self.assertEqual(hitung_jadwal(100, 3, 0, None, 0, 0, date(2026, 12, 1), H)["tanggal_butuh"], date(2026, 12, 1))
+	self.assertEqual(
+		hitung_jadwal(100, 3, 0, None, 0, 0, date(2026, 12, 1), H)["tanggal_butuh"], date(2026, 12, 1)
+	)
 	self.assertEqual(hitung_jadwal(100, 3, 0, None, 0, 0, date(2026, 11, 1), H)["tanggal_butuh"], H)
 ```
 
@@ -1412,12 +1508,20 @@ would act):
   - `setup.SHIFT_KANTOR`:
 
     ```python
-    {"name": "Kantor", "start_time": "08:00:00", "end_time": "17:00:00", "enable_auto_attendance": 1,
-     "determine_check_in_and_check_out": "Alternating entries as IN and OUT during the same shift",
-     "working_hours_calculation_based_on": "First Check-in and Last Check-out",
-     "begin_check_in_before_shift_start_time": 60, "allow_check_out_after_shift_end_time": 120,
-     "late_entry_grace_period": 10, "enable_late_entry_marking": 1, "early_exit_grace_period": 10,
-     "enable_early_exit_marking": 1}
+    {
+    	"name": "Kantor",
+    	"start_time": "08:00:00",
+    	"end_time": "17:00:00",
+    	"enable_auto_attendance": 1,
+    	"determine_check_in_and_check_out": "Alternating entries as IN and OUT during the same shift",
+    	"working_hours_calculation_based_on": "First Check-in and Last Check-out",
+    	"begin_check_in_before_shift_start_time": 60,
+    	"allow_check_out_after_shift_end_time": 120,
+    	"late_entry_grace_period": 10,
+    	"enable_late_entry_marking": 1,
+    	"early_exit_grace_period": 10,
+    	"enable_early_exit_marking": 1,
+    }
     ```
 
   - `setup.JENIS_CUTI = {"Cuti Tahunan": {"max_leaves_allowed": 12, "is_lwp": 0}, "Sakit": {"is_lwp": 0}, "Izin":

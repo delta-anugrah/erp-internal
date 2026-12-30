@@ -361,11 +361,9 @@ class TestTampilan(IntegrationTestCase):
 			"stok": ["Item", "Stock Balance", "Stock Ledger", "Stock Entry"],
 			"biaya": ["Expense Entry", "Monthly Expenses"],
 			"data": [
-				*("Item Price", "region-prices", "BOM", "Brand", "Stock Reconciliation"),
-				*("Workstation", "Machine Capacity", "Reject Reason", "Item Lead Time"),
-				*("Sales History", "Sales Forecast", "Project"),
-				*("Employee", "User", "import-excel"),
-				*("Missing Data", "Missing Documents"),
+				*("Item Price", "region-prices", "BOM", "Machine Capacity", "Workstation"),
+				*("Stock Reconciliation", "import-excel", "Sales Forecast", "Item Lead Time"),
+				*("Missing Data", "Missing Documents", "User"),
 			],
 		}
 		boot = {p: boot_menu(pengguna_profil(p, "menu")) for p in PROFIL_PERAN}
@@ -375,7 +373,7 @@ class TestTampilan(IntegrationTestCase):
 		self.assertEqual(list(menu[ADMIN].items()), list(admin.items()))
 		super_ = menu[SUPER_ADMIN].pop("super")
 		self.assertEqual(list(menu[SUPER_ADMIN].items()), list(admin.items()))
-		self.assertEqual(set(super_), {*KHUSUS_SUPER_ADMIN, *LINK_URL})
+		self.assertEqual(super_, ["Company", "Warehouse", "backups", *LINK_URL])
 		self.assertEqual(menu[PRODUKSI], {"produksi": list(MENU_PRODUKSI)})
 		self.assertEqual(boot[PRODUKSI].erp_menu[0]["label"], "")  # a plain list, no group header
 		for b in boot.values():
@@ -443,7 +441,7 @@ class TestTampilan(IntegrationTestCase):
 		# The Settings pages leave Admin's menu and home; Super Admin keeps them (Abel 2026-11-25).
 		from frappe.boot import get_bootinfo
 
-		from erp_internal.tampilan import KHUSUS_SUPER_ADMIN, menu_samping
+		from erp_internal.tampilan import menu_samping
 
 		for profil, terlihat in ((ADMIN, False), (SUPER_ADMIN, True)):
 			frappe.set_user(pengguna_profil(profil, "menu"))

@@ -14,6 +14,8 @@ From `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` (sites must exist: `
    page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If Prices per Region, Import from Excel, Sales List or the Stock Entry list changed: `node tools/admin_mudah.mjs`; the assistant: `node tools/asisten.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
    changed: `node tools/e2e_samuel.mjs` (each profile's flow, all steps PASS) and `node tools/lantai.mjs` (its wo/xss
    cases make a Work Order through the machine lock).
+   If `judul_penuh.js` or `surel.js` changed: `node tools/teks_penuh.mjs` (reads only, about 45 s). If `latihan.py` or the `erp_situs` map
+   changed: `node tools/mode_latihan.mjs` (its head says what to set up).
 6. If shell scripts or Makefiles changed: `for f in deploy/*.sh deploy/server/*.sh tools/*.sh; do bash -n "$f" || echo "FAIL $f"; done` (bash -n reads only its first file) and `shellcheck -x deploy/*.sh deploy/server/*.sh tools/setup_lokal.sh`,
    and `make -n setup-local WIZARD=otomatis` / `make -C deploy/server -n langkah` read right.
    If `deploy/Containerfile`, `versi.json`, `deploy/*.sh` or `.github/workflows/` changed: `docker build -f
@@ -26,9 +28,23 @@ Write results exactly as run; a step not run is "not run" with the reason.
 
 ## Mistakes already made
 
+- 2026-12-30: Training Mode passed its unit tests and still threw everybody out at once: they mocked `login_as`, so nobody saw the real answer's
+  cookies. A sign-in change needs a browser that already holds an old session.
+- 2026-12-30: browser checks timed out while the full test run and another project kept the load above 50. Look at `uptime` first.
+- 2026-12-30: the hover check said a cell was still cut while the cell was scrolled out of sight. In a mouse check, take the
+  position just before the move and require `elementFromPoint` to be inside the element.
 - 2026-12-30: started server tests while another session ran the full suite on the same site: deadlocks and wrong failures, in both
   runs perhaps. First `pgrep -fl run-tests`; if something runs, wait for its pid (`while kill -0 <pid>`): a loop on
   `pgrep -f run-tests` finds its own command line and never ends.
+- 2026-12-30: units nobody used were disabled, among them Nos, the site's default, so ERPNext filled empty units with a disabled one and refused
+  the recipe. Before disabling a record, look for it in the defaults and settings too, then click one full order.
+- 2026-12-30: `set_single_value("System Settings", ...)` does not write the site's defaults, which the desk reads. Save the document.
+- 2026-12-30: `$(el).trigger("change")` does not reach listeners added with `addEventListener`; the machine filter of Daily Input stayed
+  dead. Dispatch a native event, and pick a value in every screen that uses a shared control.
+- 2026-12-30: test modules run alone on an Indonesian site failed on English messages: setup switches the session's language. `tests/utils.py` now
+  sets it back; keep it so.
+- 2026-12-30: `lantai.mjs` with `ERP_URL` on a copy still switched machines on in `erp.localhost`, because `bench execute` had its own default site.
+  It now follows `ERP_URL`. Before pointing a script at a copy, grep it for `bench(` and `SITUS`; afterwards list what was modified on the real site.
 - 2026-12-30: the short manual and the assistant's guide left out "Buat Resep Produk", because the flow had only been checked with
   sample products that already had a recipe. Check a guide by clicking it from empty data, as the role that reads it.
 - 2026-12-29: 446 tests passed on `erp-test.localhost` and two failed in CI, whose site is new each time: the default language had

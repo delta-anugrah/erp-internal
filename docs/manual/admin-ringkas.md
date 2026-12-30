@@ -27,7 +27,9 @@ tinggi_gambar: 70mm
 
 - **Tampilan** di kanan atas: **Kelompok** mengurutkan menu per bagian, **Alur Kerja** mengurutkannya sesuai langkah kerja.
 - Di halaman lain, menunya ada di sisi kiri. Klik nama bagian untuk membukanya.
-- Tulisan masih bahasa Inggris? Klik nama di kepala menu kiri, pilih **Bahasa Indonesia**.
+- Tulisan masih bahasa Inggris? Klik **Delta Anugrah** di atas menu kiri, pilih **Bahasa Indonesia**.
+- Di daftar mana pun, klik judul kolom untuk mengurutkan.
+- Tombol tanya biru di kanan bawah (**Asisten**, kalau ada) menjawab cara memakai aplikasi dan pertanyaan soal data, misalnya pesanan yang belum dikirim. Hasilnya bisa diunduh sebagai Excel atau PDF.
 - Lupa password? Minta Admin lain atau Tim IT menggantinya.
 
 ## 2. Yang berlaku di semua dokumen
@@ -44,7 +46,7 @@ tinggi_gambar: 70mm
 
 ### Foto dokumen
 
-Klik **Simpan** dulu, lalu klik **+** di samping **Lampiran** di sisi kiri.
+Klik **Simpan** dulu, lalu klik **+** di samping **Lampiran** di sisi kanan.
 
 | Dokumen | Foto apa | Kapan |
 |---|---|---|
@@ -77,7 +79,7 @@ Klik **Simpan** dulu, lalu klik **+** di samping **Lampiran** di sisi kiri.
 
 1. Buka **Pesanan Penjualan (SO)**, klik **Tambah**.
 2. Pilih **Pelanggan**, isi **Tanggal pengiriman**.
-3. Pilih barang, isi **Qty**. Harga terisi sendiri. Isi No. PO Pelanggan kalau ada.
+3. Pilih barang, isi **Qty**. Harga terisi sendiri. Isi **PO Pelanggan** kalau ada.
 4. **Simpan**, tambah foto PO, lalu **Konfirmasi**.
 
 ![Pesanan yang sudah diisi, belum disimpan.](ringkas/so-isi.jpg)
@@ -189,9 +191,9 @@ Satu file maksimal 500 baris untuk pelanggan atau pemasok, dan 2.000 baris untuk
 |---|---|---|
 | Lihat stok sekarang | **Saldo Stok** | Pilih gudang atau barang. Riwayatnya di **Kartu Stok**. |
 | Pindah barang ke Pluit | **Mutasi Stok** | Klik **Kirim ke Gudang Pluit**, isi barang dan jumlah, **Simpan**, **Konfirmasi**. |
-| Bahan masuk tanpa pesanan | **Mutasi Stok** | Jenis Mutasi **Barang Masuk**, Gudang Tujuan **Gudang Bahan Baku**, foto surat jalan. |
+| Bahan masuk tanpa pesanan | **Mutasi Stok** | Jenis Mutasi **Barang Masuk**, Gudang Tujuan Bawaan **Gudang Bahan Baku**, foto surat jalan. |
 | Hitung ulang stok | **Impor dari Excel** | Pilih **Hitungan stok**. Hasilnya draf **Stok Opname**, stok berubah sesudah dikonfirmasi. |
-| Catat biaya | **Catatan Biaya** | Isi tanggal, kategori, jumlah, dan **Ulang** (sekali atau berulang). Totalnya di **Biaya Bulanan**. |
+| Catat biaya | **Catatan Biaya** | Isi tanggal, kategori, jumlah, dan **Ulangi** (sekali atau berulang). Totalnya di **Biaya Bulanan**. |
 | Jadwal shift Seal Cap | **Kalender Shift** | Klik tanggal untuk mengubah. **Kembali ke default** mengembalikan satu bulan. |
 | Status mesin | **Lantai Produksi** | Klik mesinnya, pilih statusnya. |
 | Pelanggan baru | **Pelanggan** | Klik **Tambah**. |

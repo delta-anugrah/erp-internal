@@ -10,9 +10,9 @@ const SERVER = "erp_internal.beranda.";
 const SENDIRI = {
 	data: {
 		jalan: "pengaturan",
-		ket: () => __("Machines, prices, recipes, employees, users. Rarely opened, so kept together here."),
+		ket: () => __("Prices, recipes, machines, stock counts, Excel, users."),
 	},
-	super: { jalan: "super-admin", ket: () => __("Invoices, attendance and the settings of the whole system.") },
+	super: { jalan: "super-admin", ket: () => __("Company, warehouses, backups and the system.") },
 };
 
 // What a card's number means: read aloud and on hover, the card itself shows the bare number.
@@ -195,6 +195,12 @@ erp.beranda.pasang = function (wrapper) {
 			const q = inp.value.trim().toLowerCase();
 			hasil.hidden = !q;
 			const cocok = semua.filter((i) => `${__(i.label)} ${__(i.ket)} ${i.link_to}`.toLowerCase().includes(q));
+			// Enter opens the first: the exact name, then names that start with it, then the rest in menu order
+			const tingkat = (i) => {
+				const nama = __(i.label).toLowerCase();
+				return nama === q ? 0 : nama.startsWith(q) ? 1 : nama.includes(q) ? 2 : 3;
+			};
+			cocok.sort((a, b) => tingkat(a) - tingkat(b));
 			hasil.replaceChildren(...cocok.slice(0, 8).map((i) => kartu(i, "tombol")));
 			if (!cocok.length) hasil.append(el("p", "erp-b-redup", __("No menu named like that.")));
 		};

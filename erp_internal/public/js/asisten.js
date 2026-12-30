@@ -1,17 +1,21 @@
-import { el, panggil } from "./panggil.js";
+import { API, el, panggil } from "./panggil.js";
 
 // The chat assistant (erp_internal/asisten.py): a bubble at the bottom right of every desk page that opens a chat about
-// how to use the app. Shown when `frappe.boot.erp_asisten` is there. The chat lives in this browser tab only. An answer
+// the app and its data. Shown when `frappe.boot.erp_asisten` is there. The chat lives in this browser tab only. An answer
 // is untrusted text: it goes in through textContent, and its [[page]] becomes a link only for a page of the user's menu.
 const boot = frappe.boot?.erp_asisten;
 const produksi = () => (frappe.boot.erp_menu || []).length === 1;
 const CONTOH = () =>
 	produksi()
-		? [__("How do I record the output of a shift?"), __("How do I record rejects?"), __("What if I typed a wrong number?")]
+		? [
+				__("How do I record the output of a shift?"),
+				__("How many good pieces did each machine make this month?"),
+				__("What if I typed a wrong number?"),
+		  ]
 		: [
 				__("How do I enter a customer's order?"),
-				__("How do I send goods and make the invoice?"),
-				__("How do I set a different price for a region?"),
+				__("Which orders still have to be sent?"),
+				__("What is the stock of finished goods now?"),
 		  ];
 
 let panel, log, isian, kirim, gelembung;
@@ -53,17 +57,83 @@ function isi(induk, teks) {
 	return induk;
 }
 
+// "| a | b |" lines as a table; the |---| line only says that the first one is the header.
+function tabel(baris) {
+	const sel = baris.map((b) => b.replace(/^\||\|$/g, "").split("|").map((s) => s.trim()));
+	const garis = (r) => r.every((s) => /^:?-+:?$/.test(s));
+	const berkepala = sel.length > 1 && garis(sel[1]);
+	const isian = sel.filter((r) => !garis(r));
+	const angka = (s) => /^(Rp\s?)?-?\d[\d.,]*\s?%?$/.test(s || "");
+	const t = el("table");
+	for (const [i, r] of isian.entries()) {
+		const tr = t.appendChild(el("tr"));
+		// A header stands over its numbers: on the right when the first row under it holds one.
+		for (const [j, s] of r.entries())
+			if (berkepala && !i) tr.append(isi(el("th", angka(isian[1]?.[j]) ? "erp-as-angka" : ""), s));
+			else tr.append(isi(el("td", angka(s) ? "erp-as-angka" : ""), s));
+	}
+	const kotak = el("div", "erp-as-tabel");
+	kotak.tabIndex = 0; // a wide table scrolls with the keyboard too
+	kotak.append(t);
+	return kotak;
+}
+
+// The buttons of one offered document: the server makes the file now, from the asker's own data.
+function dokumen(d) {
+	const kotak = el("div", "erp-as-dokumen");
+	kotak.append(el("span", "", d.judul));
+	const galat = el("p", "erp-as-unduh-galat");
+	galat.setAttribute("role", "alert");
+	for (const [jenis, akhiran, teks] of [
+		["excel", "xlsx", __("Download Excel")],
+		["pdf", "pdf", __("Download PDF")],
+	]) {
+		const b = el("button", "btn btn-default", teks);
+		b.type = "button";
+		b.addEventListener("click", async () => {
+			b.disabled = true;
+			b.textContent = __("Making the file...");
+			galat.textContent = "";
+			try {
+				const r = await fetch(`${API}erp_internal.asisten.unduh?${new URLSearchParams({ token: d.token, jenis })}`);
+				if (!r.ok) throw new Error(r.status);
+				const a = el("a");
+				a.href = URL.createObjectURL(await r.blob());
+				a.download = `${d.judul}.${akhiran}`;
+				a.click();
+				setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+			} catch (e) {
+				galat.textContent = __("The file could not be made. Ask the assistant again.");
+			}
+			b.disabled = false;
+			b.textContent = teks;
+		});
+		kotak.append(b);
+	}
+	kotak.append(galat);
+	return kotak;
+}
+
 function gelembungPesan(peran, teks) {
 	const p = el("div", `erp-as-pesan erp-as-${peran}`);
 	if (peran !== "assistant") p.textContent = teks;
-	else
-		for (const baris of teks.split("\n").filter((b) => b.trim())) {
+	else {
+		let kolom = [];
+		for (const baris of [...teks.split("\n").filter((b) => b.trim()), ""]) {
+			if (/^\|.*\|$/.test(baris.trim())) {
+				kolom.push(baris.trim());
+				continue;
+			}
+			if (kolom.length) p.append(tabel(kolom));
+			kolom = [];
+			if (!baris) continue;
 			const butir = baris.trim().match(/^(\d+\.|[-•])\s+(.*)$/);
 			const b = el("p", butir ? "erp-as-butir" : "");
 			if (butir) b.append(el("span", "", /\d/.test(butir[1]) ? butir[1] : "•"), isi(el("span"), butir[2]));
 			else isi(b, baris.trim());
 			p.append(b);
 		}
+	}
 	log.append(p);
 	return p;
 }
@@ -85,7 +155,7 @@ function kosongkan() {
 		isian.disabled = kirim.disabled = true;
 		return;
 	}
-	gelembungPesan("assistant", __("Hello! Ask me how to do something in this app."));
+	gelembungPesan("assistant", __("Hello! What do you want to know? How something works, stock, orders, production: just ask."));
 	const c = el("div", "erp-as-contoh");
 	for (const t of CONTOH()) {
 		const b = el("button", "btn btn-default", t);
@@ -129,7 +199,8 @@ async function tanya(teks) {
 	pikir.remove();
 	if (r.jawab) {
 		riwayat.push({ peran: "user", teks }, { peran: "assistant", teks: r.jawab });
-		gelembungPesan("assistant", r.jawab);
+		const p = gelembungPesan("assistant", r.jawab);
+		for (const d of r.dokumen || []) p.append(dokumen(d));
 		// The question on top, so a long answer is read from its start.
 		log.scrollTop = milik.offsetTop - 8;
 	} else {
@@ -184,7 +255,7 @@ function buat() {
 	log.addEventListener("click", (e) => {
 		if (e.target.closest("a") && window.innerWidth < 768) tutup();
 	});
-	const catatan = el("p", "erp-as-catatan", __("Answers come from AI and can be wrong. Do not type customer data or prices."));
+	const catatan = el("p", "erp-as-catatan", __("Answered by AI."));
 	panel.append(kepala, log, form, catatan);
 	document.body.append(panel);
 	kosongkan();

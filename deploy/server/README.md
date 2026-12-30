@@ -97,6 +97,28 @@ off halfway left a site without its apps (now each missing app is installed). `b
 erp_internal.contoh.buat_contoh` on such a site prints `name 'erp_internal' is not defined`: bench hides the real
 refusal ("Sample data is not allowed on a production site"), which a direct call shows.
 
+## Training mode
+
+One address, two databases (`erp_internal/latihan.py`): an account with **Training Mode** ticked signs in as always, but
+works on the training site, a second site of this stack (`latihan.internal`: only a folder, no DNS, no port). It has
+the factory's starting items, machines and prices (the repo's data, not a copy of the real database) and no
+transactions. Not done on the server yet (2026-12-30).
+
+1. The version must have it (v0.0.7 or later), and `~/erp` this folder's new `docker-compose.yml` and `Makefile`: copy
+   both, then `docker compose config -q` and `docker compose up -d` (the frontend restarts).
+2. `free -h` first: the site runs in the same containers, but making it takes minutes of CPU and memory. Then
+   `make latihan`. The real site stays up. It can be run again after a stop.
+3. A Super Admin opens the account under Users and ticks **Training Mode**. It is signed out, and signs in to the
+   training site. Untick: the real data again, after the next sign-in.
+4. The assistant has its own key per site: without `erp_claude_kunci` on `latihan.internal` there is no blue button in
+   training (step 4.13 of the practice book is skipped). `make latihan-ulang` keeps the site's config.
+
+All accounts in training share one training site. `make latihan-ulang` puts it back to zero for the next person;
+everything typed there is lost, the real site is not touched. The nightly backup holds only the real site.
+
+On a computer without this stack: `tools/situs_latihan.sh buat`, later `ulang` (`http://latihan.localhost:8002`), a
+site opened by its own address.
+
 ## New version
 
 1. Abel approves; set `__version__ = "X.Y.Z"` in `erp_internal/__init__.py` (merged to `main`), tag `vX.Y.Z` on
@@ -107,6 +129,8 @@ refusal ("Sample data is not allowed on a production site"), which a direct call
    ```bash
    docker compose pull && docker compose up -d
    docker compose run --rm tools bash -c 'bench --site "$SITE" migrate'
+   # only with training mode:
+   docker compose run --rm -e SITE=latihan.internal tools bash -c 'bench --site "$SITE" migrate'
    ```
 
 4. Rolling back: the previous tag in `ERP_IMAGE`, `up -d`, and restore the backup from step 2 if migrate changed the
