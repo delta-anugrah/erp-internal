@@ -494,8 +494,8 @@ async function hargaPelanggan(j, { item_code, uom, price_list_rate }) {
 	j.cek(await kotak.isVisible(), `the price list field is not shown (${JSON.stringify(tab)})`);
 	const input = kotak.locator("input").first();
 	j.cek((await input.inputValue()) === `${UJI.daftar} (IDR)`, `the price list field shows "${await input.inputValue()}"`);
-	const nilai = await page.evaluate(() => cur_frm.doc.default_price_list);
-	j.cek(nilai === UJI.daftar, `the customer's price list is "${nilai}": the currency is for show only`);
+	const tersimpan = await page.evaluate(() => cur_frm.doc.default_price_list);
+	j.cek(tersimpan === UJI.daftar, `the customer's price list is "${tersimpan}": the currency is for show only`);
 	await input.click();
 	await input.fill("Harga");
 	await page.waitForTimeout(1200);

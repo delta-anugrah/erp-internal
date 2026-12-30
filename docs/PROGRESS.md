@@ -10,12 +10,14 @@ Newest first. One entry per working session: what changed, test results as run, 
   and anything on the server. An earlier version of this morning (a login button to a second address) is gone.
 - Found by that browser check, not by the unit tests: the first page on the training site signed in and at once dropped its own session,
   because Frappe had queued the unknown real session's cookies for deletion.
+- Security review of the PR: the real site trusted the browser's cookie. Now it checks the tick itself on every request (`_jaga_asli`), so
+  a ticked account without the cookie is signed out; `test_latihan` 11.
 - **Practice book**, edition 2, written for the cloud: all 50 steps clicked on a training site from zero, new pictures. Step 1.2 opened
   PIGMEN-MRH, which such a site does not have: now PIGMEN-PTH (ratio 1). Step 4.6 no longer signs in with the new account: accounts made
   in training cannot sign in.
 - **Hover** (`judul_penuh.js`): our own box after 0.15 s in place of the browser's late `title`; also texts cut without "..." and filled-in fields.
 - **Email** is gone from the message after Submit (`surel.js`); no outgoing email is set, so it could not work.
-- Full `run-tests --app erp_internal`: 475 integration + 13 unit OK (31 min); `test_latihan` 10 and `test_bahasa` 11 again on the
+- Full `run-tests --app erp_internal`: 475 integration + 13 unit OK (31 min); `test_latihan` and `test_bahasa` 11 again on the
   final code, `teks_penuh.mjs` OK. Not run: `make latihan` on the server's image, `admin_mudah.mjs`.
 
 ## 2026-12-30 morning, the assistant has no daily limit

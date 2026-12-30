@@ -133,6 +133,24 @@ class TestLatihan(IntegrationTestCase):
 		logout.assert_called_once()
 		self.assertIn(latihan.KUKI, frappe.local.cookie_manager.to_delete)
 
+	def di_situs_asli(self):
+		"""One request at the real site as EMAIL without the cookie; True when it was signed out."""
+		set_request(method="GET", path="/desk")
+		frappe.local.login_manager = LoginManager.__new__(LoginManager)
+		frappe.set_user(EMAIL)
+		with patch.object(LoginManager, "logout") as logout, patch.object(frappe.db, "commit"):
+			latihan.tiket()
+		return logout.called
+
+	def test_centang_dijaga_tanpa_kuki(self):
+		# The tick decides, not the browser's cookie
+		self.tiket_baru()
+		self.assertFalse(self.di_situs_asli())  # the sign-in itself, which has just made the ticket
+		frappe.local.cookie_manager = CookieManager()
+		self.assertTrue(self.di_situs_asli())
+		frappe.db.set_value("User", EMAIL, "erp_latihan", 0)
+		self.assertFalse(self.di_situs_asli())
+
 	def test_halaman_login(self):
 		self.assertIsNone(latihan.di_login(frappe._dict(path="login")))
 		frappe.local.conf.erp_latihan = 1

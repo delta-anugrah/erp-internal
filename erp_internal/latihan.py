@@ -126,14 +126,11 @@ def _kuki() -> str | None:
 
 def tiket() -> None:
 	"""auth_hooks. Training site: sign the ticket's account in, or drop a cookie that is no use any more."""
-	if not (teks := _kuki()):
-		return
+	teks = _kuki()
 	if not frappe.conf.get("erp_latihan"):
-		# The web server did not send the cookie to the training site: never go on with the real data
-		frappe.local.cookie_manager.delete_cookie(KUKI)
-		if frappe.session.user != "Guest":
-			frappe.local.login_manager.logout()
-			frappe.db.commit()  # nosemgrep: a GET would be rolled back, and the session with it
+		_jaga_asli(teks)
+		return
+	if not teks:
 		return
 	if frappe.session.user != "Guest":
 		return
@@ -146,6 +143,23 @@ def tiket() -> None:
 		frappe.local.cookie_manager.delete_cookie(KUKI)
 		return
 	_masuk(data)
+
+
+def _jaga_asli(teks: str | None) -> None:
+	"""Real site: never go on with the real data when the cookie came here (web server not set up), nor for a ticked
+	account without it (cookie removed, an API key). Only the sign-in itself passes: it has just made the ticket."""
+	user = frappe.session.user
+	if teks:
+		frappe.local.cookie_manager.delete_cookie(KUKI)
+	elif (
+		user == "Guest"
+		or KUKI in frappe.local.cookie_manager.cookies
+		or not frappe.get_cached_doc("User", user).get("erp_latihan")
+	):
+		return
+	if user != "Guest":
+		frappe.local.login_manager.logout()
+		frappe.db.commit()  # nosemgrep: a GET would be rolled back, and the session with it
 
 
 def _pakai(sekali: str) -> bool:
