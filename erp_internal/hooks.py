@@ -56,7 +56,12 @@ app_include_js = "erp_internal.bundle.js"  # public/js: language, menu, version,
 
 # The app version under the login card (erp_internal/versi.py; Desk shows it in the Settings dialog, public/js/versi.js),
 # and without email no "Forgot password?" (erp_internal/surel.py).
-update_website_context = ["erp_internal.versi.di_login", "erp_internal.surel.di_login"]
+# The training site's notice, or the way back to the real login page (erp_internal/latihan.py).
+update_website_context = [
+	"erp_internal.versi.di_login",
+	"erp_internal.surel.di_login",
+	"erp_internal.latihan.di_login",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/erp_internal/css/erp_internal.css"
@@ -82,6 +87,11 @@ doctype_js = {
 	"Customer": "public/js/customer.js",  # only selling price lists to pick from
 	"User": "public/js/user.js",  # no email: no Reset Password, Create User Email, Send Welcome Email (surel.py)
 }
+
+# Training mode (latihan.py): a ticked account's ticket at sign-in, its use on the training site, the way out.
+on_login = "erp_internal.latihan.masuk"
+on_logout = "erp_internal.latihan.keluar"
+auth_hooks = ["erp_internal.latihan.tiket"]
 
 doctype_list_js = {"Stock Entry": "public/js/stock_entry_list.js"}  # "Send to Gudang Pluit"
 
@@ -130,7 +140,8 @@ doc_events = {
 	"User": {
 		"before_insert": "erp_internal.surel.user_baru",  # no welcome mail while there is no email
 		"before_validate": ["erp_internal.pengguna.cek_user_awal", "erp_internal.pengguna.profil_modul"],
-		"validate": "erp_internal.pengguna.cek_user",
+		"validate": ["erp_internal.pengguna.cek_user", "erp_internal.latihan.cek_user"],
+		"on_update": "erp_internal.latihan.user_berubah",
 	},
 	"Has Role": {
 		"before_insert": "erp_internal.pengguna.cek_peran",
@@ -163,6 +174,7 @@ permission_query_conditions = {
 	"User": "erp_internal.pengguna.daftar_user",
 	"Role Profile": "erp_internal.pengguna.daftar_profil_peran",
 	"Module Profile": "erp_internal.pengguna.daftar_profil_modul",
+	"Item Group": "erp_internal.setup.daftar_grup_barang",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
@@ -238,6 +250,7 @@ extend_bootinfo = [
 	"erp_internal.lampiran.boot",
 	"erp_internal.asisten.boot",  # erp_asisten: the chat bubble (public/js/asisten.js)
 	"erp_internal.surel.boot",  # erp_tanpa_email: public/js/surel.js hides what needs email
+	"erp_internal.latihan.boot",  # erp_latihan: the training site's sign (public/js/latihan.js)
 ]
 
 # Frappe's workspace writes answer with a fresh `app_data` that skips extend_bootinfo; ours run Frappe's and then

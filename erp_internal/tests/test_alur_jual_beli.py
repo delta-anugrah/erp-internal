@@ -221,7 +221,7 @@ class TestAlurJualBeli(IntegrationTestCase):
 				"items": [{"item_code": self.biji, "qty": 5, "rate": 15000, "warehouse": self.bahan}],
 			}
 		)
-		with self.assertRaisesRegex(frappe.ValidationError, "Purchase Order"):
+		with self.assertRaisesRegex(frappe.ValidationError, frappe._("Purchase Order")):
 			tanpa_po.insert()
 
 	def test_tanpa_jurnal_stok(self):

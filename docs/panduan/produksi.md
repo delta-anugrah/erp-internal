@@ -1,7 +1,7 @@
 # Panduan Produksi
 
 Untuk **Admin** (perkiraan, jadwal, resep, perintah produksi; hasil produksi cuma dilihat) dan **Produksi** (catat
-hasil produksi, lihat Work Order dan Plan vs Actual; `user.md`). **Sales History** ada di menu **Selling**.
+hasil produksi, lihat Work Order dan Plan vs Actual; `user.md`). **Sales History** tidak ada di menu (`/desk/sales-history`).
 Alurnya:
 
 1. sekali per produk: **lama produksi** dan **resep (BOM)**;
@@ -9,13 +9,13 @@ Alurnya:
 3. tiap shift: **catat hasil produksi** per mesin (bagus lewat Daily Input; reject lewat form Production Entry);
 4. tiap Senin: cek **Order Readiness** (Siap Order).
 
-Ganti bahasa: klik judul menu di pojok kiri atas menu samping (nama bagian yang terbuka, misalnya **Produksi**), pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
+Ganti bahasa: klik **Delta Anugrah** di pojok kiri atas menu samping, pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
 di tampilan bahasa Inggris.
 
 ## Lantai produksi (Production Floor)
 
-Lihat 14 mesin injeksi sekaligus, sebagai gambar 3D, dan statusnya saat ini. Buka dari **Manufacturing → Production
-Floor** (pilihan paling atas).
+Lihat 14 mesin injeksi sekaligus, sebagai gambar 3D, dan statusnya saat ini. Buka dari **Every Day → Production
+Floor** (akun Produksi: langsung di menu kiri).
 
 ![Lantai produksi](gambar/produksi-1.png)
 
@@ -23,7 +23,7 @@ Floor** (pilihan paling atas).
   mati dan lebih gelap = Off. Di atas tiap mesin ada nama dan Work Order yang sedang jalan.
 - **Lihat dari sudut lain**: tarik pakai mouse untuk memutar, scroll untuk zoom, klik kanan lalu tarik untuk
   menggeser. Tombol **+**, **−** dan **rumah** (pojok kanan bawah) zoom dan mengembalikan tampilan awal.
-- **Kembali**: tombol panah di pojok kiri atas membuka halaman depan Manufacturing, tanpa tombol Back browser.
+- **Kembali**: tombol panah di pojok kiri atas membuka Beranda, tanpa tombol Back browser.
 - **Bar atas**: nama perusahaan, jam, dan titik **Live** (hijau = langsung ikut berubah; kalau tertulis
   **Updated jam:menit**, halamannya menyegarkan diri tiap menit). Kartu di bawahnya: jumlah mesin, yang jalan,
   yang bermasalah, Work Order yang jalan, dan hasil produksi.
@@ -39,7 +39,7 @@ Floor** (pilihan paling atas).
   Mesin yang tidak dipakai (1, 7, 9-13: Disabled, status Off) tidak bisa dipilih untuk Work Order baru; tetap
   tampil di lantai sebagai Off. Statusnya juga tidak bisa diganti lewat tombol di panel: muncul catatan "Mesin NN
   tidak aktif. Admin bisa mengaktifkannya di Workstation-nya." Admin mengaktifkan mesin dengan menghapus centang
-  **Disabled** di Workstation-nya (**Manufacturing → Workstation**, di bahasa Indonesia **Mesin**; cuma Admin dan
+  **Disabled** di Workstation-nya (**Data & Settings → Workstation**, di bahasa Indonesia **Mesin**; cuma Admin dan
   Super Admin yang melihatnya di menu).
 - **Mesin yang boleh untuk satu barang**: daftar pilihan **Machine** di Work Order hanya berisi mesin yang
   tercantum di **Machine Capacity** untuk barang itu. Memilih mesin lain ditolak: "X tidak dibuat di Y. Mesin untuk
@@ -56,7 +56,7 @@ Floor** (pilihan paling atas).
 ## Sekali per produk
 
 ### Lama produksi (Item Lead Time)
-1. **Manufacturing → Item Lead Time → + Add Item Lead Time**, pilih **Item** (produknya).
+1. **Data & Settings → Item Lead Time → + Add Item Lead Time**, pilih **Item** (produknya).
 2. Isi **Capacity per Day**: berapa buah yang jadi sehari (semua mesin untuk produk itu).
 3. Isi **Buffer Time**: hari cadangan (setting mesin, kirim ke gudang), misalnya `1`.
 4. **Save**.
@@ -64,9 +64,9 @@ Floor** (pilihan paling atas).
 Tanpa lama produksi, Order Readiness menulis **Set lead time** dan tidak memberi tanggal mulai.
 
 ### Resep produk (BOM)
-1. **Manufacturing → BOM → + Add BOM**, **Item** produknya, **Quantity** misalnya `1`.
-2. Di **Items**: bahan dan jumlahnya untuk Quantity tadi, dalam satuan stok bahan (biji PP dalam Kg, kemasan dalam satuan stoknya, Buah atau
-   Pcs). Contoh ember: `0,25` Kg biji PP dan `1` kemasan.
+1. **Data & Settings → BOM → + Add BOM**, **Item** produknya, **Quantity** misalnya `1`.
+2. Di **Items**: bahan dan jumlahnya untuk Quantity tadi, dalam satuan stok bahan (biji PP dalam Kg, kemasan dalam
+   Buah). Contoh ember: `0,25` Kg biji PP dan `1` kemasan.
 3. **Save**, **Submit**. BOM pertama otomatis jadi BOM utama (**Is Default**).
 
 Produk yang punya baris **Machine Capacity** tidak perlu BOM manual: buka barisnya, klik **Make BOMs**. Sistem
@@ -98,10 +98,10 @@ memakai kemasan (reject digiling ulang, tidak dikemas). Barang kemasan harus dis
 ## Tiap bulan
 
 ### 1. Perkiraan penjualan (Sales Forecast)
-1. **Manufacturing → Sales Forecast → + Add Sales Forecast**.
+1. **Data & Settings → Sales Forecast → + Add Sales Forecast**.
 2. **Company**, **Frequency** `Monthly`, **From Date** tanggal 1 bulan depan, **Number of Periods** misalnya
    `1` (atau `3` untuk tiga bulan).
-3. **Parent Warehouse**: gudang induk perusahaan (yang di atas lima gudang).
+3. **Parent Warehouse**: gudang induk perusahaan (yang di atas empat gudang).
 4. Pilih produknya di **Items** (kotak pilih banyak), **Save**.
 5. Klik **Fill from History**. Tiap produk diisi rata-rata 3 bulan penuh terakhir (riwayat penjualan + pesanan
    yang sudah di-submit), dibulatkan ke atas. Pesannya menyebut bulan yang dipakai.
@@ -113,13 +113,13 @@ Di Sales Forecast yang sudah di-submit: **Create → Master Production Schedule*
 terbuka di tab Sales Orders (**Get Sales Orders**) lalu **Get Actual Demand**. **Save**.
 
 ### 3. MRP (belum dipakai)
-Belum dipakai (Mas Samuel belum minta) dan tidak ada di menu Admin; cuma Super Admin yang melihatnya di
-**Manufacturing → MRP** (Material Requirements Planning Report). Kalau nanti dipakai: Isi **MPS** dengan jadwal tadi (tanggalnya terisi
+Belum dipakai (Mas Samuel belum minta) dan tidak ada di menu; cuma Super Admin yang melihatnya di halaman depan
+modul Manufacturing (Material Requirements Planning Report). Kalau nanti dipakai: Isi **MPS** dengan jadwal tadi (tanggalnya terisi
 sendiri) dan **Warehouse** gudang induk perusahaan. Laporan menunjukkan berapa yang harus dibuat dan bahan yang harus
 dibeli, per hari. Centang baris yang mau dibuat, klik **Make Purchase / Work Order**.
 
 ### 4. Perintah produksi (Work Order, Admin)
-Gudang terisi sendiri: bahan dari Gudang Bahan Baku, proses di Gudang Produksi, hasil ke Gudang Barang Jadi.
+Gudang terisi sendiri: bahan dari Gudang Bahan Baku, hasil ke Gudang Barang Jadi.
 1. Buat lewat **Manufacturing → Work Order → + Add Work Order** (atau dari Sales Order: **Create → Work Order**),
    isi produk, jumlah dan **Machine**, lalu **Submit**. Work Order baru otomatis mencentang **Skip Material Transfer to WIP**: bahan
    diambil dari Gudang Bahan Baku saat hasil dicatat, jadi Produksi tidak perlu menunggu **Start**.
@@ -129,7 +129,7 @@ Gudang terisi sendiri: bahan dari Gudang Bahan Baku, proses di Gudang Produksi, 
    Entry ditolak ("Record output in Daily Input."), supaya semua hasil masuk ke Plan vs Actual.
 
 ## Input harian
-Halaman **Daily Input** (menu paling atas, di bawah Production Floor) adalah lembar Excel harian Samuel: satu kotak
+Halaman **Daily Input** (menu **Every Day**; akun Produksi: paling atas) adalah lembar Excel harian Samuel: satu kotak
 per Work Order, satu baris per tanggal, satu kolom per shift. Diisi **Produksi** (petugas pabrik) dari catatan
 operator; Admin melihat halaman yang sama tanpa kotak isian.
 
@@ -183,7 +183,7 @@ Saat Submit stok bergerak sendiri (dua Stock Entry; bagian **Stock Entries** di 
 |---|---|
 | Barang bagus | Gudang Barang Jadi, dan dihitung ke **Produced Qty** Work Order |
 | Barang reject | Gudang Reject (barangnya sama), **tidak** dihitung ke Work Order |
-| Bahan untuk barang bagus | sesuai BOM, dari Gudang Produksi kalau Work Order-nya memakai transfer (bahan harus di-**Start** dulu); kalau Work Order melewati transfer, dari Gudang Bahan Baku |
+| Bahan untuk barang bagus | sesuai BOM, dari **Gudang Bahan Baku** (Work Order yang memakai transfer: dari bahan yang sudah di-**Start**) |
 | Bahan untuk barang reject | sesuai BOM, selalu dari **Gudang Bahan Baku** (bahan yang sudah ditransfer tetap utuh untuk barang bagus) |
 
 Jadi Work Order baru **Completed** kalau barang **bagus**-nya sudah cukup; reject tidak ikut menghitung.
@@ -197,7 +197,7 @@ tidak ada stok yang berubah. Work Order yang di-**Stop** tidak bisa di-Cancel ha
 Salah isi? Buka Production Entry-nya, **Cancel** (kedua Stock Entry ikut batal, stok kembali), lalu **Amend** dan
 perbaiki. Stock Entry-nya tidak bisa di-Cancel sendiri ("Cancel Production Entry ... instead.").
 
-Daftar alasan reject: **Settings → Reject Reason** (Admin). Tambah alasan baru di sana; alasan yang tidak dipakai lagi
+Daftar alasan reject: `/desk/reject-reason` (Admin; tidak ada di menu). Tambah alasan baru di sana; alasan yang tidak dipakai lagi
 cukup dicentang **Disabled**, jangan dihapus.
 
 ## Kalender shift (Shift Calendar)
@@ -211,14 +211,15 @@ group pagi, satu malam, dan satu libur. Libur itu orangnya; mesin tetap jalan. J
 - Pindah bulan: tombol **‹** dan **›**; **This month** kembali ke bulan ini.
 - Tabel di bawah kalender: nama anggota tiap group dan jumlah pagi, malam, dan liburnya bulan itu.
 - **Edit names** (Admin saja): satu nama per baris, lalu **Save**. Satu nama cuma boleh ada di satu group.
+- Mengubah satu tanggal (Admin saja): klik tanggalnya (`../manual/admin.md` Bab 12.7).
 
-Jadwal ini cuma untuk dilihat: tidak mencatat siapa yang benar-benar masuk dan tidak dipakai menghitung gaji.
+Jadwal ini tidak mencatat siapa yang benar-benar masuk dan tidak dipakai menghitung gaji.
 
 ## Tiap Senin: Order Readiness (Siap Order, Admin)
 
-**Manufacturing → Order Readiness** Satu baris per produk jadi (per varian, misalnya per warna; template seperti "BASKOM-20" tidak ikut karena tidak pernah distok atau dijual), untuk bulan yang dipilih:
+**Every Day → Order Readiness**. Satu baris per produk jadi (per varian, misalnya per warna; template seperti "BASKOM-20" tidak ikut karena tidak pernah distok atau dijual), untuk bulan yang dipilih:
 
-Pilih Company dan (kalau perlu) Warehouse milik company itu. Kalau muncul izin ditolak atau "Warehouse ... does
+Kalau perlu, pilih Warehouse. Company terisi sendiri. Kalau muncul izin ditolak atau "Warehouse ... does
 not belong to company", akunmu tidak boleh buka company atau gudang itu.
 
 
@@ -244,7 +245,7 @@ Status, yang paling mendesak di atas:
 
 **Manufacturing → Plan vs Actual** membandingkan rencana dengan hasil yang dicatat lewat Production Entry.
 
-Isi filter: Company, From Date dan To Date (otomatis 7 hari yang berakhir kemarin). Mesin, Item (pilih template, semua
+Isi filter: From Date dan To Date (otomatis 7 hari yang berakhir kemarin). Mesin, Item (pilih template, semua
 variannya ikut), Work Order dan Shift boleh dikosongkan. Hanya Production Entry yang sudah **Submit** yang dihitung.
 
 **Group by** mengatur baris: Machine, Machine + Day (bawaan), Day, Item, Work Order atau Shift. Angkanya dihitung dari

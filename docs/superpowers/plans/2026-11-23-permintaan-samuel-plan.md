@@ -87,7 +87,9 @@ class TestPeran(IntegrationTestCase):
 
 	def test_ganti_nama_bawa_pengguna(self):
 		# A profile under an old name keeps its users after the rename; a second run changes nothing.
-		frappe.get_doc({"doctype": "Role Profile", "role_profile": "_Uji Lama", "roles": [{"role": "Stock User"}]}).insert()
+		frappe.get_doc(
+			{"doctype": "Role Profile", "role_profile": "_Uji Lama", "roles": [{"role": "Stock User"}]}
+		).insert()
 		frappe.get_doc({"doctype": "Module Profile", "module_profile_name": "_Uji Lama"}).insert()
 		u = buat_pengguna("_uji.peran.lama@example.com", "_Uji Lama", "_Uji Lama", None)
 		self.assertTrue(profil_tiga.ganti_nama("_Uji Lama", "_Uji Baru"))
@@ -153,25 +155,39 @@ git commit -m "feat(tampilan): profiles Super Admin, Admin, Produksi (renamed fr
 - [ ] **Step 1: Write the failing tests** (in `test_peran.py`)
 
 ```python
-	def test_produksi_hanya_produksi(self):
-		u = buat_pengguna("_uji.peran.produksi@example.com", PRODUKSI, PRODUKSI, self.pabrik)
-		for dt in ("Production Entry",):
-			self.assertTrue(frappe.has_permission(dt, "create", user=u))
-		for dt in ("Work Order", "Workstation", "Machine Capacity", "Reject Reason", "Company"):
-			self.assertTrue(frappe.has_permission(dt, "read", user=u), dt)
-		for dt in ("Stock Entry", "Delivery Note", "Sales Order", "Sales History", "Price List", "Account",
-				"Stock Settings", "Customer Group", "Item", "BOM"):
-			self.assertFalse(frappe.has_permission(dt, "read", user=u), dt)
+def test_produksi_hanya_produksi(self):
+	u = buat_pengguna("_uji.peran.produksi@example.com", PRODUKSI, PRODUKSI, self.pabrik)
+	for dt in ("Production Entry",):
+		self.assertTrue(frappe.has_permission(dt, "create", user=u))
+	for dt in ("Work Order", "Workstation", "Machine Capacity", "Reject Reason", "Company"):
+		self.assertTrue(frappe.has_permission(dt, "read", user=u), dt)
+	for dt in (
+		"Stock Entry",
+		"Delivery Note",
+		"Sales Order",
+		"Sales History",
+		"Price List",
+		"Account",
+		"Stock Settings",
+		"Customer Group",
+		"Item",
+		"BOM",
+	):
+		self.assertFalse(frappe.has_permission(dt, "read", user=u), dt)
 
-	def test_admin_hanya_lihat_produksi(self):
-		u = buat_pengguna("_uji.peran.admin@example.com", ADMIN, ADMIN, self.pabrik)
-		self.assertTrue(frappe.has_permission("Production Entry", "read", user=u))
-		for hak in ("create", "write", "submit", "cancel", "amend", "delete"):
-			self.assertFalse(frappe.has_permission("Production Entry", hak, user=u), hak)
 
-	def test_izin_dicabut(self):
-		for doctype, peran, level, _hak in IZIN_DICABUT:
-			self.assertFalse(frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": peran, "permlevel": level}))
+def test_admin_hanya_lihat_produksi(self):
+	u = buat_pengguna("_uji.peran.admin@example.com", ADMIN, ADMIN, self.pabrik)
+	self.assertTrue(frappe.has_permission("Production Entry", "read", user=u))
+	for hak in ("create", "write", "submit", "cancel", "amend", "delete"):
+		self.assertFalse(frappe.has_permission("Production Entry", hak, user=u), hak)
+
+
+def test_izin_dicabut(self):
+	for doctype, peran, level, _hak in IZIN_DICABUT:
+		self.assertFalse(
+			frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": peran, "permlevel": level})
+		)
 ```
 
 In `test_hasil_produksi.py` add `test_produksi_tanpa_hak_stok`: as a Produksi user, `buat_hasil(wo, good=10,
@@ -240,32 +256,36 @@ git commit -m "feat(peran): Produksi only records production, Admin views it; ba
 - [ ] **Step 1: Write the failing tests** (`test_kapasitas.py`)
 
 ```python
-	def test_mesin_di_luar_daftar_ditolak(self):
-		buat_kapasitas(self.barang, self.mesin_a, material=self.bahan)
-		wo = self.order_draft(self.mesin_b)
-		with self.assertRaisesRegex(frappe.ValidationError, self.mesin_a):  # the message names the right machine
-			wo.insert()
+def test_mesin_di_luar_daftar_ditolak(self):
+	buat_kapasitas(self.barang, self.mesin_a, material=self.bahan)
+	wo = self.order_draft(self.mesin_b)
+	with self.assertRaisesRegex(frappe.ValidationError, self.mesin_a):  # the message names the right machine
+		wo.insert()
 
-	def test_barang_tanpa_baris_bebas(self):
-		# No list to check against: any numbered machine (several real products have no row yet).
-		self.assertTrue(self.order_draft(self.mesin_b, item=self.barang_tanpa_baris).insert().name)
-		hasil = cari_mesin("Workstation", "", "name", 0, 50, {"item": self.barang_tanpa_baris})
-		self.assertTrue({self.mesin_a, self.mesin_b} <= {r[0] for r in hasil})
 
-	def test_order_tanpa_mesin_boleh(self):
-		self.assertTrue(self.order_draft(None, item=self.barang_tanpa_baris).insert().name)
+def test_barang_tanpa_baris_bebas(self):
+	# No list to check against: any numbered machine (several real products have no row yet).
+	self.assertTrue(self.order_draft(self.mesin_b, item=self.barang_tanpa_baris).insert().name)
+	hasil = cari_mesin("Workstation", "", "name", 0, 50, {"item": self.barang_tanpa_baris})
+	self.assertTrue({self.mesin_a, self.mesin_b} <= {r[0] for r in hasil})
 
-	def test_pindah_mesin_setelah_submit(self):
-		buat_kapasitas(self.barang, self.mesin_a, material=self.bahan)
-		wo = frappe.get_doc("Work Order", buat_wo(self.barang, self.mesin_a))
-		wo.erp_mesin = self.mesin_b
-		with self.assertRaises(frappe.ValidationError):
-			wo.save()
 
-	def test_cari_mesin(self):
-		buat_kapasitas(self.barang, self.mesin_a, material=self.bahan)
-		hasil = cari_mesin("Workstation", "", "name", 0, 20, {"item": self.barang})
-		self.assertEqual([r[0] for r in hasil], [self.mesin_a])
+def test_order_tanpa_mesin_boleh(self):
+	self.assertTrue(self.order_draft(None, item=self.barang_tanpa_baris).insert().name)
+
+
+def test_pindah_mesin_setelah_submit(self):
+	buat_kapasitas(self.barang, self.mesin_a, material=self.bahan)
+	wo = frappe.get_doc("Work Order", buat_wo(self.barang, self.mesin_a))
+	wo.erp_mesin = self.mesin_b
+	with self.assertRaises(frappe.ValidationError):
+		wo.save()
+
+
+def test_cari_mesin(self):
+	buat_kapasitas(self.barang, self.mesin_a, material=self.bahan)
+	hasil = cari_mesin("Workstation", "", "name", 0, 20, {"item": self.barang})
+	self.assertEqual([r[0] for r in hasil], [self.mesin_a])
 ```
 
 - [ ] **Step 2: Run to verify they fail** — Run `run-tests --module erp_internal.tests.test_kapasitas`. Expected: FAIL.
@@ -303,28 +323,30 @@ git commit -m "feat(peran): Produksi only records production, Admin views it; ba
 - [ ] **Step 1: Write the failing tests**
 
 ```python
-	# test_setup.py
-	def test_gudang_pluit(self):
-		wh = gudang(self.pabrik, "Gudang Pluit")
-		self.assertEqual(frappe.db.get_value("Warehouse", wh, ["disabled", "is_group"]), (0, 0))
+# test_setup.py
+def test_gudang_pluit(self):
+	wh = gudang(self.pabrik, "Gudang Pluit")
+	self.assertEqual(frappe.db.get_value("Warehouse", wh, ["disabled", "is_group"]), (0, 0))
 
-	# test_alur_jual_beli.py
-	def test_gudang_kirim_wajib(self):
-		dn = self.surat_jalan(set_warehouse=None)
-		with self.assertRaises(frappe.MandatoryError):
-			dn.insert()
-		dn.set_warehouse = gudang(self.pabrik, "Gudang Pluit")
-		dn.items[0].warehouse = gudang(self.pabrik, "Gudang Barang Jadi")
+
+# test_alur_jual_beli.py
+def test_gudang_kirim_wajib(self):
+	dn = self.surat_jalan(set_warehouse=None)
+	with self.assertRaises(frappe.MandatoryError):
 		dn.insert()
-		self.assertEqual({i.warehouse for i in dn.items}, {dn.set_warehouse})
+	dn.set_warehouse = gudang(self.pabrik, "Gudang Pluit")
+	dn.items[0].warehouse = gudang(self.pabrik, "Gudang Barang Jadi")
+	dn.insert()
+	self.assertEqual({i.warehouse for i in dn.items}, {dn.set_warehouse})
 
-	# test_order_readiness.py
-	def test_stok_dua_gudang(self):
-		stok_awal(self.pabrik, self.kode, 30, "Gudang Barang Jadi")
-		stok_awal(self.pabrik, self.kode, 20, "Gudang Pluit")
-		baris = self.baris(gudang=None)
-		self.assertEqual(baris["stok"], 50)
-		self.assertEqual(self.baris(gudang=gudang(self.pabrik, "Gudang Pluit"))["stok"], 20)
+
+# test_order_readiness.py
+def test_stok_dua_gudang(self):
+	stok_awal(self.pabrik, self.kode, 30, "Gudang Barang Jadi")
+	stok_awal(self.pabrik, self.kode, 20, "Gudang Pluit")
+	baris = self.baris(gudang=None)
+	self.assertEqual(baris["stok"], 50)
+	self.assertEqual(self.baris(gudang=gudang(self.pabrik, "Gudang Pluit"))["stok"], 20)
 ```
 
 - [ ] **Step 2: Run to verify they fail** (the three modules). Expected: FAIL.
@@ -364,32 +386,35 @@ git commit -m "feat(peran): Produksi only records production, Admin views it; ba
 - [ ] **Step 1: Write the failing tests** (`test_lampiran.py`)
 
 ```python
-	def test_tanpa_lampiran_ditolak(self):
-		so = buat_order(self.pabrik, self.pelanggan, self.kode, 5, self.hari, self.hari, submit=False)
-		with self.assertRaisesRegex(frappe.ValidationError, "real document"):
-			so.submit()
-		lampirkan("Sales Order", so.name)
+def test_tanpa_lampiran_ditolak(self):
+	so = buat_order(self.pabrik, self.pelanggan, self.kode, 5, self.hari, self.hari, submit=False)
+	with self.assertRaisesRegex(frappe.ValidationError, "real document"):
 		so.submit()
-		self.assertEqual(so.docstatus, 1)
+	lampirkan("Sales Order", so.name)
+	so.submit()
+	self.assertEqual(so.docstatus, 1)
 
-	def test_hanya_material_receipt(self):
-		self.assertTrue(wajib(frappe._dict(doctype="Stock Entry", purpose="Material Receipt")))
-		self.assertFalse(wajib(frappe._dict(doctype="Stock Entry", purpose="Manufacture")))
-		self.assertFalse(wajib(frappe._dict(doctype="Delivery Note")))
-		self.assertFalse(wajib(frappe._dict(doctype="Work Order")))
 
-	def test_laporan_surat_jalan_tanpa_lampiran(self):
-		dn = self.surat_jalan_diajukan()  # submitted without an attachment
-		nama = [r["name"] for r in execute({"company": self.pabrik})[1]]
-		self.assertIn(dn, nama)
-		lampirkan("Delivery Note", dn)
-		self.assertNotIn(dn, [r["name"] for r in execute({"company": self.pabrik})[1]])
+def test_hanya_material_receipt(self):
+	self.assertTrue(wajib(frappe._dict(doctype="Stock Entry", purpose="Material Receipt")))
+	self.assertFalse(wajib(frappe._dict(doctype="Stock Entry", purpose="Manufacture")))
+	self.assertFalse(wajib(frappe._dict(doctype="Delivery Note")))
+	self.assertFalse(wajib(frappe._dict(doctype="Work Order")))
 
-	def test_boot(self):
-		bootinfo = frappe._dict()
-		boot(bootinfo)
-		self.assertIn("Sales Order", bootinfo.erp_lampiran["wajib"])
-		self.assertEqual(bootinfo.erp_lampiran["nanti"], ["Delivery Note"])
+
+def test_laporan_surat_jalan_tanpa_lampiran(self):
+	dn = self.surat_jalan_diajukan()  # submitted without an attachment
+	nama = [r["name"] for r in execute({"company": self.pabrik})[1]]
+	self.assertIn(dn, nama)
+	lampirkan("Delivery Note", dn)
+	self.assertNotIn(dn, [r["name"] for r in execute({"company": self.pabrik})[1]])
+
+
+def test_boot(self):
+	bootinfo = frappe._dict()
+	boot(bootinfo)
+	self.assertIn("Sales Order", bootinfo.erp_lampiran["wajib"])
+	self.assertEqual(bootinfo.erp_lampiran["nanti"], ["Delivery Note"])
 ```
 
 - [ ] **Step 2: Run to verify they fail** — `run-tests --module erp_internal.tests.test_lampiran`. Expected: ImportError.
@@ -445,87 +470,101 @@ git commit -m "feat(peran): Produksi only records production, Admin views it; ba
 - [ ] **Step 1: Write the failing tests** (`test_input_harian.py`)
 
 ```python
-	def test_baca_jumlah(self):
-		self.assertEqual(baca_jumlah("13.384"), 13384)
-		self.assertEqual(baca_jumlah("13384"), 13384)
-		self.assertEqual(baca_jumlah(""), 0)
-		for salah in ("13,5", "-5", "abc", "1.2.3x"):
-			with self.assertRaises(frappe.ValidationError):
-				baca_jumlah(salah)
-
-	def test_sel_baru(self):
-		blok = save_cell(self.wo, str(self.kemarin), "Shift 1", "300", teknisi="Yudi")
-		self.assertEqual(self.entri(self.kemarin, "Shift 1"), [(300, "Yudi")])
-		self.assertEqual(blok["total"], {"Shift 1": 300, "Shift 2": 0, "semua": 300})
-
-	def test_sel_diganti(self):
-		save_cell(self.wo, str(self.kemarin), "Shift 1", "300")
-		save_cell(self.wo, str(self.kemarin), "Shift 1", "250")
-		self.assertEqual([q for q, _t in self.entri(self.kemarin, "Shift 1")], [250])
-		self.assertEqual(frappe.db.get_value("Work Order", self.wo, "produced_qty"), 250)
-
-	def test_sel_dikosongkan(self):
-		save_cell(self.wo, str(self.kemarin), "Shift 2", "300")
-		save_cell(self.wo, str(self.kemarin), "Shift 2", "")
-		self.assertEqual(self.entri(self.kemarin, "Shift 2"), [])
-
-	def test_dua_kali_satu_entri(self):
-		for _ in range(2):
-			save_cell(self.wo, str(self.kemarin), "Shift 1", "300")
-		self.assertEqual(len(self.entri(self.kemarin, "Shift 1")), 1)
-
-	def test_sel_gagal_tetap_lama(self):
-		save_cell(self.wo, str(self.kemarin), "Shift 1", "300")  # order qty 1000, 10 % over allowed
+def test_baca_jumlah(self):
+	self.assertEqual(baca_jumlah("13.384"), 13384)
+	self.assertEqual(baca_jumlah("13384"), 13384)
+	self.assertEqual(baca_jumlah(""), 0)
+	for salah in ("13,5", "-5", "abc", "1.2.3x"):
 		with self.assertRaises(frappe.ValidationError):
-			save_cell(self.wo, str(self.kemarin), "Shift 1", "1200")
-		self.assertEqual([q for q, _t in self.entri(self.kemarin, "Shift 1")], [300])
+			baca_jumlah(salah)
 
-	def test_catatan(self):
-		with self.assertRaises(frappe.ValidationError):
-			save_note(self.wo, str(self.kemarin), "mesin panas")
+
+def test_sel_baru(self):
+	blok = save_cell(self.wo, str(self.kemarin), "Shift 1", "300", teknisi="Yudi")
+	self.assertEqual(self.entri(self.kemarin, "Shift 1"), [(300, "Yudi")])
+	self.assertEqual(blok["total"], {"Shift 1": 300, "Shift 2": 0, "semua": 300})
+
+
+def test_sel_diganti(self):
+	save_cell(self.wo, str(self.kemarin), "Shift 1", "300")
+	save_cell(self.wo, str(self.kemarin), "Shift 1", "250")
+	self.assertEqual([q for q, _t in self.entri(self.kemarin, "Shift 1")], [250])
+	self.assertEqual(frappe.db.get_value("Work Order", self.wo, "produced_qty"), 250)
+
+
+def test_sel_dikosongkan(self):
+	save_cell(self.wo, str(self.kemarin), "Shift 2", "300")
+	save_cell(self.wo, str(self.kemarin), "Shift 2", "")
+	self.assertEqual(self.entri(self.kemarin, "Shift 2"), [])
+
+
+def test_dua_kali_satu_entri(self):
+	for _ in range(2):
 		save_cell(self.wo, str(self.kemarin), "Shift 1", "300")
-		save_cell(self.wo, str(self.kemarin), "Shift 2", "200")
-		blok = save_note(self.wo, str(self.kemarin), "mesin panas")
-		self.assertEqual(blok["baris"][0]["catatan"], "mesin panas")
+	self.assertEqual(len(self.entri(self.kemarin, "Shift 1")), 1)
 
-	def test_blok(self):
-		save_cell(self.wo_so, str(self.kemarin), "Shift 1", "1000")  # the whole order
-		blok = next(b for b in get_data(str(self.kemarin), str(self.kemarin))["blok"] if b["work_order"] == self.wo_so)
-		self.assertEqual(blok["po_no"], "039-NKP/EPP/DA/2026-11")
-		self.assertTrue(blok["selesai"])
-		self.assertEqual(blok["kemasan"], [{"uom": "Karton", "isi": 24}])
 
-	def test_teknisi_minggu(self):
-		save_cell(self.wo, str(self.kemarin), "Shift 1", "10", teknisi="Yudi")
-		save_cell(self.wo, str(self.kemarin), "Shift 2", "10", teknisi="Fadli")
-		data = get_data(str(self.kemarin), str(self.kemarin))
-		self.assertEqual(data["teknisi"], {"Shift 1": ["Yudi"], "Shift 2": ["Fadli"]})
-		self.assertEqual(data["teknisi_terakhir"]["Shift 2"], "Fadli")
+def test_sel_gagal_tetap_lama(self):
+	save_cell(self.wo, str(self.kemarin), "Shift 1", "300")  # order qty 1000, 10 % over allowed
+	with self.assertRaises(frappe.ValidationError):
+		save_cell(self.wo, str(self.kemarin), "Shift 1", "1200")
+	self.assertEqual([q for q, _t in self.entri(self.kemarin, "Shift 1")], [300])
 
-	def test_admin_tidak_bisa_isi(self):
-		frappe.set_user(self.admin)
-		self.assertFalse(get_data()["boleh_isi"])
-		with self.assertRaises(frappe.PermissionError):
-			save_cell(self.wo, str(self.kemarin), "Shift 1", "5")
 
-	def test_order_tanpa_mesin(self):
-		with self.assertRaisesRegex(frappe.ValidationError, "machine"):
-			save_cell(self.wo_tanpa_mesin, str(self.kemarin), "Shift 1", "5")
+def test_catatan(self):
+	with self.assertRaises(frappe.ValidationError):
+		save_note(self.wo, str(self.kemarin), "mesin panas")
+	save_cell(self.wo, str(self.kemarin), "Shift 1", "300")
+	save_cell(self.wo, str(self.kemarin), "Shift 2", "200")
+	blok = save_note(self.wo, str(self.kemarin), "mesin panas")
+	self.assertEqual(blok["baris"][0]["catatan"], "mesin panas")
 
-	def test_sel_dari_form_terkunci(self):
-		pe = buat_hasil(self.wo, good=50, rejects={"Bubble": 3}, posting_date=self.kemarin)
-		baris = self.baris(self.wo, self.kemarin)  # test helper: that date's row of the block, from get_data
-		self.assertEqual(baris["kunci"]["Shift 1"], pe.name)
-		with self.assertRaisesRegex(frappe.ValidationError, "Production Entry form"):
-			save_cell(self.wo, str(self.kemarin), "Shift 1", "60")
-		self.assertEqual(frappe.db.get_value("Production Entry", pe.name, "docstatus"), 1)
 
-	def test_mesin_diganti(self):
-		save_cell(self.wo, str(self.kemarin), "Shift 1", "10")
-		self.pindah_mesin(self.wo, self.mesin_b)
-		save_cell(self.wo, str(self.hari_ini), "Shift 1", "10")
-		self.assertEqual(self.mesin_entri(self.kemarin), self.mesin_a)
-		self.assertEqual(self.mesin_entri(self.hari_ini), self.mesin_b)
+def test_blok(self):
+	save_cell(self.wo_so, str(self.kemarin), "Shift 1", "1000")  # the whole order
+	blok = next(
+		b for b in get_data(str(self.kemarin), str(self.kemarin))["blok"] if b["work_order"] == self.wo_so
+	)
+	self.assertEqual(blok["po_no"], "039-NKP/EPP/DA/2026-11")
+	self.assertTrue(blok["selesai"])
+	self.assertEqual(blok["kemasan"], [{"uom": "Karton", "isi": 24}])
+
+
+def test_teknisi_minggu(self):
+	save_cell(self.wo, str(self.kemarin), "Shift 1", "10", teknisi="Yudi")
+	save_cell(self.wo, str(self.kemarin), "Shift 2", "10", teknisi="Fadli")
+	data = get_data(str(self.kemarin), str(self.kemarin))
+	self.assertEqual(data["teknisi"], {"Shift 1": ["Yudi"], "Shift 2": ["Fadli"]})
+	self.assertEqual(data["teknisi_terakhir"]["Shift 2"], "Fadli")
+
+
+def test_admin_tidak_bisa_isi(self):
+	frappe.set_user(self.admin)
+	self.assertFalse(get_data()["boleh_isi"])
+	with self.assertRaises(frappe.PermissionError):
+		save_cell(self.wo, str(self.kemarin), "Shift 1", "5")
+
+
+def test_order_tanpa_mesin(self):
+	with self.assertRaisesRegex(frappe.ValidationError, "machine"):
+		save_cell(self.wo_tanpa_mesin, str(self.kemarin), "Shift 1", "5")
+
+
+def test_sel_dari_form_terkunci(self):
+	pe = buat_hasil(self.wo, good=50, rejects={"Bubble": 3}, posting_date=self.kemarin)
+	baris = self.baris(self.wo, self.kemarin)  # test helper: that date's row of the block, from get_data
+	self.assertEqual(baris["kunci"]["Shift 1"], pe.name)
+	with self.assertRaisesRegex(frappe.ValidationError, "Production Entry form"):
+		save_cell(self.wo, str(self.kemarin), "Shift 1", "60")
+	self.assertEqual(frappe.db.get_value("Production Entry", pe.name, "docstatus"), 1)
+
+
+def test_mesin_diganti(self):
+	save_cell(self.wo, str(self.kemarin), "Shift 1", "10")
+	self.pindah_mesin(self.wo, self.mesin_b)
+	save_cell(self.wo, str(self.hari_ini), "Shift 1", "10")
+	self.assertEqual(self.mesin_entri(self.kemarin), self.mesin_a)
+	self.assertEqual(self.mesin_entri(self.hari_ini), self.mesin_b)
 ```
 
 Setup: `_Uji Pabrik`, an item with `{"Karton": 24}`, a BOM, material stock back-dated 30 days (`stok_awal(...,
@@ -628,26 +667,28 @@ the savepoint and re-raise. A cell whose value and note are unchanged writes not
 - [ ] **Step 1: Write the failing tests**
 
 ```python
-	def test_excel_tata_letak(self):
-		save_cell(self.wo_so, str(self.kemarin), "Shift 1", "400")
-		ws = buku(get_data(str(self.kemarin), str(self.kemarin), work_order=self.wo_so)).active
-		self.assertEqual(ws["A1"].value, "Tanggal")
-		sel = {c.value: c for row in ws.iter_rows() for c in row if c.value}
-		self.assertEqual(sel["No.Po. 039-NKP/EPP/DA/2026-11"].fill.fgColor.rgb[-6:], WARNA_EXCEL["no_po"])
-		self.assertEqual(sel["Shift 1\n(08.00-20.00)"].fill.fgColor.rgb[-6:], WARNA_EXCEL["kepala"])
-		self.assertEqual(sel["TOTAL"].fill.fgColor.rgb[-6:], WARNA_EXCEL["total"])
-		self.assertIn(400, [c.value for c in ws[sel["TOTAL"].row]])
+def test_excel_tata_letak(self):
+	save_cell(self.wo_so, str(self.kemarin), "Shift 1", "400")
+	ws = buku(get_data(str(self.kemarin), str(self.kemarin), work_order=self.wo_so)).active
+	self.assertEqual(ws["A1"].value, "Tanggal")
+	sel = {c.value: c for row in ws.iter_rows() for c in row if c.value}
+	self.assertEqual(sel["No.Po. 039-NKP/EPP/DA/2026-11"].fill.fgColor.rgb[-6:], WARNA_EXCEL["no_po"])
+	self.assertEqual(sel["Shift 1\n(08.00-20.00)"].fill.fgColor.rgb[-6:], WARNA_EXCEL["kepala"])
+	self.assertEqual(sel["TOTAL"].fill.fgColor.rgb[-6:], WARNA_EXCEL["total"])
+	self.assertIn(400, [c.value for c in ws[sel["TOTAL"].row]])
 
-	def test_excel_kosong(self):
-		ws = buku({**get_data(str(self.jauh), str(self.jauh)), "blok": []}).active
-		self.assertEqual(ws["A1"].value, "Tanggal")
-		self.assertEqual(ws.max_row, 3)  # Tanggal, Teknisi Pagi, Teknisi Malam
 
-	def test_cetak(self):
-		save_cell(self.wo_so, str(self.kemarin), "Shift 1", "1000")
-		html = print_html(str(self.kemarin), str(self.kemarin))
-		for teks in ("No.Po. 039-NKP/EPP/DA/2026-11", "TOTAL", "CLOSE/DONE", "08.00-20.00"):
-			self.assertIn(teks, html)
+def test_excel_kosong(self):
+	ws = buku({**get_data(str(self.jauh), str(self.jauh)), "blok": []}).active
+	self.assertEqual(ws["A1"].value, "Tanggal")
+	self.assertEqual(ws.max_row, 3)  # Tanggal, Teknisi Pagi, Teknisi Malam
+
+
+def test_cetak(self):
+	save_cell(self.wo_so, str(self.kemarin), "Shift 1", "1000")
+	html = print_html(str(self.kemarin), str(self.kemarin))
+	for teks in ("No.Po. 039-NKP/EPP/DA/2026-11", "TOTAL", "CLOSE/DONE", "08.00-20.00"):
+		self.assertIn(teks, html)
 ```
 
 - [ ] **Step 2: Run to verify they fail.** Expected: ImportError on `buku`.
@@ -690,57 +731,66 @@ the savepoint and re-raise. A cell whose value and note are unchanged writes not
 - [ ] **Step 1: Write the failing tests** (`test_biaya.py`)
 
 ```python
-	def test_sekali(self):
-		self.biaya("Listrik", 2_500_000, "Once", date(2026, 11, 5), lampir=True)
-		self.assertEqual(self.bulan(date(2026, 11, 1))["Listrik"], 2_500_000)
-		self.assertNotIn("Listrik", self.bulan(date(2026, 12, 1)))
+def test_sekali(self):
+	self.biaya("Listrik", 2_500_000, "Once", date(2026, 11, 5), lampir=True)
+	self.assertEqual(self.bulan(date(2026, 11, 1))["Listrik"], 2_500_000)
+	self.assertNotIn("Listrik", self.bulan(date(2026, 12, 1)))
 
-	def test_sekali_wajib_lampiran(self):
-		with self.assertRaisesRegex(frappe.ValidationError, "real document"):
-			self.biaya("Bensin", 100_000, "Once", date(2026, 11, 5), lampir=False)
 
-	def test_tiap_bulan_dan_sampai(self):
-		e = self.biaya("Gaji Karyawan Tetap", 9_000_000, "Every month", date(2026, 9, 1))
-		self.assertEqual(self.bulan(date(2026, 11, 1))["Gaji Karyawan Tetap"], 9_000_000)
-		frappe.db.set_value("Expense Entry", e, "until", date(2026, 10, 15))  # allowed after submit
-		self.assertNotIn("Gaji Karyawan Tetap", self.bulan(date(2026, 11, 1)))
+def test_sekali_wajib_lampiran(self):
+	with self.assertRaisesRegex(frappe.ValidationError, "real document"):
+		self.biaya("Bensin", 100_000, "Once", date(2026, 11, 5), lampir=False)
 
-	def test_per_shift_mesin(self):
-		self.biaya("Gaji Operator", 105_000, "Per machine shift", date(2026, 11, 1))
-		self.hasil(self.wo, date(2026, 11, 3), "Shift 1")
-		self.hasil(self.wo, date(2026, 11, 3), "Shift 2")
-		self.hasil(self.wo_lain, date(2026, 11, 3), "Shift 2")  # same machine, same shift: counted once
-		self.hasil(self.wo, date(2026, 11, 4), "Shift 1")
-		self.assertEqual(shift_mesin(self.pabrik, date(2026, 11, 1), date(2026, 11, 30))[self.mesin],
-			{"shift": 3, "hari_24": 1, "hari_12": 1})
-		self.assertEqual(self.bulan(date(2026, 11, 1))["Gaji Operator"], 3 * 105_000)
 
-	def test_shift_ikut_mesin_entri(self):
-		self.hasil(self.wo, date(2026, 11, 3), "Shift 1")
-		self.pindah_mesin(self.wo, self.mesin_b)
-		self.hasil(self.wo, date(2026, 11, 4), "Shift 1")
-		s = shift_mesin(self.pabrik, date(2026, 11, 1), date(2026, 11, 30))
-		self.assertEqual((s[self.mesin]["shift"], s[self.mesin_b]["shift"]), (1, 1))
+def test_tiap_bulan_dan_sampai(self):
+	e = self.biaya("Gaji Karyawan Tetap", 9_000_000, "Every month", date(2026, 9, 1))
+	self.assertEqual(self.bulan(date(2026, 11, 1))["Gaji Karyawan Tetap"], 9_000_000)
+	frappe.db.set_value("Expense Entry", e, "until", date(2026, 10, 15))  # allowed after submit
+	self.assertNotIn("Gaji Karyawan Tetap", self.bulan(date(2026, 11, 1)))
 
-	def test_tumpang_tindih_ditolak(self):
-		self.biaya("Gaji Operator", 105_000, "Per machine shift", date(2026, 11, 1))
-		with self.assertRaisesRegex(frappe.ValidationError, "End the earlier"):
-			self.biaya("Gaji Operator", 110_000, "Per machine shift", date(2026, 12, 1))
 
-	def test_batas_bulan(self):
-		self.biaya("Gaji Karyawan Tetap", 1_000, "Every month", date(2026, 1, 31))
-		self.assertEqual(self.bulan(date(2026, 2, 1))["Gaji Karyawan Tetap"], 1_000)
-		e = self.biaya("Gaji Operator", 100, "Per machine shift", date(2026, 3, 1))
-		frappe.db.set_value("Expense Entry", e, "until", date(2026, 3, 15))
-		self.hasil(self.wo, date(2026, 3, 15), "Shift 1")
-		self.hasil(self.wo, date(2026, 3, 16), "Shift 1")
-		self.assertEqual(self.bulan(date(2026, 3, 1))["Gaji Operator"], 100)
+def test_per_shift_mesin(self):
+	self.biaya("Gaji Operator", 105_000, "Per machine shift", date(2026, 11, 1))
+	self.hasil(self.wo, date(2026, 11, 3), "Shift 1")
+	self.hasil(self.wo, date(2026, 11, 3), "Shift 2")
+	self.hasil(self.wo_lain, date(2026, 11, 3), "Shift 2")  # same machine, same shift: counted once
+	self.hasil(self.wo, date(2026, 11, 4), "Shift 1")
+	self.assertEqual(
+		shift_mesin(self.pabrik, date(2026, 11, 1), date(2026, 11, 30))[self.mesin],
+		{"shift": 3, "hari_24": 1, "hari_12": 1},
+	)
+	self.assertEqual(self.bulan(date(2026, 11, 1))["Gaji Operator"], 3 * 105_000)
 
-	def test_hanya_admin(self):
-		u = buat_pengguna("_uji.biaya.produksi@example.com", PRODUKSI, PRODUKSI, self.pabrik)
-		self.assertFalse(frappe.has_permission("Expense Entry", "read", user=u))
-		a = buat_pengguna("_uji.biaya.admin@example.com", ADMIN, ADMIN, self.pabrik)
-		self.assertTrue(frappe.has_permission("Expense Entry", "submit", user=a))
+
+def test_shift_ikut_mesin_entri(self):
+	self.hasil(self.wo, date(2026, 11, 3), "Shift 1")
+	self.pindah_mesin(self.wo, self.mesin_b)
+	self.hasil(self.wo, date(2026, 11, 4), "Shift 1")
+	s = shift_mesin(self.pabrik, date(2026, 11, 1), date(2026, 11, 30))
+	self.assertEqual((s[self.mesin]["shift"], s[self.mesin_b]["shift"]), (1, 1))
+
+
+def test_tumpang_tindih_ditolak(self):
+	self.biaya("Gaji Operator", 105_000, "Per machine shift", date(2026, 11, 1))
+	with self.assertRaisesRegex(frappe.ValidationError, "End the earlier"):
+		self.biaya("Gaji Operator", 110_000, "Per machine shift", date(2026, 12, 1))
+
+
+def test_batas_bulan(self):
+	self.biaya("Gaji Karyawan Tetap", 1_000, "Every month", date(2026, 1, 31))
+	self.assertEqual(self.bulan(date(2026, 2, 1))["Gaji Karyawan Tetap"], 1_000)
+	e = self.biaya("Gaji Operator", 100, "Per machine shift", date(2026, 3, 1))
+	frappe.db.set_value("Expense Entry", e, "until", date(2026, 3, 15))
+	self.hasil(self.wo, date(2026, 3, 15), "Shift 1")
+	self.hasil(self.wo, date(2026, 3, 16), "Shift 1")
+	self.assertEqual(self.bulan(date(2026, 3, 1))["Gaji Operator"], 100)
+
+
+def test_hanya_admin(self):
+	u = buat_pengguna("_uji.biaya.produksi@example.com", PRODUKSI, PRODUKSI, self.pabrik)
+	self.assertFalse(frappe.has_permission("Expense Entry", "read", user=u))
+	a = buat_pengguna("_uji.biaya.admin@example.com", ADMIN, ADMIN, self.pabrik)
+	self.assertTrue(frappe.has_permission("Expense Entry", "submit", user=a))
 ```
 
 `self.biaya(...)` inserts and submits (attaching first when `lampir`); `self.bulan(d)` runs `execute({"company":
@@ -777,20 +827,33 @@ that date and shift (`buat_hasil(..., posting_date=…, shift=…)`).
 - [ ] **Step 1: Write the failing tests** (`test_cetak.py`)
 
 ```python
-	def test_tanggal_panjang(self):
-		self.assertEqual(tanggal_panjang(date(2026, 11, 27)), "27 November 2026")
-		self.assertEqual(tanggal_panjang(date(2026, 8, 1)), "1 Agustus 2026")
+def test_tanggal_panjang(self):
+	self.assertEqual(tanggal_panjang(date(2026, 11, 27)), "27 November 2026")
+	self.assertEqual(tanggal_panjang(date(2026, 8, 1)), "1 Agustus 2026")
 
-	def test_po_samuel(self):
-		so = self.order(qty=400_000, rate=24, uom="Pcs", kirim=date(2026, 11, 27))  # attached and submitted
-		html = frappe.get_print("Sales Order", so.name, print_format="PO Samuel")
-		for teks in ("NO.", "ORDER", "QTY", "SATUAN", "TGL KIRIM", "HARGA", "400.000", "PCS",
-				"27 November 2026", "@24/pcs", "Rp. 9.600.000,00"):
-			self.assertIn(teks, html)
 
-	def test_format_bawaan(self):
-		for dt, nama in FORMAT_CETAK.items():
-			self.assertEqual(frappe.get_meta(dt).default_print_format, nama)
+def test_po_samuel(self):
+	so = self.order(qty=400_000, rate=24, uom="Pcs", kirim=date(2026, 11, 27))  # attached and submitted
+	html = frappe.get_print("Sales Order", so.name, print_format="PO Samuel")
+	for teks in (
+		"NO.",
+		"ORDER",
+		"QTY",
+		"SATUAN",
+		"TGL KIRIM",
+		"HARGA",
+		"400.000",
+		"PCS",
+		"27 November 2026",
+		"@24/pcs",
+		"Rp. 9.600.000,00",
+	):
+		self.assertIn(teks, html)
+
+
+def test_format_bawaan(self):
+	for dt, nama in FORMAT_CETAK.items():
+		self.assertEqual(frappe.get_meta(dt).default_print_format, nama)
 ```
 
 - [ ] **Step 2: Run to verify they fail.** Expected: ImportError.
@@ -846,33 +909,40 @@ that date and shift (`buat_hasil(..., posting_date=…, shift=…)`).
 - [ ] **Step 1: Write the failing tests** (`test_bom_kapasitas.py`)
 
 ```python
-	def test_pigmen_per_warna(self):
-		merah, bening = buat_varian("_UJI-PG-GAYUNG", ["Super"], ["Merah", "Bening"])
-		pg = self.pigmen("Merah", rasio=2)
-		baris = buat_kapasitas("_UJI-PG-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0)
-		buat_bom_kapasitas(baris)
-		self.assertIn((pg, 0.0001), self.isi_bom(merah))  # 50 g = 0.05 kg x 2 g/kg = 0.1 g
-		self.assertNotIn(pg, [k for k, _q in self.isi_bom(bening)])
+def test_pigmen_per_warna(self):
+	merah, bening = buat_varian("_UJI-PG-GAYUNG", ["Super"], ["Merah", "Bening"])
+	pg = self.pigmen("Merah", rasio=2)
+	baris = buat_kapasitas("_UJI-PG-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0)
+	buat_bom_kapasitas(baris)
+	self.assertIn((pg, 0.0001), self.isi_bom(merah))  # 50 g = 0.05 kg x 2 g/kg = 0.1 g
+	self.assertNotIn(pg, [k for k, _q in self.isi_bom(bening)])
 
-	def test_rasio_berubah_bom_baru(self):
-		merah, = buat_varian("_UJI-PG-GAYUNG", ["Super"], ["Merah"])
-		pg = self.pigmen("Merah", rasio=1)
-		buat_bom_kapasitas(buat_kapasitas("_UJI-PG-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0))
-		frappe.get_doc("Item", pg).update({"erp_rasio_pigmen": 3}).save()  # rebuilds now under tests
-		self.assertIn((pg, 0.00015), self.isi_bom(merah))
 
-	def test_rasio_nol_ditolak(self):
-		with self.assertRaises(frappe.ValidationError):
-			self.pigmen("Biru", rasio=0)
+def test_rasio_berubah_bom_baru(self):
+	(merah,) = buat_varian("_UJI-PG-GAYUNG", ["Super"], ["Merah"])
+	pg = self.pigmen("Merah", rasio=1)
+	buat_bom_kapasitas(
+		buat_kapasitas("_UJI-PG-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0)
+	)
+	frappe.get_doc("Item", pg).update({"erp_rasio_pigmen": 3}).save()  # rebuilds now under tests
+	self.assertIn((pg, 0.00015), self.isi_bom(merah))
 
-	def test_produksi_memakai_pigmen(self):
-		merah, = buat_varian("_UJI-PG-GAYUNG", ["Super"], ["Merah"])
-		pg = self.pigmen("Merah", rasio=1)
-		buat_bom_kapasitas(buat_kapasitas("_UJI-PG-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0))
-		stok_awal(self.pabrik, pg, 1, "Gudang Bahan Baku")
-		stok_awal(self.pabrik, self.bahan, 100, "Gudang Bahan Baku")
-		buat_hasil(buat_wo(merah, self.mesin, qty=1000), good=1000)
-		self.assertAlmostEqual(self.stok(pg, "Gudang Bahan Baku"), 1 - 0.05)
+
+def test_rasio_nol_ditolak(self):
+	with self.assertRaises(frappe.ValidationError):
+		self.pigmen("Biru", rasio=0)
+
+
+def test_produksi_memakai_pigmen(self):
+	(merah,) = buat_varian("_UJI-PG-GAYUNG", ["Super"], ["Merah"])
+	pg = self.pigmen("Merah", rasio=1)
+	buat_bom_kapasitas(
+		buat_kapasitas("_UJI-PG-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0)
+	)
+	stok_awal(self.pabrik, pg, 1, "Gudang Bahan Baku")
+	stok_awal(self.pabrik, self.bahan, 100, "Gudang Bahan Baku")
+	buat_hasil(buat_wo(merah, self.mesin, qty=1000), good=1000)
+	self.assertAlmostEqual(self.stok(pg, "Gudang Bahan Baku"), 1 - 0.05)
 ```
 
 `self.pigmen(warna, rasio)` gets or creates the `PIGMEN` template (as `penjualan._pigmen` does) and its variant for
@@ -914,12 +984,16 @@ that date and shift (`buat_hasil(..., posting_date=…, shift=…)`).
 - [ ] **Step 1: Write the failing test** (`test_contoh.py`)
 
 ```python
-	def test_contoh_baru(self):
-		buat_contoh()
-		self.assertTrue(frappe.db.count("Production Entry", {"technician": "Yudi", "docstatus": 1}))
-		self.assertTrue(frappe.db.exists("Expense Entry", {"repeat": "Per machine shift", "amount": 105000, "docstatus": 1}))
-		self.assertTrue(frappe.db.exists("Delivery Note", {"set_warehouse": ("like", "Gudang Pluit%"), "docstatus": 1}))
-		self.assertEqual(frappe.db.count("Item", {"variant_of": "PIGMEN", "disabled": 0}), 2)
+def test_contoh_baru(self):
+	buat_contoh()
+	self.assertTrue(frappe.db.count("Production Entry", {"technician": "Yudi", "docstatus": 1}))
+	self.assertTrue(
+		frappe.db.exists("Expense Entry", {"repeat": "Per machine shift", "amount": 105000, "docstatus": 1})
+	)
+	self.assertTrue(
+		frappe.db.exists("Delivery Note", {"set_warehouse": ("like", "Gudang Pluit%"), "docstatus": 1})
+	)
+	self.assertEqual(frappe.db.count("Item", {"variant_of": "PIGMEN", "disabled": 0}), 2)
 ```
 
 - [ ] **Step 2: Run to verify it fails**, then **Step 3: implement** the sample data (idempotent; `test_dua_kali_sama`
@@ -969,24 +1043,28 @@ Added 2026-11-23 17:06 (spec Addendum A2, A3). Runs after Task 11, before Task 1
 - [ ] **Step 1: Write the failing tests**
 
 ```python
-	# test_bom_kapasitas.py
-	def test_kemasan_di_bom(self):
-		merah, = buat_varian("_UJI-KM-GAYUNG", ["Super"], ["Merah"])
-		plastik = self.kemasan("_UJI Plastik isi 560")
-		self.isi_kemasan("_UJI-KM-GAYUNG", plastik, 560)  # on the template: the variant inherits it
-		buat_bom_kapasitas(buat_kapasitas("_UJI-KM-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0))
-		self.assertIn((plastik, round(1 / 560, 9)), self.isi_bom(merah))
+# test_bom_kapasitas.py
+def test_kemasan_di_bom(self):
+	(merah,) = buat_varian("_UJI-KM-GAYUNG", ["Super"], ["Merah"])
+	plastik = self.kemasan("_UJI Plastik isi 560")
+	self.isi_kemasan("_UJI-KM-GAYUNG", plastik, 560)  # on the template: the variant inherits it
+	buat_bom_kapasitas(
+		buat_kapasitas("_UJI-KM-GAYUNG", self.mesin, material=self.bahan, part_weight=50, runner_weight=0)
+	)
+	self.assertIn((plastik, round(1 / 560, 9)), self.isi_bom(merah))
 
-	def test_kemasan_berubah_bom_baru(self):
-		# changing the template's pieces rebuilds the BOM now under tests (same job as the pigment)
-		...
 
-	# test_biaya.py
-	def test_pemakaian_pigmen_kemasan(self):
-		# a product whose capacity BOM has a pigment and a packing line; stock both with a valuation rate;
-		# one Production Entry in Nov 2026; the November report has rows Pigmen and Kemasan equal to the value
-		# used (qty used x valuation rate), in Total; December has neither.
-		...
+def test_kemasan_berubah_bom_baru(self):
+	# changing the template's pieces rebuilds the BOM now under tests (same job as the pigment)
+	...
+
+
+# test_biaya.py
+def test_pemakaian_pigmen_kemasan(self):
+	# a product whose capacity BOM has a pigment and a packing line; stock both with a valuation rate;
+	# one Production Entry in Nov 2026; the November report has rows Pigmen and Kemasan equal to the value
+	# used (qty used x valuation rate), in Total; December has neither.
+	...
 ```
 
 - [ ] **Step 2: Run to verify they fail.** **Step 3: Implement.** **Step 4: Run** `bench --site erp-test.localhost

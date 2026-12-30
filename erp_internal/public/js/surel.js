@@ -1,5 +1,5 @@
 // No outgoing email yet (erp_internal/surel.py sends `frappe.boot.erp_tanpa_email`): the form's Email menu item,
-// the Activity's New Email and the print view's Email are hidden. Once an Email Account is set the flag is off on
+// the Activity's New Email, the print view's Email and the Email after Submit are hidden. Once an Email Account is set the flag is off on
 // the next page load and Frappe's own code runs untouched. The User form's buttons: public/js/user.js.
 
 const tanpa_email = () => Boolean(frappe.boot?.erp_tanpa_email);
@@ -9,6 +9,16 @@ const can_email = frappe.model.can_email;
 frappe.model.can_email = function (...args) {
 	return tanpa_email() ? false : can_email.apply(this, args);
 };
+
+// The green message after Submit offers New, Print, Email, View All.
+const aksi = frappe.ui.form.SuccessAction?.prototype;
+if (aksi) {
+	const get_actions = aksi.get_actions;
+	aksi.get_actions = function (...args) {
+		const semua = get_actions.apply(this, args);
+		return tanpa_email() ? semua.filter((a) => a.label !== __("Email")) : semua;
+	};
+}
 
 // The print view is a page script that defines frappe.ui.form.PrintView when first opened: wrap it then.
 function bungkus_cetak(PrintView) {

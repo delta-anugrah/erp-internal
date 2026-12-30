@@ -73,12 +73,13 @@ function alat(page, jejak) {
 	};
 	const form = async (doctype, nama) => {
 		// v16.61 sends a User form opened elsewhere into Frappe's own Users shell by a full reload, which kills the
-		// evaluate below; from the Settings list it stays under Settings, as the manual shows it.
+		// evaluate below; from the Settings list it comes back under Settings, as the manual shows it.
 		if (doctype === "User") {
-			await page.goto(`${URL}/desk/setup/user`);
+			await ke("/desk/setup/user");
 			await page.waitForFunction(() => window.cur_list?.doctype === "User", null, { timeout: 30000 });
 		}
-		await page.evaluate(([d, n]) => frappe.set_route("Form", d, n), [doctype, nama]);
+		// Not awaited inside the page: a User form still reloads once there, and the wait below survives that.
+		await page.evaluate(([d, n]) => void frappe.set_route("Form", d, n), [doctype, nama]).catch(() => {});
 		if (!nama) throw new Error(`no ${doctype} found`);
 		await page.waitForFunction(([d, n]) => cur_frm?.doctype === d && cur_frm.docname === n, [doctype, nama], { timeout: 30000 });
 		await tenang(1500);
@@ -117,7 +118,7 @@ function alat(page, jejak) {
 		await page.waitForFunction((d) => cur_frm?.doctype === d && cur_frm.is_new(), doctype, { timeout: 30000 });
 		await tidur(800);
 		// A Quick Entry dialog would hide the form: open the full form instead.
-		const dialog = page.locator(".modal.show button").filter({ hasText: /Edit Full Form|Sunting Formulir Lengkap|Ubah Formulir Lengkap/i }).first();
+		const dialog = page.locator(".modal.show button").filter({ hasText: /Edit Full Form|Buka Isian Lengkap/i }).first();
 		await dialog.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
 		if (await dialog.isVisible()) {
 			await dialog.click();
@@ -127,6 +128,9 @@ function alat(page, jejak) {
 		await nilai(kepala);
 		if (tabel) await baris(tabel, rows);
 		await tenang(1200);
+		// The form's first field opens its list by itself.
+		if (await page.locator("[role=option]:visible").count()) await page.keyboard.press("Escape");
+		await tidur(400);
 	};
 	const simpan = async () => {
 		await page.evaluate(() => cur_frm.save());
@@ -134,6 +138,12 @@ function alat(page, jejak) {
 		const nama = await page.evaluate(() => (cur_frm.is_new() ? null : [cur_frm.doctype, cur_frm.docname]));
 		if (nama) jejak.push(nama);
 		return nama;
+	};
+	// The open list with these filters (cleared after the picture).
+	const saring = async (doctype, filters) => {
+		await page.evaluate(([d, f]) => frappe.set_route("List", d, f), [doctype, filters]);
+		await page.waitForFunction((d) => cur_list?.doctype === d, doctype, { timeout: 30000 });
+		await tenang(2500);
 	};
 	const klikTeks = async (sel, teks) => {
 		await page.locator(sel).filter({ hasText: teks }).first().click();
@@ -146,6 +156,7 @@ function alat(page, jejak) {
 		}, [nama, filter]);
 		await page.waitForFunction(() => document.querySelector(".dt-row:not(.dt-row-header), .no-result, .report-wrapper .msg-box"), null, { timeout: 60000 }).catch(() => {});
 		await tenang(1800);
+		await page.evaluate(() => document.querySelectorAll(".es-toast").forEach((e) => e.remove())); // passing notices
 	};
 	// The rows of a Script Report as data.
 	const dataLaporan = async (nama, filters) => {
@@ -159,7 +170,7 @@ function alat(page, jejak) {
 		});
 		await tidur(500);
 	};
-	return { page, api, daftar, satu, tenang, ke, form, nilai, baris, baru, simpan, klikTeks, laporan, dataLaporan, tutupPesan, jejak };
+	return { page, api, daftar, satu, tenang, ke, form, nilai, baris, baru, simpan, saring, klikTeks, laporan, dataLaporan, tutupPesan, jejak };
 }
 
 const lantai = async (h) => {
@@ -191,16 +202,20 @@ async function statusMesin(h, mesin, status, aksi) {
 	const r = await h.api("erp_internal.production_floor.set_status", { machine: mesin, status });
 	if (!r.ok) throw new Error(`set_status ${mesin}: ${r.e}`);
 	try {
-		await tidur(2500);
+		// Opened again rather than waiting for the push: a site without the socket.io process refreshes once a minute.
+		await h.ke("/desk/production-floor");
+		await lantai(h);
 		await aksi();
 	} finally {
 		await h.api("erp_internal.production_floor.set_status", { machine: mesin, status: lama || "Idle" });
 	}
 }
 
-// Production Entries a recipe made through Daily Input: cancelled after the picture.
-async function batalkanHasilBaru(h, sejak) {
-	const nama = await h.daftar("Production Entry", { docstatus: 1, creation: [">=", sejak] }, { limit_page_length: 20 });
+// The Production Entry a recipe made through Daily Input, cancelled after the picture. Only that Work Order's: others may
+// be working on the same site.
+async function batalkanHasilBaru(h, work_order, sejak) {
+	await h.tenang(2000);
+	const nama = await h.daftar("Production Entry", { docstatus: 1, work_order, creation: [">=", sejak] }, { limit_page_length: 20 });
 	for (const { name } of nama) await h.api("frappe.client.cancel", { doctype: "Production Entry", name });
 }
 
@@ -211,7 +226,7 @@ const kartuPengaturan = async (h) => {
 
 // Settings dialog from the user menu at the sidebar's foot.
 async function pengaturan(h) {
-	await h.page.locator(".sidebar-user-button:visible").first().click();
+	await h.page.locator(".erp-b-akun, .sidebar-user-button").locator("visible=true").first().click();
 	await tidur(800);
 	await h.page.getByText(/^(Pengaturan|Settings)$/).locator("visible=true").last().click();
 	await h.page.locator(".modal.show .change-password-btn").waitFor({ state: "visible", timeout: 30000 });
@@ -229,6 +244,70 @@ async function ubahSandi(h) {
 	await tidur(800);
 }
 
+// Beranda's account button: languages, settings, theme, log out.
+async function menuAkun(h) {
+	await h.page.locator(".erp-b-akun").click();
+	await tidur(900);
+}
+
+// Beranda's layout (saved per user).
+async function tampilan(h, nama) {
+	await h.page.locator(".erp-b-pindah button").filter({ hasText: nama }).click();
+	await tidur(2500);
+}
+
+// The Shift Calendar on January 2027, its first month.
+async function kalender(h) {
+	const judul = h.page.locator(".erp-js-judul");
+	await judul.waitFor();
+	for (let i = 0; i < 3 && !/Januari 2027/.test(await judul.innerText()); i++) {
+		await h.page.locator(".erp-js button").filter({ hasText: "›" }).first().click();
+		await h.tenang(1000);
+	}
+	await h.page.locator(".erp-js-kalender time").first().waitFor();
+	await tidur(800);
+}
+
+// The list's Add button, which opens the small dialog.
+async function tambah(h) {
+	await h.page.locator(".page-actions .primary-action:visible").first().click();
+	await h.page.locator(".modal.show").first().waitFor({ timeout: 15000 });
+	await tidur(1500);
+}
+
+// Prices per Region with the first own price list open.
+async function hargaDaerah(h) {
+	await h.page.locator("button:visible", { hasText: "Harga Jual Contoh" }).first().waitFor();
+	await h.tenang(3000); // the page still loads its price lists when the buttons appear
+	await h.page.locator("button:visible", { hasText: "Harga Jual Contoh" }).first().click();
+	await h.page.locator(".erp-hd-tabel tbody tr").first().waitFor();
+	await tidur(1200);
+}
+
+// "Buat > ..." on the open form.
+async function buatDari(h, method, doctype) {
+	await h.page.evaluate((m) => frappe.model.open_mapped_doc({ method: m, frm: cur_frm }), method);
+	await h.page.waitForFunction((d) => cur_frm?.doctype === d, doctype, { timeout: 30000 });
+	await h.tenang(1500);
+}
+
+// The chat assistant with a faked answer: no key and no paid question needed. The switch is put in the page's boot data.
+async function asisten(h, tanya, jawab, dokumen) {
+	await h.page.route(/\/desk(\/|\?|$)/, async (route) => {
+		const r = await route.fetch();
+		const kunci = 'frappe._messages = frappe.boot["__messages"];';
+		await route.fulfill({ response: r, body: (await r.text()).replace(kunci, `${kunci} frappe.boot.erp_asisten = { aktif: true, maks: 500 };`) });
+	});
+	await h.page.route("**/api/method/erp_internal.asisten.tanya", (r) => r.fulfill({ json: { message: { jawab: jawab.join("\n"), dokumen } } }));
+	await h.ke("/desk/beranda");
+	await h.page.locator(".erp-as-gelembung").click();
+	await h.page.locator(".erp-as textarea").fill(tanya);
+	await h.page.keyboard.press("Enter");
+	await h.page.locator(".erp-as-assistant").nth(1).waitFor();
+	await h.page.waitForSelector(".erp-as-pikir", { state: "detached" });
+	await tidur(1000);
+}
+
 async function menuJudul(h) {
 	await h.page.locator(".body-sidebar .sidebar-header").first().click();
 	await tidur(900);
@@ -238,7 +317,7 @@ async function menuJudul(h) {
 async function kurang(h, cek) {
 	const company = await h.page.evaluate(() => frappe.defaults.get_default("company"));
 	const rows = await h.dataLaporan("Missing Data", { company });
-	return rows.find((r) => r.cek === cek);
+	return rows.find((r) => r.cek === cek && !String(r.nama).startsWith("LAT-")); // LAT-: the training script's own data
 }
 
 async function cetak(h, doctype, nama, format) {
@@ -251,7 +330,10 @@ async function cetak(h, doctype, nama, format) {
 }
 
 // --- recipes --------------------------------------------------------------------------------------------------------
-// id → { ke(h), crop: CSS selector, bahasa: "en", lebar: px, keluar: true (logged out) }
+// id → { ke(h), crop: CSS selector, bahasa: "en", lebar: px, tinggi: px, tepi: px around the crop, keluar: true (logged out) }
+// Plan vs Actual with green, orange and red rows in the sample data.
+const PER_WO = { from_date: iso(-8), to_date: iso(-2), group_by: "Work Order" };
+const HASIL_REJECT = { docstatus: 1, reject_qty: [">", 0], item: ["like", "CTH-%"] };
 const WO_JALAN = (h) => h.satu("Work Order", { status: "In Process", docstatus: 1, production_item: ["like", "CTH-%"] });
 // A submitted, open Sales Order with a Seal Cap line (a child-table filter on the parent's list).
 const SO_SEAL = (h) =>
@@ -262,46 +344,23 @@ const SO_SEAL = (h) =>
 	]);
 
 const RESEP = {
-	"op-01-login": { keluar: true, bahasa: "en", crop: ".page-card, .login-content, form.form-signin" },
+	"op-01-login": { keluar: true, crop: ".page-card, .login-content, form.form-signin" },
 	"op-02-login-versi": { keluar: true, crop: ".erp-versi" },
-	"op-03-layar-aplikasi": {},
-	"op-04-ganti-bahasa": { bahasa: "en", ke: menuJudul, area: { x: 0, y: 0, width: 520, height: 420 } },
-	"op-05-pengaturan-profil": { ke: pengaturan, crop: ".modal.show .modal-dialog" },
-	"op-06-ubah-sandi": { ke: ubahSandi, crop: ".modal.show .modal-dialog >> nth=-1" },
-	"op-07-menu-kiri": { area: { x: 0, y: 0, width: 224, height: 480 } },
+	"op-04-ganti-bahasa": { bahasa: "en", ke: menuAkun, area: { x: 760, y: 0, width: 680, height: 380 } },
+	"op-05-pengaturan-profil": { ke: pengaturan, area: { x: 150, y: 28, width: 1140, height: 166 } },
+	"op-06-ubah-sandi": { ke: ubahSandi, crop: ".modal.show .modal-content >> nth=-1", tepi: 0 },
 	"op-08-beranda-produksi": {},
-	"op-09-kapasitas-lihat": { ke: async (h) => h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" })) },
-	"op-10-lantai-produksi": { ke: lantai },
-	"op-11-bar-atas": { ke: lantai, crop: ".lantai-host .bar" },
-	"op-12-kartu-angka": { ke: lantai, crop: ".lantai-host .atas" },
-	"op-13-tabel-mesin": { ke: lantai, crop: ".lantai-host .tabel" },
-	"op-14-perlu-perhatian": { ke: lantai, crop: ".lantai-host .perhatian" },
-	"op-15-warna-lampu": {
-		ke: async (h) => {
-			await lantai(h);
-			h.statusLama = ["Mesin 05", "Problem"];
-		},
-	},
-	"op-16-panel-status": { ke: async (h) => { await lantai(h); await pilihMesin(h, "Mesin 02"); }, crop: ".lantai-host .panel" },
-	"op-17-status-masalah": {
-		ke: async (h) => {
-			await lantai(h);
-			h.statusLama = ["Mesin 05", "Problem"];
-			h.setelahStatus = () => pilihMesin(h, "Mesin 05");
-		},
-	},
-	"op-18-mesin-tidak-aktif": {
-		ke: async (h) => {
-			await lantai(h);
-			await pilihMesin(h, "Mesin 01");
-			await h.page.locator('.lantai-host .panel button[data-status="Production"]').click();
-			await tidur(2500);
-		},
-		crop: ".lantai-host .panel",
-	},
-	"op-19-tombol-kamera": { ke: lantai, crop: ".lantai-host .kamera" },
+	"op-07-menu-kiri": { ke: inputHarian, area: { x: 0, y: 0, width: 276, height: 390 } },
 	"op-20-input-harian": { ke: inputHarian },
 	"op-21-kepala-kotak": { ke: inputHarian, crop: "section[data-wo]" },
+	"op-49-pilih-mesin": {
+		ke: async (h) => {
+			await inputHarian(h);
+			await h.page.locator(".erp-ih-alat .es-combobox.erp-ih-mesin, .erp-ih-alat button.erp-ih-mesin").first().click();
+			await h.page.locator("[role=option]:visible").first().waitFor();
+			await tidur(800);
+		},
+	},
 	"op-22-minggu-filter": { ke: inputHarian, crop: ".erp-ih-alat, .erp-ih-kepala" },
 	"op-23-teknisi": { ke: inputHarian, crop: ".erp-ih-info" },
 	"op-24-ketik-angka": {
@@ -321,9 +380,15 @@ const RESEP = {
 			const sel = selHariIni(h);
 			await sel.click();
 			await sel.fill("1.250");
+			const blok = h.page.locator("section[data-wo]:has(input:focus)").first();
+			const wo = await blok.getAttribute("data-wo");
+			const total = h.page.locator(`section[data-wo="${wo}"] .erp-ih-semua`);
+			const lama = await total.innerText();
+			h.bersih = () => batalkanHasilBaru(h, wo, h.sejak);
 			await h.page.keyboard.press("Tab");
-			await tidur(4000);
-			h.bersih = () => batalkanHasilBaru(h, h.sejak);
+			for (let i = 0; i < 60 && (await total.innerText()) === lama; i++) await tidur(500);
+			if ((await total.innerText()) === lama) throw new Error("the total did not change");
+			await tidur(800);
 		},
 		crop: "section[data-wo]:has(input:focus)",
 	},
@@ -385,45 +450,7 @@ const RESEP = {
 			h.kembalikan = () => sel.evaluate((e) => { e.value = e.dataset.awal; }).catch(() => {});
 		},
 		crop: "section[data-wo]:has(.erp-ih-galat:not(:empty))",
-	},
-	"op-31-hasil-produksi-daftar": {},
-	"op-32-form-hasil-atas": {
-		ke: async (h) => {
-			const wo = await WO_JALAN(h);
-			await h.baru("Production Entry", { work_order: wo, shift: "Shift 1" });
-			await h.nilai({ hours: 12 });
-		},
-	},
-	"op-33-tabel-reject": {
-		ke: async (h) => {
-			const wo = await WO_JALAN(h);
-			await h.baru("Production Entry", { work_order: wo, shift: "Shift 1", good_qty: 1200 }, "rejects", [{ reason: "Short Shot", qty: 35 }]);
-			await h.page.locator('[data-fieldname="rejects"] .grid-row').first().scrollIntoViewIfNeeded();
-			const kotak = h.page.locator('[data-fieldname="rejects"] .grid-body .grid-row').nth(1).locator('[data-fieldname="reason"]');
-			await h.page.evaluate(() => cur_frm.add_child("rejects") && cur_frm.refresh_field("rejects"));
-			await tidur(600);
-			await kotak.click().catch(() => {});
-			await tidur(600);
-			await h.page.locator('[data-fieldname="rejects"] .grid-row').nth(2).locator('input[data-fieldname="reason"]').click().catch(() => {});
-			await tidur(1500);
-		},
-		crop: '.form-section:has([data-fieldname="rejects"])',
-	},
-	"op-34-hasil-terkirim": {
-		ke: async (h) => h.form("Production Entry", await h.satu("Production Entry", { docstatus: 1, reject_qty: [">", 0] })),
-	},
-	"op-35-batalkan": {
-		ke: async (h) => {
-			await h.form("Production Entry", await h.satu("Production Entry", { docstatus: 1, reject_qty: [">", 0] }));
-			await garis(h, ".page-actions .primary-action:visible, .page-actions button:visible >> text=/Batalkan|Cancel/");
-		},
-	},
-	"op-36-amendemen": {
-		ke: async (h) => {
-			const nama = await h.satu("Production Entry", { docstatus: 2 });
-			if (!nama) throw new Error("no cancelled Production Entry");
-			await h.form("Production Entry", nama);
-		},
+		tinggi: 1000,
 	},
 	"op-37-cetak-excel": { ke: inputHarian, crop: ".erp-ih-alat" },
 	"op-38-halaman-cetak": {
@@ -439,8 +466,84 @@ const RESEP = {
 			h.halaman = jendela;
 		},
 	},
-	"op-39-rva-filter": { ke: (h) => h.laporan("Plan vs Actual"), crop: ".page-form" },
-	"op-40-rva-warna": { ke: (h) => h.laporan("Plan vs Actual"), crop: ".report-wrapper, .datatable" },
+	"op-16-panel-status": { ke: async (h) => { await lantai(h); await pilihMesin(h, "Mesin 02"); }, crop: ".lantai-host .panel" },
+	"op-17-status-masalah": {
+		ke: async (h) => {
+			await lantai(h);
+			h.statusLama = ["Mesin 05", "Problem"];
+			h.setelahStatus = () => pilihMesin(h, "Mesin 05");
+		},
+	},
+	"op-15-warna-lampu": {
+		ke: async (h) => {
+			await lantai(h);
+			h.statusLama = ["Mesin 05", "Problem"];
+			h.setelahStatus = async () => {
+				for (let i = 0; i < 3; i++) await h.page.locator(".lantai-host .kamera button").first().click();
+				await tidur(2500);
+			};
+		},
+	},
+	"op-10-lantai-produksi": { ke: lantai },
+	"op-11-bar-atas": { ke: lantai, crop: ".lantai-host .bar" },
+	"op-12-kartu-angka": { ke: lantai, crop: ".lantai-host .kpi" },
+	"op-13-tabel-mesin": { ke: lantai, crop: ".lantai-host .tabel" },
+	"op-14-perlu-perhatian": { ke: lantai, crop: ".lantai-host .perhatian" },
+	"op-18-mesin-tidak-aktif": {
+		ke: async (h) => {
+			await lantai(h);
+			await pilihMesin(h, "Mesin 01");
+			await h.page.locator('.lantai-host .panel button[data-status="Production"]').click();
+			await tidur(2500);
+		},
+		crop: ".lantai-host .panel",
+	},
+	"op-19-tombol-kamera": { ke: lantai, crop: ".lantai-host .kamera" },
+	"op-31-hasil-produksi-daftar": {
+		ke: async (h) => {
+			await h.saring("Production Entry", { docstatus: 1, item: "CTH-BASKOM-40" });
+		},
+	},
+	"op-32-form-hasil-atas": {
+		ke: async (h) => {
+			const wo = await WO_JALAN(h);
+			await h.baru("Production Entry", { work_order: wo, shift: "Shift 1" });
+			await h.nilai({ hours: 12, technician: "Yudi", good_qty: 0 });
+		},
+	},
+	"op-33-tabel-reject": {
+		ke: async (h) => {
+			const wo = await WO_JALAN(h);
+			await h.baru("Production Entry", { work_order: wo, shift: "Shift 1", good_qty: 0 }, "rejects", [{ reason: "Short Shot", qty: 35 }]);
+			await h.page.locator('[data-fieldname="rejects"] .grid-row').first().scrollIntoViewIfNeeded();
+			const kotak = h.page.locator('[data-fieldname="rejects"] .grid-body .grid-row').nth(1).locator('[data-fieldname="reason"]');
+			await h.page.evaluate(() => cur_frm.add_child("rejects") && cur_frm.refresh_field("rejects"));
+			await tidur(600);
+			await kotak.click().catch(() => {});
+			await tidur(1500);
+			if (!(await h.page.locator("[role=option]:visible").count())) await h.page.locator('[data-fieldname="rejects"] .grid-row').nth(2).locator('.es-combobox, input[data-fieldname="reason"]').locator("visible=true").first().click().catch(() => {});
+			await tidur(1500);
+			// The training script's own reasons are not the factory's.
+			await h.page.evaluate(() => document.querySelectorAll("[role=option]").forEach((e) => /^\s*LAT /.test(e.textContent) && (e.style.display = "none")));
+		},
+		crop: '.form-section:has([data-fieldname="rejects"])',
+	},
+	"op-34-hasil-terkirim": {
+		ke: async (h) => h.form("Production Entry", await h.satu("Production Entry", HASIL_REJECT)),
+	},
+	"op-35-batalkan": {
+		ke: async (h) => {
+			await h.form("Production Entry", await h.satu("Production Entry", HASIL_REJECT));
+			await garis(h, ".page-actions .primary-action:visible, .page-actions button:visible >> text=/Batalkan|Cancel/");
+		},
+	},
+	"op-36-amendemen": {
+		ke: async (h) => {
+			const nama = await h.satu("Production Entry", { docstatus: 2 });
+			if (!nama) throw new Error("no cancelled Production Entry");
+			await h.form("Production Entry", nama);
+		},
+	},
 	"op-41-perintah-produksi": { ke: async (h) => h.form("Work Order", await WO_JALAN(h)) },
 	"op-42-catat-hasil": {
 		ke: async (h) => {
@@ -448,220 +551,91 @@ const RESEP = {
 			await garis(h, ".page-actions button:visible >> text=/Catat Hasil|Record Output/");
 		},
 		crop: ".page-head:visible",
+		tepi: 0,
 	},
+	"op-39-rva-filter": { ke: (h) => h.laporan("Plan vs Actual"), crop: ".page-form" },
+	"op-40-rva-warna": { ke: (h) => h.laporan("Plan vs Actual", PER_WO), crop: ".report-wrapper, .datatable" },
+	"op-45-kalender-shift": { ke: kalender, tinggi: 1180 },
+	"op-09-kapasitas-lihat": { ke: async (h) => h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" })) },
 	"op-43-ponsel-input": { lebar: 390, ke: inputHarian },
-
+	"op-48-ponsel-lantai": {
+		lebar: 390,
+		ke: async (h) => {
+			await lantai(h);
+			await h.page.locator(".lantai-host .tabel h2, .lantai-host .tabel button, .lantai-host .tabel summary").first().click();
+			await tidur(800);
+			await pilihMesin(h, "Mesin 02");
+		},
+	},
 	"adm-01-login": { keluar: true, crop: ".page-card, .login-content, form.form-signin" },
 	"adm-02-ganti-bahasa": { bahasa: "en", ke: menuJudul, area: { x: 0, y: 0, width: 520, height: 420 } },
+	"adm-100-menu-akun": { ke: menuAkun, area: { x: 760, y: 0, width: 680, height: 380 } },
 	"adm-03-ubah-sandi": { ke: ubahSandi },
-	"adm-04-menu-kiri": { area: { x: 0, y: 0, width: 224, height: 740 } },
-	"adm-05-beranda-stok": {},
-	"adm-06-beranda-pengaturan": {},
-	"adm-07-pengguna-baru": {
+	"adm-91-beranda-alur": {
 		ke: async (h) => {
-			await h.baru("User", { email: "budi@example.com", first_name: "Budi", role_profile_name: "Produksi" });
-			await h.nilai({ new_password: "sandi-budi-123" }).catch(() => {});
+			h.bersih = () => tampilan(h, "Kelompok"); // the layout everybody starts with
+			await tampilan(h, "Alur Kerja");
 		},
 	},
-	"adm-08-profil-modul": {
+	"adm-92-beranda-kelompok": {
 		ke: async (h) => {
-			// Admin sees only Role Profiles on this tab; the Module Profile follows it (pengguna.profil_modul).
-			await h.form("User", h.akun["operator@example.com"]);
-			await h.page.locator(".form-tabs:visible .nav-link").nth(1).click();
+			h.bersih = () => tampilan(h, "Kelompok"); // the layout everybody starts with
+			await tampilan(h, "Kelompok");
+		},
+	},
+	"adm-93-cari-menu": {
+		ke: async (h) => {
+			await h.page.locator(".erp-b-cari input").fill("harga");
+			await h.page.locator(".erp-b-hasil a").first().waitFor();
+			await tidur(600);
+		},
+	},
+	"adm-04-menu-kiri": { crop: ".body-sidebar", tepi: 0, tinggi: 1240 },
+	"adm-94-data-pengaturan": { tinggi: 960 },
+	"adm-99-asisten": {
+		ke: (h) =>
+			asisten(h, "Cara membuat harga khusus per daerah?", [
+				"1. Buka [[region-prices]] di **Data & Pengaturan**.",
+				"2. Klik **Daftar harga baru**, beri nama, misalnya Harga Bandung.",
+				"3. Ketik harga yang berbeda di kolom **Harga di sini**, lalu tekan **Enter**.",
+				"4. Klik **Pilih pelanggan**, pilih pelanggannya, lalu **Simpan**.",
+				"Kotak yang kosong memakai harga normal.",
+			]),
+	},
+	"adm-115-asisten-laporan": {
+		ke: (h) =>
+			asisten(
+				h,
+				"Berapa stok barang jadi sekarang?",
+				["Stok barang jadi contoh di Gudang Barang Jadi:", "| Barang | Stok |", "|---|---:|", "| Ember 10 L | 1.250 |", "| Gayung | 750 |", "| Baskom 40 | 320 |", "Lengkapnya ada di [[Stock Balance]]."],
+				[{ judul: "Stok barang jadi", token: "x".repeat(40) }]
+			),
+	},
+	"adm-96-daftar-filter": {
+		ke: async (h) => {
+			// Oldest first: the sample orders, not the newest leftovers of other scripts.
+			const balik = () => h.page.locator(".sort-selector .btn-order:visible").first().click();
+			await balik();
+			h.kembalikan = async () => {
+				await h.page.keyboard.press("Escape");
+				await balik();
+				await h.tenang(1000);
+			};
+			await h.tenang(1500);
+			await h.page.locator(".filter-selector .filter-button:visible, .filter-button:visible").first().click();
+			await h.page.locator(".filter-popover:visible, .popover:visible").first().waitFor();
+			await tidur(1000);
+			await h.page.locator("[role=option]:visible").filter({ hasText: /^\s*Status\s*$/ }).first().click();
 			await tidur(1200);
 		},
 	},
-	"adm-09-sandi-diaktifkan": {
+	"adm-101-barang-baru": { ke: tambah },
+	"adm-95-dropdown-cari": {
 		ke: async (h) => {
-			await h.form("User", h.akun["operator@example.com"]);
-			await kartuPengaturan(h);
-		},
-	},
-	"adm-10-tolak-peran": {
-		ke: async (h) => {
-			await h.form("User", h.akun["operator@example.com"]);
-			// Admin no longer sees the Super Admin profile (pengguna.daftar_profil_peran): tick a role outside its two.
-			// The save takes the roles from the role editor's ticks, not the table; without the tick it would save the
-			// cleared profile, so refuse first.
-			await h.page.evaluate(async () => {
-				const ed = cur_frm.roles_editor;
-				if (!ed) throw new Error("no role editor");
-				if (cur_frm.fields_dict.role_profiles) cur_frm.clear_table("role_profiles");
-				else await cur_frm.set_value("role_profile_name", "");
-				ed.disable = 0;
-				ed.show();
-				await new Promise((r) => setTimeout(r, 800));
-				const centang = document.querySelector('input[type="checkbox"][data-unit="Auditor"]');
-				if (!centang) throw new Error("Auditor tick not found");
-				centang.checked = true;
-				centang.dispatchEvent(new Event("change", { bubbles: true }));
-				ed.set_roles_in_table();
-				if (!cur_frm.doc.roles.some((r) => r.role === "Auditor")) throw new Error("Auditor not in roles");
-				cur_frm.save().catch(() => {});
-			});
-			await h.page.waitForSelector(".modal.show .msgprint, .msgprint-dialog.show", { timeout: 15000 });
-			await tidur(1200);
-			h.bersih = () => h.page.evaluate(() => cur_frm.reload_doc()).catch(() => {});
-		},
-	},
-	"adm-11-perusahaan": {},
-	"adm-12-daftar-barang": {},
-	"adm-13-template": { ke: async (h) => { await h.page.locator('[data-fieldname="attributes"]').first().scrollIntoViewIfNeeded().catch(() => {}); await tidur(800); } },
-	"adm-14-varian": {},
-	"adm-15-varian-seal-cap": {
-		ke: async (h) => {
-			await h.page.evaluate(() => erpnext.item.show_single_variant_dialog(cur_frm));
-			await h.page.locator(".modal.show").first().waitFor({ timeout: 15000 });
-			await tidur(1500);
-		},
-	},
-	"adm-16-tabel-packing": {
-		ke: async (h) => {
-			const nama = (await h.satu("Item", { name: "SEAL-CAP-MHG-CKM" })) || (await h.satu("Item", { variant_of: "SEAL-CAP" }));
-			await h.form("Item", nama);
-			await h.page.locator('[data-fieldname="erp_kemasan"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
-			await tidur(1000);
-		},
-	},
-	"adm-17-barang-kemasan": {},
-	"adm-18-pigmen-template": {},
-	"adm-19-pigmen-baru": {
-		ke: async (h) => {
-			const r = await kurang(h, "pigmen");
-			await h.page.evaluate(() => erpnext.item.show_single_variant_dialog(cur_frm));
-			await h.page.locator(".modal.show").first().waitFor({ timeout: 15000 });
-			await tidur(1000);
-			if (r?.nama) await h.page.locator('.modal.show input[data-fieldname="Warna"], .modal.show [data-fieldname="Warna"] input').first().fill(String(r.nama)).catch(() => {});
-			await tidur(1200);
-		},
-	},
-	"adm-20-pigmen-catatan": {
-		ke: async (h) => {
-			const r = await kurang(h, "stok");
-			const nama = r?.nama || (await h.satu("Item", { variant_of: "PIGMEN", disabled: 0 }));
-			await h.form("Item", nama);
-			await h.page.evaluate(() => { cur_frm.dirty(); return cur_frm.save(); });
-			await tidur(3000);
-		},
-	},
-	"adm-21-harga-barang": {
-		ke: async (h) => {
-			const daftar = await h.page.evaluate(() => frappe.db.get_single_value("Selling Settings", "selling_price_list"));
-			await h.page.evaluate((d) => frappe.set_route("List", "Item Price", { price_list: d }), daftar);
-			await h.tenang(2000);
-		},
-	},
-	"adm-22-merek": {},
-	"adm-23-catatan-barang": {
-		ke: async (h) => {
-			const r = (await kurang(h, "kemasan")) || (await kurang(h, "harga"));
-			if (!r) throw new Error("Missing Data lists no product");
-			await h.form("Item", r.nama);
-			await tidur(1500);
-		},
-	},
-	"adm-24-mesin": { ke: (h) => h.klikTeks(".form-tabs .nav-link", /^\s*(Rincian|Details)\s*$/) },
-	"adm-25-mesin-nonaktif": { ke: (h) => h.klikTeks(".form-tabs .nav-link", /^\s*(Rincian|Details)\s*$/) },
-	"adm-26-kapasitas": { ke: async (h) => h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" })) },
-	"adm-27-hasil-hitungan": {
-		ke: async (h) => {
-			await h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" }));
-			// The computed fields sit in a section further down (collapsed when the form opens).
-			const kepala = h.page.locator(".section-head").filter({ hasText: /Hasil hitungan|Computed|Results/i }).first();
-			if (await kepala.count()) {
-				if (await kepala.evaluate((e) => e.classList.contains("collapsed"))) await kepala.click();
-				await kepala.evaluate((e) => e.scrollIntoView({ block: "start" }));
-			} else await h.page.locator('[data-fieldname="pcs_per_hour"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
-			await tidur(1000);
-		},
-	},
-	"adm-28-buat-bom": {
-		ke: async (h) => {
-			await h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" }));
-			// The answer is a toast (show_alert) that leaves after a few seconds: shoot as soon as it shows.
-			const [jawab] = await Promise.all([
-				h.page.waitForResponse((r) => r.url().includes("buat_bom_kapasitas"), { timeout: 180000 }),
-				h.page.locator(".page-actions button:visible").filter({ hasText: /Buat BOM|Make BOMs/ }).first().click(),
-			]);
-			if (!jawab.ok()) throw new Error(`Make BOMs answered ${jawab.status()}`);
-			await tidur(700);
-		},
-	},
-	"adm-29-isi-bom": {
-		ke: async (h) => {
-			const bom = await h.satu("BOM", { item: ["like", "SEAL-CAP-%"], is_default: 1, is_active: 1, docstatus: 1 });
-			await h.form("BOM", bom);
-			await h.page.locator('[data-fieldname="items"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
-			await tidur(800);
-		},
-	},
-	"adm-30-impor-kapasitas": {
-		ke: async (h) => {
-			const csv = join(tmpdir(), "kapasitas-seal-cap.csv");
-			writeFileSync(csv, 'Kode Barang,Mesin,Cycle Time,Cavity,Berat,Runner,Bahan\nSEAL-CAP,Mesin 04,14,20,"0,88",0,BB-SEAL-CAP\nSEAL-CAP,Mesin 14,14,20,"0,88",0,BB-SEAL-CAP\n');
-			const p = h.page;
-			await p.waitForSelector(".list-row-container", { timeout: 30000 }).catch(() => {});
-			await p.locator(".page-actions button:visible").filter({ hasText: /Impor dari Excel|Import from Excel/ }).first().click();
-			await p.locator(".modal.show").first().waitFor({ state: "visible", timeout: 15000 });
-			await tidur(800);
-			await p.locator('.modal.show [data-fieldname="berkas"] button').first().click();
-			const unggah = p.locator(".modal.show .btn-file-upload").filter({ hasText: /Perangkat Saya|My Device/ }).last();
-			await unggah.waitFor({ state: "visible", timeout: 15000 });
-			const [pemilih] = await Promise.all([p.waitForEvent("filechooser"), unggah.click()]);
-			await pemilih.setFiles(csv);
-			await tidur(1200);
-			await p.locator(".modal.show .btn-modal-primary").last().click();
-			await p.waitForFunction(() => document.querySelectorAll(".modal.show").length === 1, null, { timeout: 30000 }).catch(() => {});
-			await tidur(1000);
-			await p.locator(".modal.show .btn-modal-primary").first().click();
-			await p.locator('.modal.show [data-fieldname="hasil"] table').first().waitFor({ state: "visible", timeout: 60000 });
-			await tidur(1000);
-		},
-		crop: ".modal.show .modal-dialog",
-	},
-	"adm-31-alasan-reject": {},
-	"adm-32-gudang": {},
-	"adm-33-stok-awal-kepala": {
-		ke: async (h) => {
-			await h.baru("Stock Reconciliation", { posting_date: iso(), purpose: "Opening Stock" });
-		},
-	},
-	"adm-34-stok-awal-item": {
-		ke: async (h) => {
-			const gudang = await h.satu("Warehouse", { warehouse_name: "Gudang Bahan Baku" });
-			await h.baru("Stock Reconciliation", { purpose: "Opening Stock" }, "items", [
-				{ item_code: "BB-SEAL-CAP", warehouse: gudang, qty: 500, valuation_rate: 13500 },
-				{ item_code: "Karung", warehouse: gudang, qty: 200, valuation_rate: 3500 },
-			]);
-			await h.page.locator('[data-fieldname="items"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
-			await tidur(800);
-		},
-	},
-	"adm-35-saldo-stok": {
-		ke: async (h) => h.laporan("Stock Balance", { warehouse: await h.satu("Warehouse", { warehouse_name: "Gudang Bahan Baku" }) }),
-	},
-	"adm-36-kartu-stok": { ke: (h) => h.laporan("Stock Ledger", { item_code: "BB-SEAL-CAP", from_date: iso(-60), to_date: iso() }) },
-	"adm-37-stok-opname": {
-		ke: async (h) => {
-			const gudang = await h.satu("Warehouse", { warehouse_name: "Gudang Barang Jadi" });
-			const item = (await h.page.evaluate((g) => frappe.db.get_list("Bin", { filters: { warehouse: g, actual_qty: [">", 0] }, fields: ["item_code", "actual_qty"], limit: 1 }), gudang))[0];
-			await h.baru("Stock Reconciliation", { purpose: "Stock Reconciliation" }, "items", [
-				{ item_code: item?.item_code || "CTH-GAYUNG", warehouse: gudang, qty: Math.max(0, (item?.actual_qty || 100) - 5) },
-			]);
-			await h.page.locator('[data-fieldname="items"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
-			await tidur(800);
-		},
-	},
-	"adm-38-beranda-pembelian": {},
-	"adm-39-pemasok": { ke: (h) => h.baru("Supplier", { supplier_name: "PT Biji Plastik Nusantara", supplier_group: "Raw Material" }) },
-	"adm-40-po-isi": {
-		ke: async (h) => {
-			const sup = await h.satu("Supplier", { disabled: 0, supplier_name: ["like", "PT Contoh%"] });
-			const pig = await h.satu("Item", { variant_of: "PIGMEN", disabled: 0 });
-			await h.baru("Purchase Order", { supplier: sup, schedule_date: iso(7) }, "items", [
-				{ item_code: "BB-SEAL-CAP", qty: 500, rate: 13500 },
-				{ item_code: pig, qty: 2, uom: "Kg", rate: 350000 },
-			]);
+			await h.page.locator('.frappe-control[data-fieldname="customer"] .es-combobox, .frappe-control[data-fieldname="customer"] input').locator("visible=true").first().click();
+			await h.page.locator("[role=option]:visible").first().waitFor();
+			await h.page.keyboard.type("contoh");
+			await tidur(2500);
 		},
 	},
 	"adm-41-catatan-lampiran": {
@@ -682,33 +656,251 @@ const RESEP = {
 			await tidur(1500);
 		},
 	},
-	"adm-43-cetak-po-beli": { ke: async (h) => cetak(h, "Purchase Order", await h.satu("Purchase Order", { docstatus: 1 }), "PO Samuel Beli") },
-	"adm-44-penerimaan": {
+	"adm-43-cetak-po-beli": { ke: async (h) => cetak(h, "Purchase Order", (await h.satu("Purchase Order", { docstatus: 1, supplier_name: ["like", "PT Contoh%"] })) || (await h.satu("Purchase Order", { docstatus: 1 })), "PO Samuel Beli") },
+	"adm-97-ekspor-daftar": {
 		ke: async (h) => {
-			await h.form("Purchase Receipt", await h.satu("Purchase Receipt", { docstatus: 1 }));
+			await h.saring("Sales Order", { docstatus: 1, customer_name: ["like", "%Contoh%"] });
+			for (const i of [0, 1]) await h.page.locator(".list-row-checkbox:visible").nth(i).check();
+			await tidur(500);
+			await h.page.locator(".actions-btn-group button:visible").first().click();
+			await tidur(800);
+		},
+	},
+	"adm-98-ekspor-laporan": {
+		ke: async (h) => {
+			await h.laporan("Sales List");
+			await h.page.locator(".menu-btn-group button:visible").first().click();
+			await tidur(800);
+		},
+	},
+	"adm-12-daftar-barang": {
+		ke: (h) => h.saring("Item", { name: ["in", ["CTH-GAYUNG", "CTH-EMBER-10L", "GAYUNG-LUMBA", "SEAL-CAP", "BB-SEAL-CAP", "Karung", "Plastik 35x50", "PIGMEN"]] }),
+	},
+	"adm-13-template": { ke: async (h) => { await h.page.locator('[data-fieldname="attributes"]').first().scrollIntoViewIfNeeded().catch(() => {}); await tidur(800); } },
+	"adm-14-varian": { ke: (h) => h.saring("Item", { variant_of: "GAYUNG-LUMBA" }) },
+	"adm-15-varian-seal-cap": {
+		ke: async (h) => {
+			await h.page.evaluate(() => erpnext.item.show_single_variant_dialog(cur_frm));
+			await h.page.locator(".modal.show").first().waitFor({ timeout: 15000 });
+			await tidur(1500);
+		},
+	},
+	"adm-16-tabel-packing": {
+		ke: async (h) => {
+			const nama = (await h.satu("Item", { name: "SEAL-CAP-MHG-CKM" })) || (await h.satu("Item", { variant_of: "SEAL-CAP" }));
+			await h.form("Item", nama);
+			await h.page.locator('[data-fieldname="erp_kemasan"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
+			await tidur(1000);
+		},
+	},
+	"adm-17-barang-kemasan": {},
+	"adm-18-pigmen-template": {},
+	"adm-19-pigmen-baru": {
+		ke: async (h) => {
+			await h.page.evaluate(() => erpnext.item.show_single_variant_dialog(cur_frm));
+			await h.page.locator(".modal.show").first().waitFor({ timeout: 15000 });
+			await tidur(1000);
+			await h.page.locator('.modal.show input[data-fieldname="Warna"], .modal.show [data-fieldname="Warna"] input').first().fill("Orange").catch(() => {});
+			await tidur(1200);
+		},
+	},
+	"adm-20-pigmen-catatan": {
+		ke: async (h) => {
+			await h.form("Item", "PIGMEN-CKM");
+			await tidur(2000);
+		},
+	},
+	"adm-22-merek": {},
+	"adm-23-catatan-barang": {
+		ke: async (h) => {
+			const r = (await kurang(h, "kemasan")) || (await kurang(h, "harga"));
+			if (!r) throw new Error("Missing Data lists no product");
+			await h.form("Item", r.nama);
+			await tidur(1500);
+		},
+	},
+	"adm-102-harga-barang-baru": {
+		ke: async (h) => {
+			await h.saring("Item Price", { price_list: "Harga Pola 2026" });
+			await tambah(h);
+			for (const [k, v] of Object.entries({ price_list: "Harga Pola 2026", item_code: "CTH-GAYUNG", price_list_rate: 8500 })) {
+				await h.page.evaluate(([k, v]) => { cur_dialog.set_value(k, v); }, [k, v]);
+				await tidur(1500);
+			}
+			await h.page.locator(".modal.show .modal-title").first().click(); // closes the open item list
+			await tidur(800);
+		},
+	},
+	"adm-21-harga-barang": {
+		ke: async (h) => {
+			const daftar = await h.page.evaluate(() => frappe.db.get_single_value("Selling Settings", "selling_price_list"));
+			await h.page.evaluate((d) => frappe.set_route("List", "Item Price", { price_list: d }), daftar);
+			await h.tenang(2000);
+		},
+	},
+	"adm-103-harga-daerah": { ke: hargaDaerah },
+	"adm-104-pilih-pelanggan": {
+		ke: async (h) => {
+			await hargaDaerah(h);
+			await h.page.locator(".erp-hd button").filter({ hasText: /Pilih pelanggan/ }).first().click();
+			await h.page.locator(".modal.show").first().waitFor();
+			await tidur(1500);
+		},
+	},
+	"adm-24-mesin": { ke: (h) => h.klikTeks(".form-tabs .nav-link", /^\s*(Rincian|Detail|Details)\s*$/) },
+	"adm-25-mesin-nonaktif": { ke: (h) => h.klikTeks(".form-tabs .nav-link", /^\s*(Rincian|Detail|Details)\s*$/) },
+	"adm-26-kapasitas": { ke: async (h) => h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" })) },
+	"adm-27-hasil-hitungan": {
+		ke: async (h) => {
+			await h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" }));
+			// The computed fields sit in a section further down (collapsed when the form opens).
+			const kepala = h.page.locator(".section-head").filter({ hasText: /Hasil hitungan|Computed|Results/i }).first();
+			if (await kepala.count()) {
+				if (await kepala.evaluate((e) => e.classList.contains("collapsed"))) await kepala.click();
+				await kepala.evaluate((e) => e.scrollIntoView({ block: "start" }));
+			} else await h.page.locator('[data-fieldname="pcs_per_hour"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
+			await tidur(1000);
+		},
+	},
+	"adm-28-buat-bom": {
+		ke: async (h) => {
+			await h.form("Machine Capacity", await h.satu("Machine Capacity", { item: "SEAL-CAP", workstation: "Mesin 04" }));
+			// The answer is a toast (show_alert) that leaves after a few seconds: shoot as soon as it shows.
+			const [jawab] = await Promise.all([
+				h.page.waitForResponse((r) => r.url().includes("buat_bom_kapasitas"), { timeout: 180000 }),
+				h.page.locator(".page-actions button:visible").filter({ hasText: /Buat Resep Produk|Make BOMs/ }).first().click(),
+			]);
+			if (!jawab.ok()) throw new Error(`Make BOMs answered ${jawab.status()}`);
+			await tidur(700);
+		},
+	},
+	"adm-29-isi-bom": {
+		ke: async (h) => {
+			const bom = await h.satu("BOM", { item: ["like", "SEAL-CAP-%"], is_default: 1, is_active: 1, docstatus: 1 });
+			await h.form("BOM", bom);
 			await h.page.locator('[data-fieldname="items"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
 			await tidur(800);
 		},
 	},
-	"adm-45-faktur-beli": {
+	"adm-30-impor-kapasitas": {
 		ke: async (h) => {
-			await h.form("Purchase Receipt", await h.satu("Purchase Receipt", { docstatus: 1 }));
-			await h.page.evaluate(() => frappe.model.open_mapped_doc({ method: "erpnext.stock.doctype.purchase_receipt.purchase_receipt.make_purchase_invoice", frm: cur_frm }));
-			await h.page.waitForFunction(() => cur_frm?.doctype === "Purchase Invoice", null, { timeout: 30000 });
+			const csv = join(tmpdir(), "kapasitas-seal-cap.csv");
+			writeFileSync(csv, 'Kode Barang,Mesin,Cycle Time,Cavity,Berat,Runner,Bahan\nSEAL-CAP,Mesin 04,14,20,"0,88",0,BB-SEAL-CAP\nSEAL-CAP,Mesin 14,15,20,"0,88",0,BB-SEAL-CAP\n');
+			const p = h.page;
+			await p.waitForSelector(".list-row-container", { timeout: 30000 }).catch(() => {});
+			await p.locator(".page-actions button:visible").filter({ hasText: /Impor dari Excel|Import from Excel/ }).first().click();
+			await p.locator(".modal.show").first().waitFor({ state: "visible", timeout: 15000 });
+			await tidur(800);
+			await p.locator('.modal.show [data-fieldname="berkas"] button').first().click();
+			const unggah = p.locator(".modal.show .btn-file-upload").filter({ hasText: /Perangkat Saya|My Device/ }).last();
+			await unggah.waitFor({ state: "visible", timeout: 15000 });
+			const [pemilih] = await Promise.all([p.waitForEvent("filechooser"), unggah.click()]);
+			await pemilih.setFiles(csv);
 			await tidur(1200);
-			await h.nilai({ bill_no: "INV/BPN/2611/0042", bill_date: iso() });
-			await h.page.locator('[data-fieldname="bill_no"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
+			await p.locator(".modal.show .btn-modal-primary").last().click();
+			await p.waitForFunction(() => document.querySelectorAll(".modal.show").length === 1, null, { timeout: 30000 }).catch(() => {});
+			await tidur(1000);
+			await p.locator(".modal.show .btn-modal-primary").first().click();
+			await p.locator('.modal.show [data-fieldname="hasil"] table').first().waitFor({ state: "visible", timeout: 60000 });
+			await tidur(1000);
+			const berkas = await h.satu("File", { file_name: ["like", "kapasitas-seal-cap%.csv"] });
+			if (berkas) h.jejak.push(["File", berkas]);
+		},
+		crop: ".modal.show .modal-dialog",
+	},
+	"adm-31-alasan-reject": { ke: (h) => h.saring("Reject Reason", { name: ["not like", "LAT%"] }) },
+	"adm-33-stok-awal-kepala": {
+		ke: async (h) => {
+			await h.baru("Stock Reconciliation", { purpose: "Opening Stock", set_posting_time: 1, posting_date: iso(-1) });
+		},
+	},
+	"adm-34-stok-awal-item": {
+		ke: async (h) => {
+			const gudang = await h.satu("Warehouse", { warehouse_name: "Gudang Bahan Baku" });
+			await h.baru("Stock Reconciliation", { purpose: "Opening Stock", set_posting_time: 1, posting_date: iso(-1) }, "items", [
+				{ item_code: "BB-SEAL-CAP", warehouse: gudang, qty: 500, valuation_rate: 13500 },
+				{ item_code: "Karung", warehouse: gudang, qty: 200, valuation_rate: 3500 },
+			]);
+			await h.page.locator('[data-fieldname="items"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
 			await tidur(800);
 		},
 	},
-	"adm-46-pembayaran-beli": {
+	"adm-35-saldo-stok": {
+		ke: async (h) => h.laporan("Stock Balance", { warehouse: await h.satu("Warehouse", { warehouse_name: "Gudang Bahan Baku" }) }),
+	},
+	"adm-36-kartu-stok": { ke: (h) => h.laporan("Stock Ledger", { item_code: "BB-SEAL-CAP", from_date: iso(-60), to_date: iso() }) },
+	"adm-64-nota-penerimaan": {
 		ke: async (h) => {
-			const sup = await h.satu("Supplier", { disabled: 0, supplier_name: ["like", "PT Contoh%"] });
-			await h.baru("Payment Entry", { payment_type: "Pay", party_type: "Supplier", party: sup });
-			await h.nilai({ paid_amount: 6750000 });
+			const gudang = await h.satu("Warehouse", { warehouse_name: "Gudang Bahan Baku" });
+			const pig = await h.satu("Item", { variant_of: "PIGMEN", disabled: 0 });
+			await h.baru("Stock Entry", { stock_entry_type: "Material Receipt", to_warehouse: gudang }, "items", [
+				{ item_code: "BB-SEAL-CAP", qty: 100 },
+				{ item_code: pig, qty: 500 },
+				{ item_code: "Plastik 35x50", qty: 100 },
+				{ item_code: "Karung", qty: 50 },
+			]);
 		},
 	},
-	"adm-47-beranda-penjualan": {},
+	"adm-65-kartu-stok-masuk": {
+		ke: async (h) => {
+			const se = await h.satu("Stock Entry", { docstatus: 1, purpose: "Material Receipt", posting_date: ["<", iso(-14)] });
+			await h.laporan("Stock Ledger", { voucher_no: se, from_date: iso(-90), to_date: iso() });
+		},
+	},
+	"adm-105-kirim-pluit": {
+		ke: async (h) => {
+			await h.page.locator("button:visible").filter({ hasText: "Kirim ke Gudang Pluit" }).first().click();
+			await h.page.waitForFunction(() => cur_frm?.doctype === "Stock Entry" && cur_frm.is_new(), null, { timeout: 30000 });
+			await tidur(1500);
+			await h.baris("items", [{ item_code: "CTH-GAYUNG", qty: 50 }]);
+			await h.tenang(1200);
+		},
+	},
+	"adm-66-transfer-barang": {
+		ke: async (h) => {
+			// The book's example: goods back from Pluit to the factory.
+			const dari = await h.satu("Warehouse", { warehouse_name: "Gudang Pluit" });
+			const ke = await h.satu("Warehouse", { warehouse_name: "Gudang Barang Jadi" });
+			await h.baru("Stock Entry", { stock_entry_type: "Material Transfer", from_warehouse: dari, to_warehouse: ke }, "items", [{ item_code: "CTH-GAYUNG", qty: 50 }]);
+		},
+	},
+	"adm-37-stok-opname": {
+		ke: async (h) => {
+			const gudang = await h.satu("Warehouse", { warehouse_name: "Gudang Barang Jadi" });
+			const item = (await h.page.evaluate((g) => frappe.db.get_list("Bin", { filters: { warehouse: g, actual_qty: [">", 0] }, fields: ["item_code", "actual_qty"], limit: 1 }), gudang))[0];
+			await h.baru("Stock Reconciliation", { purpose: "Stock Reconciliation" }, "items", [
+				{ item_code: item?.item_code || "CTH-GAYUNG", warehouse: gudang, qty: Math.max(0, (item?.actual_qty || 100) - 5) },
+			]);
+			await h.page.locator('[data-fieldname="items"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
+			await tidur(800);
+		},
+	},
+	"adm-39-pemasok": {
+		ke: async (h) => {
+			await h.saring("Supplier", {});
+			await tambah(h);
+			await h.page.evaluate(() => { cur_dialog.set_value("supplier_name", "PT Biji Plastik Nusantara"); });
+			await tidur(1200);
+		},
+	},
+	"adm-40-po-isi": {
+		ke: async (h) => {
+			const sup = await h.satu("Supplier", { disabled: 0, supplier_name: ["like", "PT Contoh%"] });
+			const pig = await h.satu("Item", { variant_of: "PIGMEN", disabled: 0 });
+			await h.baru("Purchase Order", { supplier: sup, schedule_date: iso(7) }, "items", [
+				{ item_code: "BB-SEAL-CAP", qty: 500, rate: 13500 },
+				{ item_code: pig, qty: 2, uom: "Kg", rate: 350000 },
+			]);
+		},
+	},
+	"adm-44-penerimaan": {
+		ke: async (h) => {
+			await h.form("Purchase Receipt", await h.satu("Purchase Receipt", { docstatus: 1, supplier: ["like", "%Contoh%"] }));
+			await h.page.locator('[data-fieldname="items"]').first().evaluate((e) => e.scrollIntoView({ block: "center" }));
+			await tidur(800);
+		},
+	},
+	"adm-106-pelanggan-baru": { ke: tambah },
 	"adm-48-so-baru": {
 		ke: async (h) => {
 			await h.baru("Sales Order", { customer: "Toko Contoh Sejahtera", delivery_date: iso(14) }, "items", [{ item_code: "CTH-GAYUNG", qty: 500 }]);
@@ -716,11 +908,9 @@ const RESEP = {
 	},
 	"adm-49-so-harga-nol": {
 		ke: async (h) => {
-			const r = await kurang(h, "harga");
-			if (!r) throw new Error("no unpriced product");
 			await h.baru("Sales Order", { customer: "Toko Contoh Sejahtera", delivery_date: iso(14) }, "items", [
 				{ item_code: "CTH-GAYUNG", qty: 500 },
-				{ item_code: r.nama, qty: 100 },
+				{ item_code: "GAYUNG-LUMBA-SFT-ORG", qty: 100 }, // no price in any list
 			]);
 			await tidur(2000);
 		},
@@ -735,32 +925,75 @@ const RESEP = {
 		},
 		crop: '.frappe-control[data-fieldname="items"]',
 	},
-	"adm-51-perbarui-item": {
+	"adm-52-cetak-so": { ke: async (h) => cetak(h, "Sales Order", await SO_SEAL(h), "PO Samuel") },
+	"adm-67-surat-jalan": {
 		ke: async (h) => {
-			const so = await SO_SEAL(h);
-			if (!so) throw new Error("no submitted Seal Cap Sales Order");
-			await h.form("Sales Order", so);
-			await h.klikTeks(".page-actions button:visible, .form-inner-toolbar button:visible", /Perbarui Item|Update Items/);
-			await h.page.locator(".modal.show").first().waitFor({ timeout: 15000 });
-			await tidur(1200);
-			await h.page.evaluate(() => {
-				const d = cur_dialog;
-				const f = d.fields_dict.trans_items;
-				f.df.data[0].rate = 20;
-				f.grid.refresh();
-			});
-			await tidur(800);
-			await h.page.locator(".modal.show .btn-modal-primary").last().click();
-			await h.page.waitForSelector(".msgprint-dialog.show, .modal.show .msgprint", { timeout: 15000 });
-			await tidur(1200);
+			const pluit = await h.satu("Warehouse", { warehouse_name: "Gudang Pluit" });
+			await h.baru("Delivery Note", { customer: "Toko Contoh Sejahtera", set_warehouse: pluit }, "items", [{ item_code: "CTH-EMBER-10L", qty: 5 }]);
 		},
 	},
-	"adm-52-cetak-so": { ke: async (h) => cetak(h, "Sales Order", await SO_SEAL(h), "PO Samuel") },
+	"adm-68-surat-jalan-ttd": {
+		ke: async (h) => {
+			const dn = await h.page.evaluate(async () => {
+				const r = await frappe.db.get_list("Delivery Note", { filters: { docstatus: 1 }, fields: ["name"], order_by: "creation desc", limit: 20 });
+				for (const { name } of r) {
+					const n = await frappe.db.count("File", { filters: { attached_to_doctype: "Delivery Note", attached_to_name: name } });
+					if (!n) return name;
+				}
+				return null;
+			});
+			if (!dn) throw new Error("every submitted Delivery Note has an attachment");
+			await h.form("Delivery Note", dn);
+		},
+	},
+	"adm-107-kirim-sebagian": {
+		ke: async (h) => {
+			// A first partial delivery of a sample order (cancelled after the picture), then the second one shows the rest.
+			const buat = "erpnext.selling.doctype.sales_order.sales_order.make_delivery_note";
+			const so = await h.satu("Sales Order", { docstatus: 1, customer_name: ["like", "%Contoh%"], per_delivered: 0, status: ["not in", ["Closed", "Completed"]] });
+			const sj = await h.api(buat, { source_name: so });
+			if (!sj.ok) throw new Error(sj.e);
+			const gudang = await h.satu("Warehouse", { name: ["like", "Gudang Barang Jadi%"], is_group: 0 });
+			sj.x.set_warehouse = gudang;
+			for (const r of sj.x.items) Object.assign(r, { qty: Math.ceil(r.qty / 3), warehouse: gudang });
+			const draf = await h.api("frappe.client.insert", { doc: sj.x });
+			if (!draf.ok) throw new Error(draf.e);
+			h.bersih = () => h.api("frappe.client.cancel", { doctype: "Delivery Note", name: draf.x.name });
+			const kirim = await h.api("frappe.client.submit", { doc: draf.x });
+			if (!kirim.ok) {
+				h.bersih = null;
+				h.jejak.push(["Delivery Note", draf.x.name]);
+				throw new Error(kirim.e);
+			}
+			await h.form("Sales Order", so);
+			await buatDari(h, buat, "Delivery Note");
+		},
+	},
 	"adm-53-faktur-jual": { ke: async (h) => h.form("Sales Invoice", await h.satu("Sales Invoice", { docstatus: 1 })) },
-	"adm-54-riwayat-penjualan": {},
+	"adm-108-pembayaran": {
+		tinggi: 1400,
+		ke: async (h) => {
+			const inv = await h.satu("Sales Invoice", { docstatus: 1, outstanding_amount: [">", 0] });
+			await h.form("Sales Invoice", inv);
+			await h.page.evaluate(() => cur_frm.cscript.make_payment_entry());
+			await h.page.waitForFunction(() => cur_frm?.doctype === "Payment Entry", null, { timeout: 30000 });
+			await h.tenang(1500);
+			await h.page.locator('[data-fieldname="paid_amount"]').first().evaluate((e) => e.scrollIntoView({ block: "start" }));
+			await tidur(800);
+		},
+	},
+	"adm-109-daftar-penjualan": { lebar: 1920, tinggi: 700, ke: (h) => h.laporan("Sales List") },
 	"adm-55-wo-dari-so": {
 		ke: async (h) => {
-			await h.form("Sales Order", await SO_SEAL(h));
+			// A sample order that still has something to make.
+			const r = await h.api("frappe.client.get_list", { doctype: "Sales Order", filters: { docstatus: 1, customer_name: ["like", "%Contoh%"], status: ["not in", ["Closed", "Completed"]] }, limit_page_length: 20 });
+			let so;
+			for (const { name } of r.x) {
+				const sisa = await h.api("erpnext.selling.doctype.sales_order.sales_order.get_work_order_items", { sales_order: name });
+				if (sisa.ok && sisa.x?.length) so = name;
+			}
+			if (!so) throw new Error("every sample order already has its Work Orders");
+			await h.form("Sales Order", so);
 			await h.page.evaluate(() => cur_frm.cscript.make_work_order());
 			await h.page.locator(".modal.show").first().waitFor({ timeout: 20000 });
 			await tidur(1500);
@@ -786,6 +1019,13 @@ const RESEP = {
 			await tidur(2500);
 		},
 	},
+	"adm-62-wo-status": {
+		ke: async (h) => {
+			await h.form("Work Order", await WO_JALAN(h));
+			await h.page.locator(".page-actions .btn-group button, .inner-group-button button").filter({ hasText: /^\s*Status\s*$/ }).first().click();
+			await tidur(1000);
+		},
+	},
 	"adm-59-lantai-produksi": {
 		ke: async (h) => {
 			await lantai(h);
@@ -795,79 +1035,40 @@ const RESEP = {
 	},
 	"adm-60-input-harian-admin": { ke: inputHarian },
 	"adm-61-rencana-aktual": { ke: (h) => h.laporan("Plan vs Actual") },
-	"adm-62-wo-status": {
+	"adm-110-kalender-shift": { ke: kalender, tinggi: 1180 },
+	"adm-111-ubah-tanggal-shift": {
 		ke: async (h) => {
-			await h.form("Work Order", await WO_JALAN(h));
-			await h.page.locator(".page-actions .btn-group button, .inner-group-button button").filter({ hasText: /^\s*Status\s*$/ }).first().click();
+			await kalender(h);
+			await h.page.locator(".erp-js-ubah").nth(11).click();
+			await h.page.locator('.modal.show input[data-fieldname="note"]').waitFor();
 			await tidur(1000);
 		},
 	},
-	"adm-63-beranda-gudang": {},
-	"adm-64-nota-penerimaan": {
-		ke: async (h) => {
-			const gudang = await h.satu("Warehouse", { warehouse_name: "Gudang Bahan Baku" });
-			const pig = await h.satu("Item", { variant_of: "PIGMEN", disabled: 0 });
-			await h.baru("Stock Entry", { stock_entry_type: "Material Receipt", to_warehouse: gudang }, "items", [
-				{ item_code: "BB-SEAL-CAP", qty: 100 },
-				{ item_code: pig, qty: 500 },
-				{ item_code: "Plastik 35x50", qty: 100 },
-				{ item_code: "Karung", qty: 50 },
-			]);
-		},
-	},
-	"adm-65-kartu-stok-masuk": {
-		ke: async (h) => {
-			const se = await h.satu("Stock Entry", { docstatus: 1, purpose: "Material Receipt" });
-			await h.laporan("Stock Ledger", { voucher_no: se, from_date: iso(-90), to_date: iso() });
-		},
-	},
-	"adm-66-transfer-barang": {
-		ke: async (h) => {
-			const dari = await h.satu("Warehouse", { warehouse_name: "Gudang Barang Jadi" });
-			const ke = await h.satu("Warehouse", { warehouse_name: "Gudang Pluit" });
-			await h.baru("Stock Entry", { stock_entry_type: "Material Transfer", from_warehouse: dari, to_warehouse: ke }, "items", [{ item_code: "CTH-GAYUNG", qty: 50 }]);
-		},
-	},
-	"adm-67-surat-jalan": {
-		ke: async (h) => {
-			const pluit = await h.satu("Warehouse", { warehouse_name: "Gudang Pluit" });
-			await h.baru("Delivery Note", { customer: "Toko Contoh Sejahtera", set_warehouse: pluit }, "items", [{ item_code: "CTH-EMBER-10L", qty: 5 }]);
-		},
-	},
-	"adm-68-surat-jalan-ttd": {
-		ke: async (h) => {
-			const dn = await h.page.evaluate(async () => {
-				const r = await frappe.db.get_list("Delivery Note", { filters: { docstatus: 1 }, fields: ["name"], order_by: "creation desc", limit: 20 });
-				for (const { name } of r) {
-					const n = await frappe.db.count("File", { filters: { attached_to_doctype: "Delivery Note", attached_to_name: name } });
-					if (!n) return name;
-				}
-				return null;
-			});
-			if (!dn) throw new Error("every submitted Delivery Note has an attachment");
-			await h.form("Delivery Note", dn);
-		},
-	},
-	"adm-69-dokumen-tanpa-lampiran": { ke: (h) => h.laporan("Missing Documents") },
 	"adm-70-catatan-biaya": {
 		ke: async (h) => {
 			await h.baru("Expense Entry", { posting_date: iso(), category: "Listrik", amount: 2500000, repeat: "Once" });
-			await h.page.locator('select[data-fieldname="repeat"]').first().evaluate((e) => { e.size = e.options.length; e.style.height = "auto"; e.style.position = "relative"; e.style.zIndex = 5; }).catch(() => {});
+			await h.page.locator('.frappe-control[data-fieldname="repeat"] .es-combobox:visible').first().click();
 			await tidur(800);
 		},
 	},
 	"adm-71-gaji-operator": { ke: async (h) => h.form("Expense Entry", await h.satu("Expense Entry", { docstatus: 1, category: "Gaji Operator" })) },
 	"adm-72-biaya-bulanan": { ke: (h) => h.laporan("Monthly Expenses") },
-	"adm-73-data-belum-lengkap": { ke: (h) => h.laporan("Missing Data") },
-	"adm-74-tautan-perbaiki": {
+	"adm-75-siap-order": {
+		lebar: 1920,
 		ke: async (h) => {
-			await h.laporan("Missing Data");
-			await h.page.locator("a.erp-perbaiki").filter({ hasText: /Tambah harga jual|Add a selling price/ }).first().click();
-			await h.page.waitForFunction(() => cur_frm?.doctype === "Item Price", null, { timeout: 20000 });
+			await h.laporan("Order Readiness");
+			// The buckets only: one screen with several statuses.
+			await h.page.locator(".dt-filter:not([disabled]):visible").first().pressSequentially("EMBER");
+			await h.page.keyboard.press("Enter");
 			await tidur(2000);
 		},
 	},
-	"adm-75-siap-order": { ke: (h) => h.laporan("Order Readiness") },
+	"adm-79-lama-produksi": {
+		ke: async (h) => {
+			await h.baru("Item Lead Time", { item_code: "CTH-GAYUNG" });
+			await h.nilai({ capacity_per_day: 5000, buffer_time: 1 });
+		},
+	},
 	"adm-76-perkiraan": {
 		ke: async (h) => {
 			const bulan = new Date();
@@ -889,68 +1090,92 @@ const RESEP = {
 			await tidur(1200);
 		},
 	},
-	"adm-77-jadwal-induk": {
+	"adm-112-impor-pilih": {
 		ke: async (h) => {
-			const mps = await h.satu("Master Production Schedule", {});
-			if (mps) await h.form("Master Production Schedule", mps);
-			else await h.baru("Master Production Schedule", {});
-			await h.klikTeks(".form-tabs .nav-link", /Order Penjualan|Sales Order/).catch(() => {});
+			await h.page.locator('.erp-ie-kartu[data-jenis]').filter({ hasText: "Harga jual" }).first().click();
+			await tidur(1000);
 		},
 	},
-	"adm-78-mrp": {
+	"adm-113-impor-hasil": {
 		ke: async (h) => {
-			const mps = await h.satu("Master Production Schedule", { docstatus: 1 });
-			const gudang = await h.satu("Warehouse", { warehouse_name: "Gudang Barang Jadi" });
-			await h.laporan("Material Requirements Planning Report", mps ? { mps, warehouse: gudang } : {});
+			const p = h.page;
+			await p.locator('.erp-ie-kartu[data-jenis="customer"]').click();
+			const csv = join(tmpdir(), "pelanggan.csv");
+			// One new customer, one that is already there, one refused (an address without its city).
+			writeFileSync(csv, "Nama Pelanggan,Telepon,Alamat,Kota,Daftar Harga\nToko Maju Jaya,0215550101,Jl. Melati 5,Jakarta,\nToko Contoh Sejahtera,,,,\nToko Sinar Baru,,Jl. Kenanga 8,,\n");
+			await p.locator(".erp-ie-langkah button").filter({ hasText: /Pilih file/ }).first().click();
+			await p.locator('.modal.show input[type="file"]').first().setInputFiles(csv);
+			await p.locator(".modal.show .btn-modal-primary").click();
+			await p.locator(".erp-ie .erp-hd-tabel tbody tr").first().waitFor({ timeout: 60000 });
+			await tidur(1200);
+			await p.locator(".erp-ie .erp-hd-tabel").first().evaluate((e) => e.scrollIntoView({ block: "center" }));
+			await tidur(600);
+			// The uploaded file goes away with the picture.
+			const berkas = await h.satu("File", { file_name: ["like", "pelanggan%.csv"] });
+			if (berkas) h.jejak.push(["File", berkas]);
 		},
 	},
-	"adm-79-lama-produksi": {
+	"adm-07-pengguna-baru": {
 		ke: async (h) => {
-			await h.baru("Item Lead Time", { item_code: "CTH-GAYUNG" });
-			await h.nilai({ "Capacity per Day": 5000 }).catch(() => {});
-			await h.nilai({ "Buffer Time": 1 }).catch(() => {});
+			await h.saring("User", {});
+			await tambah(h);
+			await h.page.evaluate(async () => {
+				await cur_dialog.set_value("email", "budi@example.com");
+				await cur_dialog.set_value("first_name", "Budi");
+				await cur_dialog.set_value("new_password", "contoh-saja-123"); // dots on the screen, never saved
+			});
+			await tidur(1200);
 		},
 	},
-	"adm-80-beranda-sdm": {},
-	"adm-81-karyawan-baru": {
+	"adm-08-profil-modul": {
 		ke: async (h) => {
-			await h.baru("Employee", { first_name: "Fajar", gender: "Male", date_of_birth: "1998-04-12", date_of_joining: iso() });
+			// Admin sees only Role Profiles on this tab; the Module Profile follows it (pengguna.profil_modul).
+			await h.form("User", h.akun["operator@example.com"]);
+			await h.page.locator(".form-tabs:visible .nav-link").nth(1).click();
+			await tidur(1200);
 		},
 	},
-	"adm-82-kehadiran": {},
-	"adm-83-hari-libur": {
+	"adm-09-sandi-diaktifkan": {
 		ke: async (h) => {
-			const nama = (await h.satu("Holiday List", { name: ["like", `%${new Date().getFullYear()}%`] })) || (await h.satu("Holiday List", {}));
-			await h.form("Holiday List", nama);
-			await h.page.locator('[data-fieldname="holidays"]').first().evaluate((e) => e.scrollIntoView({ block: "start" })).catch(() => {});
-			await tidur(800);
+			await h.form("User", h.akun["operator@example.com"]);
+			await kartuPengaturan(h);
 		},
 	},
-	"adm-84-pengajuan-cuti": {
+	"adm-51-perbarui-item": {
 		ke: async (h) => {
-			const emp = await h.satu("Employee", { first_name: "Citra" });
-			const jenis = (await h.satu("Leave Type", { name: ["like", "%Tahunan%"] })) || (await h.satu("Leave Type", {}));
-			await h.baru("Leave Application", { employee: emp, leave_type: jenis, from_date: senin(1) });
-			await h.page.evaluate(async (d) => {
-				const t = new Date(d);
-				t.setDate(t.getDate() + 1);
-				await cur_frm.set_value("to_date", t.toISOString().slice(0, 10));
-				await cur_frm.set_value("description", "Acara keluarga");
-				await cur_frm.set_value("status", "Approved");
-			}, senin(1));
-			await tidur(2000);
+			await h.form("Sales Order", await h.satu("Sales Order", { docstatus: 1, customer_name: ["like", "%Contoh%"], status: ["not in", ["Closed", "Completed"]] }));
+			await h.klikTeks(".page-actions button:visible, .form-inner-toolbar button:visible", /Ubah Barang|Update Items/);
+			await h.page.locator(".modal.show").first().waitFor({ timeout: 15000 });
+			await tidur(1500);
 		},
 	},
 	"adm-85-batalkan-amendemen": { ke: async (h) => h.form("Expense Entry", await h.satu("Expense Entry", { docstatus: 2 })) },
-	"adm-86-sa-pengaturan": {},
-	"adm-87-sa-pengaturan-stok": {},
-	"adm-88-sa-selesai": {
+	"adm-73-data-belum-lengkap": { ke: (h) => h.laporan("Missing Data") },
+	"adm-74-tautan-perbaiki": {
 		ke: async (h) => {
-			await h.form("Work Order", await WO_JALAN(h));
-			await garis(h, ".page-actions button:visible >> text=/^\\s*(Selesai|Finish)\\s*$/").catch(() => {});
+			await h.laporan("Missing Data");
+			await h.page.locator("a.erp-perbaiki").filter({ hasText: /Tambah harga jual|Add a selling price/ }).first().click();
+			await h.page.waitForFunction(() => cur_frm?.doctype === "Item Price", null, { timeout: 20000 });
+			await tidur(2000);
 		},
 	},
-	"adm-89-sa-sistem": {},
+	"adm-69-dokumen-tanpa-lampiran": { ke: (h) => h.laporan("Missing Documents") },
+	"adm-114-sa-menu": {
+		ke: async (h) => {
+			// Beranda has no side menu: any list has.
+			await h.saring("Item", {});
+			await h.page.locator(".body-sidebar").getByText("Super Admin", { exact: true }).last().click();
+			await tidur(1000);
+		},
+		crop: ".body-sidebar",
+		tepi: 0,
+	},
+	"adm-32-gudang": {
+		ke: async (h) => {
+			await h.klikTeks(".tree-link", /All Warehouses/);
+			await h.tenang(1500);
+		},
+	},
 	"adm-90-sa-profil-peran": {
 		ke: async (h) => {
 			// The New User dialog (setup.TATA_FORM puts Role Profile in it), never saved.
@@ -961,6 +1186,12 @@ const RESEP = {
 			await h.page.locator('.modal.show input[data-fieldname="first_name"]').fill("Contoh").catch(() => {});
 			await h.page.locator('.modal.show [data-fieldname="role_profiles"] input, .modal.show input[data-fieldname="role_profile_name"]').first().click();
 			await tidur(2000);
+		},
+	},
+	"adm-88-sa-selesai": {
+		ke: async (h) => {
+			await h.form("Work Order", await WO_JALAN(h));
+			await garis(h, ".page-actions button:visible >> text=/^\\s*(Selesai|Finish)\\s*$/").catch(() => {});
 		},
 	},
 };
@@ -994,7 +1225,7 @@ for (const shot of pilihan) {
 	const r = RESEP[shot.id] || {};
 	const crop = Boolean(r.crop || r.area);
 	const context = await browser.newContext({
-		viewport: { width: r.lebar || 1440, height: r.lebar && r.lebar < 500 ? 844 : 900 },
+		viewport: { width: r.lebar || 1440, height: r.tinggi || (r.lebar && r.lebar < 500 ? 844 : 900) },
 		deviceScaleFactor: crop || (r.lebar && r.lebar < 500) ? 2 : 1,
 	});
 	const page = await context.newPage();
@@ -1004,7 +1235,8 @@ for (const shot of pilihan) {
 	h.akun = new Proxy({}, { get: (_, k) => akun[k] || k });
 	try {
 		const user = await masuk(context, shot.user);
-		await page.goto(`${URL}/desk`);
+		// Frappe can answer 500 right after a login (two writes to the same user row): a reload cures it.
+		for (let i = 0; i < 3 && (await page.goto(`${URL}/desk`)).status() >= 500; i++) await tidur(1500);
 		await h.tenang(800);
 		if (!(user in bahasaAsli)) bahasaAsli[user] = await page.evaluate(() => frappe.boot.lang || "en");
 		const mau = r.bahasa || "id";
@@ -1018,6 +1250,7 @@ for (const shot of pilihan) {
 		}
 		await h.ke(shot.url);
 		if (r.ke) await r.ke(h);
+		if (!r.keluar && !h.halaman && (await page.evaluate(() => frappe.boot.lang)) !== mau) throw new Error("another session switched this user's language: take it again");
 		const potret = async () => {
 			const p = h.halaman || page;
 			if (r.area) await p.screenshot({ path: join(GAMBAR, `${shot.id}.png`), clip: r.area });
@@ -1026,7 +1259,7 @@ for (const shot of pilihan) {
 				await loc.waitFor({ state: "visible", timeout: 15000 });
 				const k = await loc.boundingBox();
 				const v = p.viewportSize();
-				const pad = 12;
+				const pad = r.tepi ?? 12;
 				const x = Math.max(0, k.x - pad);
 				const y = Math.max(0, k.y - pad);
 				await p.screenshot({ path: join(GAMBAR, `${shot.id}.png`), clip: { x, y, width: Math.min(v.width - x, k.width + 2 * pad), height: Math.min(v.height - y, k.height + 2 * pad) } });
@@ -1046,6 +1279,8 @@ for (const shot of pilihan) {
 		console.log(`fail ${shot.id}: ${String(e.message || e).split("\n")[0]}`);
 	} finally {
 		if (h.kembalikan) await h.kembalikan().catch(() => {});
+		// A list keeps its filters for the user's next visit: clear them.
+		await page.evaluate(() => frappe.get_route()?.[0] === "List" && cur_list.filter_area.clear()).then(() => h.tenang(800)).catch(() => {});
 		if (h.bersih) await h.bersih().catch(() => {});
 		for (const [dt, nama] of jejak.reverse()) {
 			const d = await h.api("frappe.client.delete", { doctype: dt, name: nama });

@@ -19,6 +19,7 @@ def execute(filters=None):
 	if baris:
 		baris.append(
 			{
+				"total": 1,
 				"customer_name": _("Total"),
 				"amount": sum(flt(r.amount) for r in baris),
 				"sisa": sum(flt(r.sisa) for r in baris),

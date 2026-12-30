@@ -91,13 +91,17 @@ services:
     environment:
       BACKEND: backend:8000
       SOCKETIO: websocket:9000
-      # One site: every request is served as SITE, whatever Host the proxy passes on.
-      FRAPPE_SITE_NAME_HEADER: ${SITE:?set in .env}
+      # Every request is served as SITE, whatever Host the proxy passes on, except one with the training cookie
+      # (configs: situs, below).
+      FRAPPE_SITE_NAME_HEADER: $$erp_situs
       UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
       UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
       UPSTREAM_REAL_IP_RECURSIVE: "off"
       PROXY_READ_TIMEOUT: "120"
       CLIENT_MAX_BODY_SIZE: 50m
+    configs:
+      - source: situs
+        target: /etc/nginx/conf.d/00-erp-situs.conf
     volumes:
       - sites:/home/frappe/frappe-bench/sites
     ports:
@@ -160,6 +164,16 @@ services:
     depends_on:
       configurator:
         condition: service_completed_successfully
+
+# Training mode (erp_internal/latihan.py): an account with Training Mode ticked gets the cookie erp_latihan at sign-in,
+# and its requests go to the training site of `make latihan`. That name is only a folder in `sites`, not an address.
+configs:
+  situs:
+    content: |
+      map $$cookie_erp_latihan $$erp_situs {
+        default "${SITE:?set in .env}";
+        "~." latihan.internal;
+      }
 
 volumes:
   sites:

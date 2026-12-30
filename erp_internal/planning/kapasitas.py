@@ -223,11 +223,14 @@ def buat_bom_kapasitas(nama: str, company: str | None = None) -> dict:
 				"rm_cost_as_per": "Valuation Rate",
 				"erp_mesin": row.workstation,
 				"erp_kapasitas": nama,
+				# `stock_uom` too: left empty, Frappe fills in the site's default unit and checks that one.
 				"items": [
 					{
 						"item_code": b["item_code"],
 						"qty": b["qty"],
-						"uom": frappe.db.get_value("Item", b["item_code"], "stock_uom"),
+						**dict.fromkeys(
+							("uom", "stock_uom"), frappe.db.get_value("Item", b["item_code"], "stock_uom")
+						),
 					}
 					for b in baris
 				],

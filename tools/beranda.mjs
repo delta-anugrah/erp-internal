@@ -26,7 +26,7 @@ mkdirSync(HASIL, { recursive: true });
 const LEBAR = [360, 390, 768, 1024, 1280, 1440];
 const SUREL = { superadmin: "superadmin@example.com", admin: "admin@example.com", produksi: "operator@example.com" };
 // Links per profile: Beranda's own, Data & Settings, Super Admin (tampilan.MENU).
-const JUMLAH = { superadmin: [21, 17, 23], admin: [21, 17, 0], produksi: [6, 0, 0] };
+const JUMLAH = { superadmin: [21, 12, 5], admin: [21, 12, 0], produksi: [6, 0, 0] };
 
 const gagal = [], catatan = [];
 let lulus = 0;

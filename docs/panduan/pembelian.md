@@ -4,11 +4,10 @@
 > tetap langsung tanpa Sales Order (`gudang.md`). Cuma **Admin** yang bisa membuka menu Buying.
 
 Untuk **Admin**. Urutannya: **Purchase Order → Purchase Receipt**. Barang tidak bisa diterima tanpa Purchase Order;
-sistem menolaknya. Menu **Buying** Admin berisi Supplier, Purchase Order, Purchase Receipt, Expense Entry dan Monthly
-Expenses. **Material Request** dan **Purchase Invoice** belum dipakai (Mas Samuel belum minta), jadi cuma ada di menu
-Super Admin.
+sistem menolaknya. Menu **Buying** berisi Purchase Order (PO), Purchase Receipt dan Supplier; biaya ada di menu
+**Costs**. **Material Request** dan **Purchase Invoice** belum dipakai (Mas Samuel belum minta), jadi tidak ada di menu.
 
-Ganti bahasa: klik judul menu di pojok kiri atas menu samping (nama bagian yang terbuka, misalnya **Produksi**), pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
+Ganti bahasa: klik **Delta Anugrah** di pojok kiri atas menu samping, pilih **Bahasa Indonesia**. Nama tombol di sini ditulis seperti
 di tampilan bahasa Inggris.
 
 ## 1. Pesan ke pemasok (Purchase Order)
@@ -27,7 +26,7 @@ di tampilan bahasa Inggris.
 ![Purchase Order](gambar/pembelian-2.png)
 
 **Pigmen** dibeli per **Kg** (satuan beli bawaannya Kg) tapi distok dalam **gram**: pesan `2` Kg, stok bertambah
-2.000 g. Harga per Kg diisi di daftar harga `Harga Bahan Baku` (**Buying → Item Price**, **UOM** `Kg`).
+2.000 g. Harga per Kg diisi di daftar harga `Harga Bahan Baku` (**Data & Settings → Item Price**, **UOM** `Kg`).
 Pigmen dan kemasan harus sudah ada stoknya di **Gudang Bahan Baku** sebelum Produksi mencatat hasil produk
 yang memakainya, kalau tidak pencatatan gagal (`produksi.md` "Pigmen", `admin.md` "Kemasan per produk").
 
@@ -48,7 +47,7 @@ Biasanya dikerjakan Gudang saat truk datang.
 
 ## 3. Tagihan pemasok (Purchase Invoice, belum dipakai)
 
-Belum dipakai dan tidak ada di menu Admin. Kalau nanti perlu, langkahnya:
+Belum dipakai dan tidak ada di menu. Kalau nanti perlu, langkahnya:
 
 1. Di Purchase Receipt: **Create → Purchase Invoice**.
 2. Samakan nomor dan tanggal dengan faktur pemasok (**Supplier Invoice No**, **Supplier Invoice Date**).

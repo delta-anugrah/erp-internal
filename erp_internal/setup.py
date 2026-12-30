@@ -28,6 +28,7 @@ PENGATURAN_SISTEM = {
 	"app_name": "Delta Anugrah",
 	# Frappe's "New updates are available" popup: versions are pinned in versi.json and raised on purpose.
 	"disable_system_update_notification": 1,
+	"enable_combobox_link_field": 1,  # searchable dropdowns (Abel 2026-12-30); public/js/isian.js completes them
 }
 GLOBAL_DEFAULTS = {"default_currency": "IDR", "country": "Indonesia"}
 
@@ -149,6 +150,16 @@ FIELD_MEREK = {
 	"in_list_view": 1,
 }
 
+# Training mode (latihan.py): the account works on the training site instead of the real data.
+FIELD_LATIHAN = {
+	"fieldname": "erp_latihan",
+	"label": "Training Mode",
+	"fieldtype": "Check",
+	"insert_after": "enabled",
+	"description": "Signs in to separate practice data. The real data stays untouched.",
+	"no_copy": 1,
+}
+
 # The machine a Sales Order line is made on: for a `seal_cap.HARGA_MESIN` item the price follows it, and a Work
 # Order made from the line takes it (`seal_cap.py`).
 FIELD_SO_MESIN = {**FIELD_WO_MESIN, "insert_after": "item_code", "allow_on_submit": 0, "in_list_view": 1}
@@ -174,6 +185,9 @@ SATUAN = (
 )
 # Buah: the packing items' stock UOM (a capacity BOM uses 1/560 of a bag per piece).
 SATUAN_KEMASAN = "Buah"
+SATUAN_BAWAAN = "Pcs"
+# ERPNext's own item groups: nothing of ours uses them, and "Raw Material" reads as a second "Bahan Baku".
+GRUP_ERPNEXT = ("Products", "Raw Material", "Services", "Sub Assemblies", "Consumable")
 SATUAN_PECAHAN = ("Kg", "Gram", SATUAN_KEMASAN)  # every other UOM takes whole numbers only
 # A variant keeps its own packings (one colour's Dus holds 3 Gross, another's 5): a template's save then no
 # longer copies its UOM table over its variants'.
@@ -335,49 +349,68 @@ HARGA_TERSEMBUNYI = {"Work Order Item": ("rate", "amount")}
 # and a field moved to sit right after another (`pindah`: field -> the field it follows), written as the DocType's
 # `field_order` like Customize Form does. Fields ERPNext adds later still find their place by `insert_after`.
 # `cepat`: a field shown in the New ... dialog (quick entry: Property Setters `hidden` 0, `allow_in_quick_entry` 1).
+# `saring` (Abel 2026-12-30): all the quick filter boxes above its list, besides the ID and the name (Property Setter
+# `in_standard_filter`). Anything else is found with the Filter button.
 TATA_FORM = {
 	# One row: Customer | Date | Delivery Date. Order Type is always Sales; subcontracting is locked (MODUL_MATI).
 	"Sales Order": {
 		"sembunyi": ("order_type", "is_subcontracted"),
 		"pindah": {"delivery_date": "column_break1"},
+		"saring": ("transaction_date", "status"),
 	},
 	# The rest (Abel 2026-11-27): a lone field moved up into the top row, unused features hidden (no POS, debit
 	# notes, tax withholding, transit warehouses, putaway, inspection or alternative items; IDR only).
-	"Delivery Note": {"pindah": {"set_warehouse": "column_break_10"}},
+	"Delivery Note": {
+		"pindah": {"set_warehouse": "column_break_10"},
+		"saring": ("posting_date", "status"),
+	},
 	"Sales Invoice": {
 		"sembunyi": ("is_pos", "is_debit_note", "apply_tds"),
 		"pindah": {"due_date": "column_break_14"},
+		"saring": ("posting_date", "status"),
 	},
 	"Payment Entry": {
 		"sembunyi": ("book_advance_payments_in_separate_party_account", "apply_tds"),
 		"pindah": {"party_type": "payment_type", "party": "party_type", "party_name": "party"},
+		"saring": ("payment_type", "posting_date"),
 	},
 	"Purchase Order": {
 		"sembunyi": ("is_subcontracted",),
 		"pindah": {"schedule_date": "column_break1", "set_warehouse": "schedule_date"},
+		"saring": ("transaction_date", "status"),
 	},
 	"Purchase Receipt": {
 		"sembunyi": ("apply_putaway_rule", "is_subcontracted"),
 		"pindah": {"set_warehouse": "column_break_12"},
+		"saring": ("posting_date", "status"),
 	},
 	"Purchase Invoice": {
 		"sembunyi": ("apply_tds", "is_subcontracted"),
 		"pindah": {"bill_no": "supplier", "bill_date": "bill_no"},
+		"saring": ("posting_date", "status"),
 	},
 	"Stock Entry": {
 		"sembunyi": ("add_to_transit", "apply_putaway_rule", "inspection_required"),
 		"pindah": {"from_warehouse": "stock_entry_type", "to_warehouse": "posting_time"},
+		"saring": ("stock_entry_type", "posting_date"),
 	},
-	"Stock Reconciliation": {"pindah": {"set_warehouse": "purpose"}},
-	"Work Order": {"sembunyi": ("allow_alternative_item",)},
-	"Item": {"sembunyi": ("allow_alternative_item",)},
+	"Stock Reconciliation": {"pindah": {"set_warehouse": "purpose"}, "saring": ("posting_date",)},
+	"Work Order": {"sembunyi": ("allow_alternative_item",), "saring": ("status",)},
+	"Item": {"sembunyi": ("allow_alternative_item",), "saring": ("item_group",)},
+	"Item Price": {"saring": ("price_list",)},
+	"Material Request": {"saring": ("transaction_date", "status")},
+	"Warehouse": {"saring": ()},
 	# The New Customer dialog asks which price list the customer buys at (harga_daerah.py).
-	"Customer": {"sembunyi": ("default_currency",), "cepat": ("default_price_list",)},
+	"Customer": {
+		"sembunyi": ("default_currency",),
+		"cepat": ("default_price_list",),
+		"saring": ("territory",),
+	},
 	"Supplier": {"sembunyi": ("default_currency",)},
 	"Employee": {"sembunyi": ("middle_name", "salutation")},
 	# The New User dialog asks for the password (Abel 2026-11-27). The form keeps it in its hidden Change Password
 	# section; pengguna.cek_user still refuses it on a Super Admin's account.
-	"User": {"cepat": ("new_password",)},
+	"User": {"cepat": ("new_password",), "saring": ("enabled",)},
 }
 
 
@@ -387,6 +420,7 @@ def pastikan_setup() -> None:
 	_field_aktif()
 	_impor_boleh()
 	_tata_form()
+	_laporan_langsung()
 	_halaman_lama()
 	tampilan.pastikan_peran()  # the Admin role, before IZIN_TAMBAHAN names it
 	if not frappe.is_setup_complete():
@@ -411,6 +445,17 @@ def pastikan_setup() -> None:
 	_kantor()
 	_proyek()
 	tampilan.terapkan()
+
+
+def _laporan_langsung() -> None:
+	"""Stock Balance opens with its rows. ERPNext makes it a background report ("Generate New Report" first), meant for
+	sites with far more stock movements."""
+	frappe.db.set_value(
+		"Report",
+		"Stock Balance",
+		{"prepared_report": 0, "disable_prepared_report_automation": 1},
+		update_modified=False,
+	)
 
 
 def _halaman_lama() -> None:
@@ -481,6 +526,7 @@ def _field_aktif() -> None:
 			"BOM": FIELD_BOM,
 			"Item": [FIELD_PIGMEN, FIELD_KEMASAN],
 			"Brand": [FIELD_MEREK],
+			"User": [FIELD_LATIHAN],
 		},
 		update=True,
 	)
@@ -505,6 +551,52 @@ def _satuan() -> None:
 			)
 		elif frappe.db.get_value("UOM", nama, "must_be_whole_number") != bulat:
 			frappe.db.set_value("UOM", nama, "must_be_whole_number", bulat)
+
+	_satuan_bawaan()
+	_satuan_tersembunyi()
+
+
+def _satuan_bawaan() -> None:
+	"""A new item starts at Pcs. ERPNext's default is "Nos", which reads "Buah" on screen, like our own Buah."""
+	if frappe.db.get_single_value("Stock Settings", "stock_uom") in (None, "", "Nos"):
+		frappe.db.set_single_value("Stock Settings", "stock_uom", SATUAN_BAWAAN)
+	if frappe.db.get_default("stock_uom") in (None, "", "Nos"):
+		frappe.db.set_default("stock_uom", SATUAN_BAWAAN)
+
+
+def _satuan_tersembunyi() -> None:
+	"""Switch off ERPNext's 240 other units (Abampere, Acre, ...), so the unit list holds the factory's own. A unit in
+	use or set as the default stays on (ERPNext refuses a document with a disabled one), and so does one somebody
+	switched on again: `modified` tells (ours is not written)."""
+	with open(frappe.get_app_path("erpnext", "setup", "setup_wizard", "data", "uom_data.json")) as f:
+		bawaan = {u["uom_name"] for u in json.load(f)} - set(SATUAN)
+	uom = frappe.qb.DocType("UOM")
+	mati = set(
+		frappe.qb.from_(uom)
+		.select(uom.name)
+		.where((uom.enabled == 1) & (uom.modified == uom.creation) & uom.name.isin(sorted(bawaan)))
+		.run(pluck=True)
+	)
+	if mati:
+		dipakai = set(frappe.get_all("Item", pluck="stock_uom", distinct=True))
+		dipakai |= {
+			frappe.db.get_default("stock_uom"),
+			frappe.db.get_single_value("Stock Settings", "stock_uom"),
+		}
+		for doctype in ("UOM Conversion Detail", "Item Price"):
+			dipakai |= set(frappe.get_all(doctype, pluck="uom", distinct=True))
+		if mati := mati - dipakai:
+			frappe.db.set_value("UOM", {"name": ("in", sorted(mati))}, "enabled", 0, update_modified=False)
+
+
+def daftar_grup_barang(user=None) -> str:
+	"""Item Group permission_query_conditions: lists and dropdowns leave out ERPNext's own groups while no item uses
+	them (`GRUP_ERPNEXT`, in English or as the site's setup wizard translated them)."""
+	nama = {n for g in GRUP_ERPNEXT for n in (g, frappe._(g, "id"))} - set(GRUP_BARANG)
+	return (
+		f"(`tabItem Group`.name not in ({', '.join(frappe.db.escape(n) for n in sorted(nama))})"
+		" or exists (select 1 from `tabItem` i where i.item_group = `tabItem Group`.name))"
+	)
 
 
 def _pigmen() -> None:
@@ -581,6 +673,18 @@ def _tata_form() -> None:
 				if df.get(prop) != nilai:
 					make_property_setter(
 						doctype, field, prop, nilai, "Check", validate_fields_for_doctype=False
+					)
+		if "saring" in tata:
+			for df in meta.fields:
+				mau = int(df.fieldname in tata["saring"])
+				if int(df.in_standard_filter or 0) != mau:
+					make_property_setter(
+						doctype,
+						df.fieldname,
+						"in_standard_filter",
+						mau,
+						"Check",
+						validate_fields_for_doctype=False,
 					)
 		urutan = [f.fieldname for f in meta.fields]
 		for field, setelah in tata.get("pindah", {}).items():

@@ -107,6 +107,7 @@ erp.input_harian.pasang = function (wrapper) {
 			s.mesin = pilih.value || null;
 			saring();
 		});
+		erp_internal.dropdown(pilih, { label: __("Machine") }).trigger_el.classList.add("erp-ih-mesin");
 		if (s.work_order) {
 			alat.appendChild(el("span", "erp-ih-wo", __("Work Order {0}", [s.work_order])));
 			tombol(__("Show all"), null, () => {
@@ -379,33 +380,42 @@ erp.input_harian.pasang = function (wrapper) {
 		const bar = el("div", "erp-ih-tambah");
 		const t = bar.appendChild(el("button", "btn btn-default btn-xs", __("+ Add date")));
 		t.type = "button";
-		const pilih = el("input", "form-control input-sm");
-		pilih.type = "date";
-		pilih.hidden = true;
-		pilih.setAttribute("aria-label", __("Add date"));
-		bar.appendChild(pilih);
+		const kotak = bar.appendChild(el("div", "erp-ih-tanggal"));
+		kotak.hidden = true;
 		const galat = bar.appendChild(el("span", "erp-ih-galat"));
 		galat.setAttribute("role", "alert");
 		const hari_ini = frappe.datetime.get_today();
+		let pilih;
 		t.addEventListener("click", () => {
-			pilih.min = b.dibuat;
-			pilih.max = hari_ini;
-			pilih.hidden = false;
-			pilih.focus();
-			pilih.showPicker?.();
+			// The app's own calendar, not the browser's. Made on the first click: a week has many of these boxes.
+			pilih ||= frappe.ui.form.make_control({
+				parent: kotak,
+				df: {
+					fieldtype: "Date",
+					fieldname: "tanggal",
+					label: __("Add date"),
+					min_date: b.dibuat ? frappe.datetime.str_to_obj(b.dibuat) : undefined,
+					max_date: frappe.datetime.str_to_obj(hari_ini),
+					change: () => tambah(pilih.get_value()),
+				},
+				only_input: true,
+				render_input: true,
+			});
+			pilih.$input.attr("aria-label", __("Add date"));
+			kotak.hidden = false;
+			pilih.$input.trigger("focus");
 		});
-		pilih.addEventListener("change", () => {
-			const v = pilih.value;
+		const tambah = (v) => {
 			if (!v) return;
-			if (v > hari_ini || (pilih.min && v < pilih.min)) {
-				galat.textContent = __("Pick a date from {0} to {1}.", [tgl(pilih.min || v), tgl(hari_ini)]);
+			if (v > hari_ini || (b.dibuat && v < b.dibuat)) {
+				galat.textContent = __("Pick a date from {0} to {1}.", [tgl(b.dibuat || v), tgl(hari_ini)]);
 				return;
 			}
 			(s.tambahan[b.work_order] ||= new Set()).add(v);
 			const blok = s.data.blok.find((x) => x.work_order === b.work_order);
 			gantiBlok(blok, null, null);
 			cari(b.work_order, `${v}|${s.data.shift[0].nama}`)?.focus();
-		});
+		};
 		return bar;
 	}
 

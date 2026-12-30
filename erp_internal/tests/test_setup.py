@@ -14,6 +14,8 @@ from erp_internal.setup import (
 	MEREK,
 	PENGATURAN_SISTEM,
 	SATUAN,
+	TATA_FORM,
+	daftar_grup_barang,
 	gudang,
 	nama_libur,
 	pastikan_setup,
@@ -102,6 +104,43 @@ class TestSetup(IntegrationTestCase):
 		self.assertTrue(all(frappe.db.exists("Item Group", g) for g in GRUP_BARANG))
 		self.assertTrue(all(frappe.db.exists("UOM", s) for s in SATUAN))
 		self.assertIn(self.pabrik, perusahaan())
+
+	def test_dropdown_dan_filter_ringkas(self):
+		"""Abel 2026-12-30: dropdowns that search, a few quick filters, and a stock report that opens at once."""
+		self.assertEqual(frappe.db.get_default("enable_combobox_link_field"), "1")
+		for doctype, tata in TATA_FORM.items():
+			if "saring" in tata:
+				ada = {f.fieldname for f in frappe.get_meta(doctype).fields if f.in_standard_filter}
+				self.assertEqual(ada, set(tata["saring"]), doctype)
+		self.assertEqual(frappe.db.get_value("Report", "Stock Balance", "prepared_report"), 0)
+
+	def test_satuan_erpnext_disembunyikan(self):
+		"""The unit list holds the factory's units; one in use, or switched on again by hand, stays."""
+		for nama in SATUAN:
+			self.assertEqual(frappe.db.get_value("UOM", nama, "enabled"), 1, nama)
+		# A disabled default stops every BOM and Work Order ("Unit of Measure Nos is disabled").
+		self.assertEqual(frappe.db.get_value("UOM", frappe.db.get_default("stock_uom"), "enabled"), 1)
+		if not frappe.db.exists("UOM", "Acre"):
+			self.skipTest("this site has no ERPNext units")
+		self.assertEqual(frappe.db.get_value("UOM", "Acre", "enabled"), 0)
+		acre = frappe.get_doc("UOM", "Acre")
+		acre.enabled = 1
+		acre.save()
+		pastikan_setup()
+		self.assertEqual(frappe.db.get_value("UOM", "Acre", "enabled"), 1)
+
+	def test_grup_erpnext_disembunyikan(self):
+		"""ERPNext's own item groups leave the dropdown while no item uses them; the factory's stay."""
+		terlihat = set(
+			frappe.db.sql(f"select name from `tabItem Group` where {daftar_grup_barang()}", pluck=True)
+		)
+		self.assertLessEqual(set(GRUP_BARANG), terlihat)
+		kosong = frappe.db.sql(
+			"""select g.name from `tabItem Group` g where g.name in ('Products', 'Raw Material', 'Services')
+			and not exists (select 1 from `tabItem` i where i.item_group = g.name)""",
+			pluck=True,
+		)
+		self.assertFalse(set(kosong) & terlihat)
 
 	def test_perusahaan_lain_dibiarkan(self):
 		# A company without erp_aktif (ERPNext's own test companies) gets nothing from setup.

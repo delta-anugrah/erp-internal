@@ -66,7 +66,7 @@
 //                load gives way to the note
 //   glass        every fixed card's backdrop-filter blurs; every text >= 4.5:1 on its card, light and dark; with
 //                prefers-reduced-transparency (CDP) every card and label is opaque with no backdrop-filter
-// ERP_BENCH (default ~/Desktop/Projects/pabrik-plastik/erp-internal-bench) and ERP_SITE (erp.localhost) are for bench execute.
+// ERP_BENCH (default ~/Desktop/Projects/pabrik-plastik/erp-internal-bench) and ERP_SITE (default: the host of ERP_URL) are for bench execute.
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -79,7 +79,7 @@ const URL = (process.env.ERP_URL || "http://erp.localhost:8002").replace(/\/$/, 
 const SANDI = process.env.ERP_SANDI;
 const HASIL = join(dirname(fileURLToPath(import.meta.url)), "hasil");
 const BENCH = process.env.ERP_BENCH || join(homedir(), "Desktop/Projects/pabrik-plastik/erp-internal-bench");
-const SITUS = process.env.ERP_SITE || "erp.localhost";
+const SITUS = process.env.ERP_SITE || new globalThis.URL(URL).hostname; // the site bench writes to is the one the browser opens
 const KASUS = process.argv.slice(2);
 const jalankan = (nama) => !KASUS.length || KASUS.includes(nama);
 const DASAR = !KASUS.length || KASUS.includes("dasar");

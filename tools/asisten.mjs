@@ -4,7 +4,7 @@
 //   ERP_SANDI=<password> node tools/asisten.mjs
 //
 // Super Admin at 1440 px light and 390 px dark, in the user's own language: bubble, examples, answer with links, steps
-// and hostile text, failure, new chat, Esc, no sideways scroll; Produksi gets no bubble without a key. Screenshots: tools/hasil/asisten-*.png. Exit code 1 on failure.
+// and hostile text, a table, the Excel and PDF buttons, the panel's size, contrast, failure, new chat, Esc, no sideways scroll; Produksi gets no bubble without a key. Screenshots: tools/hasil/asisten-*.png. Exit code 1 on failure.
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,6 +28,10 @@ const JAWAB = [
 	"1. Buka [[Sales Order]], klik **Buat**.",
 	"2. Pilih **Surat Jalan**, isi **Gudang Asal**.",
 	"- Stok kurang? Lihat [[Stock Balance]].",
+	"| Barang | Stok | Catatan |",
+	"|---|---:|---|",
+	"| **Ember** 10 L | 1.250.000 | <img src=x onerror=window.kena=1> |",
+	"| Gayung | 75 | [[Bin]] |",
 	"[[Bukan Halaman]] <img src=x onerror=window.kena=1> [x](javascript:alert(1))",
 ].join("\n");
 
@@ -48,11 +52,20 @@ async function jalan(email, { lebar, tema }) {
 	const context = await browser.newContext({ viewport: { width: lebar, height: lebar < 768 ? 844 : 900 } });
 	const page = await context.newPage();
 	const galat = [];
-	page.on("console", (m) => m.type() === "error" && galat.push(m.text()));
+	// Not ours: a server without the socket.io process, and the PDF this check lets fail.
+	const biasa = (m) => /socket\.io|asisten\.unduh/.test(m.text() + m.location().url);
+	page.on("console", (m) => m.type() === "error" && !biasa(m) && galat.push(m.text()));
 	page.on("pageerror", (e) => galat.push(String(e)));
 	await masuk(page, email);
 	let diminta = [];
-	let balas = { jawab: JAWAB };
+	let balas = { jawab: JAWAB, dokumen: [{ judul: "Stok <b>barang jadi</b>", token: "x".repeat(40) }] };
+	let unduhan = [];
+	await page.route("**/api/method/erp_internal.asisten.unduh**", async (route) => {
+		const q = new URLSearchParams(route.request().url().split("?")[1]);
+		unduhan.push(q);
+		if (q.get("jenis") === "pdf") return route.fulfill({ status: 417, json: {} });
+		await route.fulfill({ body: "isi", contentType: "application/octet-stream" });
+	});
 	await page.route("**/api/method/erp_internal.asisten.tanya", async (route) => {
 		diminta.push(new URLSearchParams(route.request().postData()));
 		await new Promise((ok) => setTimeout(ok, 300));
@@ -89,7 +102,44 @@ async function jalan(email, { lebar, tema }) {
 	cek(`${nama}: steps`, (await page.locator(".erp-as-butir").count()) === 3);
 	const aman = await page.evaluate(() => !window.kena && !document.querySelector(".erp-as-log img"));
 	cek(`${nama}: text stays text`, aman);
+	const t = await page.evaluate(() => ({
+		baris: document.querySelectorAll(".erp-as-tabel tr").length,
+		kepala: [...document.querySelectorAll(".erp-as-tabel th")].map((e) => e.className).join(),
+		angka: document.querySelectorAll(".erp-as-tabel td.erp-as-angka").length,
+	}));
+	cek(`${nama}: table`, t.baris === 3 && t.kepala === ",erp-as-angka," && t.angka === 2, JSON.stringify(t));
+	const [berkas] = await Promise.all([page.waitForEvent("download"), page.locator(".erp-as-dokumen button").first().click()]);
+	cek(`${nama}: Excel button`, /\.xlsx$/.test(berkas.suggestedFilename()), berkas.suggestedFilename());
 	await page.screenshot({ path: join(HASIL, `asisten-${nama}-jawab.png`) });
+	await page.locator(".erp-as-dokumen button").nth(1).click();
+	await page.waitForFunction(() => document.querySelector(".erp-as-unduh-galat").textContent);
+	cek(`${nama}: PDF button asks for a PDF and says when it fails`, unduhan[1].get("jenis") === "pdf");
+	const catatan = await page.locator(".erp-as-catatan").innerText();
+	cek(`${nama}: notice`, ["Dijawab oleh AI.", "Answered by AI."].includes(catatan), catatan);
+	// WCAG contrast of the text on its background: both bubbles, the notice and the placeholder.
+	const kontras = await page.evaluate(() => {
+		const rgb = (c) => c.match(/[\d.]+/g).map(Number);
+		const terang = (c) => {
+			const [r, g, b] = c.slice(0, 3).map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+			return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+		};
+		const latar = (e) => {
+			for (; e; e = e.parentElement) {
+				const c = rgb(getComputedStyle(e).backgroundColor);
+				if (c.length < 4 || c[3] === 1) return c;
+			}
+			return [255, 255, 255];
+		};
+		const banding = (e, semu) => {
+			const [a, b] = [terang(rgb(getComputedStyle(e, semu).color)), terang(latar(e))].sort((x, y) => y - x);
+			return +((a + 0.05) / (b + 0.05)).toFixed(2);
+		};
+		const q = (s) => document.querySelector(`.erp-as ${s}`);
+		return [q(".erp-as-assistant p"), q(".erp-as-user"), q(".erp-as-assistant a"), q(".erp-as-catatan")]
+			.map((e) => banding(e))
+			.concat(banding(q("textarea"), "::placeholder"));
+	});
+	cek(`${nama}: contrast 4.5 or more`, kontras.every((k) => k >= 4.5), kontras.join(", "));
 
 	const isian = page.locator(".erp-as textarea");
 	await isian.fill("lalu?");
@@ -106,10 +156,11 @@ async function jalan(email, { lebar, tema }) {
 		const p = document.querySelector(".erp-as").getBoundingClientRect();
 		return {
 			samping: document.documentElement.scrollWidth > innerWidth || document.querySelector(".erp-as-log").scrollWidth > document.querySelector(".erp-as-log").clientWidth,
+			ukuran: innerWidth < 768 ? p.width === innerWidth && p.height === innerHeight : p.width === 560 && p.height === Math.min(860, innerHeight - 40),
 			dalam: p.left >= 0 && p.right <= innerWidth && p.top >= 0 && p.bottom <= innerHeight,
 		};
 	});
-	cek(`${nama}: fits the screen`, !ukuran.samping && ukuran.dalam, JSON.stringify(ukuran));
+	cek(`${nama}: fits the screen`, !ukuran.samping && ukuran.dalam && ukuran.ukuran, JSON.stringify(ukuran));
 
 	await page.locator(".erp-as-pesan a").first().click();
 	await page.waitForTimeout(500);

@@ -1,1280 +1,1403 @@
 ---
 judul: Manual Admin
 aplikasi: ERP Internal PT Delta Anugrah
-peran: Admin (lampiran: Super Admin)
-versi_aplikasi: v0.0.2
-edisi: Draf 1, November 2026
+peran: Admin
+versi: v0.0.7
+edisi: Edisi 3, Desember 2026
+tinggi_gambar: 70mm
+bab_menyambung: ya
 ---
 
 # Manual Admin
 
-**ERP Internal PT Delta Anugrah**
-
 | | |
 |---|---|
-| Untuk | Pemilik, kepala bagian, dan staf kantor pabrik dengan akun **Admin** |
-| Lampiran | Tugas khusus **Super Admin** (tim IT) |
-| Versi aplikasi | v0.0.2 |
-| Edisi | Draf 1, November 2026 |
-| Disusun oleh | Tim ERP Internal |
+| Untuk | Admin pabrik, termasuk yang baru pertama kali memakai aplikasi |
+| Isi | Semua halaman dan tombol yang dipakai Admin |
 
-> **Cara memakai buku ini.** Bab 1 sampai 4 dibaca sekali saat mulai. Bab 5 sampai 8 dipakai saat mengisi data
-> awal (barang, mesin, stok awal). Bab 9 sampai 16 adalah kerja harian, mingguan, dan bulanan. Bab 19 berisi
-> tanya jawab "Kalau ... maka ...".
+> **Cara memakai buku ini.** Baca Bab 1 sampai 5 sekali di awal. Bab 6 sampai 9 dipakai waktu mengisi data awal.
+> Bab 10 sampai 14 adalah pekerjaan sehari-hari. Kalau ada masalah, buka Bab 20.
 
 ---
 
 ## Daftar isi
 
-1. [Mengenal aplikasi dan peran](#1-mengenal-aplikasi-dan-peran)
-2. [Masuk, bahasa, sandi, dan menu](#2-masuk-bahasa-sandi-dan-menu)
-3. [Akun pengguna](#3-akun-pengguna)
-4. [Data perusahaan](#4-data-perusahaan)
-5. [Data barang](#5-data-barang)
-6. [Mesin, kapasitas, dan resep (BOM)](#6-mesin-kapasitas-dan-resep-bom)
-7. [Gudang, stok awal, dan stok opname](#7-gudang-stok-awal-dan-stok-opname)
-8. [Pembelian](#8-pembelian)
-9. [Penjualan](#9-penjualan)
-10. [Perintah produksi dan pemantauan](#10-perintah-produksi-dan-pemantauan)
-11. [Gudang harian dan surat jalan](#11-gudang-harian-dan-surat-jalan)
-12. [Lampiran dan Dokumen Tanpa Lampiran](#12-lampiran-dan-dokumen-tanpa-lampiran)
-13. [Biaya dan Biaya Bulanan](#13-biaya-dan-biaya-bulanan)
-14. [Data Belum Lengkap](#14-data-belum-lengkap)
-15. [Siap Order dan rencana produksi bulanan](#15-siap-order-dan-rencana-produksi-bulanan)
-16. [SDM: karyawan, absen, dan cuti](#16-sdm-karyawan-absen-dan-cuti)
-17. [Membatalkan dan memperbaiki dokumen](#17-membatalkan-dan-memperbaiki-dokumen)
-18. [Jadwal kerja Admin](#18-jadwal-kerja-admin)
-19. [Kalau ... maka ... (tanya jawab)](#19-kalau--maka--tanya-jawab)
-20. [Daftar istilah](#20-daftar-istilah)
-21. [Siapa yang dihubungi](#21-siapa-yang-dihubungi)
-22. [Lampiran A: Super Admin](#lampiran-a-super-admin)
+1. [Mengenal aplikasi](#1-mengenal-aplikasi)
+2. [Masuk, bahasa, dan password](#2-masuk-bahasa-dan-password)
+3. [Beranda, menu, dan asisten](#3-beranda-menu-dan-asisten)
+4. [Daftar dan isian](#4-daftar-dan-isian)
+5. [Dokumen, foto, cetak, dan Excel](#5-dokumen-foto-cetak-dan-excel)
+6. [Data barang](#6-data-barang)
+7. [Harga](#7-harga)
+8. [Mesin, kapasitas, dan resep](#8-mesin-kapasitas-dan-resep)
+9. [Stok dan gudang](#9-stok-dan-gudang)
+10. [Pembelian](#10-pembelian)
+11. [Penjualan](#11-penjualan)
+12. [Produksi](#12-produksi)
+13. [Biaya](#13-biaya)
+14. [Siap Order dan perkiraan](#14-siap-order-dan-perkiraan)
+15. [Impor dari Excel](#15-impor-dari-excel)
+16. [Pengguna](#16-pengguna)
+17. [Mengubah dan membatalkan dokumen](#17-mengubah-dan-membatalkan-dokumen)
+18. [Memeriksa data yang kurang](#18-memeriksa-data-yang-kurang)
+19. [Jadwal kerja Admin](#19-jadwal-kerja-admin)
+20. [Tanya jawab](#20-tanya-jawab)
+21. [Yang belum ada dan yang tidak dipakai](#21-yang-belum-ada-dan-yang-tidak-dipakai)
+22. [Daftar istilah](#22-daftar-istilah)
+23. [Siapa yang dihubungi](#23-siapa-yang-dihubungi)
 
 ---
 
-## 1. Mengenal aplikasi dan peran
+## 1. Mengenal aplikasi
 
-Aplikasi ini mencatat seluruh kegiatan pabrik dalam satu tempat: barang, stok, pembelian, penjualan, produksi,
-biaya, dan karyawan. Aplikasi dipakai untuk **satu perusahaan**, PT Delta Anugrah.
+Aplikasi ini mencatat kegiatan pabrik di satu tempat: pesanan, pembelian, stok, produksi, pengiriman, tagihan, dan
+biaya.
 
-Ada tiga peran:
+### 1.1 Satu pesanan dari awal sampai lunas
+
+| Urutan | Di pabrik | Di aplikasi | Bab |
+|---|---|---|---|
+| 1 | Pelanggan memesan | **Pesanan Penjualan (SO)** | 11.2 |
+| 2 | Bahan dipesan ke pemasok | **Pesanan Pembelian (PO)** | 10.2 |
+| 3 | Bahan datang | **Penerimaan Barang** | 10.4 |
+| 4 | Mesin disuruh jalan | **Perintah Produksi (WO)** | 12.1 |
+| 5 | Mesin menghasilkan barang | **Input Harian** (diisi Produksi) | 12.5 |
+| 6 | Barang dikirim | **Surat Jalan (DO)** | 11.5 |
+| 7 | Pelanggan ditagih | **Invoice Penjualan** | 11.7 |
+| 8 | Pelanggan membayar | **Pembayaran** | 11.8 |
+
+Kalau bahan masih cukup, langkah 2 dan 3 dilewati. Kalau barang jadi masih ada di gudang, langsung ke langkah 6.
+
+### 1.2 Dua peran
 
 | Peran | Untuk siapa | Yang bisa dilakukan |
 |---|---|---|
-| **Produksi** | Operator dan petugas pabrik | Mencatat hasil produksi dan mengganti status mesin. Selebihnya hanya melihat |
-| **Admin** | Pemilik dan kepala bagian | Pesanan, pembelian, gudang, barang, mesin, perintah produksi, biaya, karyawan, pengguna, perusahaan |
-| **Super Admin** | Tim IT | Semua yang dilakukan Admin, ditambah pengaturan usaha dan pengaturan sistem (Lampiran A) |
+| **Produksi** | Petugas pabrik | Mencatat hasil produksi dan mengganti status mesin |
+| **Admin** | Pemilik, kepala, dan staf kantor | Semua yang ada di buku ini |
 
-**Pembagian kerja dengan Produksi.** Admin membuat perintah produksi dan memantau hasilnya. Hasil produksi diisi
-oleh petugas pabrik di Input Harian. Admin melihat hasil tersebut, tetapi tidak mengubahnya.
+Admin membuat perintah produksi dan melihat hasilnya. Angka hasil produksi diisi oleh akun Produksi.
 
-**Aturan dasar yang berlaku di seluruh aplikasi:**
+### 1.3 Empat aturan yang selalu berlaku
 
-- **Stok tidak boleh minus.** Barang harus diterima dulu sebelum dipakai atau dikirim.
-- **Dokumen kertas wajib difoto.** Pesanan, faktur, penerimaan, dan pembayaran harus punya lampiran sebelum dikirim
-  (Bab 12).
-- **Simpan dulu, lalu Kirim.** **Simpan** menyimpan draf. **Kirim** mengesahkan dokumen, dan baru saat itu stok atau
-  uang tercatat.
-- **Salah setelah dikirim?** Klik **Batalkan**, lalu **Amendemen** (Bab 17).
+1. **Simpan berarti draf, Konfirmasi berarti resmi.** Stok dan tagihan baru berubah sesudah **Konfirmasi**.
+2. **Stok tidak boleh minus.** Catat barang masuk dulu, baru barang itu bisa dipakai atau dikirim.
+3. **Dokumen kertas perlu foto.** Beberapa dokumen ditolak kalau fotonya belum dilampirkan (Bab 5.2).
+4. **Jangan mengetik ulang.** Buka dokumen sebelumnya, klik **Buat**, lalu pilih dokumen berikutnya. Isinya ikut
+   terbawa.
+
+### 1.4 Mulai dari kosong
+
+Kalau aplikasi belum punya data, isi dengan urutan ini. Data yang sudah ada tidak perlu diisi lagi.
+
+| Urutan | Yang diisi | Bab |
+|---|---|---|
+| 1 | Bahan baku, kemasan, dan pigmen | 6 |
+| 2 | Produk beserta variannya | 6 |
+| 3 | Stok awal | 9.2 |
+| 4 | Tabel **Kemasan** di setiap produk | 6.5 |
+| 5 | Harga jual dan harga beli | 7 |
+| 6 | **Kapasitas Mesin**, lalu **Buat Resep Produk** | 8 |
+| 7 | **Lama Produksi Barang** | 14.2 |
+| 8 | Pemasok dan pelanggan | 10.1, 11.1 |
+| 9 | Biaya **Gaji Operator** | 13.2 |
+| 10 | Akun pengguna | 16.1 |
+
+Sesudah itu, buka **Data Belum Lengkap** untuk melihat apa yang masih kurang (Bab 18.1).
+
+> **Tips.** Data yang banyak lebih cepat dimasukkan lewat **Impor dari Excel** (Bab 15).
 
 ---
 
-## 2. Masuk, bahasa, sandi, dan menu
+## 2. Masuk, bahasa, dan password
 
-### 2.1 Masuk ke aplikasi
+### 2.1 Masuk
 
-1. Buka alamat aplikasi di browser (Chrome disarankan).
-2. Ketik **email** dan **sandi**.
-3. Klik **Continue**.
+1. Buka alamat aplikasi di browser, misalnya Chrome. Halamannya berjudul **Masuk**.
+2. Isi **Email** dan **Password**.
+3. Klik **Lanjutkan**. Kalau layarnya berbahasa Inggris, tulisannya **Continue**.
 
-![Halaman masuk dan versi aplikasi di bawah kotak](gambar/adm-01-login.png)
+![Halaman masuk, dengan nomor versi di bawah kotaknya](gambar/adm-01-login.png)
 
-Tulisan kecil di bawah kotak masuk (misalnya `v0.0.2`) adalah versi aplikasi. Sebutkan versi ini saat melaporkan
-masalah.
+Tulisan kecil di bawah kotak, misalnya `v0.0.7`, adalah versi aplikasi. Sebutkan versi ini waktu melaporkan masalah.
+
+Lupa password? Minta Admin lain menggantinya (Bab 16.2).
 
 ### 2.2 Mengganti bahasa
 
-1. Klik **judul menu** di pojok kiri atas menu samping (nama bagian yang sedang terbuka).
-2. Pilih **Bahasa Indonesia**. Halaman dimuat ulang dalam Bahasa Indonesia.
+1. Klik **Delta Anugrah** di pojok kiri atas menu.
+2. Klik **Bahasa Indonesia** atau **English**. Yang tampil hanya bahasa yang sedang tidak dipakai. Halaman dimuat ulang.
 
-Untuk kembali, pilih **English** di tempat yang sama.
+Pilihan yang sama ada di tombol nama Anda di Beranda. Buku ini memakai tulisan dari tampilan Bahasa Indonesia.
 
-![Menu judul dengan pilihan Bahasa Indonesia](gambar/adm-02-ganti-bahasa.png)
+### 2.3 Tombol nama Anda
 
-### 2.3 Mengganti sandi sendiri
+Di Beranda, klik tombol dengan nama depan Anda di bagian atas. Isinya pilihan bahasa, **Pengaturan**, **Muat ulang**,
+dan **Keluar**.
 
-1. Klik **nama Anda** di pojok kiri bawah, pilih **Pengaturan**.
-2. Di bagian **Profil**, klik **Ubah Kata sandi**.
-3. Ketik sandi baru di **Atur Kata Sandi Baru** (minimal 8 karakter).
-4. Biarkan centang **Keluar dari semua perangkat setelah mengubah kata sandi**, lalu klik **Ubah Kata sandi**.
+### 2.4 Mengganti password sendiri
 
-Sesi yang sedang dipakai tetap masuk. Perangkat lain otomatis keluar. Versi aplikasi juga tertera di bagian bawah
-menu kiri jendela Pengaturan.
+1. Klik tombol nama Anda, pilih **Pengaturan**.
+2. Di bagian **Profil**, klik **Ganti Password**.
+3. Ketik password baru di **Isi Password Baru**. Password yang mudah ditebak ditolak.
+4. Biarkan centang **Keluar dari semua perangkat setelah mengubah password**, lalu klik **Ganti Password**.
 
-![Jendela Pengaturan, Ubah Kata sandi](gambar/adm-03-ubah-sandi.png)
+Nama dan foto profil juga diganti di bagian **Profil**.
 
-### 2.4 Menu kiri
+---
 
-| Menu | Isinya |
+## 3. Beranda, menu, dan asisten
+
+### 3.1 Beranda
+
+**Beranda** adalah halaman pertama sesudah masuk. Dari halaman lain, klik **Beranda** di menu kiri untuk kembali.
+
+Pilih susunannya di **Tampilan**. Pilihan terakhir diingat untuk akun Anda.
+
+- **Alur Kerja**: menu disusun menurut urutan kerja, dari **Terima Pesanan**, **Cek dan Beli Bahan**, **Produksi**,
+  **Kirim**, sampai **Tagih**. Tombol biru adalah yang paling sering dipakai. Cocok untuk yang baru belajar.
+- **Kelompok**: menu disusun menurut bagian, sama seperti menu kiri.
+
+![Beranda dengan tampilan Alur Kerja](gambar/adm-91-beranda-alur.png)
+
+### 3.2 Arti angka di Beranda
+
+| Di kartu | Yang dihitung |
 |---|---|
-| **Lantai Produksi** | Gambar 3D semua mesin dan statusnya |
-| **Input Harian** | Hasil produksi per shift (Admin hanya melihat) |
-| **Stok** | Barang, Mutasi Stok, Surat Jalan, Gudang, Saldo Stok, Kartu Stok, Merek, Dokumen Tanpa Lampiran |
-| **Penjualan** | Pelanggan, Pesanan Penjualan, Surat Jalan, Riwayat Penjualan |
-| **Pembelian** | Pemasok, Pesanan Pembelian, Penerimaan Barang, Catatan Biaya, Biaya Bulanan |
-| **Produksi** | Perintah Produksi, Rencana vs Aktual, Kapasitas Mesin, Kalender Shift (Seal Cap), Mesin, Jadwal Produksi Induk, Siap Order, Resep Produk (BOM), Perkiraan Penjualan, Lama Produksi Barang |
-| **Proyek** | Belum dipakai di pabrik |
-| **SDM** | Karyawan, absen, shift, hari libur, cuti |
-| **Pengaturan** | Pengguna, Perusahaan, Stok Awal & Stok Opname, Alasan Reject, Data Belum Lengkap |
+| **Pesanan Penjualan (SO)** | Pesanan resmi yang belum terkirim semua |
+| **Pesanan Pembelian (PO)** | Pesanan ke pemasok yang belum diterima semua |
+| **Surat Jalan (DO)**, **Penerimaan Barang** | Dokumen yang masih draf |
+| **Invoice Penjualan** | Invoice yang belum lunas |
+| **Perintah Produksi (WO)** | Perintah yang sedang jalan |
+| **Lantai Produksi** | Mesin yang sedang jalan |
+| **Input Harian** | Shift kemarin yang belum diisi |
+| **Siap Order** | Barang yang aman dan yang masih perlu ditindaklanjuti |
+| **Pelanggan**, **Pemasok**, **Barang** | Jumlah yang aktif di daftar |
 
-![Menu kiri akun Admin](gambar/adm-04-menu-kiri.png)
+### 3.3 Mencari menu
 
-Klik judul untuk membuka daftar halamannya, klik lagi untuk menutup. Modul yang tidak dipakai pabrik (misalnya CRM
-dan Aset) dikunci dan tidak ditampilkan. Halaman yang belum dipakai (faktur, pembayaran, permintaan barang, MRP,
-absen masuk/pulang, jenis shift) hanya ada di menu Super Admin (Lampiran A).
+Ketik nama halaman di kotak **Cari menu**, misalnya `harga`. Klik hasilnya, atau tekan **Enter** untuk membuka hasil
+pertama. Tekan **Esc** untuk mengosongkan.
 
-### 2.5 Beranda dan kartu
+### 3.4 Menu kiri
 
-Setiap bagian punya **Beranda** berisi kartu. Setiap kartu memuat ikon, judul, angka, dan satu kalimat penjelasan,
-misalnya kartu **Barang**: "Produk, bahan, dan kemasan". Kalau ragu, baca kalimatnya, lalu klik kartunya.
+Klik nama kelompok untuk membuka isinya.
 
-![Beranda Stok dengan kartu-kartu](gambar/adm-05-beranda-stok.png)
+| Kelompok | Isinya |
+|---|---|
+| **Setiap Hari** | Lantai Produksi, Input Harian, Siap Order |
+| **Penjualan** | Pesanan Penjualan (SO), Surat Jalan (DO), Invoice Penjualan, Pembayaran, Daftar Penjualan, Pelanggan |
+| **Pembelian** | Pesanan Pembelian (PO), Penerimaan Barang, Pemasok |
+| **Produksi** | Perintah Produksi (WO), Rencana vs Aktual, Kalender Shift |
+| **Stok** | Barang, Saldo Stok, Kartu Stok, Mutasi Stok |
+| **Biaya** | Catatan Biaya, Biaya Bulanan |
+| **Data & Pengaturan** | Lihat Bab 3.5 |
 
-### 2.6 Menu Pengaturan
+### 3.5 Data & Pengaturan
 
-Beranda **Pengaturan** memuat kartu **Pengguna**, **Perusahaan**, **Stok Awal & Stok Opname**, **Alasan Reject**,
-dan **Data Belum Lengkap**.
+Isinya halaman yang jarang diubah. Di Beranda, kelompok ini punya halaman sendiri.
 
-![Beranda Pengaturan](gambar/adm-06-beranda-pengaturan.png)
+| Bagian | Halaman |
+|---|---|
+| **Barang dan Mesin** | Harga Barang, Harga per Daerah, Resep Produk (BOM), Kapasitas Mesin, Mesin |
+| **Stok dan Rencana** | Stok Opname, Impor dari Excel, Perkiraan Penjualan, Lama Produksi Barang |
+| **Pengecekan dan Akun** | Data Belum Lengkap, Dokumen Tanpa Lampiran, Pengguna |
 
-> **Catatan.** Halaman pengaturan usaha (Pengaturan Stok, Penjualan, Pembelian, Manufaktur, dan lainnya) hanya ada
-> di menu Super Admin. Kalau perlu diubah, hubungi Super Admin.
+![Halaman Data & Pengaturan](gambar/adm-94-data-pengaturan.png)
 
----
+Tiga halaman yang sangat jarang dibuka tidak ada di menu. Bukanya dengan mengetik alamat ini di belakang alamat
+aplikasi:
 
-## 3. Akun pengguna
+| Halaman | Alamat | Bab |
+|---|---|---|
+| **Merek** | `/desk/brand` | 6.7 |
+| **Alasan Reject** | `/desk/reject-reason` | 8.6 |
+| **Riwayat Penjualan** | `/desk/sales-history` | 14.4 |
 
-### 3.1 Membuat akun baru
+### 3.6 Asisten
 
-1. Buka **Pengaturan**, klik kartu **Pengguna**, lalu **+ Tambah Pengguna**.
-2. Isi **Email** dan **Nama Depan**.
-3. Isi **Atur Kata Sandi Baru** dengan sandi pertamanya. Ini wajib, karena aplikasi belum mengirim email.
-4. Di **Profil Peran**, pilih **Produksi** (petugas pabrik) atau **Admin** (pimpinan dan kepala bagian).
-5. Klik **Simpan**. Hak aksesnya otomatis mengikuti peran yang dipilih. Di tab **Peran & Izin** hanya ada
-   **Profil Peran**.
+Tombol tanya biru di kanan bawah (**Tanya asisten**) membuka **Asisten**. Tulis pertanyaan dengan kalimat biasa, lalu tekan **Enter**.
 
-![Form pengguna baru: email, nama, peran](gambar/adm-07-pengguna-baru.png)
+| Yang ditanyakan | Contoh |
+|---|---|
+| Cara memakai aplikasi | "Cara membuat harga khusus per daerah?" |
+| Pesanan | "Pesanan mana yang belum dikirim?" |
+| Stok | "Berapa stok barang jadi sekarang?" |
+| Tagihan | "Pelanggan mana yang belum bayar?" |
+| Produksi | "Berapa hasil Mesin 04 minggu ini?" |
+| Biaya | "Berapa total biaya bulan lalu?" |
 
-![Tab Peran & Izin: hanya Profil Peran](gambar/adm-08-profil-modul.png)
+Kalau jawabannya berupa laporan, di bawahnya ada tombol **Unduh Excel** dan **Unduh PDF**. Tombolnya berlaku satu jam.
+Sesudah itu, tanyakan lagi.
 
-> **Peringatan.** Beri tahu sandi pertama langsung kepada orangnya, jangan lewat grup. Minta ia menggantinya setelah
-> masuk pertama kali (Bab 2.3).
+![Jawaban berupa laporan dengan tombol unduh](gambar/adm-115-asisten-laporan.png)
 
-Kalau orang itu juga ikut absen, buat juga data **Karyawan** dengan **ID Pengguna** berisi email ini (Bab 16.2).
+- Asisten hanya **membaca** data. Ia tidak bisa membuat, mengubah, atau menghapus apa pun.
+- Yang dijawab hanya data yang memang boleh dilihat akun Anda.
+- Jumlah dan total dihitung dari dokumen yang sudah dikonfirmasi, kecuali Anda minta yang lain.
+- Satu orang bisa bertanya paling banyak 30 kali dalam satu jam.
+- Sebutkan nama barang, pelanggan, dan tanggalnya dengan jelas supaya jawabannya tepat.
+- Klik **Obrolan baru** untuk menghapus obrolan dan mulai dari awal. Tekan **Esc** untuk menutup.
 
-### 3.2 Mengganti sandi pengguna yang lupa
+> **Penting.** Di bawah kotaknya tertulis "Dijawab oleh AI.", jadi jawabannya bisa salah. Untuk angka yang penting, misalnya tagihan, cocokkan dengan laporannya.
+> File yang diunduh bisa berisi harga dan nama pelanggan. Jangan diteruskan ke luar perusahaan.
 
-1. Buka **Pengaturan**, **Pengguna**, lalu buka akun orangnya.
-2. Klik **Kata sandi**, lalu **Ubah Kata sandi**. Ketik sandi baru.
-3. Beri tahu sandi baru langsung kepada orangnya.
-
-![Form pengguna: ganti sandi dan centang Diaktifkan](gambar/adm-09-sandi-diaktifkan.png)
-
-### 3.3 Karyawan berhenti bekerja
-
-Buka akunnya, hilangkan centang **Diaktifkan**, lalu klik **Simpan**. Orang itu tidak bisa masuk lagi, tetapi
-datanya tetap tersimpan. Jangan menghapus akun.
-
-### 3.4 Batasan Admin
-
-- Admin hanya bisa memberi peran **Produksi** atau **Admin**. Peran lain ditolak dengan pesan "Anda tidak bisa memberi
-  peran ini", juga untuk akun sendiri.
-- Akun Super Admin dan Administrator tidak bisa diubah Admin ("Hanya Super Admin yang bisa mengubah akun ini.").
-- Akun Super Admin dan Administrator juga tidak tampil di daftar Pengguna, dan pilihan Profil Peran
-  hanya memuat Admin dan Produksi.
-
-![Pesan penolakan saat memberi peran lain](gambar/adm-10-tolak-peran.png)
-
----
-
-## 4. Data perusahaan
-
-1. Buka **Pengaturan**, klik kartu **Perusahaan**, buka **PT Delta Anugrah**.
-2. Periksa nama (di judul form), singkatan, dan mata uang (IDR). Data ini jarang diubah.
-
-![Form Perusahaan: singkatan dan mata uang](gambar/adm-11-perusahaan.png)
-
-Logo perusahaan tampil di Lantai Produksi dan hasil cetak. Kolom logo tidak tampil di form ini, jadi logo dipasang
-oleh tim IT.
-
-> **Catatan.** Perusahaan tidak memungut PPN. Template pajak tersedia, tetapi kolom pajak di faktur dibiarkan kosong.
+Kalau tombolnya tidak ada, berarti tim IT belum menyalakannya. Fitur lain tetap jalan seperti biasa.
 
 ---
 
-## 5. Data barang
+## 4. Daftar dan isian
 
-Semua produk, bahan baku, kemasan, dan pigmen dicatat di **Stok > Barang**.
+Hampir semua halaman punya dua bentuk: **daftar** (banyak baris) dan **isian** (satu dokumen). Cara memakainya sama di
+mana-mana.
+
+### 4.1 Menyaring dan mengurutkan daftar
+
+- **Cari cepat:** isi kotak di atas daftar, misalnya nama pelanggan.
+- **Filter:** klik **Filter**, pilih kolom, pilih syaratnya, lalu isi nilainya. Daftarnya langsung tersaring. Untuk melihat
+  semua lagi, klik **×** di samping tombol **Filter**, atau buka **Filter** dan klik **Hapus semua**.
+- **Urutkan:** klik judul kolomnya. Klik lagi untuk membalik urutan. Kolom lain bisa dipilih di kanan atas, misalnya
+  **Tanggal Dibuat**.
+- **Baris berikutnya:** pilih 20, 100, 500, atau 2500 baris di bawah daftar, atau klik **Muat lebih banyak**.
+
+![Daftar dengan filter terbuka](gambar/adm-96-daftar-filter.png)
+
+| Syarat filter | Artinya |
+|---|---|
+| **Sama dengan** | Persis sama |
+| **Mengandung** | Ada kata itu di dalamnya |
+| **Salah Satu Dari** | Salah satu dari beberapa nilai |
+| **Antara** | Di antara dua tanggal |
+| **Status Isian** | Pilih **Sudah Diisi** atau **Belum Diisi**: kolomnya terisi atau kosong |
+
+> **Tips.** Daftar terlihat kosong padahal datanya ada? Biasanya masih ada filter. Klik **×** di samping tombol **Filter**.
+
+### 4.2 Menambah data
+
+1. Buka daftarnya, klik tombol **Tambah** di kanan atas, misalnya **Tambah Pelanggan**.
+2. Untuk sebagian data, muncul jendela kecil berisi kolom yang penting saja. Isi, lalu klik **Simpan**.
+3. Perlu mengisi kolom lain? Klik **Buka Isian Lengkap** di jendela kecil itu.
+
+Kolom bertanda bintang merah wajib diisi.
+
+### 4.3 Kolom pilihan
+
+Kolom dengan panah di kanan adalah kolom pilihan. Tulisan samarnya **Pilih ...**.
+
+1. Klik kolomnya. Daftar pilihan terbuka.
+2. Ketik beberapa huruf untuk mencari.
+3. Klik pilihannya.
+
+Kalau datanya belum ada, klik **Buat ... baru** di bawah daftar, misalnya **Buat Pelanggan baru**. Sesudah disimpan,
+data itu langsung terpilih. **Grup Barang** dan **Satuan** tidak punya tombol ini, karena isinya sudah ditetapkan.
+
+![Kolom pilihan dengan kotak cari dan tombol Buat baru](gambar/adm-95-dropdown-cari.png)
+
+### 4.4 Tabel di dalam isian
+
+Pesanan, surat jalan, dan dokumen lain punya tabel **Barang**.
+
+- Klik **Tambah Baris** untuk baris baru.
+- Klik **Ubah** di ujung kanan baris untuk melihat semua kolomnya.
+- Untuk menghapus, centang barisnya, lalu klik **Hapus**.
+
+---
+
+## 5. Dokumen, foto, cetak, dan Excel
+
+### 5.1 Simpan lalu Konfirmasi
+
+| Keadaan | Artinya | Boleh diubah? |
+|---|---|---|
+| **Draf** | Baru disimpan. Stok dan tagihan belum berubah | Boleh |
+| **Sudah Dikonfirmasi** | Resmi. Stok dan tagihan sudah berubah | Hanya sebagian (Bab 17) |
+| **Dibatalkan** | Tidak dihitung lagi | Tidak |
+
+Langkahnya selalu sama:
+
+1. Isi dokumennya, klik **Simpan**.
+2. Periksa lagi. Lampirkan foto kalau diminta.
+3. Klik **Konfirmasi**, lalu **Ya**.
+
+Data seperti Barang, Pelanggan, dan Mesin cukup **Simpan**, tidak perlu Konfirmasi.
+
+### 5.2 Dokumen yang perlu foto
+
+| Dokumen | Foto yang dilampirkan | Kapan |
+|---|---|---|
+| Pesanan Penjualan | PO dari pelanggan | Sebelum Konfirmasi |
+| Pesanan Pembelian | PO ke pemasok | Sebelum Konfirmasi |
+| Penerimaan Barang | Surat jalan pemasok | Sebelum Konfirmasi |
+| Pembayaran | Bukti transfer atau kuitansi | Sebelum Konfirmasi |
+| Mutasi Stok jenis Barang Masuk | Surat jalan pemasok | Sebelum Konfirmasi |
+| Catatan Biaya yang **Sekali** | Nota atau kuitansi | Sebelum Konfirmasi |
+| Surat Jalan | Surat jalan yang ditandatangani pelanggan | **Sesudah** Konfirmasi |
+
+Tidak perlu foto: Invoice Penjualan, Perintah Produksi, Resep Produk, Hasil Produksi, Pindah Barang, dan Stok Opname.
+
+### 5.3 Melampirkan foto
+
+1. Klik **Simpan** dulu.
+2. Klik **+** di samping **Lampiran**.
+3. Pilih **Perangkat Saya**, pilih fotonya, lalu klik **Unggah**.
+
+![Tanda + di samping Lampiran dan jendela unggah](gambar/adm-42-lampirkan.png)
+
+Tanpa foto, Konfirmasi ditolak dengan tulisan "Lampirkan foto atau hasil scan dokumen aslinya sebelum dikonfirmasi."
+
+> **Catatan.** Foto tidak ikut ke dokumen berikutnya. Penerimaan Barang yang dibuat dari Pesanan Pembelian, misalnya,
+> perlu fotonya sendiri.
+
+### 5.4 Mencetak
+
+1. Buka dokumennya, klik **ikon printer**.
+2. Periksa tampilannya, lalu klik **Cetak**.
+
+Pesanan Penjualan dan Pesanan Pembelian langsung memakai format PO pabrik: tabel NO., ORDER, QTY, SATUAN, TGL KIRIM,
+HARGA, dan kotak TOTAL merah.
+
+![Hasil cetak Pesanan Pembelian](gambar/adm-43-cetak-po-beli.png)
+
+### 5.5 Dokumen yang saling berhubungan
+
+Bagian **Dokumen Terkait** di isian menunjukkan dokumen lain yang berhubungan. Misalnya, dari satu pesanan terlihat
+surat jalan dan invoice yang sudah dibuat. Klik namanya untuk membuka.
+
+### 5.6 Mengunduh Excel dan PDF
+
+- **Excel dari daftar** (Pesanan Penjualan, Pesanan Pembelian, Invoice Penjualan, Surat Jalan): centang barisnya, klik
+  **Tindakan > Ekspor**, pilih Excel.
+- **Excel dari laporan** (misalnya Daftar Penjualan): klik **⋯** di kanan atas, lalu **Ekspor**.
+- **PDF**: buka dokumennya, klik **ikon printer**, cetak, lalu pilih **Simpan sebagai PDF** di jendela cetak browser.
+
+![Ekspor dari daftar lewat tombol Tindakan](gambar/adm-97-ekspor-daftar.png)
+
+> **Penting.** File Excel berisi harga dan nama pelanggan. Jangan diteruskan ke luar perusahaan.
+
+---
+
+## 6. Data barang
+
+Produk, bahan, kemasan, dan pigmen dicatat di **Stok > Barang**.
 
 ![Daftar barang dengan kolom Grup Barang](gambar/adm-12-daftar-barang.png)
 
-### 5.1 Empat grup barang
+### 6.1 Grup dan satuan
 
-| Grup Barang | Isinya | Satuan stok |
-|---|---|---|
-| **Barang Jadi** | Produk yang dibuat dan dijual | Pcs atau sesuai barang |
-| **Bahan Baku** | Biji plastik, misalnya `BB-SEAL-CAP` | Kg |
-| **Kemasan** | Plastik, karung, dus | Buah |
-| **Pigmen** | Pewarna, template `PIGMEN` | Gram (dibeli per Kg) |
+| Grup Barang | Isinya | Satuan Utama | Gudang bawaan |
+|---|---|---|---|
+| **Barang Jadi** | Produk yang dibuat dan dijual | Biasanya Pcs | Gudang Barang Jadi |
+| **Bahan Baku** | Biji plastik | Kg | Gudang Bahan Baku |
+| **Bahan Penolong** | Bahan tambahan | Sesuai barang | Gudang Bahan Baku |
+| **Kemasan** | Plastik, karung, dus | Buah | Gudang Bahan Baku |
+| **Pigmen** | Pewarna | Gram (dibeli per Kg) | Gudang Bahan Baku |
+| **Sparepart** | Suku cadang | Sesuai barang | Pilih sendiri |
 
-### 5.2 Template dan varian
+Pilihan **Satuan** hanya berisi satuan yang dipakai pabrik. Angka pecahan, misalnya 0,5, hanya bisa untuk **Kg**,
+**Gram**, dan **Buah**.
 
-**Template** adalah barang induk, misalnya `GAYUNG-LUMBA`. Template punya banyak **varian** yang dibedakan lewat
-atribut, misalnya **Jenis** dan **Warna**. Centang **Memiliki Varian** menandai template.
+### 6.2 Menambah barang
 
-![Template dengan atribut Jenis dan Warna](gambar/adm-13-template.png)
+1. **Stok > Barang**, klik **Tambah Barang**.
+2. Isi **Kode Barang** dan **Nama Barang**.
+3. Pilih **Grup Barang** dan **Satuan Utama**.
+4. Klik **Simpan**.
 
-Kode varian tersusun dari kode template, jenis, dan warna, misalnya `GAYUNG-LUMBA-SPR-MRH`. Yang dijual dan disimpan
-di stok selalu **varian**, bukan template.
+> **Peringatan.** Pilih **Satuan Utama** dengan teliti. Satuan ini sulit diganti sesudah barangnya punya stok.
 
-![Daftar varian satu template](gambar/adm-14-varian.png)
+Barang yang tidak dipakai lagi cukup dicentang **Nonaktif**. Jangan dihapus.
 
-### 5.3 Varian Seal Cap baru
+### 6.3 Barang induk dan varian
 
-Template `SEAL-CAP` punya atribut **Merk** (kode merek pelanggan) dan **Warna**.
+Satu produk dengan banyak warna atau jenis dibuat sebagai satu barang induk dengan banyak **varian**. Barang induk
+bertanda **Punya Varian**, misalnya `GAYUNG-LUMBA`. Variannya misalnya `GAYUNG-LUMBA-SPR-MRH`.
 
-1. Buka barang `SEAL-CAP`.
-2. Klik **Buat**, lalu **Varian tunggal**.
-3. Pilih **Merk** dan **Warna**. Nilai yang belum ada harus ditambahkan dulu di atributnya.
-4. Klik **Buat**.
-5. Di varian baru, isi tabel **Packing** (Bab 5.4), lalu **Simpan**.
+Yang dijual, dibuat, dan disimpan selalu variannya, bukan barang induknya.
 
-![Dialog Varian tunggal Seal Cap](gambar/adm-15-varian-seal-cap.png)
+![Daftar varian dari satu barang induk](gambar/adm-14-varian.png)
 
-Resep Seal Cap di Mesin 04 dan 14 dibuat ulang sendiri di belakang layar. Harga jual tidak perlu diisi, karena harga
-Seal Cap mengikuti mesin (Bab 9.4).
+### 6.4 Menambah varian
 
-### 5.4 Tabel Packing (kemasan per produk)
+Contoh: Seal Cap dengan merek atau warna baru.
 
-Di form barang produk, tabel **Packing** berisi kemasan yang dipakai:
+1. Buka barang induknya, `SEAL-CAP`.
+2. Klik **Buat**, lalu **Satu Varian**.
+3. Pilih **Merk** dan **Warna**, lalu klik **Buat**.
+4. Di varian baru, isi tabel **Kemasan** (Bab 6.5). Klik **Simpan**.
 
-- **Barang Kemasan**: barang grup Kemasan, misalnya `Plastik 35x50` atau `Karung`.
-- **Isi per Kemasan (pcs)**: berapa buah muat dalam satu kemasan, lebih dari 0.
+![Jendela Satu Varian untuk Seal Cap](gambar/adm-15-varian-seal-cap.png)
 
-![Tabel Packing varian Seal Cap: plastik dan karung](gambar/adm-16-tabel-packing.png)
+Merek atau warna yang belum ada di pilihan harus ditambahkan dulu di **Atribut Barang**: buka `SEAL-CAP`, klik nama
+atributnya di tab **Varian**, tabel **Atribut**, lalu tambah satu baris nilai dan singkatannya.
 
-Tabel di template berlaku untuk semua variannya. Kalau varian punya baris sendiri, baris varian yang dipakai.
+Resep varian Seal Cap dibuat sendiri oleh aplikasi untuk Mesin 04 dan Mesin 14.
 
-**Membuat barang kemasan baru:** **Stok > Barang > + Tambah Barang**, **Grup Barang** Kemasan, **Satuan Ukuran
-Bawaan** Buah. Kemasan bersatuan Pcs ditolak di tabel Packing.
+### 6.5 Tabel Kemasan
 
-![Barang kemasan: grup Kemasan, satuan Buah](gambar/adm-17-barang-kemasan.png)
+Tabel **Kemasan** di isian produk memberi tahu aplikasi kemasan apa yang terpakai.
 
-> **Penting.** Terima dulu stok kemasan di Gudang Bahan Baku sebelum mengisi tabel Packing. Tanpa stok itu, hasil
-> produksi barang tersebut tidak bisa dicatat.
+- **Barang Kemasan**: barang dari grup Kemasan, misalnya `Plastik 35x50`.
+- **Isi per Kemasan (pcs)**: berapa buah produk di dalam satu kemasan.
 
-### 5.5 Pigmen
+![Tabel Kemasan di varian Seal Cap](gambar/adm-16-tabel-packing.png)
 
-Pigmen punya satu template, `PIGMEN`: stok dalam **gram**, dibeli per **Kg**. Setiap warna punya satu varian dengan
-**Rasio Pigmen (g per kg)**, yaitu gram pigmen untuk setiap kilogram bahan.
+Isian di barang induk berlaku untuk semua variannya. Kalau varian punya isian sendiri, isian varian yang dipakai.
+Sesudah disimpan, resep yang dibuat dari Kapasitas Mesin diperbarui sendiri.
 
-![Template PIGMEN: grup, satuan gram dan Kg](gambar/adm-18-pigmen-template.png)
+Barang kemasan harus memakai satuan **Buah**. Satuan Pcs ditolak, karena satu produk memakai sebagian kecil kemasan.
 
-**Membuat pigmen warna baru:**
+> **Penting.** Catat dulu stok kemasannya di Gudang Bahan Baku sebelum mengisi tabel ini. Tanpa stok, hasil produksi
+> barang itu tidak bisa dicatat.
 
-1. Buka `PIGMEN`, klik **Buat**, lalu **Varian**.
-2. Pilih **Warna**, isi **Rasio Pigmen (g per kg)** (lebih dari 0, biasanya 1).
-3. Klik **Buat**, lalu **Simpan**.
+### 6.6 Pigmen
 
-![Membuat varian pigmen untuk warna baru](gambar/adm-19-pigmen-baru.png)
+Semua pigmen adalah varian dari barang `PIGMEN`. Stoknya dalam **Gram**, belinya per **Kg**.
 
-Resep produk dengan warna itu langsung memakai pigmen ini. Catatan oranye muncul kalau stoknya belum ada di Gudang
-Bahan Baku. Warna Bening, Bening Transparan, Campur, dan Neutral memang tanpa pigmen.
+Menambah pigmen warna baru:
 
-![Catatan oranye: pigmen belum ada stok](gambar/adm-20-pigmen-catatan.png)
+1. Buka barang `PIGMEN`, klik **Buat**, lalu **Satu Varian**.
+2. Pilih **Warna**, lalu klik **Buat**.
+3. Isi **Rasio Pigmen (g per kg)**: berapa gram pigmen untuk satu kilogram bahan. Harus lebih dari 0.
+4. Klik **Simpan**.
 
-### 5.6 Daftar harga
+![Membuat pigmen untuk warna baru](gambar/adm-19-pigmen-baru.png)
 
-Harga dicatat di **Pembelian > Harga Barang**, dalam dua daftar:
+Resep produk dengan warna itu langsung memakai pigmen ini. Karena itu, catat stoknya di Gudang Bahan Baku sebelum
+produksi berjalan. Catatan oranye muncul selama stoknya belum ada.
 
-| Daftar Harga | Untuk |
-|---|---|
-| `Harga Pola 2026` | Harga jual |
-| `Harga Bahan Baku` | Harga beli bahan, pigmen, kemasan |
+Warna Bening, Bening Transparan, Campur, dan Neutral tidak memakai pigmen.
 
-Satu baris harga berlaku untuk satu barang dan satu **Satuan**, misalnya Lusin. Harga pigmen ditulis per Kg, misalnya
-350.000.
+### 6.7 Merek
 
-![Harga Barang disaring ke satu daftar harga](gambar/adm-21-harga-barang.png)
+**Merek** berisi kode merek Seal Cap. Halamannya tidak ada di menu, bukanya lewat alamat `/desk/brand`. Setiap merek punya
+**Insert (pcs)** (jumlah insert di cetakan) dan **Deskripsi**. Ubah jumlahnya kalau cetakan berubah.
 
-> **Catatan.** Seal Cap tidak memerlukan harga jual di daftar harga. Harganya mengikuti mesin pada pesanan penjualan.
+### 6.8 Stok Pengaman
 
-### 5.7 Merek Seal Cap
+**Stok Pengaman** di isian barang, bagian **Stok**, adalah jumlah paling sedikit yang sebaiknya selalu ada. Di laporan
+**Siap Order**, stok di bawah angka ini berwarna oranye.
 
-**Stok > Merek** memuat kode merek Seal Cap, masing-masing dengan **Insert (pcs)** dan **Deskripsi**. Ubah jumlah
-insert kalau cetakannya berubah.
+### 6.9 Catatan oranye di isian barang
 
-![Form Merek: Insert (pcs) dan Deskripsi](gambar/adm-22-merek.png)
+Catatan oranye berarti ada data yang kurang, misalnya kemasan atau harga jual. Klik tulisan tebalnya untuk langsung ke
+tempat mengisinya. Barang tetap bisa disimpan.
 
-### 5.8 Catatan oranye di form barang
-
-Kalau data barang kurang, form barang menampilkan catatan oranye, satu baris per kekurangan. Klik tautannya untuk
-langsung ke tempat perbaikannya, misalnya **Isi tabel Packing di barangnya** atau **Tambah harga jual**. Catatan ini
-tidak menghalangi penyimpanan, tetapi sebaiknya segera dibereskan (Bab 14).
-
-![Catatan oranye di form barang dengan tautan](gambar/adm-23-catatan-barang.png)
+![Catatan oranye dengan tautan perbaikan](gambar/adm-23-catatan-barang.png)
 
 ---
 
-## 6. Mesin, kapasitas, dan resep (BOM)
+## 7. Harga
 
-### 6.1 Data mesin
+### 7.1 Daftar harga
 
-Pabrik punya 14 mesin injeksi, **Mesin 01** sampai **Mesin 14**. Data mesin dibuka lewat **Produksi > Mesin**,
-atau dari Lantai Produksi: klik mesin, lalu **Buka mesin**.
-
-Setiap mesin mencatat **No. Mesin** (urutan di lantai pabrik), **Merek Mesin**, **Model Mesin**, **Daya Jepit (Ton)**,
-**Tahun Buat**, dan **Buatan**.
-
-![Form mesin: nomor, merek, model, daya jepit](gambar/adm-24-mesin.png)
-
-### 6.2 Mesin nonaktif
-
-Mesin yang tidak dipakai diberi centang **Dinonaktifkan** (saat ini Mesin 01, 07, dan 09 sampai 13). Mesin ini tidak
-bisa dipilih untuk perintah produksi baru dan tampil mati di Lantai Produksi.
-
-Untuk mengaktifkan kembali: buka mesinnya, hapus centang **Dinonaktifkan**, klik **Simpan**.
-
-![Mesin dengan centang Dinonaktifkan](gambar/adm-25-mesin-nonaktif.png)
-
-### 6.3 Kapasitas Mesin
-
-**Produksi > Kapasitas Mesin** mencatat kecepatan satu mesin membuat satu produk, beserta bahannya. Satu baris
-berlaku untuk satu produk di satu mesin. Kalau barangnya template, baris berlaku untuk semua variannya.
-
-| Kolom | Isinya |
+| Daftar Harga | Dipakai untuk |
 |---|---|
-| **Barang**, **Mesin** | Produk dan mesinnya |
-| **Waktu Siklus (detik)** | Lama satu tembakan |
-| **Kavitas** | Jumlah buah per tembakan |
-| **Berat Produk (g)** | Berat satu buah |
-| **Berat Runner (g)** | Berat runner per tembakan |
-| **Runner Digiling** | Dicentang kalau runner digiling dan dipakai lagi |
-| **Bahan** | Bahan baku, harus barang stok bersatuan Kg |
-| **Masterbatch**, **Masterbatch %** | Masterbatch dan persennya dari campuran |
+| `Harga Pola 2026` | Harga jual normal untuk semua pelanggan |
+| `Harga Bahan Baku` | Harga beli bahan, pigmen, dan kemasan |
+| Daftar buatan sendiri, misalnya `Harga Bandung` | Harga jual khusus daerah atau pelanggan |
 
-Bagian **Hasil hitungan** menghitung sendiri **Pcs per Jam** dan **Bahan per Pcs (g)**. Contoh Seal Cap di Mesin 04:
-3.600 detik dibagi 14 detik dikali 20 kavitas, sekitar 5.143 buah per jam.
+Mengubah harga hanya berlaku untuk dokumen baru. Pesanan dan invoice yang sudah ada tidak berubah.
 
-![Baris Kapasitas Mesin Seal Cap di Mesin 04](gambar/adm-26-kapasitas.png)
+### 7.2 Harga Barang
 
-![Bagian Hasil hitungan: Pcs per Jam](gambar/adm-27-hasil-hitungan.png)
+1. **Data & Pengaturan > Harga Barang**, klik **Tambah Harga Barang**.
+2. Pilih **Kode Barang**. **Satuan** terisi sendiri, periksa apakah sudah benar.
+3. Pilih **Daftar Harga**, isi **Harga** untuk satu satuan itu.
+4. Klik **Simpan**.
 
-Pcs per Jam menjadi target di laporan Rencana vs Aktual. Baris ini juga sumber resep produk dan membatasi pilihan mesin
-di perintah produksi.
+![Jendela Harga Barang Baru](gambar/adm-102-harga-barang-baru.png)
 
-### 6.4 Membuat resep (BOM) dari kapasitas
+Barang yang dijual per Lusin dan per Karton perlu satu harga untuk masing-masing satuan. Harga pigmen ditulis per Kg.
 
-1. Buka baris Kapasitas Mesin.
-2. Klik **Buat BOM**.
-3. Pesan muncul: "BOM dibuat: ..., tetap: ..., dinonaktifkan: ...".
+Untuk mengganti harga, buka barisnya, ubah **Harga**, lalu **Simpan**. Mau mengganti banyak harga sekaligus? Pakai
+Impor dari Excel (Bab 15).
 
-![Tombol Buat BOM dan pesan hasilnya](gambar/adm-28-buat-bom.png)
+### 7.3 Harga per Daerah
 
-Sistem membuat satu resep untuk setiap varian di mesin itu. Resep yang sudah sesuai tidak diubah. Resep lama yang
-tidak dipakai perintah produksi berjalan dinonaktifkan.
+Dipakai kalau satu daerah atau pelanggan punya harga sendiri. Cukup isi harga yang **berbeda** dari harga normal.
 
-### 6.5 Isi resep
+1. **Data & Pengaturan > Harga per Daerah**.
+2. Klik **Daftar harga baru**, beri nama, misalnya `Harga Bandung`. Kalau sudah ada, pilih daftarnya.
+3. Cari barangnya, ketik harganya di kolom **Harga di sini**, tekan **Enter**. Harga tersimpan sendiri.
+4. Klik **Pilih pelanggan**, centang pelanggan yang memakai harga ini, klik **Selesai**, lalu **Simpan**.
 
-Buka **Produksi > Resep Produk (BOM)**. Satu resep berisi:
+![Harga per Daerah](gambar/adm-103-harga-daerah.png)
 
-| Baris | Cara hitung | Satuan |
-|---|---|---|
-| Bahan baku | Dari berat produk dan runner | Kg |
-| Pigmen sesuai warna | Berat bahan per buah dikali rasio pigmen | Gram |
-| Setiap kemasan dari tabel Packing | 1 dibagi isi kemasan (angka pecahan) | Buah |
+- Kotak kosong berarti memakai harga normal. Kosongkan kotaknya untuk kembali ke harga normal.
+- Harga harus lebih dari 0. Angka desimal ditulis dengan koma.
+- Warna yang harganya sama digabung dalam satu baris.
+- Pilihan **Semua**, **Harga khusus**, dan **Harga normal** menyaring daftar barang. Klik judul kolom untuk mengurutkan.
+- Satu pelanggan hanya punya satu daftar harga. Dipilih di sini berarti keluar dari daftar lamanya.
+- Seal Cap tidak ada di sini, karena harganya ikut mesin.
 
-![Isi resep Seal Cap: bahan, pigmen, kemasan](gambar/adm-29-isi-bom.png)
+Daftar harga pelanggan juga bisa dipilih waktu menambah pelanggan, di **Daftar Harga**.
 
-Kalau pigmen atau tabel Packing diubah, resep diperbarui sendiri di belakang layar. Resep yang dibuat manual tidak
-pernah diubah. Produk tanpa baris Kapasitas Mesin bisa diberi resep manual lewat **+ Tambah** di Resep Produk (BOM).
+### 7.4 Harga Seal Cap
 
-### 6.6 Impor Kapasitas Mesin dari Excel
-
-Untuk banyak baris sekaligus:
-
-1. Di daftar **Kapasitas Mesin**, klik **Impor dari Excel**. Dialog **Impor Kapasitas Mesin** terbuka.
-2. Klik **File Excel atau CSV**, pilih **Perangkat Saya**, pilih file, klik **Unggah**.
-3. Klik **Pratinjau**. Belum ada data yang ditulis.
-4. Periksa kolom **Hasil**: **Baru**, **Berubah**, **Tidak berubah**, atau **Ditolak** (dengan **Alasan**).
-5. Kalau sudah sesuai, klik **Terapkan**. Baris baru dan yang berubah disimpan, lalu resepnya dibuat.
-
-![Dialog Impor Kapasitas Mesin, hasil Pratinjau](gambar/adm-30-impor-kapasitas.png)
-
-> **Tips.** File boleh `.xlsx` atau `.csv`, paling besar 2 MB dan 2.000 baris. Tulis angka desimal dengan koma,
-> misalnya `0,88`.
-
-### 6.7 Alasan Reject
-
-**Pengaturan > Alasan Reject** berisi pilihan alasan di form Hasil Produksi (Short Shot, Flashing, Belang / Warna,
-Pecah / Retak, Bubble, Sink Mark, Lainnya). Tambah alasan baru di sana. Alasan yang tidak dipakai lagi cukup diberi
-centang **Nonaktif**, jangan dihapus.
-
-![Daftar Alasan Reject](gambar/adm-31-alasan-reject.png)
-
----
-
-## 7. Gudang, stok awal, dan stok opname
-
-### 7.1 Lima gudang pabrik
-
-| Gudang | Isinya |
-|---|---|
-| Gudang Bahan Baku | Biji plastik, pigmen, kemasan |
-| Gudang Produksi | Bahan yang sedang dipakai mesin |
-| Gudang Barang Jadi | Produk siap kirim |
-| Gudang Reject | Produk cacat |
-| Gudang Pluit | Produk siap kirim yang disimpan di Pluit |
-
-Barang dijual dari Gudang Barang Jadi atau Gudang Pluit. Nama gudang di layar diikuti singkatan perusahaan, misalnya
-`Gudang Bahan Baku - DA`.
-
-![Daftar lima gudang](gambar/adm-32-gudang.png)
-
-### 7.2 Mengisi stok awal
-
-Stok awal diisi sekali, sebelum aplikasi mulai dipakai.
-
-1. Buka **Pengaturan**, klik kartu **Stok Awal & Stok Opname**, lalu klik tombol tambah.
-2. **Tanggal Posting**: sehari sebelum aplikasi mulai dipakai.
-3. **Tujuan**: `Persediaan pembukaan`. **Akun Selisih** terisi sendiri (`Temporary Opening`).
-4. Di tabel **Item**, isi per baris: **Kode Item**, **Gudang**, **Kuantitas** (dalam satuan stok), dan **Tingkat
-   Penilaian** (harga pokok per satuan).
-5. Klik **Simpan**, lalu **Kirim** dan **Ya**.
-
-![Stok awal: Tanggal Posting, Tujuan, Akun Selisih](gambar/adm-33-stok-awal-kepala.png)
-
-![Tabel Item stok awal: barang, gudang, jumlah, harga](gambar/adm-34-stok-awal-item.png)
-
-| Barang | Satuan Kuantitas |
-|---|---|
-| Biji plastik | Kg |
-| Pigmen | Gram |
-| Kemasan dan produk | Buah / Pcs |
-
-Satu dokumen boleh berisi banyak barang dan banyak gudang. Stok awal tidak memerlukan lampiran.
-
-### 7.3 Memeriksa stok
-
-- **Stok > Saldo Stok**: stok terkini per barang dan per gudang. Saring dengan **Gudang** atau **Item**.
-- **Stok > Kartu Stok**: riwayat keluar masuk satu barang. Kolom **Kuantitas Masuk**, Kuantitas Keluar, dan saldo.
-
-![Saldo Stok disaring per gudang](gambar/adm-35-saldo-stok.png)
-
-![Kartu Stok satu barang](gambar/adm-36-kartu-stok.png)
-
-> **Tips.** Dari dokumen yang sudah dikirim, klik **Tampilan**, lalu **Kartu Stok** untuk langsung melihat stok yang
-> berubah karena dokumen itu.
-
-### 7.4 Stok opname bulanan
-
-1. Hitung fisik barang di gudang.
-2. Buka **Pengaturan > Stok Awal & Stok Opname**, klik tombol tambah.
-3. **Tujuan**: `Rekonsiliasi Persediaan`.
-4. Isi per baris: barang, gudang, **Kuantitas** hasil hitung. Periksa kolom selisih.
-5. Klik **Simpan**, lalu **Kirim** dan **Ya**. Sistem menyamakan stok dengan hasil hitung.
-
-![Stok opname: tujuan Rekonsiliasi Persediaan](gambar/adm-37-stok-opname.png)
-
-> **Peringatan.** Kalau selisihnya besar, laporkan kepada atasan **sebelum** mengklik Kirim.
-
----
-
-## 8. Pembelian
-
-Urutan pembelian selalu sama: **Pesanan Pembelian**, lalu **Penerimaan Barang**. Faktur pembelian dan pembayaran
-belum dipakai (Bab 8.7).
-
-![Beranda Pembelian dengan kartu-kartu](gambar/adm-38-beranda-pembelian.png)
-
-### 8.1 Pemasok
-
-Pemasok cukup dicatat sekali: **Pembelian > Pemasok > + Tambah Pemasok**, isi **Nama Supplier** dan **Grup Pemasok**
-(misalnya Raw Material), lalu **Simpan**.
-
-![Form pemasok baru](gambar/adm-39-pemasok.png)
-
-### 8.2 Permintaan Barang
-
-Belum dipakai, jadi tidak ada di menu Admin. Pesanan pembelian dibuat langsung (Bab 8.3).
-
-### 8.3 Pesanan Pembelian (PO)
-
-1. **Pemasok**: pilih pemasoknya.
-2. **Diperlukan Oleh**: tanggal paling lambat barang tiba. Tanggal ini tercetak sebagai TGL KIRIM.
-3. Di tabel **Item**: barang dan **Kuantitas**. **Harga** terisi dari daftar `Harga Bahan Baku`, boleh diubah. **Gudang**
-   terisi Gudang Bahan Baku.
-4. Pigmen dipesan dengan **Satuan** `Kg`. Contoh: 2 Kg dengan harga 350.000 per Kg.
-5. **Templat Pajak dan Biaya Pembelian** dibiarkan kosong.
-6. Klik **Simpan**.
-
-![Pesanan Pembelian: pemasok, tanggal, barang](gambar/adm-40-po-isi.png)
-
-### 8.4 Melampirkan foto dan mengirim
-
-Setelah disimpan, catatan oranye "Lampirkan foto atau hasil scan dokumen aslinya sebelum diajukan." muncul. Tanpa
-foto, **Kirim** ditolak.
-
-1. Klik **+** di samping **Lampiran** di sisi kiri form.
-2. Pilih **Perangkat Saya**, pilih foto PO yang sudah dicap, klik **Unggah**.
-3. Klik **Kirim**, lalu **Ya**.
-
-![Catatan oranye lampiran pada pesanan](gambar/adm-41-catatan-lampiran.png)
-
-![Tombol + di samping Lampiran dan dialog unggah](gambar/adm-42-lampirkan.png)
-
-### 8.5 Mencetak PO
-
-Klik **ikon printer**. Hasilnya langsung memakai format cetak PO: tabel NO., ORDER, QTY, SATUAN, TGL KIRIM, HARGA, dan
-kotak TOTAL merah. Kirim hasil cetak ini kepada pemasok.
-
-![Hasil cetak format PO](gambar/adm-43-cetak-po-beli.png)
-
-### 8.6 Penerimaan Barang
-
-Saat barang tiba:
-
-1. Di pesanan, klik **Buat > Penerimaan Barang**.
-2. Sesuaikan **Kuantitas** dengan barang yang benar-benar diterima. Barang rusak diisi di **Kuantitas Ditolak**.
-3. Klik **Simpan**, lampirkan foto surat jalan pemasok, klik **Kirim** dan **Ya**.
-
-![Penerimaan Barang: kuantitas dan kuantitas ditolak](gambar/adm-44-penerimaan.png)
-
-Stok Gudang Bahan Baku langsung bertambah. Pigmen dibeli dalam Kg tetapi dicatat dalam gram: 2 Kg menambah stok 2.000
-gram.
-
-> **Catatan.** Barang dari pemasok tidak bisa diterima lewat Penerimaan Barang tanpa pesanan pembelian. Bahan yang
-> masuk tanpa pesanan dicatat lewat Mutasi Stok (Bab 11.1).
-
-### 8.7 Faktur Pembelian dan Pembayaran
-
-Belum dipakai dan tidak ada di menu Admin (hanya Super Admin). Kalau nanti dipakai, langkahnya:
-
-1. Dari penerimaan, klik **Buat > Faktur Pembelian**.
-2. Isi **Nomor Faktur Supplier** dan **Tanggal Faktur Supplier** sesuai faktur pemasok.
-3. **Simpan**, lampirkan foto faktur, **Kirim**, **Ya**.
-4. Setelah dibayar, dari faktur klik **Buat > Pembayaran**. Isi tanggal, jumlah, dan rekening atau kas.
-5. **Simpan**, lampirkan foto bukti transfer, **Kirim**, **Ya**. Faktur tercatat lunas.
-
-![Faktur Pembelian: nomor dan tanggal faktur pemasok](gambar/adm-45-faktur-beli.png)
-
-![Pembayaran ke pemasok](gambar/adm-46-pembayaran-beli.png)
-
----
-
-## 9. Penjualan
-
-Urutan penjualan: **Pesanan Penjualan**, lalu **Surat Jalan**. Faktur penjualan dan pembayaran belum dipakai
-(Bab 9.8).
-
-![Beranda Penjualan dengan kartu-kartu](gambar/adm-47-beranda-penjualan.png)
-
-### 9.1 Pelanggan
-
-**Penjualan > Pelanggan > + Tambah Pelanggan**, ketik **Nama Pelanggan**, biarkan kolom lain sesuai bawaan, klik
-**Simpan**.
-
-### 9.2 Pesanan Penjualan
-
-1. **Penjualan > Pesanan Penjualan > + Tambah Pesanan Penjualan**.
-2. Pilih **Pelanggan**. Isi **Tanggal pengiriman** yang dijanjikan.
-3. **Daftar Harga** terisi sendiri: `Harga Pola 2026`.
-4. Di tabel **Item**: barang dan **Kuantitas**. **Harga** terisi dari daftar harga, boleh diubah.
-5. Kalau pelanggan memberi nomor PO, isi nomornya di kolom nomor PO pelanggan. Nomor ini tercetak di bagian atas.
-
-![Pesanan Penjualan baru: pelanggan, tanggal, daftar harga](gambar/adm-48-so-baru.png)
-
-### 9.3 Barang tanpa harga
-
-Barang yang belum ada di daftar harga muncul dengan harga **0** dan catatan oranye "Baris 2: ... belum punya harga
-jual."
-
-1. Klik tautan **Tambah harga jual** di catatan itu.
-2. Form harga baru terbuka dengan barang dan daftar harga terisi. Ketik harganya, klik **Simpan**.
-3. Kembali ke pesanan, pilih ulang barangnya. Harga kini terisi.
-
-![Catatan oranye harga jual nol dan tautannya](gambar/adm-49-so-harga-nol.png)
-
-### 9.4 Seal Cap: harga mengikuti mesin
-
-Harga Seal Cap tidak mengikuti daftar harga, tetapi mengikuti mesin yang membuatnya.
-
-1. Pilih varian Seal Cap dan isi jumlahnya.
-2. Buka detail baris, isi kolom **Mesin**. Pilihannya hanya mesin yang punya harga: Mesin 04 dan Mesin 14.
-3. Harga berubah sendiri.
+Harga Seal Cap ditentukan oleh mesin yang membuatnya, bukan oleh daftar harga.
 
 | Mesin | Harga per buah |
 |---|---|
 | Mesin 04 | Rp24 |
 | Mesin 14 | Rp23 |
 
-![Baris Seal Cap dengan kolom Mesin dan harga](gambar/adm-50-so-seal-cap.png)
-
-Baris Seal Cap tanpa mesin ditolak saat disimpan ("pilih mesinnya, harganya ikut mesin").
-
-### 9.5 Lampiran dan Kirim
-
-Klik **Simpan**. Lampirkan foto PO pelanggan lewat **+** di samping **Lampiran**. Klik **Kirim**, lalu **Ya**.
-
-### 9.6 Mengubah pesanan yang sudah dikirim
-
-Klik **Perbarui Item**, ubah jumlah atau tanggal, lalu klik **Perbaruan**. Harga Seal Cap tetap terkunci mengikuti
-mesin: mengubahnya ditolak dengan pesan "di Mesin 14 harganya 23, bukan 20".
-
-![Dialog Perbarui Item dan pesan harga terkunci](gambar/adm-51-perbarui-item.png)
-
-### 9.7 Mencetak pesanan
-
-Klik **ikon printer**. Hasilnya memakai format cetak PO dengan kotak TOTAL merah. Untuk Seal Cap, nama mesinnya
-tercetak merah setelah nama barang, misalnya " - Mesin 14".
-
-![Hasil cetak pesanan dengan mesin Seal Cap merah](gambar/adm-52-cetak-so.png)
-
-### 9.8 Surat Jalan, Faktur Penjualan, dan Pembayaran
-
-1. Dari pesanan yang sudah dikirim, klik **Buat > Surat Jalan**. Pilih **Tetapkan Gudang Sumber**, **Simpan**, **Kirim**,
-   **Ya** (langkah lengkap di Bab 11.3).
-2. Faktur dan pembayaran belum dipakai dan tidak ada di menu Admin (hanya Super Admin). Kalau nanti dipakai: dari
-   surat jalan, klik **Buat > Faktur Penjualan**. **Templat Pajak dan Biaya Penjualan** dibiarkan kosong.
-   **Simpan**, lampirkan foto faktur, **Kirim**, **Ya**.
-3. Setelah pelanggan membayar, dari faktur klik **Buat > Pembayaran**. Isi tanggal, jumlah, dan rekening tujuan.
-   **Simpan**, lampirkan bukti transfer, **Kirim**, **Ya**. Faktur tercatat lunas.
-
-![Faktur Penjualan dari surat jalan](gambar/adm-53-faktur-jual.png)
-
-### 9.9 Riwayat Penjualan
-
-**Penjualan > Riwayat Penjualan** berisi jumlah terjual per barang per bulan dari catatan lama. Data ini dipakai untuk
-perkiraan penjualan (Bab 15.2).
-
-![Daftar Riwayat Penjualan](gambar/adm-54-riwayat-penjualan.png)
+Harga ini tidak bisa diganti dari layar. Kalau harganya berubah, hubungi tim IT.
 
 ---
 
-## 10. Perintah produksi dan pemantauan
+## 8. Mesin, kapasitas, dan resep
 
-### 10.1 Membuat Perintah Produksi dari Pesanan Penjualan
+### 8.1 Mesin
 
-1. Buka pesanan yang sudah dikirim, klik **Buat**, pilih **Perintah Produksi**.
-2. Di dialog, pilih barisnya, klik **Buat**.
-3. Buka Perintah Produksi yang baru. Barang, jumlah, dan (untuk Seal Cap) **Mesin** mengikuti baris pesanan.
-4. Periksa **Mesin**, lalu klik **Simpan**, **Kirim**, **Ya**.
+Pabrik punya 14 mesin, **Mesin 01** sampai **Mesin 14**. Bukanya dari **Data & Pengaturan > Mesin**. Setiap mesin
+mencatat **No. Mesin**, **Merek Mesin**, **Model Mesin**, **Daya Jepit (Ton)**, **Tahun Buat**, dan **Buatan**.
 
-![Dialog Buat Perintah Produksi dari pesanan](gambar/adm-55-wo-dari-so.png)
+Mesin yang tidak dipakai diberi centang **Nonaktif**. Mesin itu tidak bisa dipilih untuk perintah produksi baru. Untuk
+memakainya lagi, hapus centangnya, lalu **Simpan**.
 
-![Perintah Produksi Seal Cap dengan Mesin 04](gambar/adm-56-wo-mesin.png)
+### 8.2 Kapasitas Mesin
 
-Setelah dikirim, perintah tampil di Lantai Produksi dan Input Harian.
+**Data & Pengaturan > Kapasitas Mesin** mencatat seberapa cepat satu mesin membuat satu produk, dan bahannya. Satu baris
+untuk satu produk di satu mesin. Kalau diisi untuk barang induk, semua variannya ikut.
 
-### 10.2 Membuat Perintah Produksi langsung
+| Kolom | Isinya |
+|---|---|
+| **Barang**, **Mesin** | Produk dan mesinnya |
+| **Waktu Siklus (detik)** | Lama satu kali cetak |
+| **Kavitas** | Jumlah buah dalam satu kali cetak |
+| **Berat Produk (g)** | Berat satu buah |
+| **Berat Runner (g)** | Berat sisa saluran plastik dalam satu kali cetak |
+| **Runner Digiling** | Dicentang kalau sisa itu digiling dan dipakai lagi |
+| **Bahan** | Bahan bakunya, harus bersatuan Kg |
+| **Masterbatch**, **Masterbatch %** | Campuran warna dan persennya, kalau dipakai |
 
-1. **Produksi > Perintah Produksi > + Tambah Perintah Produksi**.
-2. Pilih **Barang**, isi **Kuantitas untuk diproduksi**.
-3. Klik kolom **Mesin**. Daftar hanya berisi mesin yang tercatat di Kapasitas Mesin untuk barang ini.
-4. Klik **Simpan**. Kolom **BOM** terisi resep untuk mesin itu.
-5. Klik **Kirim**, lalu **Ya**.
+![Kapasitas Mesin untuk Seal Cap di Mesin 04](gambar/adm-26-kapasitas.png)
 
-![Pilihan Mesin sesuai Kapasitas Mesin](gambar/adm-57-wo-pilih-mesin.png)
+Bagian **Hasil hitungan** terisi sendiri: **Pcs per Jam** dan **Bahan per Pcs (g)**. Contoh: 3.600 detik dibagi 14 detik,
+dikali 20 kavitas, menjadi sekitar 5.143 buah per jam.
 
-> **Catatan.** Mesin lain ditolak: "... tidak dibuat di Mesin 05. Mesin untuk barang ini: ...". Mesin nonaktif juga
-> ditolak. Barang tanpa baris Kapasitas Mesin boleh dibuat di mesin mana pun. Untuk menambah mesin, tambah dulu
-> barisnya di Kapasitas Mesin.
+Baris ini dipakai untuk tiga hal: membuat resep, membatasi pilihan mesin di perintah produksi, dan menjadi target di
+**Rencana vs Aktual**.
 
-Selama masih draf, mengganti mesin lalu **Simpan** juga mengganti resepnya.
+### 8.3 Membuat resep
 
-### 10.3 Catatan oranye di Perintah Produksi
+1. Isi baris Kapasitas Mesin, klik **Simpan**.
+2. Klik **Buat Resep Produk** di atas.
+3. Tunggu tulisan "Resep dibuat: ..., tetap: ..., dinonaktifkan: ...".
 
-Kalau kemasan atau pigmen barang belum diisi, muncul catatan oranye dengan tautan perbaikan, misalnya **Isi tabel
-Packing di barangnya**. Catatan tidak menghalangi penyimpanan.
+![Tombol Buat Resep Produk dan hasilnya](gambar/adm-28-buat-bom.png)
 
-![Catatan oranye kemasan belum diisi](gambar/adm-58-wo-catatan.png)
+> **Penting.** Untuk produk baru, langkah 2 jangan terlewat. Tanpa resep, aplikasi tidak tahu bahan apa yang terpakai.
 
-### 10.4 Memindah mesin
+Aplikasi membuat satu resep untuk setiap varian di mesin itu.
 
-Perintah yang sudah dikirim masih bisa dipindah ke mesin lain selama statusnya belum mulai atau sedang berjalan:
-ganti **Mesin**, lalu klik **Perbaruan**. Seluruh targetnya ikut pindah. Setelah selesai, dihentikan, atau ditutup,
-kolom **Mesin** terkunci.
+### 8.4 Isi resep
 
-### 10.5 Memantau di Lantai Produksi
+Bukanya dari **Data & Pengaturan > Resep Produk (BOM)**.
 
-Buka **Lantai Produksi**. Lampu hijau berarti berjalan, merah berkedip berarti ada masalah. Kartu **Perlu perhatian**
-menampilkan mesin yang tidak berproduksi. Klik barisnya, kamera menuju mesin itu, dan panel kanan menampilkan perintah
-produksinya.
+| Isi | Cara hitung | Satuan |
+|---|---|---|
+| Bahan baku | Dari berat produk dan runner | Kg |
+| Pigmen sesuai warna | Berat bahan dikali rasio pigmen | Gram |
+| Kemasan | 1 dibagi isi per kemasan | Buah |
 
-![Lantai Produksi dari sisi Admin](gambar/adm-59-lantai-produksi.png)
+![Isi resep Seal Cap](gambar/adm-29-isi-bom.png)
 
-Admin juga bisa mengganti status mesin lewat enam tombol di panel. Arti warna dan tombolnya sama dengan Manual
-Operator Bab 4.
+Kalau pigmen atau tabel Kemasan berubah, resep ini diperbarui sendiri. Perintah produksi yang sedang jalan tetap memakai
+resep lamanya.
 
-### 10.6 Melihat Input Harian dan Hasil Produksi
+**Resep yang diketik sendiri** hanya untuk produk tanpa baris Kapasitas Mesin: klik **Tambah**, pilih barangnya, isi
+jumlahnya `1`, isi bahan untuk satu buah, **Simpan**, **Konfirmasi**, **Ya**. Resep ini tidak pernah diubah oleh aplikasi.
 
-**Input Harian** menampilkan hasil per shift. Admin melihat halaman yang sama tanpa kotak isian. Tombol **Cetak** dan
-**Excel** menghasilkan rekap seminggu penuh.
+### 8.5 Memasukkan banyak kapasitas dari Excel
 
-![Input Harian tanpa kotak isian](gambar/adm-60-input-harian-admin.png)
+1. Di daftar **Kapasitas Mesin**, klik **Impor dari Excel**.
+2. Pilih file di **File Excel atau CSV**, lalu klik **Pratinjau**. Belum ada yang disimpan.
+3. Periksa kolom **Hasil**: **Baru**, **Berubah**, **Tidak berubah**, atau **Ditolak** dengan **Alasan**.
+4. Klik **Terapkan**. Data disimpan dan resepnya dibuat.
 
-Klik angka bergaris bawah untuk membuka **Hasil Produksi**: jumlah bagus, tabel Reject, dan bagian Stock Entry. Admin
-hanya melihat; tombol Batalkan dan Amendemen tidak ada.
+![Pratinjau Impor Kapasitas Mesin](gambar/adm-30-impor-kapasitas.png)
 
-### 10.7 Laporan Rencana vs Aktual
+File paling besar 2 MB dan 2.000 baris. Tulis angka desimal dengan koma, misalnya `0,88`.
 
-**Produksi > Rencana vs Aktual** membandingkan target dengan hasil. Bawaannya tujuh hari terakhir sampai kemarin,
-**Kelompokkan per** Mesin + Hari.
+### 8.6 Alasan Reject
 
-- **Target dari** Perintah Produksi: jumlah perintah dibagi rata ke hari rencananya.
-- **Target dari** Kapasitas: Pcs per Jam dikali jam jalan. Barang tanpa kapasitas ditulis **Tanpa kapasitas**.
-- **Tercapai %**: hijau 100% ke atas, oranye mulai 85%, merah di bawahnya.
-- Ada satu kolom untuk setiap alasan reject, dan grafik batang di atas tabel.
-
-![Laporan Rencana vs Aktual dengan grafik](gambar/adm-61-rencana-aktual.png)
-
-### 10.8 Menghentikan dan menutup
-
-- **Status > Berhenti**: dihentikan sementara. Buka lagi dengan **Status > Re-terbuka**.
-- **Status > Tutup**, lalu **Ya**: ditutup permanen. Perintah yang ditutup tidak bisa dilanjutkan.
-
-![Menu Status: Berhenti, Re-terbuka, Tutup](gambar/adm-62-wo-status.png)
-
-> **Catatan.** Admin tidak punya tombol **Selesai** dan **Catat Hasil**. Perintah selesai sendiri saat jumlah barang
-> bagus di Input Harian sudah cukup.
-
-### 10.9 Kalender Shift (Seal Cap)
-
-**Produksi > Kalender Shift** menampilkan group A, B, dan C per tanggal: pagi, malam, atau libur, khusus Mesin 04 dan 14.
-
-1. Klik **Ubah nama** pada group yang mau diisi.
-2. Tulis satu nama per baris. Satu nama hanya boleh ada di satu group.
-3. Klik **Simpan**.
-
-Jadwal ini tidak mencatat kehadiran dan tidak dipakai menghitung gaji.
+**Alasan Reject** berisi pilihan alasan barang cacat: Short Shot, Flashing, Belang / Warna, Pecah / Retak, Bubble, Sink
+Mark, dan Lainnya. Halamannya tidak ada di menu, bukanya lewat alamat `/desk/reject-reason`. Tambah alasan baru di sana.
+Yang tidak dipakai lagi dicentang **Nonaktif**.
 
 ---
 
-## 11. Gudang harian dan surat jalan
+## 9. Stok dan gudang
 
-![Beranda Stok untuk kegiatan gudang](gambar/adm-63-beranda-gudang.png)
+### 9.1 Empat gudang
 
-### 11.1 Bahan masuk tanpa pesanan (Nota Penerimaan Barang)
+| Gudang | Isinya |
+|---|---|
+| **Gudang Bahan Baku** | Biji plastik, pigmen, kemasan, bahan penolong |
+| **Gudang Barang Jadi** | Produk siap kirim di pabrik |
+| **Gudang Pluit** | Produk siap kirim di Pluit |
+| **Gudang Reject** | Produk cacat |
 
-1. **Stok > Mutasi Stok > + Tambah**.
-2. **Jenis Entri Saham**: **Nota Penerimaan Barang**.
+Di layar, nama gudang diikuti singkatan perusahaan, misalnya `Gudang Pluit - DA`. Di gambar buku ini singkatannya
+`CPL`, karena gambarnya memakai data contoh.
+
+Bahan keluar dari Gudang Bahan Baku waktu hasil produksi dicatat. Tidak perlu dipindah ke gudang lain dulu.
+
+### 9.2 Stok awal
+
+Diisi sekali, waktu aplikasi mulai dipakai.
+
+1. **Data & Pengaturan > Stok Opname**, klik **Tambah**.
+2. **Tujuan**: `Stok Awal`.
+3. Centang **Ubah Tanggal dan Jam**, lalu isi **Tanggal Catat**: sehari sebelum aplikasi mulai dipakai.
+4. Di tabel **Barang**, isi **Kode Barang**, **Gudang**, **Qty**, dan **Nilai per Satuan** (harga modal satu satuan).
+5. Klik **Simpan**, **Konfirmasi**, **Ya**. Tidak perlu foto.
+
+![Stok awal: tabel Barang](gambar/adm-34-stok-awal-item.png)
+
+> **Penting.** Isi Qty dalam Satuan Utama barangnya: biji plastik dalam Kg, pigmen dalam **Gram**, kemasan dalam Buah.
+
+Satu dokumen boleh berisi banyak barang dan gudang.
+
+### 9.3 Melihat stok
+
+- **Stok > Saldo Stok**: sisa barang sekarang. Saring menurut barang atau gudang.
+- **Stok > Kartu Stok**: riwayat keluar masuk satu barang, dengan **Qty Masuk**, **Qty Keluar**, dan saldonya.
+
+![Saldo Stok untuk satu gudang](gambar/adm-35-saldo-stok.png)
+
+> **Tips.** Dari dokumen yang sudah dikonfirmasi, klik **Tampilan**, lalu **Kartu Stok** untuk melihat stok yang berubah
+> karena dokumen itu.
+
+### 9.4 Barang masuk tanpa pesanan
+
+Pakai cara ini kalau bahan datang tanpa Pesanan Pembelian. Kalau ada pesanannya, pakai Penerimaan Barang (Bab 10.4).
+
+1. **Stok > Mutasi Stok**, klik **Tambah**.
+2. **Jenis Mutasi**: `Barang Masuk`.
 3. **Gudang Tujuan Bawaan**: Gudang Bahan Baku.
-4. Di tabel **Item**: bahan, pigmen, kemasan, dan jumlahnya (Kg, gram, Buah).
-5. **Simpan**. Lampirkan foto surat jalan pemasok. **Kirim**, **Ya**.
+4. Isi barang dan **Qty**.
+5. Klik **Simpan**, lampirkan foto surat jalan pemasok, **Konfirmasi**, **Ya**.
 
-![Mutasi Stok jenis Nota Penerimaan Barang](gambar/adm-64-nota-penerimaan.png)
+![Mutasi Stok jenis Barang Masuk](gambar/adm-64-nota-penerimaan.png)
 
-![Kartu Stok: Kuantitas Masuk setelah dikirim](gambar/adm-65-kartu-stok-masuk.png)
+### 9.5 Kirim ke Gudang Pluit
 
-> **Penting.** Bahan, pigmen, dan kemasan harus ada stoknya di Gudang Bahan Baku. Tanpa itu, operator tidak bisa
-> mencatat hasil produksi.
+1. **Stok > Mutasi Stok**, klik **Kirim ke Gudang Pluit** di atas daftar.
+2. Gudang asal dan tujuannya sudah terisi. Isi barang dan **Qty**.
+3. Klik **Simpan**, **Konfirmasi**, **Ya**. Tidak perlu foto.
 
-### 11.2 Pindah gudang (Transfer Barang)
+![Mutasi Stok sesudah klik Kirim ke Gudang Pluit](gambar/adm-105-kirim-pluit.png)
 
-1. **Stok > Mutasi Stok > + Tambah**, **Jenis Entri Saham**: **Transfer Barang**.
-2. Isi **Gudang Sumber Bawaan** dan **Gudang Tujuan Bawaan**, misalnya Gudang Barang Jadi ke Gudang Pluit.
-3. Isi barang dan jumlahnya. **Simpan**, **Kirim**, **Ya**. Tidak perlu foto.
+### 9.6 Pindah gudang lainnya
 
-![Mutasi Stok jenis Transfer Barang](gambar/adm-66-transfer-barang.png)
+Klik **Tambah** di Mutasi Stok, pilih **Jenis Mutasi** `Pindah Barang`, lalu isi **Gudang Asal Bawaan**, **Gudang Tujuan
+Bawaan**, barang, dan Qty. Contohnya mengembalikan barang dari Pluit ke pabrik.
 
-### 11.3 Surat Jalan
+### 9.7 Stok opname
 
-1. **Stok > Surat Jalan > + Tambah**. Pilih **Pelanggan**.
-2. Isi barang dan jumlahnya di tabel **Item**.
-3. **Tetapkan Gudang Sumber** (wajib): Gudang Barang Jadi atau Gudang Pluit. Semua baris ikut gudang ini.
-4. **Simpan**, lalu **Kirim** dan **Ya** sebelum truk berangkat. Stok langsung berkurang.
-5. Klik **ikon printer** untuk mencetak surat jalan.
+Dilakukan setiap bulan, supaya angka di aplikasi sama dengan barang di gudang.
 
-![Surat Jalan: pelanggan, barang, Tetapkan Gudang Sumber](gambar/adm-67-surat-jalan.png)
+1. Hitung barang di gudang.
+2. **Data & Pengaturan > Stok Opname**, klik **Tambah**.
+3. **Tujuan**: `Stok Opname`.
+4. Isi barang, gudang, dan **Qty** hasil hitungan.
+5. Klik **Simpan**. Klik ikon pensil di ujung baris untuk memeriksa **Selisih Qty**.
+6. Klik **Konfirmasi**, lalu **Ya**. Stok di aplikasi menjadi sama dengan hitungan.
 
-Surat jalan boleh dikirim tanpa foto agar truk tidak menunggu. Setelah pelanggan menandatangani, lampirkan fotonya.
-Selama belum ada, form menampilkan catatan oranye "Lampirkan surat jalan yang sudah ditandatangani."
+![Stok Opname](gambar/adm-37-stok-opname.png)
 
-![Catatan oranye surat jalan belum ditandatangani](gambar/adm-68-surat-jalan-ttd.png)
+Isi jumlah yang ada sekarang, bukan selisihnya. Untuk barang yang banyak, pakai Impor dari Excel (Bab 15).
 
-> **Peringatan.** Kalau stok tidak cukup, Kirim ditolak. Periksa stoknya dulu di Saldo Stok. Jangan memaksakan
-> pengiriman.
+> **Peringatan.** Kalau selisihnya besar, laporkan ke atasan **sebelum** Konfirmasi.
 
 ---
 
-## 12. Lampiran dan Dokumen Tanpa Lampiran
+## 10. Pembelian
 
-### 12.1 Dokumen yang wajib berfoto
+Urutannya: **Pesanan Pembelian (PO)**, lalu **Penerimaan Barang**.
 
-| Dokumen | Foto yang dilampirkan | Kapan |
+### 10.1 Pemasok
+
+**Pembelian > Pemasok**, klik **Tambah Pemasok**, isi **Nama Pemasok**, lalu **Simpan**. Cukup sekali untuk setiap
+pemasok.
+
+### 10.2 Pesanan Pembelian
+
+1. **Pembelian > Pesanan Pembelian (PO)**, klik **Tambah**.
+2. Pilih **Pemasok**. Isi **Dibutuhkan Tanggal**: kapan barang harus datang.
+3. Di tabel **Barang**, isi barang dan **Qty**. **Harga** terisi dari `Harga Bahan Baku` dan boleh diubah.
+4. Klik **Simpan**, lampirkan foto PO, **Konfirmasi**, **Ya**.
+
+![Pesanan Pembelian](gambar/adm-40-po-isi.png)
+
+- Pigmen dipesan dalam satuan `Kg`, misalnya 2 Kg.
+- **Template Pajak dan Biaya Pembelian** dibiarkan kosong, karena perusahaan tidak memungut PPN.
+
+### 10.3 Mengirim PO ke pemasok
+
+Klik **ikon printer**, cetak, atau simpan sebagai PDF (Bab 5.6). Kirim PDF-nya lewat WA. Aplikasi belum bisa mengirim
+email.
+
+### 10.4 Penerimaan Barang
+
+1. Buka Pesanan Pembelian-nya, klik **Buat**, pilih **Penerimaan Barang**.
+2. Ubah **Jumlah Diterima** sesuai barang yang benar-benar datang. Barang rusak diisi di **Qty Ditolak**.
+3. Klik **Simpan**, lampirkan foto surat jalan pemasok, **Konfirmasi**, **Ya**.
+
+![Penerimaan Barang](gambar/adm-44-penerimaan.png)
+
+Stok langsung bertambah. Pigmen 2 Kg masuk sebagai 2.000 Gram.
+
+### 10.5 Barang datang sebagian
+
+Isi **Jumlah Diterima** dengan yang datang hari ini. Waktu sisanya datang, buka pesanan yang sama dan klik **Buat >
+Penerimaan Barang** lagi. Jumlahnya terisi dengan sisanya.
+
+Kalau sisanya tidak akan datang, buka pesanannya, klik **Status**, lalu **Tutup**.
+
+---
+
+## 11. Penjualan
+
+Urutannya: **Pesanan Penjualan (SO)**, **Surat Jalan (DO)**, **Invoice Penjualan**, lalu **Pembayaran**.
+
+### 11.1 Pelanggan
+
+1. **Penjualan > Pelanggan**, klik **Tambah Pelanggan**.
+2. Isi **Nama Pelanggan**.
+3. Kalau pelanggan punya harga khusus, pilih di **Daftar Harga**. Kosong berarti harga normal.
+4. Klik **Simpan**.
+
+Nomor ponsel dan alamat boleh langsung diisi di jendela yang sama. Untuk banyak pelanggan sekaligus, pakai Impor dari
+Excel (Bab 15). Di isian lengkap pelanggan, pilihan harganya bernama **Daftar Harga Bawaan**.
+
+### 11.2 Pesanan Penjualan
+
+1. **Penjualan > Pesanan Penjualan (SO)**, klik **Tambah**.
+2. Pilih **Pelanggan**. Isi **Tanggal pengiriman** yang dijanjikan.
+3. Isi **PO Pelanggan** kalau pelanggan memberi nomor PO. Nomor ini tercetak di atas dokumen.
+4. Di tabel **Barang**, isi barang dan **Qty**. **Harga** terisi sendiri sesuai daftar harga pelanggan.
+5. Kalau dipesan per karton atau lusin, ganti **Satuan** di barisnya.
+6. Klik **Simpan**, lampirkan foto PO pelanggan, **Konfirmasi**, **Ya**.
+
+![Pesanan Penjualan baru](gambar/adm-48-so-baru.png)
+
+### 11.3 Barang tanpa harga
+
+Harga **0** berarti barang itu belum punya harga jual. Muncul catatan oranye, misalnya "Baris 2: ... belum punya harga
+jual."
+
+1. Klik **Tambah harga jual** di catatan itu.
+2. Isi harganya, klik **Simpan**.
+3. Kembali ke pesanan, lalu pilih ulang barangnya.
+
+![Catatan oranye barang tanpa harga](gambar/adm-49-so-harga-nol.png)
+
+### 11.4 Pesanan Seal Cap
+
+1. Pilih varian Seal Cap, isi **Qty**.
+2. Isi kolom **Mesin** di baris itu: Mesin 04 atau Mesin 14.
+3. Harganya terisi sendiri: Rp24 untuk Mesin 04, Rp23 untuk Mesin 14.
+
+![Baris Seal Cap dengan Mesin dan Harga](gambar/adm-50-so-seal-cap.png)
+
+Tanpa mesin, pesanan ditolak waktu disimpan. Diskon di baris Seal Cap juga dihapus. Kalau perlu potongan, isi di
+**Diskon Tambahan** di bawah tabel.
+
+Di hasil cetak, nama mesinnya berwarna merah di belakang nama barang.
+
+### 11.5 Surat Jalan
+
+1. Buka pesanannya, klik **Buat**, pilih **Surat Jalan (DO)**.
+2. Periksa **Gudang Asal**: Gudang Barang Jadi atau Gudang Pluit. Semua baris mengikuti gudang ini.
+3. Periksa **Qty** yang dikirim hari ini.
+4. Klik **Simpan**, **Konfirmasi**, **Ya** sebelum truk berangkat. Stok langsung berkurang.
+5. Cetak lewat **ikon printer**.
+6. Sesudah pelanggan menandatangani, lampirkan fotonya.
+
+![Surat Jalan](gambar/adm-67-surat-jalan.png)
+
+Surat Jalan juga bisa dibuat tanpa pesanan: **Penjualan > Surat Jalan (DO)**, klik **Tambah**, lalu isi pelanggan, gudang,
+dan barangnya. Lebih baik lewat pesanan, supaya sisa kirimannya tercatat.
+
+> **Peringatan.** Kalau stok kurang, Konfirmasi ditolak. Periksa **Saldo Stok** dan **Gudang Asal**-nya.
+
+### 11.6 Kirim sebagian
+
+1. Di Surat Jalan, kecilkan **Qty** menjadi jumlah yang dikirim hari ini. Hapus baris yang belum dikirim.
+2. **Simpan**, **Konfirmasi**, **Ya**.
+3. Untuk sisanya, buka pesanan yang sama dan klik **Buat > Surat Jalan (DO)** lagi. Jumlahnya terisi dengan sisanya.
+
+![Surat Jalan kedua terisi dengan sisa pesanan](gambar/adm-107-kirim-sebagian.png)
+
+Kalau sisanya batal dikirim, buka pesanannya, klik **Status**, lalu **Tutup**.
+
+### 11.7 Invoice Penjualan
+
+1. Buka Surat Jalan yang sudah dikonfirmasi, klik **Buat**, pilih **Invoice Penjualan**.
+2. Periksa barang, **Qty**, **Harga**, dan tanggal jatuh temponya.
+3. Klik **Simpan**, **Konfirmasi**, **Ya**. Tidak perlu foto.
+4. Cetak lewat **ikon printer**.
+
+![Invoice Penjualan dari Surat Jalan](gambar/adm-53-faktur-jual.png)
+
+- Nomor invoice mengikuti nomor Surat Jalan. `MAT-DN-2026-00012` menjadi `INV-2026-00012`.
+- **Template Pajak dan Biaya Penjualan** dibiarkan kosong.
+- **Invoice Ini Mengubah Stok** jangan dicentang, karena stok sudah berkurang lewat Surat Jalan.
+
+### 11.8 Pembayaran
+
+1. Buka invoice-nya, klik **Buat**, pilih **Pembayaran**. Isinya sudah terisi.
+2. Periksa **Jumlah Dibayar** dan **Akun Dibayar Ke** (kas atau bank yang menerima uang).
+3. Untuk bank, isi **No. Cek / Referensi Transfer** dan **Tanggal Cek / Referensi**.
+4. Klik **Simpan**, lampirkan bukti transfer, **Konfirmasi**, **Ya**.
+
+![Pembayaran dari pelanggan](gambar/adm-108-pembayaran.png)
+
+**Dibayar sebagian:** kecilkan **Jumlah Dibayar**. Sisanya tetap tercatat di **Sisa Belum Dibayar** pada invoice. Waktu
+pelanggan membayar lagi, klik **Buat > Pembayaran** lagi dari invoice yang sama.
+
+**Satu transfer untuk beberapa invoice:** buka **Penjualan > Pembayaran**, klik **Tambah**, pilih **Jenis Pembayaran**
+`Terima` dan pelanggannya, isi jumlahnya, lalu klik **Ambil Invoice Belum Lunas**. Periksa pembagiannya sebelum disimpan.
+
+### 11.9 Daftar Penjualan
+
+**Penjualan > Daftar Penjualan** menampilkan semua barang yang sudah dibuatkan invoice, satu baris untuk setiap barang.
+Bawaannya bulan ini. Dua kotak tanggal di atas menentukan dari dan sampai tanggal berapa. Kotak **Pelanggan** menyaring
+satu pelanggan.
+
+Kolom **Belum dibayar** menunjukkan sisa tagihan. Angkanya ditulis di baris pertama setiap invoice saja, supaya totalnya
+benar.
+
+![Daftar Penjualan](gambar/adm-109-daftar-penjualan.png)
+
+> **Tips.** Mau menagih? Buka daftar **Invoice Penjualan** dan saring statusnya: **Belum Dibayar**, **Dibayar Sebagian**,
+> atau **Lewat Jatuh Tempo**.
+
+---
+
+## 12. Produksi
+
+### 12.1 Perintah Produksi dari pesanan
+
+1. Buka Pesanan Penjualan yang sudah dikonfirmasi, klik **Buat**, pilih **Perintah Produksi (WO)**.
+2. Centang barang yang mau dibuat. Klik ikon pensil di ujung baris untuk memeriksa jumlahnya, lalu klik **Buat**.
+3. Klik nomor perintah yang muncul.
+4. Isi **Mesin**. Untuk Seal Cap, mesinnya sudah ikut dari pesanan.
+5. Klik **Simpan**, **Konfirmasi**, **Ya**.
+
+![Memilih barang yang akan dibuat](gambar/adm-55-wo-dari-so.png)
+
+![Perintah Produksi dengan mesinnya](gambar/adm-56-wo-mesin.png)
+
+> **Penting.** Tanpa **Mesin**, petugas produksi tidak bisa mengisi hasilnya, dan perintahnya tidak tampil di Lantai
+> Produksi.
+
+### 12.2 Perintah Produksi tanpa pesanan
+
+Dipakai untuk mengisi stok.
+
+1. **Produksi > Perintah Produksi (WO)**, klik **Tambah**.
+2. Pilih **Barang yang Dibuat** dan isi **Jumlah yang Dibuat**.
+3. Pilih **Mesin**. Pilihannya hanya mesin yang ada di Kapasitas Mesin untuk barang itu.
+4. Klik **Simpan**, **Konfirmasi**, **Ya**. Resep dan gudangnya terisi sendiri.
+
+Kalau barang belum punya baris Kapasitas Mesin, semua mesin boleh dipilih dan ada keterangannya di bawah kolom Mesin.
+
+Catatan oranye berarti kemasan atau pigmennya belum diisi. Perintah tetap bisa jalan, tetapi pemakaiannya tidak dihitung.
+
+### 12.3 Memindah, menghentikan, dan menutup
+
+- **Pindah mesin:** ganti **Mesin**, lalu klik **Perbarui**. Hanya bisa selama statusnya **Belum Mulai** atau **Sedang
+  Jalan**.
+- **Berhenti sementara:** klik **Status > Hentikan**. Lanjutkan dengan **Status > Buka Lagi**.
+- **Tidak dilanjutkan:** klik **Status > Tutup**. Perintah yang ditutup tidak bisa dibuka lagi.
+
+![Menu Status di Perintah Produksi](gambar/adm-62-wo-status.png)
+
+Perintah menjadi **Selesai** sendiri kalau jumlah barang bagus sudah cukup. Barang reject tidak dihitung. Hasil boleh
+lebih sampai 10% dari jumlah perintah.
+
+### 12.4 Lantai Produksi
+
+**Lantai Produksi** menampilkan semua mesin dalam gambar 3D.
+
+| Lampu mesin | Artinya |
+|---|---|
+| Hijau | Sedang produksi |
+| Merah berkedip | Ada masalah |
+| Biru | Sedang pemeliharaan |
+| Mati, gelap | Mesin mati |
+
+- Tarik untuk memutar, gulir untuk memperbesar. Tombol rumah mengembalikan tampilan.
+- Bagian **Perlu perhatian** berisi mesin yang sedang tidak produksi. Klik barisnya untuk melihat mesinnya.
+- Klik satu mesin untuk melihat perintah produksinya. Enam tombol di panel itu mengganti statusnya: **Produksi**,
+  **Persiapan** (sedang disetel), **Menganggur**, **Masalah**, **Pemeliharaan**, dan **Mati**.
+- **Buka mesin** membuka data mesinnya.
+
+![Lantai Produksi dengan panel satu mesin](gambar/adm-59-lantai-produksi.png)
+
+Orang dan barang yang bergerak di gambar hanya hiasan. Yang nyata adalah status, perintah, dan angka hasilnya.
+
+### 12.5 Input Harian
+
+**Input Harian** berisi hasil setiap shift, seperti lembar Excel harian. Satu kotak untuk satu Perintah Produksi. Admin
+hanya melihat.
+
+- **‹**, **Minggu ini**, dan **›** untuk pindah minggu. Pilihan mesin untuk melihat satu mesin.
+- Shift 1 jam 08.00 sampai 20.00, Shift 2 jam 20.00 sampai 08.00.
+- **CLOSE/DONE** kuning berarti perintahnya sudah selesai.
+- Angka bergaris bawah bisa diklik untuk membuka **Hasil Produksi**, termasuk jumlah reject dan alasannya.
+- **Cetak** dan **Excel** mengeluarkan semua mesin untuk minggu yang tampil. Kalau jendela cetak tidak muncul, izinkan
+  pop-up di browser.
+
+![Input Harian dari akun Admin](gambar/adm-60-input-harian-admin.png)
+
+Kalau ada angka yang salah, minta petugas produksi membetulkannya.
+
+> **Penting.** Pencatatan hasil gagal kalau bahan, pigmen, atau kemasan di Gudang Bahan Baku kurang. Yang membereskan
+> adalah Admin: catat dulu barang masuknya.
+
+### 12.6 Rencana vs Aktual
+
+**Produksi > Rencana vs Aktual** membandingkan target dengan hasil. Bawaannya tujuh hari sampai kemarin.
+Nama kotak saringannya muncul kalau penunjuk mouse diarahkan ke kotaknya.
+
+- **Kelompokkan per** (bawaannya `Mesin + Hari`): mesin, hari, barang, perintah produksi, atau shift.
+- **Target dari** `Perintah Produksi (WO)`: jumlah perintah dibagi rata ke hari rencananya.
+- **Target dari** `Kapasitas`: Pcs per Jam dikali jam jalan mesin.
+- **Tercapai %**: hijau mulai 100%, oranye mulai 85%, merah di bawahnya.
+- Setiap alasan reject punya kolom sendiri.
+
+![Rencana vs Aktual](gambar/adm-61-rencana-aktual.png)
+
+Tulisan **Tanpa kapasitas** berarti barang itu belum punya baris Kapasitas Mesin. **Tanpa mesin** berarti kolom Mesin di
+perintahnya kosong.
+
+### 12.7 Kalender Shift
+
+**Produksi > Kalender Shift** menunjukkan group A, B, dan C masuk pagi (08.00 sampai 20.00), malam (20.00 sampai 08.00),
+atau libur. Hanya untuk mesin Seal Cap, Mesin 04 dan 14. Polanya 4 hari kerja, 2 hari libur, lalu tukar shift. Jadwalnya
+mulai Januari 2027.
+
+![Kalender Shift](gambar/adm-110-kalender-shift.png)
+
+**Mengubah satu tanggal:**
+
+1. Klik tanggalnya.
+2. Pilih **Pagi**, **Malam**, atau **Libur** untuk setiap group. Tulis **Catatan** kalau perlu.
+3. Klik **Simpan**. Kalau ada shift tanpa group atau dengan lebih dari satu group, muncul tulisan pengingat. Jadwalnya
+   tetap bisa disimpan.
+
+![Mengubah jadwal satu tanggal](gambar/adm-111-ubah-tanggal-shift.png)
+
+- **Mengembalikan satu tanggal:** klik tanggalnya, klik **Pakai jadwal default**, lalu **Simpan**. Tombolnya hanya ada
+  di tanggal yang sudah diubah.
+- **Mengembalikan satu bulan:** klik **Kembali ke default** di atas kalender.
+- **Mengisi anggota group:** klik **Ubah nama**, tulis satu nama per baris. Satu nama hanya boleh ada di satu group.
+
+Kalender ini tidak mencatat kehadiran dan tidak menghitung gaji.
+
+---
+
+## 13. Biaya
+
+### 13.1 Catatan Biaya
+
+1. **Biaya > Catatan Biaya**, klik **Tambah**.
+2. Isi **Tanggal**, **Kategori**, dan **Jumlah**.
+3. Pilih **Ulangi** (tabel di bawah).
+4. Klik **Simpan**. Untuk **Sekali**, lampirkan foto nota.
+5. Klik **Konfirmasi**, **Ya**.
+
+![Catatan Biaya](gambar/adm-70-catatan-biaya.png)
+
+| Ulangi | Dihitung kapan | Contoh |
 |---|---|---|
-| Pesanan Penjualan | PO dari pelanggan | Sebelum Kirim |
-| Faktur Penjualan | Faktur | Sebelum Kirim |
-| Pesanan Pembelian | PO yang sudah dicap | Sebelum Kirim |
-| Penerimaan Barang | Surat jalan pemasok | Sebelum Kirim |
-| Faktur Pembelian | Faktur pemasok | Sebelum Kirim |
-| Pembayaran | Bukti transfer | Sebelum Kirim |
-| Mutasi Stok jenis Nota Penerimaan Barang | Surat jalan pemasok | Sebelum Kirim |
-| Catatan Biaya jenis Sekali | Nota atau kuitansi | Sebelum Kirim |
-| Surat Jalan | Surat jalan bertanda tangan pelanggan | **Sesudah** Kirim |
+| **Sekali** | Bulan tanggalnya saja | Bensin, perbaikan |
+| **Tiap bulan** | Setiap bulan sampai tanggal **Sampai** | Gaji karyawan tetap |
+| **Per shift mesin** | Jumlah dikali banyaknya shift mesin | Gaji operator |
 
-Tidak perlu foto: Hasil Produksi, Perintah Produksi, Resep, Transfer Barang, stok awal, dan stok opname.
+**Sampai** adalah hari terakhir biaya dihitung. Kosong berarti masih berjalan. Kolom ini boleh diisi sesudah Konfirmasi.
 
-> **Catatan.** Dokumen hasil Amendemen membawa lampirannya. Dokumen yang dibuat dari dokumen lain (misalnya Pesanan
-> ke Surat Jalan) mulai tanpa lampiran.
+Kategorinya: Gaji Operator, Gaji Karyawan Tetap, Listrik, Bensin, dan Lainnya.
 
-### 12.2 Laporan Dokumen Tanpa Lampiran
+### 13.2 Gaji operator
 
-**Stok > Dokumen Tanpa Lampiran** menampilkan dokumen yang sudah dikirim tetapi belum punya foto, terbaru di atas.
+Cukup dicatat sekali: **Kategori** Gaji Operator, **Jumlah** upah satu mesin untuk satu shift, **Ulangi** `Per shift
+mesin`, **Tanggal** hari produksi pertama.
 
-1. Klik dokumen di kolom **Dokumen**.
-2. Lampirkan fotonya lewat **+** di samping **Lampiran**.
-3. Kembali ke laporan dan segarkan. Dokumen itu hilang dari daftar.
+Satu shift mesin berarti satu mesin yang punya hasil di satu tanggal dan satu shift. Dua perintah di mesin dan shift yang
+sama tetap dihitung satu.
 
-![Laporan Dokumen Tanpa Lampiran](gambar/adm-69-dokumen-tanpa-lampiran.png)
+**Kalau upahnya naik:**
 
-Periksa laporan ini secara rutin, misalnya setiap Jumat.
+1. Buka catatan lama, isi **Sampai** dengan hari terakhir upah lama, klik **Perbarui**.
+2. Buat catatan baru dengan upah baru, mulai hari berikutnya.
 
----
+Bulan yang sudah lewat tetap memakai upah lama.
 
-## 13. Biaya dan Biaya Bulanan
+### 13.3 Biaya Bulanan
 
-Bagian ini hanya bisa dibuka Admin dan Super Admin.
+**Biaya > Biaya Bulanan** menjumlahkan semua biaya. Kotak tanggal di atas menentukan bulannya: pilih tanggal
+mana saja di bulan itu.
 
-### 13.1 Mencatat biaya
+- Satu baris untuk setiap kategori.
+- Di bawah Gaji Operator ada rincian per mesin: jumlah shift, hari 24 jam, dan hari 12 jam.
+- **Pigmen** dan **Kemasan** dihitung sendiri dari yang dipakai produksi, bukan dari yang dibeli.
 
-1. **Pembelian > Catatan Biaya > + Tambah Catatan Biaya**.
-2. **Tanggal**, **Kategori** (Gaji Operator, Gaji Karyawan Tetap, Listrik, Bensin, Lainnya), **Jumlah** dalam rupiah.
-3. **Ulang**: pilih salah satu (tabel di bawah).
-4. **Simpan**. Untuk **Sekali**, lampirkan foto nota. **Kirim**, **Ya**.
-
-![Catatan Biaya: kategori, jumlah, ulang](gambar/adm-70-catatan-biaya.png)
-
-| Ulang | Dihitung di bulan | Foto |
-|---|---|---|
-| **Sekali** | Bulan tanggalnya saja | Wajib |
-| **Tiap bulan** | Setiap bulan sejak bulan tanggalnya sampai bulan **Sampai** | Tidak |
-| **Per shift mesin** | Jumlah dikali jumlah shift mesin sejak tanggalnya sampai **Sampai** | Tidak |
-
-**Sampai** adalah hari terakhir biaya dihitung. Kosong berarti masih berjalan. Kategori baru ditambahkan lewat
-**Kategori Biaya**. Kategori lama jangan dihapus.
-
-### 13.2 Gaji operator per shift mesin
-
-Gaji operator dicatat satu kali: Kategori **Gaji Operator**, Jumlah **105.000**, Ulang **Per shift mesin**, Tanggal =
-hari produksi pertama.
-
-Satu shift mesin = satu mesin yang punya hasil produksi pada satu tanggal dan satu shift. Dua perintah produksi di
-mesin yang sama dalam shift yang sama tetap dihitung sekali.
-
-![Catatan Biaya Gaji Operator per shift mesin](gambar/adm-71-gaji-operator.png)
-
-### 13.3 Kenaikan gaji
-
-Dua Gaji Operator per shift mesin tidak boleh tumpang tindih ("Akhiri dulu yang sebelumnya").
-
-1. Buka catatan lama, isi **Sampai** dengan hari terakhir tarif lama, simpan.
-2. Buat catatan baru dengan tarif baru, mulai hari berikutnya.
-
-Bulan sebelumnya tetap memakai tarif lama.
-
-### 13.4 Laporan Biaya Bulanan
-
-1. **Pembelian > Biaya Bulanan**.
-2. Pilih **Perusahaan** dan **Bulan** (tanggal mana saja di bulan itu).
-
-Isi laporan:
-
-- Satu baris untuk setiap kategori biaya.
-- Di bawah Gaji Operator, satu baris menjorok per mesin: "... shift · ... hari 24 jam · ... hari 12 jam".
-- Baris **Pigmen** dan **Kemasan** ("Dipakai produksi"): nilai yang dipakai produksi bulan itu, bukan yang dibeli.
-- Baris **Total** paling bawah.
-
-![Laporan Biaya Bulanan dengan rincian per mesin](gambar/adm-72-biaya-bulanan.png)
-
-Kalau gaji operator belum dicatat untuk bulan itu, muncul pesan oranye dengan tautan **Tambah biaya Gaji Operator**.
+![Biaya Bulanan](gambar/adm-72-biaya-bulanan.png)
 
 ---
 
-## 14. Data Belum Lengkap
+## 14. Siap Order dan perkiraan
 
-Aplikasi tetap berjalan walaupun data belum lengkap, tetapi sebagian perhitungan terlewat. Laporan **Pengaturan >
-Data Belum Lengkap** mengumpulkan semuanya.
+### 14.1 Siap Order
 
-![Laporan Data Belum Lengkap](gambar/adm-73-data-belum-lengkap.png)
-
-Kolomnya: **Pemeriksaan**, **Dokumen**, **Rincian**, **Cara membetulkan** (tautan tebal), dan **Akibatnya**.
-
-| Pemeriksaan | Akibatnya | Tautan membuka |
-|---|---|---|
-| Kemasan belum diisi | Kemasan tidak terpakai, biayanya tidak dihitung | Form barang, langsung di tabel Packing |
-| Pigmen warna ini belum ada | Pigmen tidak terpakai, biayanya tidak dihitung | Template PIGMEN dengan dialog varian, warna terisi |
-| Harga jual belum ada | Baris pesanan mulai dari 0 | Harga Barang baru, barang dan daftar harga terisi |
-| Biaya gaji operator belum ada | Gaji operator tidak masuk Biaya Bulanan | Catatan Biaya baru Gaji Operator |
-| Kapasitas mesin belum ada | Semua mesin boleh, Rencana vs Aktual tanpa target | Kapasitas Mesin baru |
-| Stok kosong | Pencatatan hasil produksi gagal | Pesanan Pembelian baru dengan barangnya |
-
-1. Klik tautan tebal di kolom **Cara membetulkan**.
-2. Form yang sesuai terbuka dan sudah terisi. Lengkapi, lalu **Simpan**.
-3. Gunakan filter **Barang** untuk melihat satu barang beserta variannya.
-
-![Form harga baru dari tautan Tambah harga jual](gambar/adm-74-tautan-perbaiki.png)
-
----
-
-## 15. Siap Order dan rencana produksi bulanan
-
-### 15.1 Siap Order (setiap Senin)
-
-**Produksi > Siap Order**. Pilih **Perusahaan** dan bulan. Kosongkan **Gudang** agar stok dihitung dari Gudang Barang
-Jadi ditambah Gudang Pluit.
+**Setiap Hari > Siap Order** menunjukkan barang mana yang cukup dan mana yang harus dibuat. Stoknya gabungan Gudang Barang
+Jadi dan Gudang Pluit, kecuali satu gudang dipilih.
 
 | Kolom | Artinya |
 |---|---|
-| Stok | Stok sekarang (merah: habis, oranye: di bawah Stok Pengaman, hijau: aman) |
-| Order Belum Dikirim | Pesanan yang belum dikirim |
-| Perkiraan Bulan Ini | Angka perkiraan bulan ini |
-| Sedang Diproduksi | Perintah produksi yang belum selesai |
-| **Kurang** | Jumlah yang masih harus dibuat |
-| **Mulai Paling Lambat** | Tanggal terakhir produksi harus dimulai |
+| **Stok** | Merah: habis. Oranye: di bawah Stok Pengaman. Hijau: aman |
+| **Order Belum Dikirim** | Pesanan yang belum dikirim |
+| **Perkiraan Bulan Ini** | Dari Perkiraan Penjualan |
+| **Sudah Dipesan Bulan Ini** | Pesanan yang masuk bulan ini |
+| **Sedang Diproduksi** | Sisa perintah produksi yang belum selesai |
+| **Kurang** | Yang masih harus dibuat |
+| **Mulai Paling Lambat** | Batas mulai produksi |
 
-![Laporan Siap Order dengan kolom Kurang dan Status](gambar/adm-75-siap-order.png)
+![Laporan Siap Order](gambar/adm-75-siap-order.png)
 
-| Status | Tindakan |
+| Status | Yang dikerjakan |
 |---|---|
 | **Telat** | Buat perintah produksi hari ini |
 | **Mulai minggu ini** | Buat perintah produksi minggu ini |
-| **Isi lama produksi** | Isi Lama Produksi Barang dulu (Bab 15.5) |
+| **Isi lama produksi** | Isi Lama Produksi Barang dulu |
 | **Terjadwal** | Masih ada waktu |
-| **Aman** | Stok dan produksi cukup |
+| **Aman** | Tidak ada |
 
-### 15.2 Perkiraan Penjualan
+### 14.2 Lama Produksi Barang
 
-1. **Produksi > Perkiraan Penjualan > + Tambah Perkiraan Penjualan**.
-2. **Perusahaan**, **Frekuensi** Bulanan, **Dari Tanggal** tanggal 1 bulan depan, jumlah periode 1, **Gudang tua**
-   (gudang induk di atas lima gudang).
-3. Pilih produk di **Item**, klik **Simpan**.
-4. Klik **Isi dari Riwayat**. Angka diisi dari rata-rata tiga bulan terakhir. Produk tanpa riwayat diisi 0 dan
-   disebut di pesan.
-5. Isi angka produk tanpa riwayat, sesuaikan angka lain (promosi, pelanggan baru).
-6. **Simpan**, **Kirim**, **Ya**.
+Dipakai untuk menghitung **Mulai Paling Lambat**.
 
-![Perkiraan Penjualan setelah Isi dari Riwayat](gambar/adm-76-perkiraan.png)
+1. **Data & Pengaturan > Lama Produksi Barang**, klik **Tambah**.
+2. Pilih **Kode Barang**.
+3. Di tab **Waktu Produksi**, isi **Kapasitas**: berapa buah jadi dalam satu hari dari semua mesin.
+4. Di tab **Waktu Pembelian**, isi **Waktu Buffer**: hari cadangan, misalnya `1`.
+5. Klik **Simpan**.
 
-### 15.3 Jadwal Produksi Induk
+![Lama Produksi Barang](gambar/adm-79-lama-produksi.png)
 
-Di Perkiraan Penjualan yang sudah dikirim, klik **Buat > Jadwal Produksi Induk**. Pesanan terbuka bisa ikut dimasukkan
-lewat tab **Order Penjualan** (**Dapatkan Pesanan Penjualan**, lalu **Dapatkan Permintaan Aktual**). Klik **Simpan**.
+### 14.3 Perkiraan Penjualan
 
-![Jadwal Produksi Induk, tab Order Penjualan](gambar/adm-77-jadwal-induk.png)
+Dibuat setiap akhir bulan untuk bulan berikutnya.
 
-### 15.4 MRP: kebutuhan bahan (belum dipakai)
+1. **Data & Pengaturan > Perkiraan Penjualan**, klik **Tambah**.
+2. **Frekuensi** `Bulanan`, **Dari Tanggal** tanggal 1 bulan depan, **Jumlah Minggu / Bulan** `1`.
+3. Pilih produknya di **Pilih Barang**, lalu klik **Simpan**.
+4. Klik **Isi dari Riwayat**. Angkanya diisi dari rata-rata tiga bulan penuh terakhir.
+5. Isi sendiri barang yang belum punya riwayat, dan sesuaikan angka lain kalau perlu.
+6. Klik **Simpan**, **Konfirmasi**, **Ya**.
 
-Belum dipakai dan tidak ada di menu Admin (hanya Super Admin, Lampiran A.7). Kalau nanti dipakai: **Produksi > MRP**. Isi jadwal tadi dan **Gudang** induk. Laporan menampilkan barang yang harus dibuat dan bahan yang
-harus dibeli per hari. Centang barisnya, lalu **Buat Pembelian / Perintah Kerja** untuk membuat dokumennya.
+![Perkiraan Penjualan sesudah Isi dari Riwayat](gambar/adm-76-perkiraan.png)
 
-![Laporan MRP dengan tombol Buat Pembelian / Perintah Kerja](gambar/adm-78-mrp.png)
+Hasilnya tampil di kolom **Perkiraan Bulan Ini** di Siap Order.
 
-### 15.5 Lama Produksi Barang
+### 14.4 Riwayat Penjualan
 
-1. **Produksi > Lama Produksi Barang > + Tambah Lama Produksi Barang**.
-2. Pilih produk, isi kapasitas per hari (jumlah buah selesai sehari, semua mesin) dan **Waktu Buffer** (hari cadangan,
-   misalnya 1).
-3. **Simpan**. Siap Order kini bisa menghitung tanggal **Mulai Paling Lambat** untuk produk itu.
-
-![Form Lama Produksi Barang](gambar/adm-79-lama-produksi.png)
-
-**Urutan kerja setiap bulan:** Riwayat Penjualan, Perkiraan Penjualan, Jadwal Produksi Induk, lalu Perintah
-Produksi.
+**Isi dari Riwayat** menghitung dari pesanan di aplikasi dan dari **Riwayat Penjualan**, yaitu catatan lama jumlah terjual
+per barang per bulan. Riwayat ini sudah terisi dan tidak perlu diurus sehari-hari. Kalau perlu melihatnya, buka alamat
+`/desk/sales-history`.
 
 ---
 
-## 16. SDM: karyawan, absen, dan cuti
+## 15. Impor dari Excel
 
-> **Catatan.** Saat buku ini disusun, kantor masih memakai absen sidik jari. Bab ini disiapkan untuk saat SDM mulai
-> dipakai.
+**Data & Pengaturan > Impor dari Excel** memasukkan banyak data sekaligus.
 
-### 16.1 Kartu halaman SDM
-
-Beranda **SDM** punya enam kartu: **Karyawan**, **Kehadiran Hari Ini**, **Pengajuan Cuti Baru**, **Jadwal Shift**,
-**Daftar Hari Libur**, dan **Jatah Cuti**. **Absen Masuk/Pulang** dan **Jenis Shift** hanya ada di menu Super Admin
-(absen memakai sidik jari). Bagian lain (rekrutmen, penggajian, lembur) dikunci.
-
-![Beranda SDM dengan enam kartu](gambar/adm-80-beranda-sdm.png)
-
-### 16.2 Karyawan baru
-
-1. **Karyawan > + Tambah Karyawan**. Isi **Nama Depan**, **Jenis Kelamin**, **Tanggal Lahir**, **Tanggal Bergabung**.
-   **Perusahaan** terisi sendiri.
-2. Kalau karyawan punya akun aplikasi, pilih emailnya di **ID Pengguna** agar bisa absen lewat ponsel. **Simpan**.
-3. **Jadwal Shift > + Tambah Jadwal Shift**: karyawannya, **Jenis Shift** Kantor, **Tanggal Mulai** hari pertamanya.
-   **Simpan**, **Kirim**, **Ya**.
-4. **Jatah Cuti > + Tambah Jatah Cuti**: jenis cuti Cuti Tahunan, 1 Januari sampai 31 Desember, 12 hari. **Simpan**,
-   **Kirim**, **Ya**.
-
-![Form karyawan baru](gambar/adm-81-karyawan-baru.png)
-
-### 16.3 Jam kerja (Jenis Shift Kantor)
-
-| Aturan | Nilai |
-|---|---|
-| Jam kerja | 08.00 sampai 17.00 |
-| Terlambat | Absen masuk setelah 08.10 |
-| Pulang cepat | Absen pulang sebelum 16.50 |
-| Batas absen | Masuk mulai 07.00, pulang sampai 19.00 |
-
-Jam shift Kantor dipasang ulang setiap aplikasi diperbarui. Jangan diubah manual. Kalau jam kantor berubah, hubungi
-tim IT.
-
-### 16.4 Absen dan kehadiran
-
-- Karyawan absen lewat ponsel (alamat aplikasi ditambah `/hrms`, tombol **Check In** dan **Check Out**, dengan lokasi).
-- Setiap absen tercatat di **Absen Masuk/Pulang**. Halaman ini hanya ada di menu Super Admin; absen yang terlewat
-  ditambahkan Super Admin di sana (**Tipe Log** IN atau OUT), pada hari yang sama.
-- **Kehadiran** dibuat otomatis setiap jam. Hari kerja tanpa absen menjadi **Tidak Hadir**. Terlambat diberi tanda
-  **Entri Terlambat**.
-
-![Daftar Kehadiran dengan status dan tanda telat](gambar/adm-82-kehadiran.png)
-
-### 16.5 Hari libur
-
-Daftar hari libur dibuat otomatis setiap tahun (misalnya **Libur DA 2026**), berisi Sabtu dan Minggu. Libur nasional
-dan cuti bersama diisi petugas SDM sesuai SKB tiga menteri:
-
-1. Buka **Daftar Hari Libur**, buka daftar tahun itu.
-2. Di tabel **Hari Libur**, klik **Tambah Baris**: **Tanggal** dan **Deskripsi** (misalnya "Idul Fitri").
-3. **Simpan**.
-
-Tombol **Get Local Holidays** bisa membantu, tetapi tetap cocokkan dengan SKB.
-
-![Daftar Hari Libur dengan tabel Hari Libur](gambar/adm-83-hari-libur.png)
-
-### 16.6 Pengajuan cuti
-
-1. **Pengajuan Cuti Baru**: pilih karyawan, jenis cuti, tanggal mulai dan selesai, alasan. **Simpan**.
-2. Setelah disetujui atasan, ubah **Status** menjadi **Disetujui**, lalu **Kirim** dan **Ya**.
-
-| Jenis cuti | Keterangan |
-|---|---|
-| Cuti Tahunan | Memakai jatah 12 hari setahun |
-| Sakit | Saat sakit |
-| Izin | Keperluan pribadi, tidak dibayar |
-
-Sabtu, Minggu, dan hari libur tidak mengurangi jatah. Kalau sisa jatah tidak cukup, pengajuan ditolak.
-
-![Pengajuan cuti disetujui](gambar/adm-84-pengajuan-cuti.png)
-
-**Setiap pagi:** buka Beranda SDM dan periksa kartu **Kehadiran Hari Ini**.
-
----
-
-## 17. Membatalkan dan memperbaiki dokumen
-
-1. Buka dokumen yang salah, klik **Batalkan**, lalu **Ya**. Stok dan catatan uang ikut dibatalkan.
-2. Klik **Amendemen**. Salinan baru terbuka dengan lampirannya.
-3. Perbaiki, lalu **Simpan**, **Kirim**, **Ya**.
-
-![Tombol Batalkan dan Amendemen](gambar/adm-85-batalkan-amendemen.png)
-
-> **Peringatan.** Kalau dokumen sudah punya dokumen lanjutan, batalkan mulai dari yang **terakhir**. Contoh
-> penjualan: Surat Jalan dulu, lalu Pesanan Penjualan.
-
-Hasil Produksi hanya bisa dibatalkan oleh akun Produksi (Manual Operator Bab 7).
-
----
-
-## 18. Jadwal kerja Admin
-
-| Kapan | Pekerjaan | Bab |
+| Pilihan | Isi template | Batas |
 |---|---|---|
-| Setiap pagi | Periksa Lantai Produksi dan Kehadiran Hari Ini | 10.5, 16.6 |
-| Setiap ada PO | Pesanan Penjualan, lalu Perintah Produksi | 9, 10 |
-| Setiap bahan datang | Penerimaan Barang atau Nota Penerimaan Barang | 8.6, 11.1 |
-| Setiap kirim barang | Surat Jalan, lalu foto tanda tangan | 11.3 |
-| Setiap ada biaya | Catatan Biaya | 13 |
-| Setiap Senin | Siap Order | 15.1 |
-| Setiap minggu | Dokumen Tanpa Lampiran, Data Belum Lengkap | 12, 14 |
-| Setiap akhir bulan | Stok opname, Biaya Bulanan, rencana bulan depan | 7.4, 13.4, 15 |
+| **Pelanggan** | Nama, telepon, alamat, kota, daftar harga | 500 baris |
+| **Pemasok** | Nama, telepon, alamat, kota | 500 baris |
+| **Bahan dan kemasan** | Kode, nama, grup, satuan | 2.000 baris |
+| **Harga jual** | Semua barang dan harganya sekarang, tinggal isi harga baru | 2.000 baris |
+| **Hitungan stok** | Stok sekarang, tinggal isi hasil hitungan | 2.000 baris |
+
+### 15.1 Langkahnya
+
+1. Pilih jenis datanya.
+2. Klik **Unduh template**, isi di Excel, lalu simpan.
+3. Klik **Pilih file**, pilih file yang sudah diisi.
+4. Periksa hasilnya. Belum ada yang disimpan.
+5. Klik **Simpan ... baris**.
+
+![Memilih jenis data dan mengunduh template](gambar/adm-112-impor-pilih.png)
+
+![Hasil pemeriksaan sebelum disimpan](gambar/adm-113-impor-hasil.png)
+
+| Hasil | Artinya |
+|---|---|
+| **Baru** | Akan ditambahkan |
+| **Berubah** | Akan diperbarui |
+| **Tidak berubah** | Sudah sama |
+| **Dilewati** | Kosong, tidak diapa-apakan |
+| **Ditolak** | Ada yang salah, lihat kolom **Alasan** |
+
+Baris yang ditolak tidak ikut disimpan. Betulkan di Excel, lalu impor lagi.
+
+### 15.2 Yang perlu diperhatikan
+
+- Jangan mengganti judul kolom di template. Kolom yang tidak dikenal diabaikan.
+- File harus `.xlsx` atau `.csv`, paling besar 2 MB.
+- **Pelanggan:** alamat harus disertai kota. Untuk nama yang sudah ada, hanya daftar harganya yang bisa berubah.
+- **Bahan dan kemasan:** hanya untuk barang tanpa pilihan warna atau jenis. Varian dibuat lewat Bab 6.4.
+- **Harga jual:** harga baru yang kosong dilewati. Seal Cap ditolak karena harganya ikut mesin.
+- **Hitungan stok:** hasilnya satu Stok Opname yang masih **draf**. Buka, periksa, lalu **Konfirmasi**. Stok baru berubah
+  sesudah itu.
 
 ---
 
-## 19. Kalau ... maka ... (tanya jawab)
+## 16. Pengguna
 
-**Akun dan menu**
+### 16.1 Menambah akun
 
-- **Kalau pengguna lupa sandi**, maka ganti sandinya di form pengguna (Bab 3.2) dan beri tahu langsung.
-- **Kalau muncul "Anda tidak bisa memberi peran ini"**, maka Anda mencoba memberi peran selain Produksi atau Admin.
-  Hubungi Super Admin.
-- **Kalau pengguna baru tidak melihat menu yang benar**, maka periksa **Profil Peran**-nya, lalu minta ia keluar dan
-  masuk lagi.
-- **Kalau halaman pengaturan usaha tidak ada di menu**, maka itu wajar. Hanya Super Admin yang melihatnya.
+1. **Data & Pengaturan > Pengguna**, klik **Tambah Pengguna**.
+2. Isi **Email** dan **Nama Depan**.
+3. Di **Profil Peran**, pilih **Produksi** atau **Admin**.
+4. Isi **Isi Password Baru** dengan password pertamanya. Wajib, karena aplikasi belum bisa mengirim email.
+5. Klik **Simpan**.
 
-**Barang, mesin, resep**
+![Menambah pengguna](gambar/adm-07-pengguna-baru.png)
 
-- **Kalau muncul "Baris ...: ... harus distok dalam satuan yang boleh pecahan"**, maka barang kemasannya bersatuan Pcs.
-  Pakai barang kemasan bersatuan Buah.
-- **Kalau muncul "Rasio pigmen harus lebih dari 0 g per kg."**, maka isi rasio, misalnya 1.
-- **Kalau muncul "... harus barang stok dengan satuan Kg."** di Kapasitas Mesin, maka pilih bahan baku bersatuan Kg.
-- **Kalau muncul "Isi bahan baris ini dulu sebelum membuat BOM."**, maka isi kolom **Bahan**.
-- **Kalau impor Excel menulis Ditolak**, maka baca kolom **Alasan**, betulkan filenya, lalu Pratinjau lagi.
-- **Kalau muncul "... bisa dibaca dua cara"** saat impor, maka tulis desimal dengan koma (`1,25`) atau tanpa titik
-  (`1250`).
+> **Penting.** Beri tahu passwordnya langsung ke orangnya, jangan lewat grup. Minta ia menggantinya sesudah masuk
+> (Bab 2.4).
 
-**Pembelian dan penjualan**
+Satu orang satu akun. Jangan memakai satu akun bersama, supaya terlihat siapa yang mencatat.
 
-- **Kalau Kirim ditolak dengan "Lampirkan foto atau hasil scan dokumen aslinya sebelum diajukan."**, maka lampirkan
-  fotonya dulu.
-- **Kalau harga barang di pesanan 0**, maka barang belum ada di daftar harga. Klik **Tambah harga jual** di catatan
-  oranye.
-- **Kalau pesanan Seal Cap ditolak "pilih mesinnya, harganya ikut mesin"**, maka isi kolom **Mesin** di barisnya.
-- **Kalau mengubah harga Seal Cap ditolak**, maka itu wajar. Harga Seal Cap mengikuti mesin.
+### 16.2 Lupa password atau berhenti bekerja
 
-**Gudang dan produksi**
+- **Lupa password:** buka akunnya, klik **Password > Ganti Password**, isi password baru.
+- **Berhenti bekerja:** buka akunnya, hapus centang **Aktif**, klik **Simpan**. Jangan dihapus, supaya catatannya tetap
+  ada.
 
-- **Kalau Kirim ditolak karena stok tidak cukup**, maka periksa Saldo Stok. Terima barangnya dulu, jangan dipaksa.
-- **Kalau Surat Jalan tidak bisa disimpan**, maka isi **Tetapkan Gudang Sumber**.
-- **Kalau operator melapor hasil produksi gagal dicatat karena stok**, maka terima bahan, pigmen, atau kemasan yang
-  kurang di Gudang Bahan Baku (Bab 11.1).
-- **Kalau muncul "... tidak dibuat di ... Mesin untuk barang ini: ..."**, maka pilih mesin dari daftar, atau tambah
-  dulu baris Kapasitas Mesin.
-- **Kalau muncul "... sedang tidak dipakai. Pilih mesin lain."**, maka mesin itu nonaktif. Pilih mesin lain atau
-  aktifkan mesinnya.
-- **Kalau muncul "Mesin hanya bisa diganti selama Work Order belum mulai atau sedang berjalan."**, maka perintah itu
-  sudah selesai, dihentikan, atau ditutup.
-- **Kalau perintah produksi tidak tampil di Lantai Produksi**, maka isi **Mesin** di perintahnya dan pastikan sudah
-  dikirim.
-- **Kalau operator tidak bisa membatalkan hasil karena perintah dihentikan**, maka buka dulu perintahnya dengan
-  **Status > Re-terbuka**.
-- **Kalau Siap Order menulis "Isi lama produksi"**, maka isi Lama Produksi Barang untuk produk itu.
+![Tombol Password dan centang Aktif](gambar/adm-09-sandi-diaktifkan.png)
 
-**Biaya dan SDM**
-
-- **Kalau muncul "Akhiri dulu yang sebelumnya"**, maka isi **Sampai** di Gaji Operator yang lama dulu.
-- **Kalau Biaya Bulanan menulis "Gaji operator tidak dihitung di Biaya Bulanan."**, maka buat Catatan Biaya Gaji
-  Operator per shift mesin.
-- **Kalau pengajuan cuti ditolak karena jatah tidak cukup**, maka periksa Jatah Cuti karyawan itu.
+Admin hanya bisa memberi peran Produksi atau Admin.
 
 ---
 
-## 20. Daftar istilah
+## 17. Mengubah dan membatalkan dokumen
+
+| Keadaan | Caranya |
+|---|---|
+| Masih draf | Ubah langsung, lalu **Simpan** |
+| Jumlah, tanggal, atau barang di pesanan berubah | **Ubah Barang** (Bab 17.1) |
+| Isi lain salah dan sudah dikonfirmasi | **Batalkan**, lalu **Perbaiki** (Bab 17.2) |
+| Pesanan tidak dilanjutkan | **Status > Tutup** |
+
+### 17.1 Ubah Barang
+
+Untuk Pesanan Penjualan dan Pesanan Pembelian yang sudah dikonfirmasi.
+
+1. Buka pesanannya, klik **Ubah Barang**.
+2. Ubah **Qty**, harga, atau tanggalnya. Barang baru juga bisa ditambahkan.
+3. Klik **Perbarui**.
+
+![Jendela Ubah Barang](gambar/adm-51-perbarui-item.png)
+
+Qty tidak boleh lebih kecil dari yang sudah dikirim atau diterima. Harga Seal Cap tidak bisa diubah.
+
+### 17.2 Batalkan lalu Perbaiki
+
+1. Buka dokumennya, klik **Batalkan**, lalu **Ya**. Stok dan tagihannya kembali seperti semula.
+2. Klik **Perbaiki**. Salinannya terbuka sebagai draf.
+3. Betulkan, klik **Simpan**, periksa lampirannya, **Konfirmasi**, **Ya**.
+
+![Tombol Perbaiki sesudah dokumen dibatalkan](gambar/adm-85-batalkan-amendemen.png)
+
+> **Peringatan.** Batalkan dari yang paling akhir: Pembayaran, Invoice Penjualan, Surat Jalan, baru Pesanan Penjualan.
+> Untuk pembelian: Penerimaan Barang, baru Pesanan Pembelian.
+
+Jangan membuat dokumen kedua untuk menutupi yang salah. Stok dan tagihannya akan terhitung dua kali.
+
+Hasil Produksi hanya bisa dibatalkan akun Produksi.
+
+---
+
+## 18. Memeriksa data yang kurang
+
+### 18.1 Data Belum Lengkap
+
+**Data & Pengaturan > Data Belum Lengkap** mengumpulkan semua data yang masih kurang. Klik tulisan tebal di kolom **Cara
+membetulkan** untuk membuka isiannya.
+
+![Data Belum Lengkap](gambar/adm-73-data-belum-lengkap.png)
+
+| Pemeriksaan | Akibatnya kalau dibiarkan |
+|---|---|
+| **Kemasan belum diisi** | Pemakaian dan biaya kemasan tidak dihitung |
+| **Pigmen warna ini belum ada** | Pemakaian dan biaya pigmen tidak dihitung |
+| **Harga jual belum ada** | Harga di pesanan mulai dari 0 |
+| **Biaya gaji operator belum ada** | Gaji operator tidak masuk Biaya Bulanan |
+| **Kapasitas mesin belum ada** | Semua mesin boleh dipilih, dan tidak ada target |
+| **Stok kosong** | Hasil produksi tidak bisa dicatat |
+
+Dahulukan **Stok kosong**, karena langsung menghambat produksi.
+
+### 18.2 Dokumen Tanpa Lampiran
+
+**Data & Pengaturan > Dokumen Tanpa Lampiran** berisi dokumen resmi yang belum punya foto. Kebanyakan Surat Jalan yang
+menunggu tanda tangan.
+
+1. Klik nomor dokumennya.
+2. Lampirkan fotonya (Bab 5.3).
+3. Muat ulang laporannya. Dokumen itu hilang dari daftar.
+
+![Dokumen Tanpa Lampiran](gambar/adm-69-dokumen-tanpa-lampiran.png)
+
+---
+
+## 19. Jadwal kerja Admin
+
+### Setiap hari
+
+| Waktu | Yang dikerjakan | Bab |
+|---|---|---|
+| Pagi | Lihat angka di Beranda | 3.2 |
+| Pagi | Periksa Input Harian kemarin sudah lengkap | 12.5 |
+| Pagi | Lihat **Perlu perhatian** di Lantai Produksi | 12.4 |
+| Ada pesanan | Pesanan Penjualan, lalu Perintah Produksi | 11.2, 12.1 |
+| Bahan datang | Penerimaan Barang | 10.4 |
+| Barang dikirim | Surat Jalan, lalu Invoice Penjualan | 11.5, 11.7 |
+| Uang masuk | Pembayaran | 11.8 |
+| Ada pengeluaran | Catatan Biaya | 13.1 |
+| Sore | Pastikan tidak ada Surat Jalan yang masih draf | 11.5 |
+
+### Setiap minggu
+
+| Yang dikerjakan | Bab |
+|---|---|
+| Senin: Siap Order, buat perintah untuk yang **Telat** dan **Mulai minggu ini** | 14.1 |
+| Dokumen Tanpa Lampiran | 18.2 |
+| Data Belum Lengkap | 18.1 |
+| Invoice yang belum dibayar | 11.9 |
+| Rencana vs Aktual | 12.6 |
+
+### Setiap bulan
+
+| Yang dikerjakan | Bab |
+|---|---|
+| Stok opname | 9.7 |
+| Lengkapi Catatan Biaya, lalu periksa Biaya Bulanan | 13 |
+| Perkiraan Penjualan bulan depan | 14.3 |
+| Periksa Daftar Penjualan bulan ini | 11.9 |
+
+---
+
+## 20. Tanya jawab
+
+### Umum
+
+| Masalah | Yang dilakukan |
+|---|---|
+| Menu tidak ketemu | Ketik namanya di **Cari menu** di Beranda |
+| Daftar kosong | Klik **×** di samping tombol **Filter** |
+| Konfirmasi ditolak, diminta melampirkan foto | Lampirkan fotonya (Bab 5.3) |
+| Foto tidak bisa dilampirkan | Klik **Simpan** dulu |
+| Dokumen tidak bisa diubah | Sudah dikonfirmasi. Lihat Bab 17 |
+| Dokumen tidak bisa dibatalkan | Ada dokumen sesudahnya. Batalkan yang itu dulu |
+| Pengguna baru tidak bisa masuk | Periksa centang **Aktif**, lalu ganti passwordnya |
+| Jawaban Asisten tidak cocok dengan laporan | Pakai angka di laporan, lalu beri tahu tim IT |
+
+### Barang, harga, dan mesin
+
+| Masalah | Yang dilakukan |
+|---|---|
+| Harga di pesanan 0 | Klik **Tambah harga jual** di catatan oranye |
+| Harga pelanggan tidak sesuai | Periksa daftar harganya di **Harga per Daerah** |
+| Kemasan ditolak karena satuannya | Pakai barang kemasan bersatuan **Buah** |
+| "... harus barang stok dengan satuan Kg." | Pilih bahan baku bersatuan Kg |
+| "Isi bahan baris ini dulu sebelum membuat resep." | Isi kolom **Bahan** di Kapasitas Mesin |
+| "... tidak dibuat di ..." | Pilih mesin dari daftar, atau tambah baris Kapasitas Mesin |
+| "... sedang tidak dipakai. Pilih mesin lain." | Mesinnya nonaktif. Pilih yang lain atau aktifkan |
+
+### Penjualan dan stok
+
+| Masalah | Yang dilakukan |
+|---|---|
+| Surat Jalan ditolak karena stok | Periksa Saldo Stok dan **Gudang Asal** |
+| Pesanan Seal Cap ditolak | Isi kolom **Mesin** di barisnya |
+| Harga Seal Cap tidak bisa diganti | Memang begitu. Harganya ikut mesin |
+| Stok berkurang dua kali | Periksa apakah **Invoice Ini Mengubah Stok** tercentang |
+| Pelanggan membayar lebih dari satu invoice | Pakai **Ambil Invoice Belum Lunas** (Bab 11.8) |
+
+### Produksi dan biaya
+
+| Masalah | Yang dilakukan |
+|---|---|
+| Perintah tidak tampil di Lantai Produksi | Isi **Mesin**, lalu pastikan sudah dikonfirmasi |
+| Hasil produksi gagal dicatat karena stok | Catat bahan, pigmen, atau kemasan masuk |
+| Hasil produksi tidak bisa dibatalkan | Perintahnya sedang dihentikan. Klik **Status > Buka Lagi** |
+| Siap Order menulis "Isi lama produksi" | Isi Lama Produksi Barang (Bab 14.2) |
+| "Akhiri dulu yang sebelumnya" | Isi **Sampai** di Gaji Operator yang lama |
+| Gaji operator tidak ada di Biaya Bulanan | Buat catatannya (Bab 13.2) |
+
+---
+
+## 21. Yang belum ada dan yang tidak dipakai
+
+**Belum ada.** Catat dengan cara biasa dulu:
+
+- **Retur** dari pelanggan dan retur ke pemasok.
+- **Tagihan dari pemasok** dan pembayarannya.
+- **Absen, cuti, dan penggajian.** Absen masih memakai sidik jari.
+- **Mengirim email** dari aplikasi. Kirim PDF lewat WA.
+- **PPN.** Kolom pajaknya dibiarkan kosong.
+
+> **Catatan.** Pilihan **Retur** mungkin terlihat di menu **Buat**. Jangan dipakai sebelum ada caranya dari pemilik atau
+> tim IT, karena stok dan tagihan ikut berubah.
+
+**Tidak dipakai.** Halaman **Proyek** dan **Karyawan** ada di aplikasi, tetapi tidak dipakai pabrik dan tidak ada di menu.
+
+---
+
+## 22. Daftar istilah
 
 | Istilah | Artinya |
 |---|---|
-| Amendemen | Salinan baru dari dokumen yang dibatalkan, untuk diperbaiki |
-| Batalkan | Membatalkan dokumen yang sudah dikirim |
-| BOM (Resep Produk) | Daftar bahan, pigmen, dan kemasan untuk membuat satu barang |
-| Daftar Harga | Kumpulan harga: `Harga Pola` (jual), `Harga Bahan Baku` (beli) |
-| Hasil Produksi | Catatan hasil satu mesin, satu shift, satu perintah produksi |
+| Batalkan | Membuat dokumen resmi tidak dihitung lagi |
+| BOM (Resep Produk) | Daftar bahan untuk membuat satu barang |
+| DO (Surat Jalan) | Dokumen barang keluar ke pelanggan |
+| Draf | Sudah disimpan, belum resmi |
+| Hasil Produksi | Hasil satu mesin dalam satu shift |
+| Invoice | Tagihan ke pelanggan |
 | Kapasitas Mesin | Kecepatan dan bahan satu produk di satu mesin |
-| Kavitas | Jumlah buah per tembakan |
-| Kirim | Mengesahkan dokumen. Stok dan uang baru tercatat |
-| Lama Produksi Barang | Kapasitas harian dan hari cadangan satu produk |
-| Mutasi Stok | Catatan pergerakan barang: masuk, pindah, keluar |
-| MRP | Laporan kebutuhan bahan untuk rencana produksi (belum dipakai) |
-| Nota Penerimaan Barang | Mutasi Stok untuk bahan masuk tanpa pesanan |
-| Perintah Produksi | Perintah membuat sejumlah barang di satu mesin |
-| Perkiraan Penjualan | Perkiraan jumlah terjual bulan depan |
-| PO | Purchase Order: pesanan tertulis, dari pelanggan atau ke pemasok |
-| Runner | Sisa plastik saluran cetakan per tembakan |
-| Saldo Stok / Kartu Stok | Stok terkini / riwayat keluar masuk barang |
-| Shift mesin | Satu mesin yang punya hasil pada satu tanggal dan satu shift |
-| Siap Order | Laporan apakah pesanan bisa dikirim tepat waktu |
-| Simpan | Menyimpan draf |
-| Surat Jalan | Dokumen barang keluar ke pelanggan |
-| Template / Varian | Barang induk / turunannya per jenis dan warna |
-| Waktu siklus | Lama satu tembakan mesin, dalam detik |
+| Kavitas | Jumlah buah dalam satu kali cetak |
+| Konfirmasi | Menjadikan dokumen resmi |
+| Mutasi Stok | Catatan barang masuk atau pindah gudang |
+| Perbaiki | Membuat salinan dokumen yang dibatalkan, untuk dibetulkan |
+| PO (Pesanan Pembelian) | Pesanan ke pemasok |
+| Qty | Jumlah barang |
+| Reject | Barang cacat |
+| Runner | Sisa saluran plastik dari cetakan |
+| Shift mesin | Satu mesin yang punya hasil di satu shift |
+| SO (Pesanan Penjualan) | Pesanan dari pelanggan |
+| Stok opname | Menyamakan stok aplikasi dengan hitungan di gudang |
+| Stok Pengaman | Jumlah paling sedikit yang sebaiknya selalu ada |
+| Varian | Turunan satu barang menurut warna, jenis, atau merek |
+| Waktu siklus | Lama satu kali cetak, dalam detik |
+| WO (Perintah Produksi) | Perintah membuat sejumlah barang |
 
 ---
 
-## 21. Siapa yang dihubungi
+## 23. Siapa yang dihubungi
 
 | Keperluan | Hubungi |
 |---|---|
-| Pengaturan usaha, peran Super Admin, akun kas dan bank | Super Admin (tim IT): ..................................... |
-| Aplikasi error, tidak bisa dibuka, semua akun terkunci | Tim IT: ..................................... |
-| Keputusan harga, data barang, dan pelanggan | Pemilik: ..................................... |
+| Aplikasi rusak atau tidak bisa dibuka | Tim IT: ..................................... |
+| Pengaturan, akun kas dan bank, harga Seal Cap | Tim IT: ..................................... |
+| Keputusan harga, barang, dan pelanggan | Pemilik: ..................................... |
 
-Saat melapor, sebutkan versi aplikasi, halaman, langkah yang dilakukan, dan pesan yang muncul. Sertakan foto layar.
-
----
-
-## Lampiran A: Super Admin
-
-Super Admin punya seluruh akses Admin, ditambah fitur di bawah. Berikan peran ini hanya kepada tim IT.
-
-### A.1 Halaman pengaturan usaha
-
-Menu **Pengaturan** Super Admin memuat tujuh halaman: **Pengaturan Stok**, **Pengaturan Penjualan**, **Pengaturan
-Pembelian**, **Pengaturan Manufaktur**, **Pengaturan Akun**, **Pengaturan Proyek**, dan **Pengaturan SDM**. Ada juga
-**Unduh Backup**: unduh backup terbaru, dan tombol **Installer Backup PC** untuk memasang salinan backup harian di
-PC admin (cara pasangnya ada di `docs/cadangan-pc.md`, dikerjakan tim IT).
-
-![Beranda Pengaturan Super Admin dengan tujuh halaman pengaturan dan Unduh Backup](gambar/adm-86-sa-pengaturan.png)
-
-Setelan yang sudah dipasang:
-
-| Setelan | Nilai |
-|---|---|
-| Stok boleh minus | Tidak |
-| Nilai stok | Masuk pertama keluar pertama (FIFO) |
-| Penerimaan barang | Wajib dari pesanan pembelian |
-| Produksi melebihi jumlah | Boleh sampai 10% |
-
-![Pengaturan Stok: stok tidak boleh minus](gambar/adm-87-sa-pengaturan-stok.png)
-
-> **Peringatan.** Setelan ini dipasang ulang setiap aplikasi diperbarui. Perubahan di layar bisa kembali seperti
-> semula. Perubahan permanen dilakukan di kode aplikasi.
-
-### A.2 Tombol Selesai di Perintah Produksi
-
-Hanya Super Admin yang melihat tombol **Selesai** pada perintah produksi yang berjalan. Hasil lewat tombol ini tidak
-masuk Input Harian dan Rencana vs Aktual. Pakai hanya untuk memperbaiki data. Hasil harian tetap dicatat di Input
-Harian.
-
-![Tombol Selesai pada perintah produksi](gambar/adm-88-sa-selesai.png)
-
-### A.3 Kotak Sistem
-
-Di layar Aplikasi (alamat `/desk`), kotak **Sistem** hanya untuk Super Admin. Isinya halaman **Build** dan **System
-Settings** (zona waktu Asia/Jakarta, format tanggal, format angka, aturan sandi). Setelan ini juga dipasang ulang
-setiap pembaruan.
-
-![Kotak Sistem di layar Aplikasi](gambar/adm-89-sa-sistem.png)
-
-### A.4 Modul yang dikunci
-
-Modul yang tidak dipakai (CRM, Aset, Penggajian, dan lainnya) dikunci untuk semua peran, termasuk Super Admin. Modul
-ini hanya bisa dibuka lewat kode aplikasi.
-
-### A.5 Pengguna dan peran
-
-- Petugas pabrik: **Produksi**. Pemilik dan kepala bagian: **Admin**. Tim IT: **Super Admin**.
-- **Profil Modul** terisi sendiri sama dengan **Profil Peran** waktu akun disimpan. Super Admin masih melihatnya,
-  tetapi isinya selalu ikut Profil Peran waktu disimpan. Admin tidak melihatnya.
-- Hanya Super Admin yang bisa memberi peran Super Admin, mengubah akun Super Admin, dan melihat akun serta profil
-  Super Admin di daftar.
-- Semua akun terkunci (termasuk Administrator): tim IT menjalankan `make akun` di server untuk memberi sandi baru.
-
-![Pilihan Profil Peran: Produksi, Admin, Super Admin](gambar/adm-90-sa-profil-peran.png)
-
-### A.6 Email
-
-Aplikasi belum mengirim email. Selama itu, tombol yang butuh email disembunyikan. Begitu Super Admin memasang akun
-email keluar sebagai bawaan, tombol tersebut muncul lagi.
-
-### A.7 Halaman yang belum dipakai
-
-Halaman ini belum diminta pemilik, jadi tidak ada di menu Admin dan Produksi. Super Admin masih melihatnya di menu:
-
-| Menu | Halaman |
-|---|---|
-| **Penjualan** | Faktur Penjualan, Pembayaran |
-| **Pembelian** | Permintaan Barang, Faktur Pembelian |
-| **Produksi** | MRP |
-| **SDM** | Absen Masuk/Pulang, Jenis Shift |
-
-Halaman tersebut tetap bisa dibuka lewat alamatnya atau dari form lain (misalnya **Buat > Faktur Penjualan** di surat
-jalan).
+Waktu melapor, sebutkan versi aplikasi, halamannya, langkah yang dilakukan, dan pesan yang muncul. Sertakan foto layar.

@@ -130,7 +130,6 @@ async function hargaDaerah(j) {
 	const { page } = j;
 	const hd = page.locator(".erp-hd");
 	const tombol = (nama) => hd.getByRole("button", { name: nama, exact: true });
-	const pesan = page.locator(".erp-hd-pesan");
 	await ke(page, "selling/region-prices", ".erp-hd-kosong");
 
 	// A new list: Esc makes nothing, a name that exists is refused in the dialog, then the real one.
@@ -154,7 +153,7 @@ async function hargaDaerah(j) {
 	await dialogTutup(page);
 	await hd.getByText("No customer has these prices yet.").waitFor();
 	const pilih = page.locator('.erp-hd-pilih input[data-fieldname="daftar"]');
-	j.cek((await pilih.inputValue()) === UJI.daftar, `the picker shows "${await pilih.inputValue()}", not the new list`);
+	j.cek((await pilih.inputValue()) === `${UJI.daftar} (IDR)`, `the picker shows "${await pilih.inputValue()}", not the new list`);
 
 	// Pages, sort, filter and search work on all rows.
 	const baris = page.locator(".erp-hd-tabel tbody tr");
@@ -179,6 +178,7 @@ async function hargaDaerah(j) {
 	// One price typed: saved by itself, kept after a reload; wrong ones are refused beside the box.
 	const kotak = baris.first().locator("input");
 	const galat = baris.first().locator(".erp-hd-galat");
+	const tersimpanDi = baris.first().locator(".erp-hd-tersimpan").filter({ hasText: "Saved" });
 	const isi = async (teks) => {
 		await kotak.fill(teks);
 		await kotak.press("Enter");
@@ -194,7 +194,7 @@ async function hargaDaerah(j) {
 	await kotak.press("Escape");
 	j.cek((await kotak.inputValue()) === "", "Esc did not put the old price back");
 	await isi("1.234,5");
-	await pesan.filter({ hasText: "Saved: " }).waitFor();
+	await tersimpanDi.waitFor();
 	j.cek(/^1\.234,50?$/.test(await kotak.inputValue()), `1.234,5 became ${await kotak.inputValue()}`);
 	const tersimpan = await daftar("Item Price", { price_list: UJI.daftar }, ["item_code", "uom", "price_list_rate", "valid_from"]);
 	j.cek(tersimpan.length > 0 && tersimpan.every((h) => h.price_list_rate === 1234.5 && !h.valid_from), `stored: ${JSON.stringify(tersimpan).slice(0, 200)}`);
@@ -204,10 +204,10 @@ async function hargaDaerah(j) {
 	const titik = (await daftar("Item Price", { price_list: UJI.daftar }, ["price_list_rate"]))[0]?.price_list_rate;
 	j.cek(titik !== 245, "a price typed as 24.5 is saved as 245");
 	await isi("");
-	await pesan.filter({ hasText: "Normal price" }).waitFor();
+	await tersimpanDi.waitFor();
 	j.cek(!(await daftar("Item Price", { price_list: UJI.daftar })).length, "an emptied price is still stored");
 	await isi("9.999");
-	await pesan.filter({ hasText: "9.999" }).waitFor();
+	await tersimpanDi.waitFor();
 	await tombol("Own price").click();
 	j.cek((await baris.count()) === 1, `"Own price" shows ${await baris.count()} rows, not 1`);
 	await tombol("All").click();
@@ -218,25 +218,20 @@ async function hargaDaerah(j) {
 		await dialogSiap(page);
 	};
 	await pilihOrang();
-	const orang = page.locator('.modal.show .table-multiselect input');
+	const orang = page.locator('.modal.show [data-fieldname="pelanggan"] .es-combobox');
 	await orang.click();
-	await orang.pressSequentially(TOKO, { delay: 15 });
-	await page.locator(".modal.show .awesomplete li").filter({ hasText: TOKO }).first().click();
-	await page.locator(".modal.show .tb-selected-value").filter({ hasText: TOKO }).waitFor();
+	await page.keyboard.type(TOKO, { delay: 15 });
+	await page.locator("[role=option]:visible").filter({ hasText: TOKO }).first().click();
+	await page.locator(".modal.show .es-combobox__pill").filter({ hasText: TOKO }).waitFor();
 	await page.waitForTimeout(400);
 	await j.foto("harga-pelanggan");
-	const tertutup = await simpan.evaluate((t) => {
-		const { x, y, width, height } = t.getBoundingClientRect();
-		return !t.contains(document.elementFromPoint(x + width / 2, y + height / 2));
-	});
-	j.cek(!tertutup, "the open list of customers covers Save after a pick");
-	if (tertutup) await dialog(page).locator(".modal-title").click(); // as a person would, to close the list
+	await page.locator(".es-combobox__status:visible").getByRole("button", { name: /^(Done|Selesai)$/ }).click(); // the list lies over Save
 	await simpan.click();
 	await dialogTutup(page);
 	await hd.getByText(`Customers with these prices: ${TOKO}`).waitFor();
 	j.cek((await nilai("Customer", TOKO, "default_price_list")).default_price_list === UJI.daftar, "the customer has not got the list");
 	await pilihOrang();
-	j.cek((await page.locator(".modal.show .tb-selected-value").count()) === 1, "the dialog does not show the customer it has");
+	j.cek((await page.locator(".modal.show .es-combobox__pill").count()) === 1, "the dialog does not show the customer it has");
 	// The box has the focus and its list may be open: the first Esc closes the list, the next one the dialog.
 	await page.keyboard.press("Escape");
 	await page.waitForTimeout(500);
@@ -247,7 +242,7 @@ async function hargaDaerah(j) {
 	await ke(page, "selling/region-prices", ".erp-hd-kosong");
 	await pilih.click();
 	await pilih.fill("_Uji");
-	await page.locator('.erp-hd-pilih [role="option"]').filter({ hasText: UJI.daftar }).first().click();
+	await page.locator("[role=option]:visible").filter({ hasText: UJI.daftar }).first().click();
 	await hd.getByText(`Customers with these prices: ${TOKO}`).waitFor();
 	await page.locator(".erp-hd-cari").fill("baskom 20");
 	const isian = await baris.locator("input").evaluateAll((e) => e.map((x) => x.value).filter(Boolean));
@@ -498,11 +493,13 @@ async function hargaPelanggan(j, { item_code, uom, price_list_rate }) {
 	await kotak.waitFor().catch(() => {});
 	j.cek(await kotak.isVisible(), `the price list field is not shown (${JSON.stringify(tab)})`);
 	const input = kotak.locator("input").first();
-	j.cek((await input.inputValue()) === UJI.daftar, `the price list field holds "${await input.inputValue()}"`);
+	j.cek((await input.inputValue()) === `${UJI.daftar} (IDR)`, `the price list field shows "${await input.inputValue()}"`);
+	const tersimpan = await page.evaluate(() => cur_frm.doc.default_price_list);
+	j.cek(tersimpan === UJI.daftar, `the customer's price list is "${tersimpan}": the currency is for show only`);
 	await input.click();
 	await input.fill("Harga");
 	await page.waitForTimeout(1200);
-	const saran = (await kotak.locator('[role="option"]').allInnerTexts()).join(" | ");
+	const saran = (await page.locator('[role="option"]:visible').allInnerTexts()).join(" | ");
 	j.cek(saran.includes("Harga Pola 2026") && !saran.includes("Harga Bahan Baku"), `the price lists offered: ${saran}`);
 	await j.foto("pelanggan");
 

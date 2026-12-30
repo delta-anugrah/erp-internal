@@ -40,7 +40,7 @@ Yang dikerjakan di pabrik sama dengan yang dicatat di aplikasi:
 
 ![Klik tanda + di samping Lampiran. Foto yang sudah masuk terlihat di bawahnya.](latihan/foto.jpg)
 
-> **Tips.** Menu tidak ketemu? Buka **Beranda**, ketik namanya di **Cari menu**. Bingung caranya? Klik tombol tanya biru di kanan bawah, kalau tombolnya ada.
+> **Tips.** Menu tidak ketemu? Buka **Beranda**, ketik namanya di **Cari menu**. Bingung caranya, atau mau tanya data? Klik tombol tanya biru di kanan bawah, kalau tombolnya ada.
 
 ## 2. Isi data dasar
 
@@ -50,8 +50,8 @@ Cukup sekali untuk tiap barang, pemasok, dan pelanggan. Untuk semuanya: buka men
 
 ### 2.1 Bahan dan produk: menu Barang
 
-1. **Bahan:** Kode Barang `LAT-PP`, Nama Barang `Biji PP Latihan`, Grup Barang `Bahan Baku`, Satuan Ukuran Bawaan `Kg`. **Simpan**.
-2. **Produk:** Kode Barang `LAT-EMBER`, Nama Barang `Ember Latihan`, Grup Barang `Barang Jadi`, Satuan Ukuran Bawaan `Pcs`. **Simpan**.
+1. **Bahan:** Kode Barang `LAT-PP`, Nama Barang `Biji PP Latihan`, Grup Barang `Bahan Baku`, Satuan Utama `Kg`. **Simpan**.
+2. **Produk:** Kode Barang `LAT-EMBER`, Nama Barang `Ember Latihan`, Grup Barang `Barang Jadi`, Satuan Utama `Pcs`. **Simpan**.
 
 ![Produk yang akan dijual.](latihan/barang.jpg)
 
@@ -158,7 +158,7 @@ Buat satu pesanan baru dari Toko Latihan, 10 ember, sampai dikonfirmasi. Pakai p
 ### 4.1 Pelanggan mengubah jumlah
 
 1. Buka pesanannya, klik **Ubah Barang**.
-2. Ganti Qty dari `10` menjadi `15`, klik **Perbaruan**. Pesanannya tidak perlu dibatalkan.
+2. Ganti Qty dari `10` menjadi `15`, klik **Perbarui**. Pesanannya tidak perlu dibatalkan.
 
 ![Ubah Barang.](latihan/ubah-barang.jpg)
 

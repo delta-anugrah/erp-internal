@@ -10,6 +10,8 @@ frappe.ui.form.on("User", {
 		if (!frappe.user.has_role("System Manager")) {
 			for (const f of ["roles_html", "sb_allow_modules", "module_profile", "modules_html"]) frm.toggle_display(f, false);
 		}
+		// Training Mode: for a Super Admin, where a training site exists (erp_internal/latihan.py)
+		frm.toggle_display("erp_latihan", Boolean(frappe.boot.erp_latihan_ada) && frappe.user.has_role("System Manager"));
 		if (!frappe.boot.erp_tanpa_email) return;
 		frm.remove_custom_button(__("Reset Password"), __("Password"));
 		frm.remove_custom_button(__("Create User Email"));

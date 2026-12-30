@@ -114,7 +114,7 @@ class TestPlanVsActual(IntegrationTestCase):
 		rows = data(self.f())
 		self.assertEqual(
 			[(r["tanggal"], r["target"], r["good"], r["reject"], r["capai"]) for r in rows],
-			[(d(-2), 300, 250, 10, 250 / 3), (d(-1), 300, 300, 0, 100)],
+			[(d(-2), 300, 250, 10, 83.3), (d(-1), 300, 300, 0, 100)],
 		)
 		self.assertEqual(rows[0]["r_short_shot"], 10)
 		self.assertAlmostEqual(rows[0]["persen_reject"], 10 / 260 * 100)

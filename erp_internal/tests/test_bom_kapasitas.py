@@ -59,6 +59,8 @@ class TestBomKapasitas(IntegrationTestCase):
 		# Each test starts from the fixtures only: the class's rollback comes too late for rows a test makes.
 		frappe.db.savepoint("bom_kapasitas")
 		self.addCleanup(frappe.db.rollback, save_point="bom_kapasitas")
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		frappe.local.lang = "en"  # messages are matched in English
 
 	def row(self, item, mesin, **nilai):
 		isi = {"material": self.pp, "masterbatch": self.mb, "masterbatch_percent": 2, "runner_reground": 0}

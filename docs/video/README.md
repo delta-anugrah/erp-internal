@@ -31,7 +31,7 @@ yang kena tabel dibuat ulang suaranya (kunci cache berubah).
 
 Aturan naskah (Abel 2026-11-26):
 
-- Nama tombol ditulis seperti di layar bahasa Indonesia: Simpan, Kirim (bukan Submit), Buat, Batalkan, Ya, ikon printer.
+- Nama tombol ditulis seperti di layar bahasa Indonesia: Simpan, Konfirmasi (bukan Submit), Buat, Batalkan, Ya, ikon printer.
 - Singkatan: teks layar menulis nama lengkap dan singkatannya, "Purchase Order (PO)"; narasi hanya nama lengkapnya.
 - Setiap kalimat narasi menceritakan satu aksi yang memang terlihat, urut sama dengan kolom "Di layar".
 - Baris 2 setiap naskah adalah `Daftar isi`. Perekam memasang kartu daftar isi di situ setelah rekaman selesai, dengan
@@ -87,6 +87,26 @@ caffeinate -i node --env-file=../erp-internal-bench/.env tools/rekam_demo.mjs ri
 
 Projects (proyek dan timesheet) tidak dibuat videonya: belum dipakai di pabrik.
 
+## Menu dan nama tombol berubah sesudah direkam
+
+Naskah di sini sama dengan rekaman terakhir (sampai 2026-12-29), jadi masih memakai menu dan nama lama. Layar yang
+sekarang ada di `../manual/admin.md` dan `../manual/operator.md`. Waktu merekam ulang, ubah naskah dan skrip bersamaan,
+karena teks layarnya harus sama persis.
+
+| Di naskah | Sekarang |
+|---|---|
+| Kirim, Amendemen, Perbaruan, Perbarui Item | Konfirmasi, Perbaiki, Perbarui, Ubah Barang |
+| Kata sandi, Atur Kata Sandi Baru | Password, Isi Password Baru |
+| Satuan Ukuran Bawaan, tabel Packing, Kuantitas, Ulang | Satuan Utama, tabel Kemasan, Qty, Ulangi |
+| Jenis Entri Saham: Nota Penerimaan Barang, Transfer Barang | Jenis Mutasi: Barang Masuk, Pindah Barang |
+| Dinonaktifkan, Memiliki Varian, Rekonsiliasi Persediaan | Nonaktif, Punya Varian, Stok Opname |
+| status mesin Pengaturan | Persiapan |
+| lima gudang, dengan Gudang Produksi | empat gudang |
+| kartu di halaman Pengaturan (Pengguna, Stok Awal & Stok Opname, Data Belum Lengkap) | **Data & Pengaturan** |
+| Perusahaan, Gudang | hanya di menu Super Admin |
+| Merek, Alasan Reject, Riwayat Penjualan, Jadwal Produksi Induk, SDM, Proyek | tidak ada di menu |
+| Faktur Penjualan dan Pembayaran belum dipakai | dipakai, di menu **Penjualan** |
+
 ## Status rekaman
 
 Riwayat: rekam ulang 2026-12-01 dini hari (Abel 2026-11-30: kolom pilihan dipilih dari daftar, Super Admin tidak
@@ -119,14 +139,14 @@ mengembalikannya. Kelimanya direkam ulang ke `ulang-2026-12-28/`; lihat tabel un
 | `ringkas-operator` | ada (narasi per kalimat, daftar isi) | direkam ulang 2026-12-01/02 (4:32), menunggu penilaian Abel |
 | `ringkas-admin` | ada (narasi per kalimat, daftar isi) | direkam ulang 2026-12-01/02 (10:36), menunggu penilaian Abel |
 | `lengkap-p1-operator-mulai` | ada (narasi per kalimat, daftar isi; mengganti sandi lalu mengembalikannya) | direkam ulang 2026-12-01/02 (4:07), menunggu penilaian Abel |
-| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam ulang 2026-12-28 (9:20), menunggu penilaian Abel |
+| `lengkap-p2-operator-kerja-harian` | ada (Jumlah Bagus 0 di form reject; tampilan ponsel sebagai bingkai 390 px di atas halaman) | direkam ulang 2026-12-29 (9:00), menunggu penilaian Abel |
 | `lengkap-a1-admin-mulai` | ada (mengganti sandi admin@ lalu mengembalikannya; budi@ dihapus di akhir lewat superadmin@) | direkam ulang 2026-12-01/02 (5:43), menunggu penilaian Abel |
 | `lengkap-a2-data-barang` | ada (membuat varian pigmen untuk warna tanpa pigmen, lalu menonaktifkannya) | direkam ulang 2026-12-28 (4:58), menunggu penilaian Abel |
 | `lengkap-a3-mesin-dan-resep` | ada (impor CSV yang semua barisnya Tidak berubah; draf Perintah Produksi dihapus) | direkam ulang 2026-12-01/02 (5:13), menunggu penilaian Abel |
 | `lengkap-a4-stok-awal` | ada (memilih bahan, kemasan, produk yang belum punya transaksi; stok awal dibatalkan di akhir) | direkam ulang 2026-12-01/02 (5:25), menunggu penilaian Abel |
 | `lengkap-a5-pembelian` | ada (pesanan pembelian langsung, tanpa Permintaan Barang; rantai dibatalkan; pemasok uji diganti nama dan dinonaktifkan) | direkam ulang 2026-12-01/02 (5:17), menunggu penilaian Abel |
 | `lengkap-a6-penjualan` | ada (harga satu produk berstok dibuat untuk rekaman; pelanggan uji diganti nama dan dinonaktifkan) | direkam ulang 2026-12-28 (6:47), menunggu penilaian Abel |
-| `lengkap-a7-produksi` | ada (Pesanan Seal Cap dibuat lewat API dengan lampiran; perintah produksi uji dihentikan dan ditutup) | direkam ulang 2026-12-28 (6:49), menunggu penilaian Abel |
+| `lengkap-a7-produksi` | ada (Pesanan Seal Cap dibuat lewat API dengan lampiran; perintah produksi uji dihentikan dan ditutup) | direkam ulang 2026-12-29 (6:49), menunggu penilaian Abel |
 | `lengkap-a8-gudang-dan-kirim` | ada (dokumen dibatalkan di akhir; foto yang dilampirkan ke dokumen contoh dihapus lagi) | direkam ulang 2026-12-01/02 (6:29), menunggu penilaian Abel |
 | `lengkap-a9-biaya` | ada (biaya Bensin dibatalkan, draf Gaji Operator dihapus) | direkam ulang 2026-12-28 (4:51), menunggu penilaian Abel |
 | `lengkap-a10-cek-data-dan-rencana` | ada (tombol Buat MPS; perkiraan, jadwal, dan lama produksi uji dibersihkan) | direkam ulang 2026-12-01/02 (5:58), menunggu penilaian Abel |
@@ -140,5 +160,5 @@ Penolong form di `rekam_demo.mjs` (`menu`, `baru`, `isiLink`, `isiKolom`, `isiSe
 yang dibatalkan diganti nama lalu dinonaktifkan), `muatUlangForm`, `bukaLantai`, `klikMesinLantai`, `simpanLampirKirim`). Suara ditulis ke file sementara lalu
 diganti nama setelah utuh, jadi koneksi putus tidak meninggalkan file rusak di cache. Dialog keluar dari form yang belum
 disimpan diterima; dialog lain ditutup dipakai ulang untuk skenario berikutnya. Label layar bahasa
-Indonesia bisa beda dari naskah: "Material Receipt" tampil "Nota Penerimaan Barang", tombol status mesin
+Indonesia bisa beda dari naskah: "Material Receipt" tampil "Barang Masuk", tombol status mesin
 "Produksi", "Masalah", dan seterusnya.

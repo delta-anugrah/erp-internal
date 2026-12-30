@@ -3,19 +3,18 @@
 > **Dipakai Admin sejak 2026-11-23** (Mas Samuel: PO dan Sales Order, cetak format PO Samuel). Surat jalan boleh
 > tetap langsung tanpa Sales Order (`gudang.md`). Cuma **Admin** yang bisa membuka menu Selling.
 
-Untuk **Admin**. Urutannya: **Sales Order → Delivery Note**. Menu **Selling** Admin berisi Customer, Sales Order,
-Delivery Note dan Sales History. Faktur (**Sales Invoice**) dan pembayaran (**Payment Entry**) belum dipakai (Mas
-Samuel belum minta), jadi cuma ada di menu Super Admin.
+Untuk **Admin**. Urutannya: **Sales Order → Delivery Note → Sales Invoice → Payment Entry**. Menu **Selling** berisi
+keempatnya, Sales List dan Customer. Sales History tidak ada di menu (`/desk/sales-history`).
 
-Tampilan aslinya bahasa Inggris. Mau bahasa Indonesia: klik judul menu di pojok kiri atas menu samping (nama bagian yang
-terbuka, misalnya **Selling**), pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampilan bahasa Inggris.
+Tampilan aslinya bahasa Inggris. Mau bahasa Indonesia: klik **Delta Anugrah** di pojok kiri atas menu samping,
+pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampilan bahasa Inggris.
 
 ## 1. Catat pesanan pelanggan (Sales Order)
 
 1. Buka **Selling → Sales Order → + Add Sales Order**.
 2. Isi **Customer**, **Delivery Date** (tanggal kirim yang dijanjikan).
 3. Di tabel **Items**: pilih barang, isi **Quantity**. **Rate** (harga satuan) terisi sendiri dari daftar harga
-   `Harga Pola 2026`; ubah kalau harganya beda. Rate 0 berarti barang itu belum punya harga di daftar: form
+   pelanggan (bawaannya `Harga Pola 2026`); ubah kalau harganya beda. Rate 0 berarti barang itu belum punya harga di daftar: form
    menampilkan catatan oranye ("Line 1: ... has no selling price.") dengan link **Add a selling price** yang
    langsung membuka harga baru untuk barang itu (`admin.md` "Data belum lengkap").
    Kalau pelanggan pesan per karton, pilih **UOM** `Karton`; sistem menghitung isinya sendiri.
@@ -43,27 +42,26 @@ terbuka, misalnya **Selling**), pilih **Bahasa Indonesia**. Nama tombol di pandu
    **Save**, lalu **Submit**: stok langsung berkurang.
 4. Cetak surat jalan: **Print**.
 5. Surat jalan boleh di-Submit tanpa lampiran. Setelah pelanggan menandatangani, lampirkan fotonya lewat **Attach**
-   (bisa setelah Submit). Yang belum dilampiri muncul di laporan **Stock → Missing Documents**.
+   (bisa setelah Submit). Yang belum dilampiri muncul di laporan **Data & Settings → Missing Documents**.
 
 Stok tidak cukup? Sistem menolak Submit. Cek stoknya dulu; stok tidak boleh minus.
 
 ![Delivery Note](gambar/penjualan-2.png)
 
-## 3. Tagih pelanggan (Sales Invoice, belum dipakai)
-
-Belum dipakai dan tidak ada di menu Admin. Kalau nanti perlu, langkahnya:
+## 3. Tagih pelanggan (Sales Invoice)
 
 1. Di Delivery Note yang sudah Submit: **Create → Sales Invoice**.
-2. Faktur cuma untuk mencatat (perusahaan tidak PKP): **Sales Taxes and Charges Template** dibiarkan kosong.
-3. **Save**, cek totalnya, **Attach** foto atau scan fakturnya, lalu **Submit** (tanpa lampiran ditolak). Cetak
-   dengan **Print**.
+2. Perusahaan tidak PKP: **Sales Taxes and Charges Template** dibiarkan kosong. Nomornya mengikuti nomor Delivery Note.
+3. **Save**, cek totalnya, lalu **Submit**. Tidak perlu foto. Cetak dengan **Print**.
 
 ![Sales Invoice](gambar/penjualan-3.png)
 
-## 4. Catat pembayaran (Payment Entry, belum dipakai)
+## 4. Catat pembayaran (Payment Entry)
 
 1. Di Sales Invoice: **Create → Payment**.
 2. Isi tanggal dan jumlah yang diterima, pilih rekening atau kas. **Save**, **Attach** bukti pembayarannya (foto atau scan), lalu **Submit**.
+3. Siapa yang belum lunas: **Selling → Sales List**. Bayar sebagian dan satu transfer untuk beberapa invoice:
+   `../manual/admin.md` Bab 11.8.
 
 ## Kalau salah
 

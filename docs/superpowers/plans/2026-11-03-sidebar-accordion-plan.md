@@ -64,6 +64,7 @@ def test_menu_samping_per_profil(self):
 	# One menu for ERP and HR (Abel 2026-11-03): IKON order, only the profile's modules.
 	from frappe.boot import get_bootinfo
 	from erp_internal.tampilan import IKON_MODUL, menu_samping
+
 	harap = {
 		DEVELOPER: ["Stock", "Selling", "Buying", "Manufacturing", "Projects", "Shift & Attendance", "Setup"],
 		ADMIN: ["Stock", "Selling", "Buying", "Manufacturing", "Projects", "Shift & Attendance", "Setup"],
@@ -81,13 +82,17 @@ def test_menu_samping_per_profil(self):
 		self.assertEqual(m["Stock"], {"shell": "Stock", "label": "Stock", "icon": "warehouse"})
 	self.assertEqual(set(IKON_MODUL), set(IKON))
 
+
 def test_menu_samping_tak_pernah_gagal(self):
 	from erp_internal.tampilan import menu_samping
+
 	menu_samping(frappe._dict(module_sidebars=None))  # logged, boot goes on
+
 
 def test_ikon_ada(self):
 	# Every icon we name exists in Frappe's Lucide sprite.
 	from erp_internal.tampilan import IKON_MODUL, IKON_RUMAH
+
 	sprite = open(frappe.get_app_path("frappe", "public", "icons", "lucide", "icons.svg")).read()
 	for ikon in {*IKON_MODUL.values(), *IKON_LINK.values(), IKON_RUMAH}:
 		self.assertIn(f'id="icon-{ikon}"', sprite, ikon)

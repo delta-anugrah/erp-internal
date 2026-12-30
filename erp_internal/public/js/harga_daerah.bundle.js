@@ -41,8 +41,6 @@ erp.harga_daerah.pasang = function (wrapper) {
 		render_input: true,
 	});
 	alat.appendChild(tombol(__("New price list"), daftarBaru, "btn btn-primary btn-sm"));
-	const pesan = akar.appendChild(el("p", "erp-hd-pesan"));
-	pesan.setAttribute("role", "status");
 	const isi = akar.appendChild(el("div"));
 
 	async function muat() {
@@ -53,7 +51,6 @@ erp.harga_daerah.pasang = function (wrapper) {
 			const data = await panggil(`${HARGA}get_data`, { daftar: s.daftar });
 			if (nomor !== s.nomor) return;
 			s.data = data;
-			pesan.textContent = "";
 			gambar();
 		} catch (e) {
 			if (nomor !== s.nomor) return;
@@ -200,6 +197,8 @@ erp.harga_daerah.pasang = function (wrapper) {
 		input.value = uang(r.harga);
 		input.placeholder = uang(r.normal);
 		input.setAttribute("aria-label", __("Price of {0} per {1}", [judul, r.satuan]));
+		const tersimpan = sel.appendChild(el("div", "erp-hd-tersimpan"));
+		tersimpan.setAttribute("role", "status");
 		const galat = sel.appendChild(el("div", "erp-hd-galat"));
 		galat.setAttribute("role", "alert");
 		input.addEventListener("keydown", (e) => {
@@ -208,6 +207,7 @@ erp.harga_daerah.pasang = function (wrapper) {
 		});
 		input.addEventListener("change", async () => {
 			const teks = input.value.trim();
+			tersimpan.textContent = "";
 			// The site's own number format (1.250,50) is what flt reads: "abc" would be 0, "24.5" would be 245.
 			if (teks && !/^(\d+|\d{1,3}(\.\d{3})+)(,\d+)?$/.test(teks)) {
 				galat.textContent = __("Type a number, with a comma for decimals: 24,5");
@@ -224,7 +224,7 @@ erp.harga_daerah.pasang = function (wrapper) {
 				await panggil(`${HARGA}save_price`, { daftar: s.data.pilih, items: JSON.stringify(r.items), satuan: r.satuan, harga: harga ?? "" }, true);
 				r.harga = harga;
 				input.value = uang(harga);
-				pesan.textContent = __("Saved: {0} per {1}, {2}", [judul, r.satuan, harga == null ? __("Normal price") : uang(harga)]);
+				tersimpan.textContent = `✓ ${__("Saved")}`;
 			} catch (e) {
 				galat.textContent = e.message; // the typed price stays
 			} finally {

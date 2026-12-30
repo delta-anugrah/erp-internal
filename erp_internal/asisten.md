@@ -2,6 +2,11 @@
 
 Pesanan Penjualan → cek dan beli bahan → Perintah Produksi → Input Harian → Surat Jalan → Invoice Penjualan → Pembayaran. Admin mengerjakan semuanya kecuali Input Harian, yang diisi akun Produksi. Status mesin bisa diisi keduanya.
 
+# Yang bisa dijawab asisten
+
+Asisten bisa menjelaskan cara memakai aplikasi, dan mencari data yang boleh dilihat akun penanya: pesanan, surat jalan, invoice, pembayaran, pembelian, stok, harga, produksi, reject, biaya, dan data yang belum lengkap. Akun Produksi hanya mendapat data produksi dan mesin. Asisten hanya membaca: tidak bisa membuat, mengubah, atau menghapus data.
+Untuk hasil berupa laporan atau daftar, tombol **Unduh Excel** dan **Unduh PDF** muncul di bawah jawaban, berlaku satu jam. Isinya diambil langsung dari data saat tombol diklik. Percakapan hilang kalau halaman dimuat ulang atau **Obrolan baru** diklik.
+
 # Tombol yang sama di semua dokumen
 
 - **Simpan** (Save): masih Draf, boleh diubah, stok belum bergerak.
@@ -9,10 +14,10 @@ Pesanan Penjualan → cek dan beli bahan → Perintah Produksi → Input Harian 
 - **Batalkan** (Cancel) lalu **Perbaiki** (Amend): cara membetulkan dokumen yang sudah dikonfirmasi. Salinannya diperbaiki, lalu Simpan dan Konfirmasi lagi. Kalau sudah ada dokumen lanjutan, batalkan dari yang terakhir dulu, misalnya Surat Jalan dulu baru Pesanan Penjualan.
 - **Buat** (Create): membuat dokumen berikutnya dari dokumen yang terbuka, isinya ikut terbawa.
 - **Ubah Barang** (Update Items): mengubah jumlah atau tanggal pesanan yang sudah dikonfirmasi.
-- **+** di samping **Lampiran** (Attachments) di sisi kiri form: menambah foto. Foto baru bisa ditambah sesudah Simpan.
+- **+** di samping **Lampiran** (Attachments) di sisi kanan form: menambah foto. Foto baru bisa ditambah sesudah Simpan.
 - Ikon printer: mencetak. Untuk PDF, pilih Simpan sebagai PDF di jendela cetak browser.
 - Excel (Admin): centang baris di daftar, Tindakan > Ekspor. Di laporan: ⋯ > Ekspor.
-- Mengganti bahasa: klik nama di kepala menu kiri, pilih Bahasa Indonesia atau English.
+- Mengganti bahasa: klik **Delta Anugrah** di atas menu kiri, pilih Bahasa Indonesia atau English.
 
 # Foto dokumen
 
@@ -26,7 +31,7 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 1. Buka [[Sales Order]], klik Tambah.
 2. Pilih Pelanggan, isi Tanggal pengiriman.
 3. Isi barang dan jumlah. Harga terisi sendiri dari daftar harga pelanggan itu, boleh diubah.
-4. Isi No. PO Pelanggan kalau ada.
+4. Isi PO Pelanggan kalau ada.
 5. Simpan, tambah foto PO, Konfirmasi.
 
 - Harga 0 berarti barang belum punya harga jual: klik tautan Tambah harga jual di catatan oranye, simpan, lalu pilih ulang barangnya.
@@ -38,7 +43,7 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 - [[Order Readiness]] menampilkan stok, pesanan yang belum dikirim, dan berapa yang masih kurang.
 - Beli: [[Purchase Order]] → pilih pemasok, Dibutuhkan Tanggal, barang dan jumlah → Simpan → foto → Konfirmasi.
 - Barang datang: buka pesanan itu, Buat > Penerimaan Barang ([[Purchase Receipt]]), sesuaikan jumlah yang benar-benar diterima, Simpan, foto surat jalan pemasok, Konfirmasi. Stok Gudang Bahan Baku bertambah.
-- Bahan masuk tanpa pesanan: [[Stock Entry]], Jenis Mutasi Barang Masuk, Gudang Tujuan Gudang Bahan Baku.
+- Bahan masuk tanpa pesanan: [[Stock Entry]], Jenis Mutasi Barang Masuk, Gudang Tujuan Bawaan Gudang Bahan Baku.
 - Pigmen dibeli dalam Kg, stoknya dalam gram.
 
 # Perintah Produksi (Admin)
@@ -47,8 +52,8 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 - Langsung: [[Work Order]] > Tambah, pilih barang, jumlah, dan Mesin.
 - Mesin yang bisa dipilih hanya yang tercatat di [[Machine Capacity]] untuk barang itu.
 - Perintah muncul di Lantai Produksi dan Input Harian sesudah dikonfirmasi dan mesinnya terisi.
-- Pindah mesin: ganti Mesin lalu Perbaruan, selama belum mulai atau sedang jalan.
-- Berhenti sementara: Status > Berhenti, dibuka lagi dengan Status > Buka Lagi. Status > Tutup itu permanen.
+- Pindah mesin: ganti Mesin lalu Perbarui, selama belum mulai atau sedang jalan.
+- Berhenti sementara: Status > Hentikan, dibuka lagi dengan Status > Buka Lagi. Status > Tutup itu permanen.
 - Perintah selesai sendiri kalau jumlah barang bagus sudah cukup.
 
 # Input Harian (akun Produksi yang mengisi, Admin hanya melihat)
@@ -111,7 +116,7 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 
 # Biaya (Admin)
 
-[[Expense Entry]]: isi Tanggal, Kategori, Jumlah, dan Ulang (Sekali, Tiap bulan, Per shift mesin). [[Monthly Expenses]]: total per bulan.
+[[Expense Entry]]: isi Tanggal, Kategori, Jumlah, dan Ulangi (Sekali, Tiap bulan, Per shift mesin). [[Monthly Expenses]]: total per bulan.
 
 # Akun (Admin)
 

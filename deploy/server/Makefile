@@ -26,6 +26,11 @@ ABBR ?= DAN
 TAHUN ?= $(shell date +%Y)
 export COMPANY ABBR TAHUN
 
+# The training site (erp_internal/latihan.py): a second site of this stack. The name is only a folder; it is also in
+# docker-compose.yml (configs: situs).
+LATIHAN := latihan.internal
+TOOLS_LATIHAN := $(COMPOSE) run --rm -T -e COMPANY -e ABBR -e TAHUN -e ADMIN_PASSWORD -e SITE=$(LATIHAN) tools bash -c
+
 # SITE and RCLONE_REMOTE from .env, for the host-side commands (ping, check); no secret is read here.
 SITUS = $(shell sed -n 's/^SITE=//p' .env 2>/dev/null)
 REMOTE = $(shell sed -n 's/^RCLONE_REMOTE=//p' .env 2>/dev/null)
@@ -33,7 +38,7 @@ REMOTE = $(shell sed -n 's/^RCLONE_REMOTE=//p' .env 2>/dev/null)
 PORT_LOKAL = $(or $(shell sed -n 's/^PORT=//p' .env 2>/dev/null),8080)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup akun langkah check env check-env pull db site wizard wizard-selesai configure lanjut up ping cron backup
+.PHONY: help setup akun langkah check env check-env pull db site wizard wizard-selesai configure lanjut up ping cron backup latihan latihan-ulang
 
 help:
 	@echo "make setup   asks a few questions, then every step below, in order; stops on the first error"
@@ -51,6 +56,8 @@ help:
 	@echo "  ping      the stack answers on 127.0.0.1:PORT (8080) as SITE"
 	@echo "  cron      the nightly backup line in deploy's crontab (added once)"
 	@echo "  backup    one backup by hand (README step 9; then do a restore drill)"
+	@echo "make latihan         the training site for accounts with Training Mode ticked (once, minutes); the real site stays up"
+	@echo "make latihan-ulang   the training site back to zero: everything typed there is lost"
 
 setup:
 	@./setup.sh
@@ -155,3 +162,27 @@ cron:
 
 backup:
 	./cadangan.sh
+
+# The real site's steps with another SITE; ABBR CPL, because the practice book writes "Gudang ... - CPL". The last line
+# lets the real site offer Training Mode, so a run that stopped halfway offers nothing: run it again. No scheduler.
+latihan:
+	@$(KETAT) export ADMIN_PASSWORD=$$(openssl rand -hex 12); \
+		$(MAKE) --no-print-directory site wizard ABBR=CPL TOOLS='$(TOOLS_LATIHAN)'
+	$(TOOLS_LATIHAN) 'set -euo pipefail; \
+		bersih="$$PWD/sites/$$SITE/private/bersih.sql.gz"; \
+		if [ -f "$$bersih" ]; then echo "clean backup exists, kept"; exit 0; fi; \
+		bench --site "$$SITE" set-config -p erp_latihan 1; \
+		bench --site "$$SITE" set-config erp_latihan_kunci "$$(openssl rand -hex 32)" >/dev/null; \
+		bench --site "$$SITE" migrate; \
+		bench --site "$$SITE" execute erp_internal.wizard.lanjutkan; \
+		bench --site "$$SITE" disable-scheduler; \
+		bench --site "$$SITE" backup --backup-path-db "$$bersih"'
+	$(TOOLS) 'bench --site "$$SITE" set-config erp_situs_latihan $(LATIHAN)'
+
+latihan-ulang:
+	$(TOOLS_LATIHAN) 'set -euo pipefail; \
+		bersih="$$PWD/sites/$$SITE/private/bersih.sql.gz"; \
+		[ -f "$$bersih" ] || { echo "no clean backup: make latihan first"; exit 1; }; \
+		bench --site "$$SITE" restore "$$bersih" --force --db-root-username root --db-root-password "$$DB_ROOT_PASSWORD"; \
+		bench --site "$$SITE" migrate; \
+		bench --site "$$SITE" clear-cache'

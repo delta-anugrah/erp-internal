@@ -69,7 +69,7 @@ export function isiChip(el, status) {
 	const s = status || "Idle";
 	if (el.dataset.status !== s) {
 		el.dataset.status = s;
-		el.textContent = __(s);
+		el.textContent = __(s, null, "Workstation");
 	}
 }
 

@@ -172,6 +172,9 @@ body.desktop-page .icons .icon-title {
 	width: auto;
 	min-width: 10rem;
 }
+.erp-ih-alat .erp-ih-mesin .es-combobox__value {
+	font-size: 16px;
+}
 .erp-ih-wo {
 	font-weight: 600;
 }
@@ -319,8 +322,8 @@ body.desktop-page .icons .icon-title {
 	align-items: center;
 	margin-top: var(--margin-sm);
 }
-.erp-ih-tambah input[type="date"] {
-	width: auto;
+.erp-ih-tanggal {
+	width: 11rem;
 }
 @container (max-width: 760px) {
 	.erp-ih-tabel .erp-ih-mw {
@@ -796,6 +799,7 @@ a.erp-perbaiki {
 	.erp-b-isi-kecil:has(> :nth-child(6):last-child) { grid-template-columns: repeat(2, 1fr); }
 }
 .erp-b-isi-baris > a { flex: 1 1 280px; }
+.erp-b-isi-baris:has(> :nth-child(5):last-child) > a { flex-basis: max(280px, 30%); } /* 3 + 2, never 4 + 1 */
 .erp-b-isi-operator { grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .erp-b-isi-operator > a { grid-column: span 2; }
 .erp-b-isi-operator > a:nth-child(n + 3) { grid-column: span 1; }
@@ -981,10 +985,10 @@ body.erp-menu .desk-mobile-sheet-sidebar .item-anchor { min-height: 44px; }
 	background: var(--text-color);
 	color: var(--bg-color, #fff);
 }
-.erp-hd :is(.erp-hd-catatan, .erp-hd-kosong, .erp-hd-pesan, .erp-hd-warna) {
+.erp-hd :is(.erp-hd-catatan, .erp-hd-kosong, .erp-hd-warna) {
 	color: var(--text-muted);
 }
-.erp-hd-pesan:empty,
+.erp-hd-tersimpan:empty,
 .erp-hd-galat:empty {
 	display: none;
 }
@@ -996,6 +1000,12 @@ body.erp-menu .desk-mobile-sheet-sidebar .item-anchor { min-height: 44px; }
 }
 [data-theme="dark"] .erp-hd-galat {
 	color: #ff8787;
+}
+.erp-hd-tersimpan {
+	color: #137949;
+}
+[data-theme="dark"] .erp-hd-tersimpan {
+	color: #69db7c;
 }
 .erp-hd-kotak {
 	overflow-x: auto;
@@ -1148,8 +1158,8 @@ body:has(.erp-as-gelembung) .layout-main-section {
 	z-index: 1045;
 	right: 20px;
 	bottom: 20px;
-	width: 400px;
-	height: min(640px, calc(100dvh - 40px));
+	width: 560px;
+	height: min(860px, calc(100dvh - 40px));
 	display: flex;
 	flex-direction: column;
 	border: 1px solid var(--border-color);
@@ -1222,6 +1232,63 @@ body:has(.erp-as-gelembung) .layout-main-section {
 	background: #1f5fbf;
 	color: #fff;
 	white-space: pre-wrap;
+}
+.erp-as-assistant {
+	align-self: flex-start;
+	max-width: 94%;
+	padding: 10px 14px;
+	border-radius: 14px 14px 14px 4px;
+	background: #eef1f5;
+}
+[data-theme="dark"] .erp-as-assistant {
+	background: #2c313a;
+}
+.erp-as-tabel {
+	margin: 0 0 8px;
+	overflow-x: auto;
+}
+.erp-as-tabel table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 15px;
+}
+.erp-as-tabel :is(th, td) {
+	padding: 6px 8px;
+	border-bottom: 1px solid rgba(128, 136, 148, 0.45);
+	text-align: left;
+	vertical-align: top;
+	overflow-wrap: normal;
+}
+.erp-as-tabel th {
+	font-weight: 600;
+}
+.erp-as-tabel .erp-as-angka {
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.erp-as-dokumen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px solid rgba(128, 136, 148, 0.45);
+}
+.erp-as-dokumen > :is(span, p) {
+	flex: 1 0 100%;
+	margin: 0;
+	font-weight: 600;
+}
+.erp-as-unduh-galat:empty {
+	display: none;
+}
+.erp-as-dokumen .btn {
+	min-height: 44px;
+	padding: 8px 16px;
+	border: 1px solid rgba(128, 136, 148, 0.7);
+	background: var(--fg-color, #fff);
+	font-size: 16px;
 }
 .erp-as-butir {
 	display: grid;
@@ -1319,3 +1386,57 @@ body:has(.erp-as-gelembung) .layout-main-section {
 		display: none !important;
 	}
 }
+
+/* ---- Fields (public/js/isian.js, Abel 2026-12-30) ----
+   Placeholders lighter and thinner than typed text, still 4.5:1. */
+:root { --erp-petunjuk: #646e7b; }
+[data-theme="dark"] { --erp-petunjuk: #98a4b3; }
+.form-control::placeholder,
+input.es-combobox__value::placeholder,
+.es-combobox__input::placeholder,
+.es-combobox__value[data-placeholder] { color: var(--erp-petunjuk); font-weight: 400; opacity: 1; }
+.form-control:disabled::placeholder,
+input.es-combobox__value:disabled::placeholder { color: transparent; } /* a field nobody can fill asks for nothing */
+/* The arrow as far from the right edge as the text is from the left. */
+.es-combobox.es-combobox { padding-inline: 8px; }
+.es-combobox .es-combobox__chevron { color: var(--erp-petunjuk); }
+/* The native select under our dropdown: out of sight, still there for the code around it. */
+select.erp-pilih-asli.erp-pilih-asli {
+	position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; pointer-events: none;
+}
+.erp-pilih-asli ~ .select-icon,
+.erp-pilih-asli ~ .placeholder { display: none !important; }
+
+/* List pages (public/js/daftar.js): the arrows say that a header sorts; no likes, no comments, no match-type button. */
+.list-row-head [data-sort-by] { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; margin: 0; cursor: pointer; }
+.list-row-head .list-subject [data-sort-by] { flex: 0 1 auto; }
+.list-row-head [data-sort-by]:hover, .list-row-head .erp-terurut { color: var(--text-color); }
+.list-row-head [data-sort-by]:focus-visible { outline: 2px solid var(--erp-petunjuk); outline-offset: 2px; border-radius: 4px; }
+.erp-urut { display: inline-flex; flex: none; margin-inline-start: 4px; opacity: 0.55; }
+.erp-terurut .erp-urut { opacity: 1; }
+.list-liked-by-me, .list-row-like, .match-type-dropdown-btn,
+.form-footer .comment-box, .form-sidebar .liked-by, .form-sidebar .form-stats-likes .liked-by { display: none !important; }
+.page-form .input-group > input.form-control { border-radius: var(--border-radius) !important; }
+.datatable .dt-cell--header .dt-cell__content { cursor: pointer; padding-inline-end: 20px; }
+.datatable .dt-cell--header .sort-indicator { position: absolute; inset-inline-end: 6px; color: var(--erp-petunjuk); }
+.datatable .dt-cell--header-0 .sort-indicator { display: none; } /* the row numbers */
+/* The report filters that pick several values are dropdowns too: give them the arrow. */
+.multiselect-list > .form-control { position: relative; padding-inline-end: 28px; }
+.multiselect-list > .form-control::after {
+	content: ""; position: absolute; inset-inline-end: 11px; top: 50%; width: 6px; height: 6px;
+	border: solid var(--erp-petunjuk); border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg);
+}
+
+/* The whole text of a cut-off one (public/js/judul_penuh.js), above dialogs. */
+.erp-teks-penuh {
+	position: fixed; z-index: 1100; max-width: min(480px, calc(100vw - 16px)); padding: 6px 10px; border-radius: 6px;
+	background: #1f2937; color: #fff; font-size: 14px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); pointer-events: none;
+}
+
+/* The training site's sign (public/js/latihan.js); clicks go through it. */
+.erp-latihan {
+	position: fixed; z-index: 1100; bottom: 0; left: 50%; transform: translateX(-50%); padding: 4px 16px;
+	border-radius: 8px 8px 0 0; background: #b45309; color: #fff; font-size: 14px; font-weight: 600; pointer-events: none;
+}
+@media print { .erp-latihan, .erp-teks-penuh { display: none; } }
