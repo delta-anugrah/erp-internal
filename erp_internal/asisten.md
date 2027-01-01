@@ -2,6 +2,17 @@
 
 Pesanan Penjualan → cek dan beli bahan → Perintah Produksi → Input Harian → Surat Jalan → Invoice Penjualan → Pembayaran. Admin mengerjakan semuanya kecuali Input Harian, yang diisi akun Produksi. Status mesin bisa diisi keduanya.
 
+# Dua lini: EPP dan Pola Plastik (Admin)
+
+- Beranda menampilkan dua kartu: **EPP** (seal cap untuk PT. Empat Putra Pangestu) dan **Pola Plastik** (ember, gantungan, toples, dan lainnya). Klik salah satu. Daftar, pilihan barang dan pelanggan, angka di Beranda, dan laporan lalu hanya menampilkan lini itu, ditambah yang dipakai bersama (pigmen, kemasan bersama, pemasok).
+- Ganti lini: klik tombol nama lini di sebelah logo di Beranda, atau tanda nama lini di samping judul daftar. **Tampilkan semua** menggabungkan keduanya.
+- Data tidak ketemu? Cek dulu lini yang sedang dibuka.
+- Pesanan Penjualan, Surat Jalan, dan Invoice Penjualan tidak boleh mencampur barang dua lini: buat dokumen sendiri untuk masing-masing. Pembelian dan mutasi stok boleh campur, dan tampil di kedua lini.
+- Lini barang, pelanggan, dan pemasok diubah di kolom **Lini** di formnya. Kosong berarti tampil di kedua lini. Warna atau ukuran mengikuti barang induknya.
+- Barang jadi, bahan baku, dan pelanggan baru otomatis masuk lini yang sedang dibuka (kalau **Tampilkan semua**: Pola Plastik). Pemasok, pigmen, dan kemasan baru tampil di kedua lini. Salah lini? Ganti di kolom **Lini**.
+- Di laporan ada saringan **Lini**. Biaya Bulanan, Input Harian, dan Lantai Produksi tidak dipisah.
+- Kalender Shift hanya ada di menu EPP, Harga per Daerah hanya di menu Pola Plastik. **Tampilkan semua** menampilkan keduanya.
+
 # Yang bisa dijawab asisten
 
 Asisten bisa menjelaskan cara memakai aplikasi, dan mencari data yang boleh dilihat akun penanya: pesanan, surat jalan, invoice, pembayaran, pembelian, stok, harga, produksi, reject, biaya, dan data yang belum lengkap. Akun Produksi hanya mendapat data produksi dan mesin. Asisten hanya membaca: tidak bisa membuat, mengubah, atau menghapus data.

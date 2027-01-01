@@ -159,6 +159,16 @@ Pilih susunannya di **Tampilan**. Pilihan terakhir diingat untuk akun Anda.
 
 ![Beranda dengan tampilan Alur Kerja](gambar/adm-91-beranda-alur.png)
 
+**Dua lini.** Waktu pertama kali masuk, Beranda menampilkan dua kartu: **EPP** dan **Pola Plastik**. Klik lini yang mau dikerjakan.
+Sesudah itu daftar, pilihan barang dan pelanggan, angka, dan laporan hanya menampilkan lini itu dan yang dipakai bersama.
+
+- Ganti lini: klik nama lini di sebelah logo, atau tanda nama lini di samping judul daftar.
+- **Tampilkan semua** menggabungkan keduanya.
+- Satu Pesanan Penjualan, Surat Jalan, atau Invoice Penjualan hanya untuk satu lini.
+- Lini barang, pelanggan, dan pemasok diatur di kolom **Lini** di formnya. Kosong berarti tampil di kedua lini.
+- Barang jadi, bahan baku, dan pelanggan baru otomatis masuk lini yang sedang dibuka (kalau **Tampilkan semua**: Pola Plastik). Pemasok, pigmen, dan kemasan baru tampil di kedua lini. Salah lini? Ganti di kolom **Lini**.
+- Data tidak ketemu? Cek dulu lini yang sedang dibuka.
+
 ### 3.2 Arti angka di Beranda
 
 | Di kartu | Yang dihitung |
@@ -187,7 +197,7 @@ Klik nama kelompok untuk membuka isinya.
 | **Setiap Hari** | Lantai Produksi, Input Harian, Siap Order |
 | **Penjualan** | Pesanan Penjualan (SO), Surat Jalan (DO), Invoice Penjualan, Pembayaran, Daftar Penjualan, Pelanggan |
 | **Pembelian** | Pesanan Pembelian (PO), Penerimaan Barang, Pemasok |
-| **Produksi** | Perintah Produksi (WO), Rencana vs Aktual, Kalender Shift |
+| **Produksi** | Perintah Produksi (WO), Rencana vs Aktual, Kalender Shift (tidak ada di lini Pola Plastik) |
 | **Stok** | Barang, Saldo Stok, Kartu Stok, Mutasi Stok |
 | **Biaya** | Catatan Biaya, Biaya Bulanan |
 | **Data & Pengaturan** | Lihat Bab 3.5 |
@@ -198,7 +208,7 @@ Isinya halaman yang jarang diubah. Di Beranda, kelompok ini punya halaman sendir
 
 | Bagian | Halaman |
 |---|---|
-| **Barang dan Mesin** | Harga Barang, Harga per Daerah, Resep Produk (BOM), Kapasitas Mesin, Mesin |
+| **Barang dan Mesin** | Harga Barang, Harga per Daerah (tidak ada di lini EPP), Resep Produk (BOM), Kapasitas Mesin, Mesin |
 | **Stok dan Rencana** | Stok Opname, Impor dari Excel, Perkiraan Penjualan, Lama Produksi Barang |
 | **Pengecekan dan Akun** | Data Belum Lengkap, Dokumen Tanpa Lampiran, Pengguna |
 

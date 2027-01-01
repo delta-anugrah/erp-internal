@@ -12,6 +12,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, getdate
 
+from erp_internal import lini
 from erp_internal.planning.kapasitas import kapasitas
 from erp_internal.setup import SHIFT_PABRIK
 
@@ -170,7 +171,7 @@ def data(f: frappe._dict) -> list[dict]:
 	mode = f.target_dari or "Work Order"
 	if mode not in TARGET_DARI:
 		frappe.throw(_("Unknown target source {0}.").format(frappe.bold(mode)))
-	barang = _barang(f.item)
+	barang = _barang(f.item, f.lini)
 	entri = _entri(f, awal, akhir, barang)
 	order = _order(f, awal, akhir, barang, {e.work_order for e in entri})
 	entri = [e for e in entri if e.work_order in order]  # a cancelled Work Order's output is not counted
@@ -241,11 +242,13 @@ def data(f: frappe._dict) -> list[dict]:
 	return _kelompok(cells, f.group_by or "Machine + Day", mode, _nomor_mesin(cells), kol)
 
 
-def _barang(item: str | None) -> list[str] | None:
-	"""The item and, for a template, all its variants; None when no item filter is set."""
+def _barang(item: str | None, nama_lini: str | None = None) -> list[str] | None:
+	"""The item and, for a template, all its variants, or every item of the line; None without either filter."""
+	satu_lini = lini.barang(nama_lini)
 	if not item:
-		return None
-	return [item, *frappe.get_all("Item", {"variant_of": item}, pluck="name")]
+		return satu_lini
+	pilih = [item, *frappe.get_all("Item", {"variant_of": item}, pluck="name")]
+	return pilih if satu_lini is None else [b for b in pilih if b in satu_lini]
 
 
 def _entri(f, awal: date, akhir: date, barang: list[str] | None) -> list:

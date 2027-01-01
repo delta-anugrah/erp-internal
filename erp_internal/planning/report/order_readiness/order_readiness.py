@@ -12,6 +12,7 @@ from frappe import _
 from frappe.query_builder.functions import Min, Sum
 from frappe.utils import flt, get_first_day, get_last_day, getdate, today
 
+from erp_internal import lini as lini_pabrik
 from erp_internal.planning.rumus import STATUS, hitung_jadwal, hitung_kurang
 from erp_internal.setup import GUDANG_JUAL
 from erp_internal.setup import gudang as gudang_pabrik
@@ -51,6 +52,7 @@ def execute(filters=None):
 		filters.gudang,
 		filters.item_group or GRUP_BAWAAN,
 		getdate(today()),
+		filters.lini,
 	)
 	return kolom(), rows
 
@@ -75,9 +77,16 @@ def kolom() -> list[dict]:
 	]
 
 
-def data(company: str, bulan: date, gudang: str | None, item_group: str, hari_ini: date) -> list[dict]:
-	"""One row per enabled stock item of `item_group` (and its children), sorted by `STATUS`, then by the
-	latest start date."""
+def data(
+	company: str,
+	bulan: date,
+	gudang: str | None,
+	item_group: str,
+	hari_ini: date,
+	lini: str | None = None,
+) -> list[dict]:
+	"""One row per enabled stock item of `item_group` (and its children) and line, sorted by `STATUS`, then by
+	the latest start date."""
 	from erpnext.manufacturing.doctype.master_production_schedule.master_production_schedule import (
 		get_own_lead_time,
 	)
@@ -85,7 +94,7 @@ def data(company: str, bulan: date, gudang: str | None, item_group: str, hari_in
 	awal, akhir = getdate(get_first_day(bulan)), getdate(get_last_day(bulan))
 	# No warehouse picked: the stock of every selling warehouse (Samuel 2026-11-23).
 	gudang = [gudang] if gudang else [gudang_pabrik(company, nama) for nama in GUDANG_JUAL]
-	barang = _barang(item_group)
+	barang = _barang(item_group, lini)
 	if not barang:
 		return []
 	kode = [b.name for b in barang]
@@ -139,7 +148,7 @@ def data(company: str, bulan: date, gudang: str | None, item_group: str, hari_in
 	return hasil
 
 
-def _barang(item_group: str) -> list:
+def _barang(item_group: str, lini: str | None) -> list:
 	lft, rgt = frappe.db.get_value("Item Group", item_group, ["lft", "rgt"]) or (None, None)
 	if lft is None:
 		return []
@@ -147,7 +156,8 @@ def _barang(item_group: str) -> list:
 	return frappe.get_all(
 		"Item",
 		# A template (has_variants) is never stocked or sold, only its variants: it would be a row of 0s.
-		{"item_group": ("in", grup), "disabled": 0, "is_stock_item": 1, "has_variants": 0},
+		{"item_group": ("in", grup), "disabled": 0, "is_stock_item": 1, "has_variants": 0}
+		| lini_pabrik.saring(lini),
 		["name", "item_name", "safety_stock"],
 		order_by="name asc",
 	)

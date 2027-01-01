@@ -42,6 +42,14 @@ function login(profil) {
 		if (!r.ok()) throw new Error(`login ${profil}: ${r.status()}`);
 		// Frappe makes the session's token on the first desk page; two first pages at once end in a 500 (tabSessions, 1020).
 		await c.request.get(`${URL}/desk`);
+		// The checks below are of Beranda itself, both lines together; the two cards are tools/dua_lini.mjs's.
+		if (profil !== "produksi") {
+			const halaman = await c.newPage();
+			await halaman.goto(`${URL}/desk/beranda`, { waitUntil: "domcontentloaded" });
+			await halaman.waitForFunction(() => window.frappe?.boot && window.cur_page);
+			await halaman.evaluate(() => frappe.xcall("erp_internal.lini.pilih", { lini: "semua" }));
+			await halaman.close();
+		}
 		return { rumah: (await r.json()).home_page, state: await c.storageState() };
 	})());
 }

@@ -18,7 +18,7 @@ def execute(filters=None):
 	frappe.has_permission("Item", "read", throw=True)  # its ref_doctype; Produksi reads no Item
 	if filters.item:
 		frappe.has_permission("Item", "read", doc=filters.item, throw=True)
-	return kolom(), periksa(company=filters.company, item=filters.item or None)
+	return kolom(), periksa(company=filters.company, item=filters.item or None, lini=filters.lini or None)
 
 
 def kolom() -> list[dict]:

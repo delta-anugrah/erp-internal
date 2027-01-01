@@ -2426,3 +2426,26 @@ Example: 11. Empty: no tax.,Contoh: 11. Kosong: tanpa pajak.
 Fill in the address,Isi alamat
 Address of {0},Alamat {0}
 Packing of {0},Kemasan {0}
+Line,Lini
+EPP,EPP
+Pola Plastik,Pola Plastik
+Empty: shown in both lines.,Kosong: tampil di kedua lini.
+EPP and Pola Plastik together,EPP dan Pola Plastik dicampur
+One document holds one line. {0}. Make one document for each.,Satu dokumen hanya untuk satu lini. {0}. Buat dokumen sendiri untuk masing-masing.
+Unknown line: {0},Lini tidak dikenal: {0}
+Only {0} and what both lines share. Click to change.,Hanya {0} dan yang dipakai bersama. Klik untuk ganti.
+Both lines,Kedua lini
+Show everything,Tampilkan semua
+Everything,Semua
+Both lines together.,Kedua lini sekaligus.
+Seal caps for PT. Empat Putra Pangestu.,Seal cap untuk PT. Empat Putra Pangestu.
+"Pails, hangers, jars and other household goods.","Ember, gantungan, toples, dan barang rumah tangga lain."
+Which line do you want to work on? You can change it at any time.,Mau kerja di lini mana? Bisa diganti kapan saja.
+"Change line, now {0}","Ganti lini, sekarang {0}"
+The line could not be saved.,Lini gagal disimpan.
+Address,Alamat
+City,Kota
+Click to sort by {0},Klik untuk mengurutkan berdasarkan {0}
+Phone,Telepon
+Postal Code,Kode Pos
+Select,Pilih

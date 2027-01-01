@@ -40,6 +40,8 @@ Yang dikerjakan di pabrik sama dengan yang dicatat di aplikasi:
 
 ![Klik tanda + di samping Lampiran. Foto yang sudah masuk terlihat di bawahnya.](latihan/foto.jpg)
 
+> **Penting.** Waktu pertama masuk, Beranda menampilkan kartu **EPP** dan **Pola Plastik**. Untuk latihan, klik **Tampilkan semua**.
+
 > **Tips.** Menu tidak ketemu? Buka **Beranda**, ketik namanya di **Cari menu**. Bingung caranya, atau mau tanya data? Klik tombol tanya biru di kanan bawah, kalau tombolnya ada.
 
 ## 2. Isi data dasar

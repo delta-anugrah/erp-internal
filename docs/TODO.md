@@ -3,11 +3,11 @@
 ## Next: EPP and Pola Plastik apart (Abel's meeting with the factory's Admin, 2026-12-30)
 
 Sources: the meeting notes, two pictures (Dadap stock 28 Dec, packing table) and three Excel files in Abel's `~/Downloads/ERP Plastik/`.
-Only step 1 is built (dev sites); the server's data was not checked. Decided (Abel): one company, two product lines, each with its own data; unused
+Steps 1 and 2 are built (dev sites), neither released; the server's data was not checked. Decided (Abel): one company, two product lines, each with its own data; unused
 features are switched off.
 
 Ready to start, in this order (short design first, Abel approves it, then the plan):
-- [x] 1. Forms made simple (approved and built on the dev sites 2026-12-30, not committed or released): spec
+- [x] 1. Forms made simple (approved and built on the dev sites 2026-12-30, PR #32, not released): spec
       `docs/superpowers/specs/2026-12-30-rapikan-form-design.md`. The PO number is proposed by the app and stays editable; Stock Balance is
       hidden only with the stock card of step 6. Added 2026-12-31 after Abel tried it: one total, no Terms and More Info tabs, no series, the two
       purchase forms too, no further row beside an empty one, and the first PO number proposed as 001.
@@ -20,7 +20,7 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
       `ringkas/so-isi.jpg`, `latihan-lengkap/3-14-seal-cap.png`, `panduan/gambar/penjualan-1`, `-3`), then the PDFs. On the server the first
       Seal Cap order is proposed as 001: type the real number over it; the proposals count on from that.
       Give the sample supplier an address first, or the orange address note is in the purchase pictures.
-- [ ] 2. The line itself: every item belongs to EPP or Pola Plastik, documents take it from their items, one document never mixes both.
+- [x] 2. (built 2027-01-02, branch `feat/dua-lini`, not released; spec `docs/superpowers/specs/2027-01-02-dua-lini-design.md`, whose "Decisions to check" wait on Abel) The line itself: every item belongs to EPP or Pola Plastik, documents take it from their items, a Sales Order, Delivery Note or Sales Invoice never mixes both (purchases and stock entries may).
       Beranda opens with two cards; menu, lists, stock and reports then show that line only. Largest step; 3 to 6 build on it.
 - [ ] 3. Items: fill the packing from the table (34 products); Piring Rotan becomes 4 items (Super Warna, Super Coklat, DX Warna, DX Gold);
       add the seal caps LMU Putih, TSE Pink, SAS, RPE Coklat/Pink/Putih. Pola: ordinary colours in one item, Hitam/Coklat/Gold apart
@@ -34,7 +34,7 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
       Excel), stock card like "stok jembatan 3", finished goods and material stock apart. Units stay Lusin/Gross.
 
 Waiting on Abel:
-- [ ] The menu per line, and hiding four more pages from Admin: Sales Forecast, Item Lead Time, Order Readiness, Plan vs Actual. Order
+- [ ] The rest of the menu per line (done: Shift Calendar only in EPP, Prices per Region only in Pola Plastik), and hiding four more pages from Admin: Sales Forecast, Item Lead Time, Order Readiness, Plan vs Actual. Order
       Readiness was Samuel's request: tell him first.
 
 Waiting on the Admin (each holds up only what it names):

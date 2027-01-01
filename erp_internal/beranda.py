@@ -5,6 +5,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, getdate, today
 
+from erp_internal import lini
 from erp_internal.planning.doctype.production_entry.production_entry import STATUS_TERBUKA
 from erp_internal.setup import SHIFT_PABRIK
 from erp_internal.tampilan import PERAN_ADMIN
@@ -74,8 +75,9 @@ def angka() -> dict[str, dict]:
 	"""Menu link → its number, `{"n"}` (Order Readiness `{"siap", "kurang"}`). One the user may not read, or that
 	fails, is left out: a 0 would be a lie."""
 	hasil = {}
+	kini = lini.saring(lini.aktif())
 	for link, hitung in {
-		**{dt: lambda dt=dt, f=f: {"n": _jumlah(dt, f)} for dt, f in HITUNG.items()},
+		**{dt: lambda dt=dt, f=f: {"n": _jumlah(dt, f | kini)} for dt, f in HITUNG.items()},
 		"production-floor": _mesin_jalan,
 		"daily-input": _shift_kosong,
 		"Order Readiness": _siap_order,
@@ -116,7 +118,7 @@ def _shift_kosong() -> dict | None:
 
 
 def _siap_order() -> dict | None:
-	"""Order Readiness as the report opens it: the user's company, this month."""
+	"""Order Readiness as the report opens it: the user's company and line, this month."""
 	from erp_internal.planning.report.order_readiness.order_readiness import execute
 
 	company = frappe.defaults.get_user_default("Company")
@@ -124,6 +126,6 @@ def _siap_order() -> dict | None:
 		return None
 	if not frappe.get_doc("Report", "Order Readiness").is_permitted():
 		raise frappe.PermissionError
-	status = [r["status"] for r in execute({"company": company})[1]]
+	status = [r["status"] for r in execute({"company": company, "lini": lini.aktif()})[1]]
 	siap = status.count("OK")
 	return {"siap": siap, "kurang": len(status) - siap}

@@ -132,8 +132,8 @@ FieldSelect.prototype.get_combobox_options = function (query = "") {
 
 // ERPNext's stock reports ask for much more (batches, projects, dimensions, a second unit).
 const SARING_LAPORAN = {
-	"Stock Balance": ["from_date", "to_date", "item_group", "item_code", "warehouse", "include_zero_stock_items"],
-	"Stock Ledger": ["from_date", "to_date", "item_code", "warehouse", "item_group", "voucher_no"],
+	"Stock Balance": ["lini", "from_date", "to_date", "item_group", "item_code", "warehouse", "include_zero_stock_items"],
+	"Stock Ledger": ["lini", "from_date", "to_date", "item_code", "warehouse", "item_group", "voucher_no"],
 };
 const { QueryReport } = frappe.views;
 const saring_laporan = QueryReport.prototype.setup_filters;

@@ -11,7 +11,7 @@ From `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` (sites must exist: `
 4. If JS changed: `bench build --app erp_internal`.
 5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so) and
    `node tools/beranda.mjs` (parts `superadmin admin produksi lebar harian`; its NOTE lines are Frappe's own faults); if the Production Floor
-   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If Prices per Region, Import from Excel, Sales List or the Stock Entry list changed: `node tools/admin_mudah.mjs`; the assistant: `node tools/asisten.mjs`; `pesanan.py`, `sales_order.js`, `baris_kosong.js`, `SEMBUNYI` or `TATA_FORM`: `node tools/rapikan_form.mjs`; `beli.py`, `purchase_order.js` or `kelengkapan.js`: `node tools/beli.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
+   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If Prices per Region, Import from Excel, Sales List or the Stock Entry list changed: `node tools/admin_mudah.mjs`; the assistant: `node tools/asisten.mjs`; `pesanan.py`, `sales_order.js`, `baris_kosong.js`, `SEMBUNYI` or `TATA_FORM`: `node tools/rapikan_form.mjs`; `beli.py`, `purchase_order.js` or `kelengkapan.js`: `node tools/beli.mjs`; `lini.py`, `lini.js`, `beranda.bundle.js` or a report's Line filter: `node tools/dua_lini.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
    changed: `node tools/e2e_samuel.mjs` (each profile's flow, all steps PASS) and `node tools/lantai.mjs` (its wo/xss
    cases make a Work Order through the machine lock).
    If `judul_penuh.js` or `surel.js` changed: `node tools/teks_penuh.mjs` (reads only, about 45 s). If `latihan.py` or the `erp_situs` map
@@ -28,6 +28,10 @@ Write results exactly as run; a step not run is "not run" with the reason.
 
 ## Mistakes already made
 
+- 2027-01-02: `test_semua_teks_kita_diterjemahkan` passed here and failed in CI: a built bundle in `public/dist` was scanned first and, doubles being
+  dropped, hid the source file's text. It now keeps doubles. Three browser checks also timed out at load 60: see `uptime` first, rerun them alone.
+- 2027-01-02: reran a browser check without `ERP_SANDI` and took "no FAIL in the log" for a pass: it had stopped at once. A pass is exit code 0
+  and the script's own last line with its count.
 - 2027-01-02: checks written in December failed on 1 January or once the dev site had a Claude key (an empty month in Monthly Expenses, a saved list
   filter on a deleted order, "no key"). A check sets the month, filter or switch it relies on itself.
 - 2027-01-01: called a batch of background runs done from the wrapper's exit code 0; inside, most had failed. Read each script's own last line.
