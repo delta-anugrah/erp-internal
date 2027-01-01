@@ -2416,3 +2416,13 @@ This server has no training site yet.,Server ini belum punya data latihan.
 Training Mode needs an account with one of our Role Profiles.,"Mode Latihan hanya untuk akun dengan Profil Peran Super Admin, Admin, atau Produksi."
 The training site is not ready. Ask the developer.,Data latihan belum siap. Hubungi developer.
 TRAINING MODE: this is not the real data.,MODE LATIHAN: ini bukan data asli.
+PO Number,Nomor PO
+Fill in the empty row first,Isi dulu baris yang kosong
+PO Number {0} is already used.,Nomor PO {0} sudah dipakai.
+PPN (%),PPN (%)
+PPN must be between 0 and 100 percent.,PPN harus antara 0 dan 100 persen.
+Example: 11. Empty: no tax.,Contoh: 11. Kosong: tanpa pajak.
+{0} has no address yet.,{0} belum punya alamat.
+Fill in the address,Isi alamat
+Address of {0},Alamat {0}
+Packing of {0},Kemasan {0}

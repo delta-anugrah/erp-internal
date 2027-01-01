@@ -110,15 +110,16 @@ lengkap menunjukkannya). Harga jual tidak perlu: harganya ikut mesin di Sales Or
 
 Selama data belum lengkap, aplikasi tetap jalan, tapi ada yang tidak dihitung. Supaya kelihatan, ada catatan oranye
 di form, dan semuanya terkumpul di laporan **Data & Settings → Missing Data** (cuma Admin dan Super Admin). Tiap catatan
-punya link (tulisan tebal bergaris bawah) yang langsung membuka tempat membetulkannya.
+punya link atau tombol yang langsung membuka tempat membetulkannya. Alamat, harga jual, kemasan (dari laporan atau Work Order) dan kapasitas
+mesin diisi di jendela kecil, tanpa pindah halaman.
 
 | Yang belum ada | Akibatnya | Link membuka |
 |---|---|---|
-| Kemasan produk (tabel Packing) | kemasan tidak ikut terpakai, biayanya tidak dihitung | form barang, langsung di tabel Packing |
+| Kemasan produk (tabel Packing) | kemasan tidak ikut terpakai, biayanya tidak dihitung | dari laporan atau Work Order: jendela Packing; di form barang: langsung ke tabel Packing |
 | Pigmen untuk suatu warna | produk warna itu tidak memakai pigmen, biayanya tidak dihitung | template PIGMEN dengan jendela Create Variant, warnanya sudah terisi |
-| Harga jual di daftar harga bawaan (kecuali Seal Cap: harganya ikut mesin) | baris Sales Order mulai dari 0 | Item Price baru, barang dan daftar harganya sudah terisi |
+| Harga jual di daftar harga bawaan (kecuali Seal Cap: harganya ikut mesin) | baris Sales Order mulai dari 0 | jendela Item Price, barang dan daftar harganya sudah terisi; harga di Sales Order ikut terisi |
 | Biaya Gaji Operator yang berjalan | gaji operator tidak dihitung di Biaya Bulanan | Expense Entry baru: Gaji Operator, Per machine shift |
-| Kapasitas mesin produk | semua mesin boleh dipakai, Plan vs Actual tanpa target | Machine Capacity baru untuk barang itu |
+| Kapasitas mesin produk | semua mesin boleh dipakai, Plan vs Actual tanpa target | jendela Machine Capacity, barangnya sudah terisi |
 | Stok pigmen atau kemasan di Gudang Bahan Baku | pencatatan hasil produksi gagal | Purchase Order baru dengan barangnya |
 
 Warna Bening, Bening Transparan, Campur dan Neutral memang tanpa pigmen, jadi tidak dicatat. Catatan di form: form barang

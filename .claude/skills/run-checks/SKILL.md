@@ -11,7 +11,7 @@ From `~/Desktop/Projects/pabrik-plastik/erp-internal-bench` (sites must exist: `
 4. If JS changed: `bench build --app erp_internal`.
 5. If screens changed: `node tools/cek_layar.mjs` (Task 4b) and look at `tools/hasil/` (each home may hold at most `PINTASAN_MAKS` = 13 shortcuts, each an `.erp-kartu` with its icon and line, a failure naming the bare ones; raise it in `tools/cek_layar.mjs` only on purpose and say so) and
    `node tools/beranda.mjs` (parts `superadmin admin produksi lebar harian`; its NOTE lines are Frappe's own faults); if the Production Floor
-   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If Prices per Region, Import from Excel, Sales List or the Stock Entry list changed: `node tools/admin_mudah.mjs`; the assistant: `node tools/asisten.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
+   page changed, also `node tools/lantai.mjs`. If the Shift Calendar or `panggil.js` changed: `node tools/jadwal_shift.mjs`. If Prices per Region, Import from Excel, Sales List or the Stock Entry list changed: `node tools/admin_mudah.mjs`; the assistant: `node tools/asisten.mjs`; `pesanan.py`, `sales_order.js`, `baris_kosong.js`, `SEMBUNYI` or `TATA_FORM`: `node tools/rapikan_form.mjs`; `beli.py`, `purchase_order.js` or `kelengkapan.js`: `node tools/beli.mjs`. If roles, Daily Input, the Work Order machine lock or the PO print
    changed: `node tools/e2e_samuel.mjs` (each profile's flow, all steps PASS) and `node tools/lantai.mjs` (its wo/xss
    cases make a Work Order through the machine lock).
    If `judul_penuh.js` or `surel.js` changed: `node tools/teks_penuh.mjs` (reads only, about 45 s). If `latihan.py` or the `erp_situs` map
@@ -28,6 +28,27 @@ Write results exactly as run; a step not run is "not run" with the reason.
 
 ## Mistakes already made
 
+- 2027-01-02: checks written in December failed on 1 January or once the dev site had a Claude key (an empty month in Monthly Expenses, a saved list
+  filter on a deleted order, "no key"). A check sets the month, filter or switch it relies on itself.
+- 2027-01-01: called a batch of background runs done from the wrapper's exit code 0; inside, most had failed. Read each script's own last line.
+- 2027-01-01: every test module stopped before its first test ("Duplicate entry 'Salary Slip Test Holiday List'"): HRMS's test data is per year and
+  the test site still had last year's. `tests.utils.sebelum_tes` now removes it. A run across midnight also fails `test_contoh`: start before 22:00.
+- 2027-01-01: finished goods were made unpurchasable, but a test elsewhere still bought one: after changing a default of Item, run every module
+  that makes a document with items, not only the changed ones.
+- 2026-12-31: a script set quantity and price in one go, the price fell back to 0, and it was put down to the script's speed. It was a real bug (our
+  `apply_price_list` answered 0, which the form writes over a typed price), found by a review. Explain a wrong number from the code before
+  changing the check; after a typed value, change the fields beside it.
+- 2026-12-31: typing with the keyboard showed what set_value missed: Tab after the price adds a row that has the save refused. Type in forms.
+- 2026-12-31: hid the Purchase Receipt's Rejected Warehouse, which ERPNext demands with a rejected quantity. Before hiding a field, grep
+  ERPNext's controllers for a check that throws without it.
+- 2026-12-31: opened a page right after `bench start`, before its first build ended: the server kept the old asset list, every CSS answered 404
+  and hidden fields "showed" (7 false FAILs); `clear-cache` did not cure it, a restart did. Wait for `Watching for changes` in its output
+  before the first request, and look at the screenshot before blaming the form.
+- 2026-12-30: a field hidden by Property Setter still showed (`naming_series`) and a date no longer required still had its red star: ERPNext's form
+  scripts set both again. Check a hidden or optional field in the browser, not only in the meta. `depends_on` survives them.
+- 2026-12-30: `cur_dialog` is not set yet right after a dialog's `show()`, so a change to it silently did nothing.
+- 2026-12-30: ran `mode_latihan.mjs` beside `beranda.mjs`: both sign in as the sample Super Admin, and Frappe ends a user's older
+  sessions, so one timed out. Browser checks on one site run one after the other; only server tests on `erp-test` may run beside them.
 - 2026-12-30: Training Mode passed its unit tests and still threw everybody out at once: they mocked `login_as`, so nobody saw the real answer's
   cookies. A sign-in change needs a browser that already holds an old session.
 - 2026-12-30: browser checks timed out while the full test run and another project kept the load above 50. Look at `uptime` first.

@@ -12,11 +12,15 @@ pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampil
 ## 1. Catat pesanan pelanggan (Sales Order)
 
 1. Buka **Selling → Sales Order → + Add Sales Order**.
-2. Isi **Customer**, **Delivery Date** (tanggal kirim yang dijanjikan).
+2. Isi **Customer**. Belum punya alamat? Klik **Fill in the address** di catatan oranye; cukup sekali per pelanggan. **Delivery Date** (tanggal kirim) boleh kosong kalau pelanggan tidak minta tanggal.
+   **PO Number**: nomor PO dari pelanggan, boleh kosong. Untuk Seal Cap nomor berikutnya diusulkan sendiri begitu barangnya
+   dipilih (`PO-062-PAS/EPP/DA/2026-12`); cocokkan dengan kertas PO-nya dan ubah kalau beda. Nomor yang diketik sendiri tidak
+   ditimpa. Kalau belum ada pesanan dengan nomor seperti itu, usulannya mulai dari 001: ganti dengan nomor yang benar, usulan
+   berikutnya melanjutkan dari situ.
 3. Di tabel **Items**: pilih barang, isi **Quantity**. **Rate** (harga satuan) terisi sendiri dari daftar harga
    pelanggan (bawaannya `Harga Pola 2026`); ubah kalau harganya beda. Rate 0 berarti barang itu belum punya harga di daftar: form
    menampilkan catatan oranye ("Line 1: ... has no selling price.") dengan link **Add a selling price** yang
-   langsung membuka harga baru untuk barang itu (`admin.md` "Data belum lengkap").
+   membuka jendela harga di halaman yang sama; sesudah Save, harga di baris ikut terisi (`admin.md` "Data belum lengkap").
    Kalau pelanggan pesan per karton, pilih **UOM** `Karton`; sistem menghitung isinya sendiri.
    **Seal Cap** (pelanggan PT. Empat Putra Pangestu): pilih juga **Machine** di baris itu (daftarnya hanya Mesin 04 dan Mesin 14). Harganya ikut mesin:
    Mesin 04 = Rp24, Mesin 14 = Rp23 per pcs, terisi sendiri begitu mesinnya dipilih (dan dihitung ulang saat
@@ -30,7 +34,7 @@ pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampil
    **Attach** di kanan form; selama belum ada lampiran, form menampilkan catatan oranye dan **Submit** ditolak.
 5. Klik **Submit**. Pesanan yang belum di-Submit belum dihitung.
 6. Cetak: **Print**. Hasilnya langsung format PO Samuel (tabel NO., ORDER, QTY, SATUAN, TGL KIRIM, HARGA dan kotak
-   TOTAL merah). Nomor di atasnya adalah **Customer's Purchase Order** kalau diisi, kalau kosong nomor Sales Order.
+   TOTAL merah). Nomor di atasnya adalah **PO Number** kalau diisi, kalau kosong nomor Sales Order.
 
 ![Sales Order](gambar/penjualan-1.png)
 
@@ -51,7 +55,7 @@ Stok tidak cukup? Sistem menolak Submit. Cek stoknya dulu; stok tidak boleh minu
 ## 3. Tagih pelanggan (Sales Invoice)
 
 1. Di Delivery Note yang sudah Submit: **Create → Sales Invoice**.
-2. Perusahaan tidak PKP: **Sales Taxes and Charges Template** dibiarkan kosong. Nomornya mengikuti nomor Delivery Note.
+2. Perusahaan tidak PKP: kolom pajak hanya tampil di dokumen yang memang berisi pajak. Nomornya mengikuti nomor Delivery Note.
 3. **Save**, cek totalnya, lalu **Submit**. Tidak perlu foto. Cetak dengan **Print**.
 
 ![Sales Invoice](gambar/penjualan-3.png)

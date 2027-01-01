@@ -168,8 +168,8 @@ const panggil = (page, method, args) =>
 	);
 
 // A report opened by route; returns once its rows have drawn (or 20 s).
-async function bukaLaporan(page, nama) {
-	await page.evaluate((nama) => frappe.set_route("query-report", nama), nama);
+async function bukaLaporan(page, nama, filter = {}) {
+	await page.evaluate(([nama, filter]) => frappe.set_route("query-report", nama, filter), [nama, filter]);
 	await page
 		.waitForFunction(() => document.querySelectorAll(".dt-row:not(.dt-row-header)").length > 0, null, { timeout: 20000 })
 		.catch(() => {});
@@ -329,7 +329,9 @@ async function admin() {
 	});
 
 	await coba("Admin: Monthly Expenses opens with Gaji Operator", async () => {
-		const teks = await bukaLaporan(page, "Monthly Expenses");
+		// The wage is counted from recorded shifts: take the month of the newest one, this month may have none yet.
+		const [akhir] = await page.evaluate(() => frappe.db.get_list("Production Entry", { filters: { docstatus: 1 }, fields: ["posting_date"], order_by: "posting_date desc", limit: 1 }));
+		const teks = await bukaLaporan(page, "Monthly Expenses", { bulan: `${akhir.posting_date.slice(0, 7)}-01` });
 		const p = await pesan(page);
 		langkah("Admin: Monthly Expenses opens with Gaji Operator", /Gaji Operator/.test(teks) && !p, p.slice(0, 160));
 		await foto(page, "monthly-expenses");
@@ -360,14 +362,15 @@ async function superAdmin() {
 	dibuat.push([s, "Purchase Order", r.name]);
 	const bawaan = await page.evaluate(() => frappe.get_meta("Purchase Order").default_print_format);
 	langkah("Super Admin: PO Samuel Beli is the Purchase Order's default print format", bawaan === "PO Samuel Beli", bawaan);
+	const nomor = await page.evaluate(() => cur_frm.doc.erp_nomor); // the PO Number is what prints
 	const cetak = `${URL}/printview?doctype=Purchase%20Order&name=${encodeURIComponent(r.name)}&format=PO%20Samuel%20Beli&no_letterhead=0`;
 	const resp = await page.goto(cetak);
 	await page.waitForLoadState("networkidle");
 	const isi = await page.locator("body").innerText();
 	langkah(
 		"Super Admin: PO Samuel Beli print opens",
-		resp.ok() && isi.includes(r.name) && !/Traceback|Error/.test(isi),
-		`${resp.status()} ${r.name}`
+		resp.ok() && !!nomor && isi.includes(nomor) && !/Traceback|Error/.test(isi),
+		`${resp.status()} ${r.name} ${nomor}`
 	);
 	await foto(page, "po-samuel");
 	await page.goto(`${URL}/desk`);

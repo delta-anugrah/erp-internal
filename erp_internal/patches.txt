@@ -7,3 +7,4 @@
 erp_internal.patches.judul_riwayat
 erp_internal.patches.harga_bawaan
 erp_internal.patches.profil_tiga
+erp_internal.patches.barang_jadi_tidak_dibeli

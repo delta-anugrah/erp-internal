@@ -75,7 +75,10 @@ class TestBeranda(IntegrationTestCase):
 				"delivery_date": add_days(today(), 7),
 				"schedule_date": add_days(today(), 7),
 				"set_warehouse": self.gudang,
-				"items": [{"item_code": JADI, "qty": 10, "rate": 1000, "warehouse": self.gudang}],
+				# a finished good is made, not bought (beli.barang_jadi)
+				"items": [
+					{"item_code": JADI if jual else PP, "qty": 10, "rate": 1000, "warehouse": self.gudang}
+				],
 			}
 		).insert()
 		if ajukan:

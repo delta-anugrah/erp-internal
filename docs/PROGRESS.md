@@ -2,6 +2,39 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2026-12-31 afternoon, the short Purchase Order
+
+- `beli.py`, `purchase_order.js`: PO number proposed in the shape of the last one and editable, one field PPN (%), the last price paid when the list
+  has none, warehouse and date off the lines, no finished goods in the item list (patch for existing ones), Supplier as short as Customer.
+- `kelengkapan.js`: an address, a selling price, a packing and a machine capacity are filled in in a window on the page itself.
+- Found by typing like a person: Tab after the price adds an empty row, which had the save refused; `baris_kosong.js` drops it on save.
+- Found by reviews: a changed quantity, unit or supplier wrote over a typed price, and a changed supplier kept the old one's (`beli.harga_ulang`); a
+  row with a quantity but no item was dropped on save without a word (`baris_kosong.js`); the Machine Capacity window made no BOMs; a picked date
+  needed was lost with a new order date; the patch let a template's save untick a bought variant; a cancelled order's number was proposed again.
+- Tests 2027-01-02: 510 server tests, run in two halves (`run-parallel-tests`): 508 passed; `test_contoh` (the run crossed midnight) and a new price
+  test (its own data was incomplete) passed when run again. Browser: `beli` 52, `rapikan_form` 117, `beranda` 223, `admin_mudah` 247, `e2e_samuel`
+  15/15, `cek_layar` 3 users, `jadwal_shift`, `asisten`, `lantai` (perf again on its own, the load was 100). Not run: `latihan_lengkap`.
+
+## 2026-12-31, the forms again after Abel tried them
+
+- One total, no Terms and More Info tabs, no number series, on the five order, delivery, invoice and receipt forms; no warehouse on the two orders;
+  no further row beside an empty one (`baris_kosong.js`); the first Seal Cap PO number is proposed as 001. Spec: "Added 2026-12-31".
+- Rejected Warehouse shows only with a rejected quantity (`purchase_receipt.js`): hidden for good, a receipt with rejects could not be saved.
+- `rapikan_form.mjs` 117 checks, `e2e_samuel` 15/15, `cek_layar` 3 users OK, ruff OK; `test_pesanan` 9, `test_alur_jual_beli` 9, `test_tampilan` 32,
+  `test_bahasa` 11 OK. Full `run-tests --app erp_internal`: 485 integration + 13 unit OK (40 min), started before the
+  Rejected Warehouse rule; the first three modules ran again on the final code. Pictures not retaken.
+- Next: Abel looks again, commit and PR; the four planning pages of the menu wait on Abel and Samuel.
+
+## 2026-12-30 evening, simpler forms after the Admin's meeting
+
+- The meeting's notes and three Excel files are read and planned in `docs/TODO.md` (one company, two lines: EPP and Pola Plastik).
+- **Step 1 built** (spec and plan `2026-12-30-rapikan-form`): a Sales Order needs no delivery date; its PO number is at the top, in the list, and proposed
+  for Seal Cap; unused parts hidden on Sales Order, Delivery Note, Sales Invoice, Customer and Workstation; tax shows only where there is tax.
+- Found only in the browser: ERPNext's own form scripts made the line's date required again and showed the number series again.
+- Full `run-tests --app erp_internal`: 484 integration + 13 unit OK (38 min); `rapikan_form.mjs` 28 checks, `e2e_samuel` 15/15, `cek_layar` 3 users OK;
+  ruff OK. Not run: `beranda.mjs`, `latihan_lengkap.mjs`, the video scripts. Pictures of the changed forms are not retaken.
+- Next: Abel looks at the forms, commit and PR; then step 2 (the two lines).
+
 ## 2026-12-30 morning, training mode per account, whole texts on hover, no Email after Submit
 
 - **Training mode** (`latihan.py`; Abel: no new address, a tick by the developer per account): ticked accounts work on a second site of the
@@ -17,6 +50,8 @@ Newest first. One entry per working session: what changed, test results as run, 
   in training cannot sign in.
 - **Hover** (`judul_penuh.js`): our own box after 0.15 s in place of the browser's late `title`; also texts cut without "..." and filled-in fields.
 - **Email** is gone from the message after Submit (`surel.js`); no outgoing email is set, so it could not work.
+- **Deployed** as v0.0.7, 10:13; training site made with `make latihan`, 10:33. Checked in a browser with a temporary account, deleted after: real data
+  without the tick, training with it, 401 when the cookie is removed.
 - Full `run-tests --app erp_internal`: 475 integration + 13 unit OK (31 min); `test_latihan` and `test_bahasa` 11 again on the
   final code, `teks_penuh.mjs` OK. Not run: `make latihan` on the server's image, `admin_mudah.mjs`.
 

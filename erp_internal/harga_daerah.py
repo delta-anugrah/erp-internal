@@ -28,6 +28,11 @@ def apply_price_list(ctx: str | dict, as_doc: bool = False, doc: str | dict | No
 	"""ERPNext's `apply_price_list`, with the normal price for a selling line its list has no price for."""
 	ctx = frappe._dict(frappe.parse_json(ctx))
 	hasil = get_item_details.apply_price_list(copy.deepcopy(ctx), as_doc, doc)
+	if ctx.doctype == "Purchase Order" and not as_doc:
+		from erp_internal.beli import harga_ulang
+
+		harga_ulang(ctx, hasil["children"], doc)
+		return hasil
 	normal = harga_normal()
 	# The form sends `price_list` only, and a buying form does too.
 	daftar = ctx.selling_price_list or ctx.price_list

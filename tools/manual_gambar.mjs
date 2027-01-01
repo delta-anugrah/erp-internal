@@ -1155,7 +1155,7 @@ const RESEP = {
 		ke: async (h) => {
 			await h.laporan("Missing Data");
 			await h.page.locator("a.erp-perbaiki").filter({ hasText: /Tambah harga jual|Add a selling price/ }).first().click();
-			await h.page.waitForFunction(() => cur_frm?.doctype === "Item Price", null, { timeout: 20000 });
+			await h.page.locator('.modal.show .frappe-control[data-fieldname="price_list_rate"]').waitFor();
 			await tidur(2000);
 		},
 	},

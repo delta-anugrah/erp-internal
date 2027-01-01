@@ -1576,6 +1576,7 @@ async function ringkasAdmin() {
 		if (await perbaiki.count()) {
 			await klik(perbaiki);
 			await tunggu(2500);
+			await page.keyboard.press("Escape"); // a window on the report since 2026-12-31
 		}
 		// 28
 		await teks("Data belum lengkap membuat perhitungan tidak utuh");
@@ -3434,7 +3435,6 @@ async function lengkapA5() {
 			if (!(await page.evaluate(() => cur_frm.doc.items[0]?.warehouse))) await isiSel("items", 1, "warehouse", "Bahan Baku", `Gudang Bahan Baku - ${abbr}`);
 			await zoom(sel("items", 1, "rate"), 1.8);
 			await lalu();
-			await ke(sel("items", 1, "warehouse"));
 			await tungguSuara();
 			await zoom(null);
 			// 8
@@ -3447,9 +3447,8 @@ async function lengkapA5() {
 			await tungguSuara();
 			await zoom(null);
 			// 9
-			await teks("Kolom pajak dibiarkan kosong");
-			await bukaBagian("taxes_and_charges");
-			if (await kolom("taxes_and_charges").isVisible().catch(() => false)) await ke(kolom("taxes_and_charges"));
+			await teks("PPN dibiarkan kosong");
+			await ke(kolom("erp_ppn"));
 			await tungguSuara();
 			// 10
 			bab("Lampiran dan cetak");
@@ -3650,14 +3649,10 @@ async function lengkapA6() {
 			await lalu();
 			await baru();
 			// 7
-			await teks("Daftar harga terisi otomatis: Harga Pola 2026");
+			await teks("Harga mengikuti daftar harga pelanggan");
 			await isiLink("customer", "Maju Jaya", PELANGGAN);
 			await ke(kolom("delivery_date"));
-			await lalu();
-			await bukaBagian("selling_price_list");
-			await zoom(kolom("selling_price_list"), 1.8);
 			await tungguSuara();
-			await zoom(null);
 			// 8
 			await teks("Harga satuan mengikuti daftar harga");
 			await isiSel("items", 1, "item_code", laku, laku);
@@ -3684,7 +3679,7 @@ async function lengkapA6() {
 			await teks("Klik tautan untuk membuka form harga baru");
 			// The link opens the New Item Price dialog over the order, item and price list filled.
 			const satuan = (await api("frappe.client.get_value", { doctype: "Item", filters: tanpaHarga, fieldname: "stock_uom" })).x?.stock_uom;
-			await klik(oranye.locator("a").first());
+			await klik(oranye.locator("a").filter({ hasText: /harga jual|selling price/i }).first()); // the first may be the address
 			const dlgHarga = (f) => page.locator(`.modal.show .frappe-control[data-fieldname="${f}"]`).first();
 			await dlgHarga("price_list_rate").waitFor({ state: "visible", timeout: 30000 });
 			await tunggu(1000);
@@ -3703,19 +3698,7 @@ async function lengkapA6() {
 			await page.waitForFunction(() => !document.querySelector(".modal.show"), null, { timeout: 30000 });
 			await tunggu(1500);
 			await lalu();
-			// The saved price opens its own form: back to the order, still unsaved in the browser.
-			if (await page.evaluate(() => window.cur_frm?.doctype !== "Sales Order")) {
-				await page.goBack();
-				await page.waitForFunction(() => window.cur_frm?.doctype === "Sales Order", null, { timeout: 30000 });
-				await tunggu(1500);
-			}
-			// Picking the same item in the same row changes nothing, so its price stays 0: delete the row, add it again.
-			await klik(page.locator('.frappe-control[data-fieldname="items"]:visible .grid-row[data-idx="2"] .grid-row-check').first());
-			await tidur(500);
-			await klik(page.locator('.frappe-control[data-fieldname="items"]:visible .grid-remove-rows').first());
-			await page.waitForFunction(() => cur_frm.doc.items.length === 1, null, { timeout: 10000 });
-			await tidur(500);
-			await isiSel("items", 2, "item_code", tanpaHarga, tanpaHarga);
+			// The price goes straight into the line at 0.
 			await page.waitForFunction(() => cur_frm.doc.items[1]?.rate === 12000, null, { timeout: 15000 }); // the narration says it is filled
 			await tidur(800);
 			await zoom(sel("items", 2, "rate"), 1.8);
@@ -4715,7 +4698,7 @@ async function lengkapA10() {
 		await bacaBaris(/Stok|stock/i);
 		await tungguSuara();
 		// 7
-		await teks("Klik tautan untuk membuka form");
+		await teks("Klik tautan untuk mengisi data");
 		const tautan = page.locator(".dt-row:visible a.erp-perbaiki").first();
 		await klik(tautan);
 		await tunggu(2500);

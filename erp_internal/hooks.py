@@ -83,7 +83,9 @@ page_js = {"backups": "public/js/backups.js"}
 doctype_js = {
 	"Sales Forecast": "public/js/sales_forecast.js",
 	"Work Order": "public/js/work_order.js",
-	"Sales Order": "public/js/sales_order.js",  # a Seal Cap line's price follows its machine
+	"Sales Order": "public/js/sales_order.js",  # price by machine, proposed PO number
+	"Purchase Order": "public/js/purchase_order.js",  # proposed PO number, PPN % (beli.py)
+	"Purchase Receipt": "public/js/purchase_receipt.js",  # Rejected Warehouse beside a rejected quantity
 	"Customer": "public/js/customer.js",  # only selling price lists to pick from
 	"User": "public/js/user.js",  # no email: no Reset Password, Create User Email, Send Welcome Email (surel.py)
 }
@@ -113,6 +115,7 @@ doc_events = {
 	# kapasitas.py: a pigment's ratio and a Packing row's pieces are above 0; a pigment, a packing item's state or
 	# a product's Packing rows changed rebuilds the capacity BOMs.
 	"Item": {
+		"before_insert": "erp_internal.beli.barang_jadi",  # made, not bought
 		"validate": [
 			"erp_internal.planning.kapasitas.cek_pigmen",
 			"erp_internal.planning.kapasitas.cek_kemasan",
@@ -163,7 +166,11 @@ doc_events = {
 		"before_update_after_submit": "erp_internal.seal_cap.harga_terkunci",
 		"before_submit": "erp_internal.lampiran.cek_lampiran",
 	},
-	"Purchase Order": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
+	# beli.py: the number, the PPN row and the date the short form leaves out.
+	"Purchase Order": {
+		"before_validate": "erp_internal.beli.siapkan",
+		"before_submit": "erp_internal.lampiran.cek_lampiran",
+	},
 	"Purchase Receipt": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
 	"Purchase Invoice": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
 	"Payment Entry": {"before_submit": "erp_internal.lampiran.cek_lampiran"},
@@ -263,6 +270,8 @@ override_whitelisted_methods = {
 		"erp_internal.ruang_kerja.restore_workspace_edits"
 	),
 	# harga_daerah.py: a line keeps no old price when the customer or the unit changes.
+	# beli.py: a purchase line without a listed price starts at the last one paid.
+	"erpnext.stock.get_item_details.get_item_details": "erp_internal.beli.get_item_details",
 	"erpnext.stock.get_item_details.apply_price_list": "erp_internal.harga_daerah.apply_price_list",
 	# The Employee form asks for Salary Structure, which the Payroll lock refuses.
 	"hrms.overrides.employee_master.get_assignable_masters": "erp_internal.tampilan.master_karyawan",
@@ -376,9 +385,10 @@ before_tests = "erp_internal.tests.utils.sebelum_tes"
 # ------------------------------
 #
 # Specify custom mixins to extend the standard doctype controller.
-# extend_doctype_class = {
-# 	"Task": "erp_internal.custom.task.CustomTaskMixin"
-# }
+extend_doctype_class = {
+	"Sales Order": "erp_internal.pesanan.SalesOrder",  # an order may have no delivery date
+	"Purchase Order": "erp_internal.beli.PurchaseOrder",  # a line without a listed price starts at the last one paid
+}
 
 # Overriding Methods
 # ------------------------------

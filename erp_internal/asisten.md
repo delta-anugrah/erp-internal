@@ -29,20 +29,24 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 # Menerima pesanan (Admin)
 
 1. Buka [[Sales Order]], klik Tambah.
-2. Pilih Pelanggan, isi Tanggal pengiriman.
+2. Pilih Pelanggan. Tanggal pengiriman boleh kosong.
 3. Isi barang dan jumlah. Harga terisi sendiri dari daftar harga pelanggan itu, boleh diubah.
-4. Isi PO Pelanggan kalau ada.
+4. Isi Nomor PO kalau ada. Untuk Seal Cap nomor berikutnya diusulkan sendiri; cocokkan dengan kertas PO, boleh diubah.
 5. Simpan, tambah foto PO, Konfirmasi.
 
-- Harga 0 berarti barang belum punya harga jual: klik tautan Tambah harga jual di catatan oranye, simpan, lalu pilih ulang barangnya.
+- Harga 0 berarti barang belum punya harga jual: klik Tambah harga jual di catatan oranye, isi di jendela yang muncul, simpan: harga di pesanan ikut terisi.
 - Seal Cap: kolom Mesin di barisnya wajib diisi, harganya ikut mesin dan tidak bisa diubah.
+- Nomor PO Seal Cap yang pertama diusulkan 001: ganti dengan nomor yang benar, berikutnya melanjutkan.
+- Tombol Tambah Baris mati: masih ada baris tanpa barang. Isi dulu barangnya.
+- Gudang tidak diisi di pesanan. Gudang dipilih di [[Delivery Note]].
 - Pelanggan baru dibuat di [[Customer]].
+- Catatan oranye pelanggan belum punya alamat (di Pesanan Penjualan atau Surat Jalan): klik Isi alamat, isi di jendela yang muncul, cukup sekali.
 
 # Cek dan beli bahan (Admin)
 
 - [[Order Readiness]] menampilkan stok, pesanan yang belum dikirim, dan berapa yang masih kurang.
-- Beli: [[Purchase Order]] → pilih pemasok, Dibutuhkan Tanggal, barang dan jumlah → Simpan → foto → Konfirmasi.
-- Barang datang: buka pesanan itu, Buat > Penerimaan Barang ([[Purchase Receipt]]), sesuaikan jumlah yang benar-benar diterima, Simpan, foto surat jalan pemasok, Konfirmasi. Stok Gudang Bahan Baku bertambah.
+- Beli: [[Purchase Order]] → pilih pemasok, barang dan jumlah → Simpan → foto → Konfirmasi. Nomor PO terisi sendiri mengikuti nomor terakhir dan boleh diubah. Harga terisi dari Harga Bahan Baku, kalau tidak ada dari pembelian terakhir; boleh diubah. PPN (%) diisi hanya kalau pemasok memungut, misalnya 11. Alamat pemasok belum ada: klik Isi alamat di catatan oranye, cukup sekali. Barang jadi tidak muncul karena dibuat sendiri; kalau ada yang dibeli, centang Boleh Dibeli di [[Item]] (barang yang punya pilihan warna: di barang induknya).
+- Barang datang: buka pesanan itu, Buat > Penerimaan Barang ([[Purchase Receipt]]), sesuaikan jumlah yang benar-benar diterima (barang rusak: isi Qty Ditolak, lalu pilih Gudang Reject yang muncul), Simpan, foto surat jalan pemasok, Konfirmasi. Stok Gudang Bahan Baku bertambah.
 - Bahan masuk tanpa pesanan: [[Stock Entry]], Jenis Mutasi Barang Masuk, Gudang Tujuan Bawaan Gudang Bahan Baku.
 - Pigmen dibeli dalam Kg, stoknya dalam gram.
 

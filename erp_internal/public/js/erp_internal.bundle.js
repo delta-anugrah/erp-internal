@@ -14,6 +14,7 @@ import "./pintasan";
 import "./angka";
 import "./judul_penuh";
 import "./isian"; // searchable dropdowns with an arrow, and a placeholder in every field
+import "./baris_kosong"; // an items table with an empty row takes no further one
 import "./daftar"; // list pages: sort on every column, a short filter, no comments or likes
 import "./memuat"; // "Loading..." while a page is on its way and the screen would be blank
 import "./menu_buat"; // the sales forms' Create menu without what nobody uses
