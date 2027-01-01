@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2027-01-02 night, item data from the Admin's tables
+
+- **Step 3 built** (branch `feat/data-barang`): ordinary colours are one item per type (84 listed variants became 38), Piring Rotan is four items, six new
+  seal caps with their packing, Ember Vincent 3 Galon DX, contents of a dus or ball for three more items.
+- On `erp.localhost` the three loaders switched 80 old variants off, moved their sales history, and wrote nothing on a second run.
+- Where the Admin's table and Samuel's price list differ, the price list stays; the differences are in `docs/TODO.md`.
+- Tests: `test_master` 11, `test_penjualan` 9, `test_mesin_barang` 8, `test_seal_cap` 22 OK.
+
 ## 2027-01-02 night, the two lines EPP and Pola Plastik
 
 - **Step 2 built** (spec `2027-01-02-dua-lini-design.md`; Abel asleep, so its "Decisions to check" are mine): field Line on items, customers and
