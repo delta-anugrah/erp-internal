@@ -2426,3 +2426,9 @@ Example: 11. Empty: no tax.,Contoh: 11. Kosong: tanpa pajak.
 Fill in the address,Isi alamat
 Address of {0},Alamat {0}
 Packing of {0},Kemasan {0}
+Address,Alamat
+City,Kota
+Click to sort by {0},Klik untuk mengurutkan berdasarkan {0}
+Phone,Telepon
+Postal Code,Kode Pos
+Select,Pilih
