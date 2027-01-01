@@ -2449,3 +2449,9 @@ Click to sort by {0},Klik untuk mengurutkan berdasarkan {0}
 Phone,Telepon
 Postal Code,Kode Pos
 Select,Pilih
+Payment Text on Invoices,Teks Pembayaran di Invoice
+"The bank account customers pay to, one line each: name, bank, number. Empty: nothing is printed.","Rekening tujuan pembayaran, satu baris masing-masing: nama, bank, nomor. Kosong: tidak dicetak."
+Print Tanda Terima,Cetak Tanda Terima
+Pick the invoices first.,Pilih dulu invoice-nya.
+{0} is not confirmed yet.,{0} belum dikonfirmasi.
+Pick invoices of one customer.,Pilih invoice dari satu pelanggan.

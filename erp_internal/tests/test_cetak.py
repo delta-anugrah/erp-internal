@@ -1,20 +1,32 @@
-"""Sales Order and Purchase Order print in Samuel's PO layout ("PO Samuel", the default print format)."""
+"""The print formats: Samuel's PO layout, the Admin's delivery note and invoice, and the receipt for a batch of invoices."""
 
 from datetime import date
 
 import frappe
+from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
+from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_invoice
 from frappe.tests import IntegrationTestCase
 from frappe.utils import fmt_money
 
-from erp_internal.cetak import FORMAT_CETAK, tanggal_panjang
+from erp_internal.cetak import (
+	FORMAT_CETAK,
+	angka_cetak,
+	baris_alamat,
+	isi_kemasan_cetak,
+	tanda_terima,
+	tanggal_panjang,
+	terbilang,
+)
 from erp_internal.setup import gudang
 from erp_internal.tests.utils import (
 	buat_barang,
 	buat_pelanggan,
 	buat_pemasok,
+	buat_pengguna,
 	buat_perusahaan,
 	daftar_harga,
 	lampirkan,
+	stok_awal,
 	tahun_fiskal,
 )
 
@@ -131,6 +143,87 @@ class TestCetak(IntegrationTestCase):
 		html = frappe.get_print("Purchase Order", po.name, print_format="PO Samuel Beli")
 		for teks in ("250", "KG", "30 November 2026", "@15.000/kg", "Rp. 3.750.000,00", po.name):
 			self.assertIn(teks, html)
+
+	def surat_jalan(self, so, qty: float):
+		stok_awal(self.pabrik, self.tutup, qty, "Gudang Barang Jadi")
+		dn = make_delivery_note(so.name)
+		dn.set_warehouse = self.jadi
+		dn.items[0].qty = qty
+		dn.insert(ignore_permissions=True)
+		dn.submit()
+		return dn
+
+	def faktur(self, dn):
+		si = make_sales_invoice(dn.name).insert(ignore_permissions=True)
+		si.submit()
+		return si
+
+	def test_angka_dan_terbilang(self):
+		self.assertEqual(
+			[angka_cetak(n) for n in (300_000, 24.5, 0, -11600)], ["300.000", "24,5", "0", "-11.600"]
+		)
+		self.assertEqual(terbilang(6_900_000), "Enam Juta Sembilan Ratus Ribu Rupiah")
+		self.assertEqual(terbilang(-11_100), "Minus Sebelas Ribu Seratus Rupiah")
+		self.assertEqual(baris_alamat("Jl. A No.1<br>Jakarta<br>Indonesia<br>\n"), ["Jl. A No.1", "Jakarta"])
+		self.assertEqual(baris_alamat(None), [])
+
+	def test_isi_kemasan(self):
+		def baris(uom, isi, qty, stok="Pcs"):
+			return isi_kemasan_cetak(frappe._dict(uom=uom, stock_uom=stok, conversion_factor=isi, qty=qty))
+
+		self.assertEqual(baris("Ball", 240, 10), {"isi": 20, "satuan": "Lusin", "total": 200})
+		self.assertEqual(baris("Dus", 432, 2), {"isi": 3, "satuan": "Gross", "total": 6})
+		self.assertEqual(baris("Dus", 144, 10), {"isi": 12, "satuan": "Lusin", "total": 120})  # Toples Nastar
+		self.assertEqual(baris("Ball", 5, 2, "Ball Kecil"), {"isi": 5, "satuan": "Ball Kecil", "total": 10})
+		self.assertIsNone(baris("Pcs", 1, 300_000))
+		self.assertIsNone(baris("Lusin", 12, 5))
+
+	def test_surat_jalan_dan_faktur(self):
+		# A partial delivery of 400.000: the note and its invoice show what was sent and the customer's PO number.
+		so = self.pesanan_jual(400_000, 23, date(2026, 11, 27), po_no="062-GJP/<i>EPP</i>")
+		dn = self.surat_jalan(so, 300_000)
+		html = frappe.get_print("Delivery Note", dn.name, print_format="Surat Jalan")
+		for teks in (
+			"SURAT JALAN",
+			dn.name,
+			"300.000 PCS",
+			"062-GJP/&lt;i&gt;EPP&lt;/i&gt;",
+			"Diterima oleh",
+		):
+			self.assertIn(teks, html)
+		self.assertNotIn("<i>EPP</i>", html)
+		self.assertNotIn("6.900.000", html)  # no prices on a delivery note
+		frappe.db.set_value("Company", self.pabrik, "erp_pembayaran", "_UJI BANK\n123 <b>4</b>")
+		html = frappe.get_print("Sales Invoice", self.faktur(dn).name, print_format="Faktur")
+		for teks in (
+			"FAKTUR",
+			"062-GJP/",
+			"6.900.000",
+			"Enam Juta Sembilan Ratus Ribu Rupiah",
+			"123 &lt;b&gt;4",
+		):
+			self.assertIn(teks, html)
+		frappe.db.set_value("Company", self.pabrik, "erp_pembayaran", "")
+		html = frappe.get_print(
+			"Sales Invoice", frappe.get_last_doc("Sales Invoice").name, print_format="Faktur"
+		)
+		self.assertNotIn("Pembayaran:", html)
+
+	def test_tanda_terima(self):
+		so = self.pesanan_jual(1000, 23, date(2026, 11, 27), po_no="063-SAS")
+		satu, dua = self.faktur(self.surat_jalan(so, 400)), self.faktur(self.surat_jalan(so, 600))
+		html = tanda_terima(frappe.as_json([dua.name, satu.name]))
+		for teks in (satu.name, dua.name, "9.200", "13.800", "23.000", "063-SAS"):
+			self.assertEqual(
+				html.count(teks), html.count("TANDA TERIMA</h1>") * (1 if teks != "063-SAS" else 2), teks
+			)
+		self.assertEqual(html.count("TANDA TERIMA</h1>"), 2)  # two copies on a page
+		self.assertRaises(frappe.ValidationError, tanda_terima, "[]")
+		draf = make_sales_invoice(self.surat_jalan(self.pesanan_jual(5, 23, date(2026, 11, 27)), 5).name)
+		draf.insert(ignore_permissions=True)
+		self.assertRaises(frappe.ValidationError, tanda_terima, frappe.as_json([draf.name]))
+		with self.set_user(buat_pengguna("_uji.cetak@example.com", "Produksi", None, None)):
+			self.assertRaises(frappe.PermissionError, tanda_terima, frappe.as_json([satu.name]))
 
 	def test_format_bawaan(self):
 		for dt, nama in FORMAT_CETAK.items():

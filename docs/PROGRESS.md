@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2027-01-02 night, prints like the Admin's Excel
+
+- **Step 4 built** (branch `feat/cetakan`): Surat Jalan and Faktur as default print formats, Tanda Terima for ticked invoices, EPP's address loaded with
+  the Seal Cap data. Plain paper with our own heading: their pre-printed paper was not seen, so a test print is still needed.
+- The bank account is not in the repo: a Super Admin types it once in Company, "Payment Text on Invoices"; until then none is printed.
+- Tests: `test_cetak` 9, `test_bahasa` 11 OK; `cetakan.mjs` 20 checks OK, pictures looked at.
+
 ## 2027-01-02 night, item data from the Admin's tables
 
 - **Step 3 built** (branch `feat/data-barang`): ordinary colours are one item per type (84 listed variants became 38), Piring Rotan is four items, six new

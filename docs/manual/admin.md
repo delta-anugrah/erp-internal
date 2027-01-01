@@ -359,6 +359,12 @@ Tanpa foto, Konfirmasi ditolak dengan tulisan "Lampirkan foto atau hasil scan do
 
 ### 5.4 Mencetak
 
+Surat Jalan, Invoice Penjualan, dan pesanan langsung memakai format pabrik. Di **Surat Jalan**, isi per ball atau dus dan totalnya
+dihitung sendiri. Di **invoice** ada terbilang.
+
+**Tanda Terima** untuk beberapa invoice: di daftar Invoice Penjualan, centang invoice dari satu pelanggan yang sudah dikonfirmasi,
+klik **Tindakan**, lalu **Cetak Tanda Terima**. Satu halaman berisi dua salinan.
+
 1. Buka dokumennya, klik **ikon printer**.
 2. Periksa tampilannya, lalu klik **Cetak**.
 

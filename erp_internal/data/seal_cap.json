@@ -1,6 +1,7 @@
 {
 	"catatan": "Merk Segel Gas PT. Empat Putra Pangestu (Samuel, WhatsApp 2026-11-24 15:09, seal-cap-epp.png). Harga per pcs ikut mesin: erp_internal/seal_cap.py HARGA_MESIN. Pigmen 350.000/kg. Enam baris terakhir dari Excel Admin Tutup Tabung Gas (PO dan Laporan Hasil Harian Desember 2026).",
 	"pelanggan": "PT. Empat Putra Pangestu",
+	"alamat": {"address_line1": "Jl. Sunter Jaya V No.68 B, RT.03/RW.07", "address_line2": "Sunter Jaya, Kec. Tj. Priok", "city": "Jakarta Utara", "state": "DKI Jakarta"},
 	"harga_pigmen_kg": 350000,
 	"karung": "Karung",
 	"harga_kemasan_catatan": "Harga beli per pcs, Samuel 2026-11-25: plastik 500 (dua ukuran disamakan), karung 3.500. Diisi hanya kalau belum ada harga.",

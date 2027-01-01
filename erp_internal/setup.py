@@ -58,6 +58,15 @@ FIELD_AKTIF = {
 	"description": "Setup builds this company's warehouses, production defaults, holiday lists and PPN templates.",
 }
 
+# Printed under "Pembayaran" on the invoice (templates/surat_faktur.html). Typed on the site, never in this repo.
+FIELD_PEMBAYARAN = {
+	"fieldname": "erp_pembayaran",
+	"label": "Payment Text on Invoices",
+	"fieldtype": "Small Text",
+	"insert_after": "erp_aktif",
+	"description": "The bank account customers pay to, one line each: name, bank, number. Empty: nothing is printed.",
+}
+
 # The injection moulding machines (`master.py` loads them from `data/mesin.json`): one Workstation each, with
 # the machine's plate and its place in the floor order (the 3D view's layout).
 FIELD_MESIN = [
@@ -604,7 +613,7 @@ def _field_aktif() -> None:
 	# create_custom_fields saves only a field that is missing or differs.
 	create_custom_fields(
 		{
-			"Company": [FIELD_AKTIF],
+			"Company": [FIELD_AKTIF, FIELD_PEMBAYARAN],
 			"Workstation": FIELD_MESIN,
 			"Work Order": [FIELD_WO_MESIN],
 			"Sales Order Item": [FIELD_SO_MESIN],
@@ -977,7 +986,7 @@ def _shift_pabrik() -> None:
 
 
 def _format_cetak() -> None:
-	"""cetak.FORMAT_CETAK as the default print format of Sales Order and Purchase Order (a Property Setter)."""
+	"""cetak.FORMAT_CETAK as the default print format of its DocTypes (a Property Setter)."""
 	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
 	from erp_internal.cetak import FORMAT_CETAK

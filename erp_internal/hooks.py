@@ -95,7 +95,10 @@ on_login = "erp_internal.latihan.masuk"
 on_logout = "erp_internal.latihan.keluar"
 auth_hooks = ["erp_internal.latihan.tiket"]
 
-doctype_list_js = {"Stock Entry": "public/js/stock_entry_list.js"}  # "Send to Gudang Pluit"
+doctype_list_js = {
+	"Stock Entry": "public/js/stock_entry_list.js",  # "Send to Gudang Pluit"
+	"Sales Invoice": "public/js/sales_invoice_list.js",  # "Tanda Terima" for the ticked invoices
+}
 
 # proyek.py: an employee submits only their own timesheet (IZIN_TAMBAHAN gives the Employee role submit).
 # pengguna.py: an Admin hands out only Admin and Produksi roles and leaves Super Admin accounts alone.
@@ -221,7 +224,19 @@ role_home_page = {"ERP Admin": "desk/beranda", "ERP User": "desk/beranda"}
 
 # add methods and filters to jinja environment
 # cetak.py: the long Indonesian date of the PO print formats (templates/po_samuel.html).
-jinja = {"methods": ["erp_internal.cetak.tanggal_panjang"]}
+jinja = {
+	"methods": [
+		f"erp_internal.cetak.{f}"
+		for f in (
+			"tanggal_panjang",
+			"angka_cetak",
+			"terbilang",
+			"baris_alamat",
+			"nomor_pesanan",
+			"isi_kemasan_cetak",
+		)
+	]
+}
 
 # Sidebar header menu (Navbar Settings rows)
 # ------------------------------------------

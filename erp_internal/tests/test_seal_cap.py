@@ -147,6 +147,10 @@ class TestSealCap(IntegrationTestCase):
 
 	def test_pelanggan(self):
 		self.assertTrue(frappe.db.exists("Customer", self.data["pelanggan"]))
+		alamat = frappe.get_all(
+			"Address", [["Dynamic Link", "link_name", "=", self.data["pelanggan"]]], ["address_line1", "city"]
+		)
+		self.assertEqual([a.city for a in alamat], ["Jakarta Utara"])
 
 	def test_mesin_14_aktif(self):
 		self.assertEqual(frappe.db.get_value("Workstation", "Mesin 14", "disabled"), 0)

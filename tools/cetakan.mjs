@@ -1,0 +1,93 @@
+// Browser check of the Admin's prints: delivery note, invoice and the receipt for ticked invoices (Tanda Terima).
+//
+//   ERP_SANDI=<password> node tools/cetakan.mjs    # ERP_URL defaults to http://erp.localhost:8002; under a minute
+//
+// Needs Samuel's data (master.muat) and two confirmed invoices of one sample customer (contoh.buat_contoh). It makes two draft
+// delivery notes and two draft invoices and deletes them. Look at tools/hasil/cetakan-*.png.
+
+import { mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const URL = (process.env.ERP_URL || "http://erp.localhost:8002").replace(/\/$/, "");
+const SANDI = process.env.ERP_SANDI;
+if (!SANDI) {
+	console.error("Set ERP_SANDI to the sample users' password (SAMPLE_PASSWORD in the bench's .env).");
+	process.exit(2);
+}
+const HASIL = join(dirname(fileURLToPath(import.meta.url)), "hasil");
+mkdirSync(HASIL, { recursive: true });
+let lulus = 0;
+const gagal = [];
+const cek = (ok, pesan) => (ok ? lulus++ : (gagal.push(pesan), console.log(`FAIL ${pesan}`)));
+
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+const masuk = await context.request.post(`${URL}/api/method/login`, { form: { usr: "admin@example.com", pwd: SANDI } });
+if (!masuk.ok()) throw new Error(`login failed (${masuk.status()})`);
+const page = await context.newPage();
+page.setDefaultTimeout(40000);
+await page.goto(`${URL}/desk/beranda`);
+await page.waitForFunction(() => window.frappe?.csrf_token && frappe.boot);
+const token = await page.evaluate(() => frappe.csrf_token);
+const panggil = async (metode, params) => {
+	const form = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, typeof v === "object" ? JSON.stringify(v) : String(v)]));
+	const r = await context.request.post(`${URL}/api/method/${metode}`, { form, headers: { "X-Frappe-CSRF-Token": token } });
+	const j = await r.json().catch(() => ({}));
+	if (!r.ok()) throw new Error(`${metode}: ${(j._server_messages || j.exception || r.status()).toString().slice(0, 400)}`);
+	return j.message;
+};
+const perusahaan = await page.evaluate(() => frappe.defaults.get_user_default("Company"));
+const abbr = (await panggil("frappe.client.get_value", { doctype: "Company", filters: perusahaan, fieldname: "abbr" })).abbr;
+const EPP = "PT. Empat Putra Pangestu";
+const TOKO = "Toko Contoh Sejahtera";
+const gudang = `Gudang Barang Jadi - ${abbr}`;
+
+const buat = [];
+const dok = async (doc) => {
+	const d = await panggil("frappe.client.insert", { doc: { company: perusahaan, ...doc } });
+	buat.push([d.doctype, d.name]);
+	return d.name;
+};
+async function cetak(doctype, nama, format, gambar, kata) {
+	await page.goto(`${URL}/printview?doctype=${encodeURIComponent(doctype)}&name=${encodeURIComponent(nama)}&format=${encodeURIComponent(format)}&no_letterhead=1`);
+	const teks = await page.locator(".surat").innerText();
+	for (const k of kata) cek(teks.includes(k), `${format} ${gambar}: no "${k}" in ${JSON.stringify(teks.slice(0, 600))}`);
+	await page.screenshot({ path: join(HASIL, `cetakan-${gambar}.png`), fullPage: true });
+}
+
+try {
+	const pola = [
+		{ item_code: "GAYUNG-LUMBA-SPR-CMP", qty: 10, uom: "Ball", rate: 410000 },
+		{ item_code: "GANTUNGAN-DINDA-SPR-CMP", qty: 4, uom: "Dus", rate: 262250 },
+		{ item_code: "TOPLES-NASTAR-BNG-BNG", qty: 10, uom: "Dus", rate: 360000 },
+		{ item_code: "EMBER-VINCENT-3G-SPR-CMP", qty: 6, uom: "Lusin", rate: 100500 },
+	];
+	const seal = [{ item_code: "SEAL-CAP-GJP-HJU", qty: 300000, uom: "Pcs", rate: 23 }];
+	const kirim = (customer, items) => dok({ doctype: "Delivery Note", customer, set_warehouse: gudang, items: items.map((i) => ({ ...i, warehouse: gudang })) });
+	await cetak("Delivery Note", await kirim(TOKO, pola), "Surat Jalan", "surat-pola", ["SURAT JALAN", "10 BALL", "@ 20 LUSIN", "200 LUSIN", "@ 3 GROSS", "12 GROSS", "120 LUSIN", "6 LUSIN"]);
+	await cetak("Delivery Note", await kirim(EPP, seal), "Surat Jalan", "surat-epp", ["300.000 PCS", "Seal Cap GJP Hijau", "Sunter Jaya", "Jakarta Utara"]);
+	await cetak("Sales Invoice", await dok({ doctype: "Sales Invoice", customer: TOKO, items: pola }), "Faktur", "faktur-pola", ["FAKTUR", "410.000", "4.100.000", "Rupiah"]);
+	await cetak("Sales Invoice", await dok({ doctype: "Sales Invoice", customer: EPP, items: seal }), "Faktur", "faktur-epp", ["6.900.000", "Enam Juta Sembilan Ratus Ribu Rupiah"]);
+
+	// Two invoices ticked in the list: one receipt, two copies, in a window of its own.
+	await page.goto(`${URL}/desk/sales-invoice?customer=${encodeURIComponent(TOKO)}&docstatus=1`);
+	await page.locator(".list-row-checkbox").nth(1).waitFor();
+	await page.locator(".list-row-checkbox").nth(0).check();
+	await page.locator(".list-row-checkbox").nth(1).check();
+	await page.locator(".actions-btn-group button").first().click();
+	const buka = context.waitForEvent("page");
+	await page.getByText(/^(Cetak|Print) Tanda Terima$/).last().click();
+	const kertas = await buka;
+	await kertas.locator("h1").nth(1).waitFor();
+	const teks = await kertas.locator("body").innerText();
+	cek((teks.match(/TANDA TERIMA/g) || []).length === 2, "the receipt is not printed twice on the page");
+	cek(teks.includes(TOKO) && teks.includes("Grand Total"), `receipt text: ${teks.slice(0, 300)}`);
+	await kertas.screenshot({ path: join(HASIL, "cetakan-tanda-terima.png"), fullPage: true });
+} finally {
+	for (const [doctype, name] of buat.reverse()) await panggil("frappe.client.delete", { doctype, name }).catch((e) => cek(false, `left behind ${doctype} ${name}: ${e.message}`));
+	await browser.close();
+}
+console.log(`cetakan: ${lulus} OK, ${gagal.length} FAIL`);
+process.exit(gagal.length ? 1 : 0);
