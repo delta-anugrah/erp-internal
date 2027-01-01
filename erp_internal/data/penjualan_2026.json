@@ -60,7 +60,8 @@
 					"type": "Hitam",
 					"colors": [
 						"Hitam"
-					]
+					],
+					"packaging": "1 Dus (5 Gross)"
 				}
 			]
 		},
@@ -71,7 +72,8 @@
 					"type": "Bening",
 					"colors": [
 						"Bening"
-					]
+					],
+					"packaging": "1 Dus (12 Lusin)"
 				}
 			]
 		},
@@ -82,7 +84,20 @@
 					"type": "Ball Kecil",
 					"colors": [
 						"Campur"
-					]
+					],
+					"packaging": "1 Ball (5 Ball Kecil)"
+				}
+			]
+		},
+		{
+			"name": "Ember Vincent 3 Galon",
+			"variants": [
+				{
+					"type": "DX",
+					"colors": [
+						"Campur"
+					],
+					"packaging": "1 Ball (4 Lusin)"
 				}
 			]
 		}
@@ -374,7 +389,7 @@
 			"barang": [
 				[
 					"PIRING-ROTAN",
-					"Super & DX"
+					"Super"
 				]
 			],
 			"qty": {

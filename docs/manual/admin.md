@@ -419,9 +419,12 @@ Barang yang tidak dipakai lagi cukup dicentang **Nonaktif**. Jangan dihapus.
 ### 6.3 Barang induk dan varian
 
 Satu produk dengan banyak warna atau jenis dibuat sebagai satu barang induk dengan banyak **varian**. Barang induk
-bertanda **Punya Varian**, misalnya `GAYUNG-LUMBA`. Variannya misalnya `GAYUNG-LUMBA-SPR-MRH`.
+bertanda **Punya Varian**, misalnya `GAYUNG-LUMBA`. Variannya misalnya `GAYUNG-LUMBA-SPR-CMP`.
 
 Yang dijual, dibuat, dan disimpan selalu variannya, bukan barang induknya.
+
+Untuk Pola Plastik, warna biasa (merah, biru, hijau, dan seterusnya) jadi satu barang, misalnya **Gayung Lumba-Lumba Super**.
+Hitam, coklat, gold, dan bening punya barang sendiri.
 
 ![Daftar varian dari satu barang induk](gambar/adm-14-varian.png)
 
