@@ -35,6 +35,7 @@ def siapkan(doc, method=None) -> None:
 @frappe.whitelist()
 def usul_nomor(company: str, tanggal: str) -> str:
 	frappe.has_permission("Purchase Order", "create", throw=True)
+	frappe.has_permission("Company", "read", doc=company, throw=True)
 	return _nomor(company, tanggal)
 
 
@@ -80,6 +81,11 @@ def _dipakai(company: str, nomor: str, selain: str | None) -> bool:
 @frappe.whitelist()
 def baris_ppn(company: str, persen: float) -> dict:
 	"""The tax row behind the field "PPN %"."""
+	frappe.has_permission("Company", "read", doc=company, throw=True)
+	return _baris_ppn(company, persen)
+
+
+def _baris_ppn(company: str, persen: float) -> dict:
 	persen = flt(persen)
 	if not 0 <= persen <= 100:
 		frappe.throw(_("PPN must be between 0 and 100 percent."))
@@ -95,7 +101,7 @@ def baris_ppn(company: str, persen: float) -> dict:
 
 def _isi_ppn(doc) -> None:
 	"""Keep the tax row equal to `erp_ppn`. A row the field did not make is left alone, and the form shows it."""
-	baris = baris_ppn(doc.company, flt(doc.erp_ppn))
+	baris = _baris_ppn(doc.company, flt(doc.erp_ppn))
 	milik = [
 		t
 		for t in doc.taxes
@@ -175,10 +181,15 @@ def harga_terakhir(
 ) -> float:
 	"""The price of `item` on the newest submitted Purchase Order, this supplier's first, per unit of `faktor` stock
 	units; 0 when it was never bought, the order is in another currency than the company's, or the caller may not make
-	Purchase Orders."""
-	if mata_uang and mata_uang != frappe.get_cached_value("Company", company, "default_currency"):
+	Purchase Orders or read `company`: this reads past User Permissions."""
+	if (
+		not item
+		or not company
+		or not frappe.has_permission("Purchase Order", "create")
+		or not frappe.has_permission("Company", "read", doc=company)
+	):
 		return 0
-	if not item or not frappe.has_permission("Purchase Order", "create"):
+	if mata_uang and mata_uang != frappe.get_cached_value("Company", company, "default_currency"):
 		return 0
 	po, d = frappe.qb.DocType("Purchase Order"), frappe.qb.DocType("Purchase Order Item")
 	baris = (

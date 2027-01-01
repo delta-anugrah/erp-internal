@@ -11,6 +11,7 @@ from erp_internal.patches import barang_jadi_tidak_dibeli
 from erp_internal.tests.utils import (
 	buat_barang,
 	buat_pemasok,
+	buat_pengguna,
 	buat_perusahaan,
 	daftar_harga,
 	lampirkan,
@@ -70,6 +71,22 @@ class TestBeli(IntegrationTestCase):
 			a.erp_nomor = ini
 			a.save()
 			self.assertEqual(beli.usul_nomor(self.pabrik, "2027-01-02"), berikut)
+
+	def test_perusahaan_tanpa_izin(self):
+		# An Admin held to one company learns nothing of another one's numbers, tax account or prices.
+		lain = buat_perusahaan("_Uji Pabrik 2", "_UP2")
+		self.po(rate=12000, submit=True)
+		admin = buat_pengguna("_uji.beli.admin@example.com", "Admin", None, lain)
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(admin)
+		self.assertTrue(beli.usul_nomor(lain, HARI))
+		with self.assertRaises(frappe.PermissionError):
+			beli.usul_nomor(self.pabrik, HARI)
+		with self.assertRaises(frappe.PermissionError):
+			beli.baris_ppn(self.pabrik, 11)
+		self.assertEqual(beli.harga_terakhir(self.biji, self.pemasok, self.pabrik), 0)
+		frappe.set_user("Administrator")
+		self.assertEqual(beli.harga_terakhir(self.biji, self.pemasok, self.pabrik), 12000)
 
 	def test_nomor_ganda(self):
 		a = self.po(erp_nomor="PO-007/X")
