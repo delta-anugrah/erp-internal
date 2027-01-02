@@ -94,6 +94,13 @@ LAPORAN = {
 		"item_group": "Link Item Group",
 		"voucher_no": TEKS,
 	},
+	"Order Progress": {
+		"lini": LINI,
+		"dari": TANGGAL,
+		"sampai": TANGGAL,
+		"customer": "Link Customer",
+		"status": ("Outstanding", "Complete", "Closed"),
+	},
 	"Sales List": {"lini": LINI, "dari": TANGGAL, "sampai": TANGGAL, "customer": "Link Customer"},
 	"Order Readiness": {
 		"lini": LINI,

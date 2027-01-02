@@ -251,7 +251,7 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 `redis-server` processes, start again.
 
 `tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/admin_mudah.mjs` checks Prices per
-Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/rapikan_form.mjs` checks the short selling, buying, customer and machine forms, `tools/beli.mjs` the short Purchase Order and the windows for missing data (about 1 min each). `tools/cetakan.mjs` checks the delivery note, invoice and Tanda Terima prints. `tools/dua_lini.mjs` checks the two lines: cards, menu, lists, dropdowns and reports (about 1 min); it leaves the sample Admin on "Show everything". `tools/teks_penuh.mjs` checks the hover box of cut-off texts and the message
+Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/rapikan_form.mjs` checks the short selling, buying, customer and machine forms, `tools/beli.mjs` the short Purchase Order and the windows for missing data (about 1 min each). `tools/cetakan.mjs` checks the delivery note, invoice and Tanda Terima prints, One Invoice for All and the Order Progress report. `tools/dua_lini.mjs` checks the two lines: cards, menu, lists, dropdowns and reports (about 1 min); it leaves the sample Admin on "Show everything". `tools/teks_penuh.mjs` checks the hover box of cut-off texts and the message
 after Submit (reads only), `tools/mode_latihan.mjs` Training Mode from tick to sign-out (its head says what it needs). `ERP_USER=admin@example.com` opens the pages as the Admin, `ERP_BROWSER=webkit` in Safari's engine. `tools/asisten.mjs` checks the
 assistant's chat with faked answers (no API key, no cost). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
@@ -284,7 +284,7 @@ tools/manual_pdf.mjs [operator|admin|super-admin]` then builds `docs/manual/pdf/
   `docs/impor.md` section 5, tested by `tests/test_sales_history.py` (`tests/data/riwayat.csv`).
 - The factory's master data (Dinda House Ware price list, 14 injection machines): `bench --site erp.localhost
   execute erp_internal.master.muat` reads `erp_internal/data/{katalog,mesin,merek_epp,seal_cap}.json` (templates with only the listed
-  variants, packings, price list `Harga Pola 2026`, also the Sales Order default while Selling Settings still says Standard Selling, Workstations `Mesin 01`..`14`, the 21 Seal Cap brands with their Inserts (pcs), and the Seal Cap line of `data/seal_cap.json`: 17 variants,
+  variants, packings, price list `Harga Pola 2026`, also the Sales Order default while Selling Settings still says Standard Selling, Workstations `Mesin 01`..`14`, the 21 Seal Cap brands with their Inserts (pcs), and the Seal Cap line of `data/seal_cap.json`: 23 variants,
   their packing (with its buying prices) and pigments, customer EPP, its raw material `BB-SEAL-CAP`, Machine Capacity rows and capacity BOMs on
   Mesin 04 and 14, price by machine on the Sales Order line, `seal_cap.py`); rerun after a new file
   (`docs/impor.md`, tested by `tests/test_master.py` and `tests/test_seal_cap.py`).
@@ -316,6 +316,9 @@ tools/manual_pdf.mjs [operator|admin|super-admin]` then builds `docs/manual/pdf/
   `PO Samuel` / `PO Samuel Beli`; pigment per colour (`PIGMEN`, grams) and packing per product (Item Packing) in the
   capacity BOMs; the Seal Cap brand codes with their mould inserts. Guides: `docs/panduan/admin.md`, `produksi.md`.
   Browser run of each profile's flow: `ERP_SANDI=… node tools/e2e_samuel.mjs` (see Tests).
+- From the Admin's Excel (2027-01-02, not released): default print formats Surat Jalan and Faktur (the bank account is typed once
+  in Company, "Payment Text on Invoices"), "Print Tanda Terima" for ticked invoices, the report Order Progress (ordered, sent,
+  billed and left per PO) and "One Invoice for All" for ticked delivery notes.
 - Missing data notices (Abel 2026-11-24, `erp_internal/kelengkapan.py`): products without packing, colours without a
   pigment, products without a selling price or machine capacity, no running Gaji Operator expense, pigment or packing
   without stock. Orange notes on the Item, Sales Order and Work Order forms and in Monthly Expenses, each with a link
@@ -340,7 +343,7 @@ group is open; one opened by hand stays until another link lights up. A page tha
 | Menu group | Links |
 |---|---|
 | Every Day | Production Floor, Daily Input, Order Readiness |
-| Selling | Sales Order (SO), Delivery Note (DO), Sales Invoice, Payment Entry, Sales List, Customer |
+| Selling | Sales Order (SO), Delivery Note (DO), Sales Invoice, Payment Entry, Order Progress, Sales List, Customer |
 | Buying | Purchase Order (PO), Purchase Receipt, Supplier |
 | Manufacturing | Work Order (WO), Plan vs Actual, Shift Calendar |
 | Stock | Item, Stock Balance, Stock Ledger, Stock Entry |

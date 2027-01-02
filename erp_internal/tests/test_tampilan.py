@@ -353,8 +353,8 @@ class TestTampilan(IntegrationTestCase):
 		admin = {
 			"harian": ["production-floor", "daily-input", "Order Readiness"],
 			"penjualan": [
-				*("Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Sales List"),
-				"Customer",
+				*("Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Order Progress"),
+				*("Sales List", "Customer"),
 			],
 			"pembelian": ["Purchase Order", "Purchase Receipt", "Supplier"],
 			"produksi": ["Work Order", "Plan vs Actual", "shift-calendar"],
@@ -379,7 +379,7 @@ class TestTampilan(IntegrationTestCase):
 		for b in boot.values():
 			for i in (i for m in b.erp_menu for i in m["items"]):
 				self.assertTrue(i["icon"] and i["ket"], i["link_to"])
-		self.assertEqual([len(a["link"]) for a in boot[ADMIN].erp_alur], [2, 4, 5, 1, 3])
+		self.assertEqual([len(a["link"]) for a in boot[ADMIN].erp_alur], [2, 4, 5, 2, 3])
 		self.assertEqual(boot[PRODUKSI].erp_shell, ["Manufacturing"])
 		# Forms no sidebar lists open under their module, not Build or Accounts (SHELL_DOKUMEN).
 		for p, b in boot.items():

@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2027-01-02 night, EPP: what is left per PO
+
+- **Step 5 built** (branch `feat/po-epp`): report Order Progress ("Laporan per PO"), status computed from the deliveries, and "One Invoice for All"
+  on the Delivery Note list. Found in the browser: the web API sends an empty target as "", which ERPNext refuses; the server test had passed.
+- Left open: the resin bill (who bills whom is the Admin's answer). The docs agent ran over steps 3 to 5, its findings are applied.
+- CI of PR #34 failed once on a duplicate random row name in a Holiday List, passed on a rerun of the same commit; cause not found.
+- Tests: `test_alur_jual_beli` 10, `test_lini` 13, `test_tampilan` 32, `test_asisten` 21, `test_bahasa` 11, `test_beranda` 8 OK; `cetakan.mjs` 25 OK.
+
 ## 2027-01-02 night, prints like the Admin's Excel
 
 - **Step 4 built** (branch `feat/cetakan`): Surat Jalan and Faktur as default print formats, Tanda Terima for ticked invoices, EPP's address loaded with

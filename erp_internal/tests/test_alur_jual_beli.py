@@ -4,6 +4,7 @@ import frappe
 from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
 from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
 from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_invoice
+from frappe.model.mapper import map_docs
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, getdate, today
 
@@ -18,6 +19,8 @@ from erp_internal.tests.utils import (
 	stok_awal,
 	tahun_fiskal,
 )
+
+MAKE_INVOICE = "erpnext.stock.doctype.delivery_note.delivery_note.make_sales_invoice"
 
 
 def stok(kode: str, warehouse: str) -> float:
@@ -135,6 +138,50 @@ class TestAlurJualBeli(IntegrationTestCase):
 		self.assertEqual([r.sisa for r in milik], [100500, None])  # owed once per invoice
 		self.assertEqual(baris[-1]["amount"], sum(r["amount"] for r in baris[:-1]))
 		self.assertEqual(execute({**f, "dari": "2020-01-01", "sampai": "2020-01-31"})[1], [])
+		self.assertRaises(frappe.ValidationError, execute, {**f, "dari": today(), "sampai": "2020-01-31"})
+
+	def test_laporan_per_po(self):
+		from erp_internal.planning.report.order_progress.order_progress import execute
+
+		stok_awal(self.pabrik, self.ember, 500, "Gudang Barang Jadi")
+		so = self.pesanan_jual(100, 10000)
+		f = {"company": self.pabrik, "dari": today(), "sampai": today(), "customer": self.pelanggan}
+
+		def milik(**lain):
+			return [r for r in execute(f | lain)[1] if r.get("sales_order") == so.name]
+
+		def angka(baris):
+			return [(r.get("dipesan"), r.get("dikirim"), r.get("sisa"), r.get("amount")) for r in baris]
+
+		self.assertEqual(angka(milik(status="Outstanding")), [(100, None, 100, None)])
+		self.assertEqual(milik()[0].nomor_po, so.name)  # no PO number typed: the order's own
+		surat = []
+		for qty in (60, 30):  # two partial deliveries
+			dn = make_delivery_note(so.name)
+			self.assertEqual(dn.items[0].qty, 100 if not surat else 40)  # ERPNext proposes what is left
+			dn.items[0].qty = qty
+			dn.insert()
+			self.assertNotIn(dn.name, [r.get("delivery_note") for r in milik()])  # a draft is not sent
+			dn.submit()
+			surat.append(dn.name)
+		self.assertEqual(angka(milik()), [(100, 60, 10, None), (None, 30, None, None)])
+		# One invoice for both notes, as the list's "One Invoice for All" makes it.
+		si = map_docs(MAKE_INVOICE, frappe.as_json(surat), frappe.new_doc("Sales Invoice").as_json())
+		si.insert()
+		si.submit()
+		self.assertEqual(angka(milik()), [(100, 60, 10, 600000), (None, 30, None, 300000)])
+		self.assertEqual({r.invoice for r in milik()}, {si.name})
+		self.assertEqual(milik(status="Complete"), [])
+		# Closed with 10 never sent: nothing is left to send.
+		so.reload()
+		so.update_status("Closed")
+		self.assertEqual(angka(milik(status="Closed"))[0], (100, 60, 0, 600000))
+		so.update_status("Draft")
+		self.surat_jalan(so)
+		selesai = milik(status="Complete")
+		self.assertEqual(angka(selesai)[0][2], 0)
+		self.assertEqual(sum(r.dikirim for r in selesai), 100)
+		self.assertEqual(milik(status="Outstanding"), [])
 		self.assertRaises(frappe.ValidationError, execute, {**f, "dari": today(), "sampai": "2020-01-31"})
 
 	def surat_jalan_langsung(self, **lain):
