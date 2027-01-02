@@ -728,6 +728,17 @@ KETERANGAN = {
 	"system": "Frappe's own settings",
 }
 
+# Parts of the selling and buying documents the Admin does not use (2026-12-30); the tax sections, the totals and the
+# number series: setup.TATA_FORM `syarat`.
+BAGIAN_JUAL = (
+	"scan_barcode",
+	"last_scanned_warehouse",
+	"currency_and_price_list",
+	"incoterm",
+	"named_place",
+	"sec_tax_breakup",
+	"disable_rounded_total",
+)
 # DocType → fields and sections of features not in use, hidden by Property Setter: accounting dimensions
 # (cost center, project on factory documents), website, loyalty, sales team and commission, coupons,
 # inter-company, auto repeat, quality inspection, assets, deferred accounting, shipping rule, and payroll on
@@ -750,6 +761,14 @@ SEMBUNYI = {
 		"grant_commission",
 	),
 	"Customer": (
+		# Only Overview, Details, Address & Contact (the Admin, 2026-12-30)
+		"accounting_tab",
+		"tax_tab",
+		"items_tab",
+		"settings_tab",
+		"portal_users_tab",
+		"more_info_tab",
+		"connections_tab",
 		"website",
 		"loyalty_program",
 		"loyalty_program_tier",
@@ -760,8 +779,24 @@ SEMBUNYI = {
 		"sales_team_section",
 		"sales_team",
 	),
-	"Supplier": ("website",),
+	"Supplier": (
+		# As Customer: Details, Address & Contact and the overview (Abel 2026-12-31)
+		"accounting_tab",
+		"tax_tab",
+		"items_tab",
+		"settings_tab",
+		"portal_users_tab",
+		"more_info_tab",
+		"dashboard_tab",
+		"website",
+	),
 	"Sales Order": (
+		*BAGIAN_JUAL,
+		# Abel 2026-12-31: the warehouse is picked on the Delivery Note (a line keeps the company's Gudang Barang Jadi)
+		"sec_warehouse",
+		"section_break_efew",  # advance paid
+		"payment_schedule_section",  # the tabs Terms and More Info
+		"more_info",
 		"accounting_dimensions_section",
 		"cost_center",
 		"project",
@@ -779,6 +814,9 @@ SEMBUNYI = {
 		"auto_repeat",
 	),
 	"Delivery Note": (
+		*BAGIAN_JUAL,
+		"terms_tab",
+		"more_info_tab",
 		"accounting_dimensions_section",
 		"cost_center",
 		"project",
@@ -795,6 +833,13 @@ SEMBUNYI = {
 		"auto_repeat",
 	),
 	"Sales Invoice": (
+		*BAGIAN_JUAL,
+		"use_company_roundoff_cost_center",
+		"total_advance",
+		"time_sheet_list",
+		"payments_tab",  # POS and advances; a payment is a Payment Entry
+		"terms_tab",
+		"more_info_tab",
 		"accounting_dimensions_section",
 		"cost_center",
 		"project",
@@ -815,6 +860,13 @@ SEMBUNYI = {
 		"auto_repeat",
 	),
 	"Purchase Order": (
+		*BAGIAN_JUAL,
+		"address_and_contact_tab",  # filled from the supplier; missing: kelengkapan.js offers a window
+		"tax_category",
+		"set_warehouse",  # the item's own warehouse, on each line
+		"section_break_tnkm",  # advance paid
+		"terms_tab",
+		"more_info_tab",
 		"accounting_dimensions_section",
 		"cost_center",
 		"project",
@@ -824,6 +876,11 @@ SEMBUNYI = {
 		"auto_repeat",
 	),
 	"Purchase Receipt": (
+		*BAGIAN_JUAL,
+		"tax_category",
+		"raw_material_details",
+		"terms_tab",
+		"more_info_tab",
 		"accounting_dimensions_section",
 		"cost_center",
 		"project",

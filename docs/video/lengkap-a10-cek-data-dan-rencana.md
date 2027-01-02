@@ -18,7 +18,7 @@
 | 4 | 38 | Zoom ke baris **Kemasan belum diisi**, lalu **Pigmen warna ini belum ada**. | Kemasan dan pigmen kosong: biaya tidak terhitung | Jika kemasan atau pigmen produk belum diisi, bahan tersebut tidak tercatat terpakai saat produksi, sehingga biayanya tidak terhitung. |
 | 5 | 54 | Zoom ke baris **Harga jual belum ada**, lalu **Biaya gaji operator belum ada** (kalau ada). | Harga jual dan gaji operator | Barang tanpa harga jual akan bernilai nol pada pesanan. Jika gaji operator belum dicatat, gaji tersebut tidak masuk ke Biaya Bulanan. |
 | 6 | 70 | Zoom ke baris **Kapasitas mesin belum ada**, lalu **Stok kosong**. | Kapasitas mesin dan stok bahan | Barang tanpa kapasitas mesin dapat dibuat di mesin mana pun dan tidak memiliki target. Pigmen atau kemasan yang stoknya kosong menyebabkan hasil produksi gagal dicatat. |
-| 7 | 88 | Klik link **Tambah harga jual** di satu baris. Form harga baru terbuka, barang dan daftar harga sudah terisi. Tutup tanpa simpan. | Klik tautan untuk membuka form | Klik tautan tebal di kolom Cara membetulkan. Form yang sesuai akan terbuka dengan isian yang sudah terisi. |
+| 7 | 88 | Klik link **Tambah harga jual** di satu baris. Jendela harga baru terbuka di halaman yang sama, barang dan daftar harga sudah terisi. Tutup tanpa simpan. | Klik tautan untuk mengisi data | Klik tautan tebal di kolom Cara membetulkan. Jendela atau form yang sesuai akan terbuka dengan isian yang sudah terisi. |
 | 8 | 102 | Kembali ke laporan. Isi filter **Barang** dengan satu produk. Daftar menyusut ke barang itu dan variannya. | Saring berdasarkan barang | Gunakan filter barang untuk melihat kekurangan pada satu barang beserta seluruh variannya. |
 | 9 | 116 | Teks di layar: "Aplikasi tetap jalan, tapi ada yang tidak dihitung." | Periksa laporan ini secara rutin | Aplikasi tetap berjalan walaupun data belum lengkap, tetapi sebagian perhitungan akan terlewat. Oleh karena itu, periksa laporan ini secara rutin. |
 | 10 | 128 | Menu kiri **Produksi**, kartu **Siap Order**. Pilih **Perusahaan** dan bulan ini. Biarkan **Gudang** kosong. | Periksa Siap Order setiap Senin | Setiap hari Senin, buka laporan Siap Order. Jika gudang dikosongkan, stok yang dihitung adalah Gudang Barang Jadi ditambah Gudang Pluit. |
@@ -37,7 +37,7 @@
 ## Catatan rekam
 
 - Baris 5: baris **Biaya gaji operator belum ada** tidak muncul di data contoh, karena gaji operator contoh masih berjalan. Narasi tetap menyebutnya; potong bagian tersebut jika ingin sama persis dengan layar.
-- Baris 14: **Gudang tua** adalah terjemahan bawaan ERPNext untuk Parent Warehouse, yaitu gudang induk perusahaan yang berada di atas lima gudang.
+- Baris 14: **Gudang tua** adalah terjemahan bawaan ERPNext untuk Parent Warehouse, yaitu gudang induk perusahaan yang berada di atas empat gudang.
 - Baris 15: **Isi dari Riwayat** hanya berjalan pada Perkiraan Penjualan bulanan yang masih draf, jadi klik **Simpan** terlebih dahulu.
 - Baris 17: jika dialog **Buat** meminta isian lain, ikuti petunjuk di layar.
 - Naskah dipangkas 2026-12-01 (menu Admin tanpa MRP).

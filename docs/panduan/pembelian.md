@@ -13,11 +13,14 @@ di tampilan bahasa Inggris.
 ## 1. Pesan ke pemasok (Purchase Order)
 
 1. Buka **Buying → Purchase Order → + Add Purchase Order**.
-2. Isi **Supplier** dan **Required By** (tanggal barang harus datang).
+2. Isi **Supplier**. Belum punya alamat? Klik **Fill in the address** di catatan oranye; cukup sekali per pemasok.
+   **PO Number** terisi sendiri mengikuti bentuk nomor PO terakhir (nomornya naik satu) dan boleh diganti; nomor yang sudah
+   dipakai ditolak. **Required By** mulai dari tanggal PO.
 3. Di **Items**: barang, **Quantity**. **Rate** (harga per kg, kemasan per buah) terisi sendiri dari daftar harga `Harga Bahan Baku`;
-   ubah kalau harga supplier beda. Rate 0 berarti bahan itu belum punya harga di daftar. Gudang tujuan bahan baku:
-   **Gudang Bahan Baku**.
-4. **Purchase Taxes and Charges Template** dibiarkan kosong: perusahaan tidak PKP.
+   ubah kalau harga supplier beda. Belum ada di daftar: dipakai harga pembelian terakhir (dari pemasok itu dulu), jadi cek
+   lagi. Rate 0 berarti belum pernah dibeli. Gudang tujuan (**Gudang Bahan Baku**) terisi sendiri dan tidak tampil di tabel.
+   Barang jadi tidak muncul di pilihan; yang ternyata dibeli: centang **Allow Purchase** di barangnya.
+4. **PPN (%)** dibiarkan kosong; isi `11` cuma kalau pemasok memungut PPN.
 5. **Save**, **Attach** foto atau scan dokumen aslinya (PO yang dicap atau dikirim), lalu **Submit**: tanpa
    lampiran sistem menolak. Kirim ke pemasok: **Print** (format PO Samuel Beli: tabel NO., ORDER, QTY, SATUAN,
    TGL KIRIM, HARGA dan kotak TOTAL merah, tanggal kirim dari **Required By**), lalu kirim PDF-nya lewat WA.
@@ -39,7 +42,7 @@ bawaannya Gudang Bahan Baku, harganya di `Harga Bahan Baku`. Stoknya berkurang l
 Biasanya dikerjakan Gudang saat truk datang.
 
 1. Di Purchase Order: **Create → Purchase Receipt**.
-2. Ubah **Quantity** ke jumlah yang benar-benar datang. Barang rusak: isi **Rejected Quantity**.
+2. Ubah **Quantity** ke jumlah yang benar-benar datang. Barang rusak: isi **Rejected Quantity**, lalu pilih **Rejected Warehouse** yang muncul di atas tabel.
 3. **Save**, **Attach** foto atau scan surat jalan dari pemasok, lalu **Submit**: stok gudang langsung bertambah.
    Dokumen yang dibuat dari Purchase Order mulai tanpa lampiran, jadi lampirkan lagi.
 

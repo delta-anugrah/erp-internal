@@ -4,7 +4,7 @@
 //   ERP_SANDI=<password> node tools/asisten.mjs
 //
 // Super Admin at 1440 px light and 390 px dark, in the user's own language: bubble, examples, answer with links, steps
-// and hostile text, a table, the Excel and PDF buttons, the panel's size, contrast, failure, new chat, Esc, no sideways scroll; Produksi gets no bubble without a key. Screenshots: tools/hasil/asisten-*.png. Exit code 1 on failure.
+// and hostile text, a table, the Excel and PDF buttons, the panel's size, contrast, failure, new chat, Esc, no sideways scroll; Produksi gets a bubble only with a key. Screenshots: tools/hasil/asisten-*.png. Exit code 1 on failure.
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,12 +76,14 @@ async function jalan(email, { lebar, tema }) {
 	await page.waitForFunction((d) => window.cur_list?.doctype === d, daftar);
 	await page.waitForLoadState("networkidle");
 	if (email !== "superadmin@example.com") {
-		// No key on this site: nobody but a Super Admin gets the bubble.
-		cek(`${nama}: no bubble without a key`, (await page.locator(".erp-as-gelembung").count()) === 0);
+		// Without a key on this site nobody but a Super Admin gets the bubble; with one everybody does.
+		const aktif = await page.evaluate(() => !!frappe.boot.erp_asisten);
+		cek(`${nama}: bubble only with a key`, (await page.locator(".erp-as-gelembung").count()) === (aktif ? 1 : 0));
 		return context.close();
 	}
 	await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), tema);
 	const gelembung = page.locator(".erp-as-gelembung");
+	await page.evaluate(() => (frappe.boot.erp_asisten.aktif = false)); // as on a site without a key, whatever this one has
 	await gelembung.click();
 	const mati = await page.locator(".erp-as-log").innerText();
 	cek(`${nama}: says it is not switched on`, /erp_claude_kunci/.test(mati), mati);

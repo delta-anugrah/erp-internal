@@ -8,7 +8,7 @@
 {%- endmacro %}
 {% set jual = doc.doctype == "Sales Order" %}
 {% set pihak = (doc.customer_name or doc.customer) if jual else (doc.supplier_name or doc.supplier) %}
-{% set nomor = (doc.po_no or doc.name) if jual else doc.name %}
+{% set nomor = (doc.po_no or doc.name) if jual else (doc.erp_nomor or doc.name) %}
 {% set logo = frappe.db.get_value("Company", doc.company, "company_logo") %}
 <style>
 	.po-samuel { font-family: Poppins, "Helvetica Neue", Arial, sans-serif; color: #3b4254; font-size: 14px;

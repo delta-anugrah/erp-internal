@@ -102,7 +102,7 @@ refusal ("Sample data is not allowed on a production site"), which a direct call
 One address, two databases (`erp_internal/latihan.py`): an account with **Training Mode** ticked signs in as always, but
 works on the training site, a second site of this stack (`latihan.internal`: only a folder, no DNS, no port). It has
 the factory's starting items, machines and prices (the repo's data, not a copy of the real database) and no
-transactions. Not done on the server yet (2026-12-30).
+transactions. On the server since v0.0.7 (2026-12-30; `make latihan` took 20 minutes).
 
 1. The version must have it (v0.0.7 or later), and `~/erp` this folder's new `docker-compose.yml` and `Makefile`: copy
    both, then `docker compose config -q` and `docker compose up -d` (the frontend restarts).

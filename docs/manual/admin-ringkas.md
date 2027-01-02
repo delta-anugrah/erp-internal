@@ -78,8 +78,9 @@ Klik **Simpan** dulu, lalu klik **+** di samping **Lampiran** di sisi kanan.
 ### Langkah 1. Pelanggan pesan: Pesanan Penjualan
 
 1. Buka **Pesanan Penjualan (SO)**, klik **Tambah**.
-2. Pilih **Pelanggan**, isi **Tanggal pengiriman**.
-3. Pilih barang, isi **Qty**. Harga terisi sendiri. Isi **PO Pelanggan** kalau ada.
+2. Pilih **Pelanggan**, isi **Tanggal pengiriman** kalau ada.
+3. Pilih barang, isi **Qty**. Harga terisi sendiri. Isi **Nomor PO** kalau ada. Untuk Seal Cap nomornya
+   diusulkan sendiri (yang pertama 001): cocokkan dengan kertas PO, ubah kalau beda.
 4. **Simpan**, tambah foto PO, lalu **Konfirmasi**.
 
 ![Pesanan yang sudah diisi, belum disimpan.](ringkas/so-isi.jpg)
@@ -89,7 +90,7 @@ Klik **Simpan** dulu, lalu klik **+** di samping **Lampiran** di sisi kanan.
 ### Langkah 2. Cek stok dan beli bahan: Siap Order
 
 1. Buka **Siap Order**, cari barangnya. Merah berarti kosong atau kurang.
-2. Bahan kurang: buat **Pesanan Pembelian (PO)**. Isi pemasok, **Dibutuhkan Tanggal**, barang, dan jumlah. **Simpan**, tambah foto, **Konfirmasi**.
+2. Bahan kurang: buat **Pesanan Pembelian (PO)**. Isi pemasok, barang, dan jumlah. Nomor PO, tanggal, dan harga terisi sendiri; cek harganya. **Simpan**, tambah foto, **Konfirmasi**.
 3. Barang datang: buka pesanan itu, klik **Buat**, pilih **Penerimaan Barang**. Isi jumlah yang benar-benar datang, **Simpan**, foto surat jalan pemasok, **Konfirmasi**.
 
 ![Siap Order: stok, pesanan yang belum dikirim, dan kekurangannya.](ringkas/siap-order.jpg)
@@ -153,7 +154,7 @@ Siapa yang belum lunas? Buka **Daftar Penjualan**, lihat kolom **Belum dibayar**
 | Konfirmasi ditolak karena foto | Tambah foto di **Lampiran**, lalu **Konfirmasi** lagi. |
 | Surat Jalan ditolak karena stok | Buka **Saldo Stok**. Hasil produksinya belum diisi, atau **Gudang Asal** salah pilih. |
 | Input Harian ditolak karena stok | Bahan, pigmen, atau kemasan di Gudang Bahan Baku kurang. Catat barang masuknya dulu. |
-| Harga di pesanan 0 | Klik **Tambah harga jual** di catatan oranye, simpan, lalu pilih ulang barangnya. |
+| Harga di pesanan 0 | Klik **Tambah harga jual** di catatan oranye, isi harganya, simpan. |
 | Perintah tidak muncul di Input Harian | Perintah Produksi belum dikonfirmasi, atau **Mesin** masih kosong. |
 | Mesin tidak bisa dipilih | Barang itu belum tercatat untuk mesin tersebut di **Kapasitas Mesin**. |
 

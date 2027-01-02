@@ -1,5 +1,52 @@
 # TODO
 
+## Next: EPP and Pola Plastik apart (Abel's meeting with the factory's Admin, 2026-12-30)
+
+Sources: the meeting notes, two pictures (Dadap stock 28 Dec, packing table) and three Excel files in Abel's `~/Downloads/ERP Plastik/`.
+Only step 1 is built (dev sites); the server's data was not checked. Decided (Abel): one company, two product lines, each with its own data; unused
+features are switched off.
+
+Ready to start, in this order (short design first, Abel approves it, then the plan):
+- [x] 1. Forms made simple (approved and built on the dev sites 2026-12-30, not committed or released): spec
+      `docs/superpowers/specs/2026-12-30-rapikan-form-design.md`. The PO number is proposed by the app and stays editable; Stock Balance is
+      hidden only with the stock card of step 6. Added 2026-12-31 after Abel tried it: one total, no Terms and More Info tabs, no series, the two
+      purchase forms too, no further row beside an empty one, and the first PO number proposed as 001.
+      The purchase order the same day (`beli.py`, spec "Purchase Order"): number proposed, PPN %, last price, address window.
+- [ ] Ask the Admin: does any supplier charge PPN; is any finished good bought; is material ordered first or only recorded when it arrives.
+      Then maybe: "copy the last purchase", and order plus receipt in one step.
+- [ ] Before the release, on the server (read only): which finished goods are on a purchase order (they stay buyable, `patches/barang_jadi_tidak_dibeli.py`).
+- [ ] With the release of step 1: retake the pictures of the Sales Order, Delivery Note, Sales Invoice, Purchase Order, Purchase Receipt, Customer and Supplier forms (`adm-39` to `-42`,
+      `-44`, `-48` to `-50`, `-53`, `-67`, `-68`, `-95`, `-107`, `ringkas/dn-isi`, `si-isi`, `latihan/pesanan`, `latihan-lengkap/2-*`, `penjualan-2`, `pembelian-2`, `-3`, `gudang-3`,
+      `ringkas/so-isi.jpg`, `latihan-lengkap/3-14-seal-cap.png`, `panduan/gambar/penjualan-1`, `-3`), then the PDFs. On the server the first
+      Seal Cap order is proposed as 001: type the real number over it; the proposals count on from that.
+      Give the sample supplier an address first, or the orange address note is in the purchase pictures.
+- [ ] 2. The line itself: every item belongs to EPP or Pola Plastik, documents take it from their items, one document never mixes both.
+      Beranda opens with two cards; menu, lists, stock and reports then show that line only. Largest step; 3 to 6 build on it.
+- [ ] 3. Items: fill the packing from the table (34 products); Piring Rotan becomes 4 items (Super Warna, Super Coklat, DX Warna, DX Gold);
+      add the seal caps LMU Putih, TSE Pink, SAS, RPE Coklat/Pink/Putih. Pola: ordinary colours in one item, Hitam/Coklat/Gold apart
+      (so no pigment per colour for Pola). Old items are disabled, never deleted or merged.
+- [ ] 4. Prints like the Admin's Excel: delivery note, invoice, Tanda Terima, PT Empat Putra Pangestu prefilled for EPP. Then a test print on
+      their paper (EPP's looks pre-printed).
+- [ ] 5. EPP: unit always pcs, partial deliveries with what is left per PO, status Outstanding/Done computed from it (ERPNext's Hold blocks
+      delivery notes, so it is not used for this), one invoice for several delivery notes, report per PO, resin use and its bill to EPP
+      (Rp13.500/kg, by use).
+- [ ] 6. Pola: Dadap stock each Monday, transfer Dadap to Pluit that also books the material (pieces x weight; dates match 11 of 11 in the
+      Excel), stock card like "stok jembatan 3", finished goods and material stock apart. Units stay Lusin/Gross.
+
+Waiting on Abel:
+- [ ] The menu per line, and hiding four more pages from Admin: Sales Forecast, Item Lead Time, Order Readiness, Plan vs Actual. Order
+      Readiness was Samuel's request: tell him first.
+
+Waiting on the Admin (each holds up only what it names):
+- [ ] Machine numbers of the codes M1G, M1H, M1U, M2U: seal cap price by machine (M1G 24, the others 23 in 13 of 13 December POs; the app
+      knows two seal cap machines).
+- [ ] EPP's PO number in January 2027: does it go on (069, 070) or start again at 001?
+- [ ] Shift Calendar: 11 or 12 people (it has 3 groups of 4), and does Pluit keep it?
+- [ ] Pola returns, on 33 of 91 invoices in Nov/Dec: how are they recorded?
+- [ ] Still sold: Segitiga, Wedge Clamp, Double Nepel 1", Plug 1/2"? Not in the app, like Jepitan Kabel (47 dus in stock, so add it).
+- [ ] A physical count before opening stock: PP Warna is 13,138 kg in "Pola Plastik" and 8,576 kg in "Rincian" (the 3,000 kg bought on
+      17 Dec is missing there, and its opening is 1,551 kg lower).
+
 ## Now (2026-12-29): Beranda, shorter menu, plain words
 
 Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
@@ -31,8 +78,12 @@ Spec: `docs/superpowers/specs/2026-12-29-beranda-menu-kata-design.md`.
 - [x] Found while clicking the training sheet, fixed 2026-12-30, not in v0.0.6: the New Item Price dialog fills the item's unit
       (`harga_barang.js`); a Work Order made from an order takes the item's unit instead of Nos (`kapasitas.satuan_barang`);
       Beranda's tiles fill their rows evenly at every width.
-- [ ] Training mode on the server (Abel 2026-12-30): release v0.0.7, new `docker-compose.yml` and `Makefile` in `~/erp`, `make latihan`, then the
-      tick on the accounts (`deploy/server/README.md` "Training mode"). Needs Abel's yes. Code and local check done.
+- [x] Training mode on the server: v0.0.7 deployed 2026-12-30 10:13, `make latihan` done 10:33 (20 min). Left for Abel: tick the accounts, and
+      the assistant's key on `latihan.internal` if it is wanted in training.
+- [x] Checked on the server 2026-12-30: cookie removed answers 401, a normal account sees the real data (an API key was not tried).
+      Training mode, known problem to look at again after the v0.0.7 deploy (Abel 2026-12-30: note it, fix later). A ticked account that
+      dropped the cookie `erp_latihan` could reach the real data with its own rights (security review of PR #31). `995d8ac` closes it
+      (`latihan._jaga_asli`) with unit tests only: try it in a browser on the server's image (cookie removed, an API key, a normal account).
 - [ ] The assistant makes data from the chat (Abel 2026-12-30), after training mode is on the server: "make an order for shop X" gives a
       draft that the Admin checks and submits. Suggested limits: drafts only, with the asker's own rights, never submit, cancel or
       delete. Try it on the training site first.
@@ -165,6 +216,9 @@ Lusin/Gross and knows no variant codes.
 - [x] `v0.0.6` (Abel 2026-12-29): the Admin's new pages, Indonesian by default, the assistant (PR #29); deployed 2026-12-30 00:40
       (backup `20261230_003842` incl. R2, pull, migrate, ping 200, login `v0.0.6`, Gudang Produksi disabled, 156 items). The
       assistant's key is not on the server. Rollback = tag v0.0.5 in `ERP_IMAGE` and restoring that backup (the schema moved).
+- [x] `v0.0.7` (Abel 2026-12-30): training mode, the assistant on data, easier fields and lists (PR #31); deployed 2026-12-30 10:13 (backup
+      `20261230_101125` incl. R2, pull, new `docker-compose.yml` and `Makefile`, migrate, ping 200, login `v0.0.7`). Rollback =
+      `.env.v0.0.6` and the files in `lama-v0.0.6/` on the server, and restoring that backup (the schema moved).
 - [ ] Error Log on the server: "module 'erp_internal.production_floor' has no attribute '__module__'", 359 times since 2026-12-19, from
       guests opening `/api/method/erp_internal.production_floor` (no such function; harmless). The last one came through a foreign
       domain that points at our server's address: let the proxy answer only our own domain.

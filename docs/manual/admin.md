@@ -296,7 +296,7 @@ data itu langsung terpilih. **Grup Barang** dan **Satuan** tidak punya tombol in
 
 Pesanan, surat jalan, dan dokumen lain punya tabel **Barang**.
 
-- Klik **Tambah Baris** untuk baris baru.
+- Klik **Tambah Baris** untuk baris baru. Tombol ini mati selama masih ada baris kosong: isi dulu barangnya.
 - Klik **Ubah** di ujung kanan baris untuk melihat semua kolomnya.
 - Untuk menghapus, centang barisnya, lalu klik **Hapus**.
 
@@ -478,8 +478,8 @@ Warna Bening, Bening Transparan, Campur, dan Neutral tidak memakai pigmen.
 
 ### 6.9 Catatan oranye di isian barang
 
-Catatan oranye berarti ada data yang kurang, misalnya kemasan atau harga jual. Klik tulisan tebalnya untuk langsung ke
-tempat mengisinya. Barang tetap bisa disimpan.
+Catatan oranye berarti ada data yang kurang, misalnya kemasan atau harga jual. Klik tombol di catatan itu untuk
+langsung ke tempat mengisinya. Barang tetap bisa disimpan.
 
 ![Catatan oranye dengan tautan perbaikan](gambar/adm-23-catatan-barang.png)
 
@@ -725,14 +725,22 @@ pemasok.
 ### 10.2 Pesanan Pembelian
 
 1. **Pembelian > Pesanan Pembelian (PO)**, klik **Tambah**.
-2. Pilih **Pemasok**. Isi **Dibutuhkan Tanggal**: kapan barang harus datang.
-3. Di tabel **Barang**, isi barang dan **Qty**. **Harga** terisi dari `Harga Bahan Baku` dan boleh diubah.
-4. Klik **Simpan**, lampirkan foto PO, **Konfirmasi**, **Ya**.
+2. Pilih **Pemasok**. Kalau alamatnya belum ada, klik **Isi alamat** di catatan oranye, isi, **Simpan**. Cukup sekali
+   untuk setiap pemasok.
+3. **Nomor PO** dan **Dibutuhkan Tanggal** sudah terisi. Ubah kalau perlu.
+4. Di tabel **Barang**, isi barang dan **Qty**. **Harga** terisi sendiri dan boleh diubah.
+5. Klik **Simpan**, lampirkan foto PO, **Konfirmasi**, **Ya**.
 
 ![Pesanan Pembelian](gambar/adm-40-po-isi.png)
 
 - Pigmen dipesan dalam satuan `Kg`, misalnya 2 Kg.
-- **Template Pajak dan Biaya Pembelian** dibiarkan kosong, karena perusahaan tidak memungut PPN.
+- **Nomor PO** berikutnya mengikuti bentuk nomor PO terakhir. Kalau yang terakhir Anda tulis `12/BELI/2026`, berikutnya
+  `13/BELI/2026`.
+- **Harga** diambil dari `Harga Bahan Baku`. Kalau tidak ada di sana, dari pembelian terakhir. Selalu cocokkan dengan harga
+  pemasok hari ini.
+- **PPN (%)** diisi hanya kalau pemasok memungut PPN, misalnya `11`. Kalau tidak, biarkan kosong.
+- Barang jadi tidak muncul di sini, karena dibuat sendiri. Kalau ada yang dibeli, buka barangnya dan centang
+  **Boleh Dibeli**.
 
 ### 10.3 Mengirim PO ke pemasok
 
@@ -742,7 +750,7 @@ email.
 ### 10.4 Penerimaan Barang
 
 1. Buka Pesanan Pembelian-nya, klik **Buat**, pilih **Penerimaan Barang**.
-2. Ubah **Jumlah Diterima** sesuai barang yang benar-benar datang. Barang rusak diisi di **Qty Ditolak**.
+2. Ubah **Jumlah Diterima** sesuai barang yang benar-benar datang. Barang rusak diisi di **Qty Ditolak**, lalu pilih **Gudang Reject** yang muncul di atas tabel.
 3. Klik **Simpan**, lampirkan foto surat jalan pemasok, **Konfirmasi**, **Ya**.
 
 ![Penerimaan Barang](gambar/adm-44-penerimaan.png)
@@ -775,8 +783,11 @@ Excel (Bab 15). Di isian lengkap pelanggan, pilihan harganya bernama **Daftar Ha
 ### 11.2 Pesanan Penjualan
 
 1. **Penjualan > Pesanan Penjualan (SO)**, klik **Tambah**.
-2. Pilih **Pelanggan**. Isi **Tanggal pengiriman** yang dijanjikan.
-3. Isi **PO Pelanggan** kalau pelanggan memberi nomor PO. Nomor ini tercetak di atas dokumen.
+2. Pilih **Pelanggan**. **Tanggal pengiriman** boleh kosong kalau belum ada janji. Kalau alamatnya belum ada, klik
+   **Isi alamat** di catatan oranye. Cukup sekali untuk setiap pelanggan.
+3. Isi **Nomor PO** kalau pelanggan memberi nomor PO. Nomor ini tercetak di atas dokumen. Untuk Seal Cap, nomor
+   berikutnya diusulkan sendiri sesudah barangnya dipilih: cocokkan dengan kertas PO, ubah kalau beda. Yang pertama
+   diusulkan 001, ganti dengan nomor yang benar.
 4. Di tabel **Barang**, isi barang dan **Qty**. **Harga** terisi sendiri sesuai daftar harga pelanggan.
 5. Kalau dipesan per karton atau lusin, ganti **Satuan** di barisnya.
 6. Klik **Simpan**, lampirkan foto PO pelanggan, **Konfirmasi**, **Ya**.
@@ -789,8 +800,7 @@ Harga **0** berarti barang itu belum punya harga jual. Muncul catatan oranye, mi
 jual."
 
 1. Klik **Tambah harga jual** di catatan itu.
-2. Isi harganya, klik **Simpan**.
-3. Kembali ke pesanan, lalu pilih ulang barangnya.
+2. Isi harganya di jendela yang muncul, klik **Simpan**. Harga di pesanan langsung ikut terisi.
 
 ![Catatan oranye barang tanpa harga](gambar/adm-49-so-harga-nol.png)
 
@@ -843,7 +853,7 @@ Kalau sisanya batal dikirim, buka pesanannya, klik **Status**, lalu **Tutup**.
 ![Invoice Penjualan dari Surat Jalan](gambar/adm-53-faktur-jual.png)
 
 - Nomor invoice mengikuti nomor Surat Jalan. `MAT-DN-2026-00012` menjadi `INV-2026-00012`.
-- **Template Pajak dan Biaya Penjualan** dibiarkan kosong.
+- Kolom pajak tidak tampil, kecuali di dokumen yang memang berisi pajak.
 - **Invoice Ini Mengubah Stok** jangan dicentang, karena stok sudah berkurang lewat Surat Jalan.
 
 ### 11.8 Pembayaran
@@ -1231,7 +1241,8 @@ Hasil Produksi hanya bisa dibatalkan akun Produksi.
 ### 18.1 Data Belum Lengkap
 
 **Data & Pengaturan > Data Belum Lengkap** mengumpulkan semua data yang masih kurang. Klik tulisan tebal di kolom **Cara
-membetulkan** untuk membuka isiannya.
+membetulkan** untuk membuka isiannya. Harga jual, kemasan, dan kapasitas mesin diisi di jendela kecil, tanpa pindah halaman.
+Resep untuk mesin itu langsung dibuat begitu kapasitasnya disimpan.
 
 ![Data Belum Lengkap](gambar/adm-73-data-belum-lengkap.png)
 
@@ -1354,7 +1365,7 @@ menunggu tanda tangan.
 - **Tagihan dari pemasok** dan pembayarannya.
 - **Absen, cuti, dan penggajian.** Absen masih memakai sidik jari.
 - **Mengirim email** dari aplikasi. Kirim PDF lewat WA.
-- **PPN.** Kolom pajaknya dibiarkan kosong.
+- **PPN.** **PPN (%)** di pembelian diisi hanya kalau pemasok memungutnya; di penjualan tidak tampil.
 
 > **Catatan.** Pilihan **Retur** mungkin terlihat di menu **Buat**. Jangan dipakai sebelum ada caranya dari pemilik atau
 > tim IT, karena stok dan tagihan ikut berubah.

@@ -9,22 +9,8 @@ frappe.ui.form.on("Machine Capacity", {
 	refresh(frm) {
 		if (frm.is_new() || !frappe.user.has_role("Manufacturing Manager")) return;
 		frm.add_custom_button(__("Make BOMs"), () => {
-			frappe.call({
-				method: "erp_internal.planning.kapasitas.buat_bom_kapasitas",
-				args: { nama: frm.doc.name },
-				freeze: true,
-				callback: (r) => {
-					const h = r.message || {};
-					frappe.show_alert({
-						message: __("BOMs made: {0}, unchanged: {1}, switched off: {2}.", [
-							h.dibuat.length,
-							h.tetap.length,
-							h.nonaktif.length,
-						]),
-						indicator: "green",
-					});
-				},
-			});
+			frappe.dom.freeze();
+			return erp.kelengkapan.buat_bom(frm.doc.name).finally(() => frappe.dom.unfreeze());
 		});
 	},
 });

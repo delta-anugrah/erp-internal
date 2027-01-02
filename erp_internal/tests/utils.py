@@ -12,6 +12,8 @@ def sebelum_tes() -> None:
 
 	from erp_internal.setup import pastikan_setup
 
+	# HRMS looks for its holiday list by this year's dates and inserts it by name: last year's would be a duplicate.
+	frappe.delete_doc_if_exists("Holiday List", "Salary Slip Test Holiday List", force=True)
 	before_tests()
 	pastikan_setup()
 	frappe.db.commit()  # nosemgrep

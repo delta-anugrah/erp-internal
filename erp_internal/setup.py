@@ -160,6 +160,26 @@ FIELD_LATIHAN = {
 	"no_copy": 1,
 }
 
+# beli.py: the purchase order's own number (proposed, typed over freely) and the supplier's PPN, instead of the tax table.
+FIELD_PO = [
+	{
+		"fieldname": "erp_nomor",
+		"label": "PO Number",
+		"fieldtype": "Data",
+		"insert_after": "supplier_name",
+		"in_list_view": 1,
+		"no_copy": 1,
+	},
+	{
+		"fieldname": "erp_ppn",
+		"label": "PPN (%)",
+		"fieldtype": "Percent",
+		"insert_after": "in_words",
+		"non_negative": 1,
+		"description": "Example: 11. Empty: no tax.",
+	},
+]
+
 # The machine a Sales Order line is made on: for a `seal_cap.HARGA_MESIN` item the price follows it, and a Work
 # Order made from the line takes it (`seal_cap.py`).
 FIELD_SO_MESIN = {**FIELD_WO_MESIN, "insert_after": "item_code", "allow_on_submit": 0, "in_list_view": 1}
@@ -351,22 +371,60 @@ HARGA_TERSEMBUNYI = {"Work Order Item": ("rate", "amount")}
 # `cepat`: a field shown in the New ... dialog (quick entry: Property Setters `hidden` 0, `allow_in_quick_entry` 1).
 # `saring` (Abel 2026-12-30): all the quick filter boxes above its list, besides the ID and the name (Property Setter
 # `in_standard_filter`). Anything else is found with the Filter button.
+# The Admin's meeting (2026-12-30): `nama` a field's label, `daftar` fields shown as a column in the list, `bawaan` a default
+# (a required field may only be hidden with one), `syarat` a `depends_on`: the tax sections show only on a document that has
+# tax rows, so no tax is ever counted unseen.
+ADA_PAJAK = "eval:doc.taxes?.length"
+# A tax row the field "PPN %" did not make (an older order): never counted out of sight.
+ADA_PAJAK_LAIN = "eval:(doc.taxes?.length || 0) > (doc.erp_ppn ? 1 : 0)"
+# One total (Abel 2026-12-31): the grand total. The others show only when they say something else: the subtotal with a
+# discount or tax, the rounding when there is one. The "Company Currency" twins never show: ERPNext hides them by script, but
+# forgets it on the second form opened (it remembers the currency, not the form). `depends_on` survives its scripts.
+SATU_TOTAL = {
+	**dict.fromkeys(("base_total", "base_net_total", "base_totals_section"), "eval:false"),
+	"total": "eval:doc.total != doc.grand_total",
+	"net_total": "eval:doc.net_total != doc.total",
+	**dict.fromkeys(("rounding_adjustment", "rounded_total"), "eval:doc.rounding_adjustment"),
+}
+# The number series: one choice, so never shown; a selling or receiving document has a second one, for returns.
+TANPA_SERI = {"naming_series": "eval:false"}
+SERI_RETUR = {"naming_series": "eval:doc.is_return"}
 TATA_FORM = {
-	# One row: Customer | Date | Delivery Date. Order Type is always Sales; subcontracting is locked (MODUL_MATI).
+	# One row: Customer and PO Number | Date | Delivery Date. Order Type is always Sales; subcontracting is locked (MODUL_MATI).
 	"Sales Order": {
+		"bawaan": {"naming_series": "SAL-ORD-.YYYY.-"},  # the one series there is, so never shown (`syarat`)
 		"sembunyi": ("order_type", "is_subcontracted"),
-		"pindah": {"delivery_date": "column_break1"},
+		"pindah": {"delivery_date": "column_break1", "po_no": "customer_name"},
+		"nama": {"po_no": "PO Number"},
+		"daftar": ("po_no",),
+		"syarat": {
+			**dict.fromkeys(("taxes_section", "section_break_40", "section_break_43"), ADA_PAJAK),
+			**TANPA_SERI,  # ERPNext's form script shows it again when only `hidden`
+			**SATU_TOTAL,
+		},
 		"saring": ("transaction_date", "status"),
 	},
 	# The rest (Abel 2026-11-27): a lone field moved up into the top row, unused features hidden (no POS, debit
 	# notes, tax withholding, transit warehouses, putaway, inspection or alternative items; IDR only).
 	"Delivery Note": {
+		"bawaan": {"naming_series": "MAT-DN-.YYYY.-"},
 		"pindah": {"set_warehouse": "column_break_10"},
+		"syarat": {
+			**dict.fromkeys(("taxes_section", "section_break_41", "section_break_44"), ADA_PAJAK),
+			**SERI_RETUR,
+			**SATU_TOTAL,
+		},
 		"saring": ("posting_date", "status"),
 	},
 	"Sales Invoice": {
 		"sembunyi": ("is_pos", "is_debit_note", "apply_tds"),
+		"bawaan": {"naming_series": "ACC-SINV-.YYYY.-"},
 		"pindah": {"due_date": "column_break_14"},
+		"syarat": {
+			**dict.fromkeys(("taxes_section", "section_break_40", "section_break_43"), ADA_PAJAK),
+			**SERI_RETUR,
+			**SATU_TOTAL,
+		},
 		"saring": ("posting_date", "status"),
 	},
 	"Payment Entry": {
@@ -376,12 +434,35 @@ TATA_FORM = {
 	},
 	"Purchase Order": {
 		"sembunyi": ("is_subcontracted",),
-		"pindah": {"schedule_date": "column_break1", "set_warehouse": "schedule_date"},
-		"saring": ("transaction_date", "status"),
+		"bawaan": {"naming_series": "PUR-ORD-.YYYY.-"},
+		"pindah": {
+			"erp_nomor": "supplier_name",
+			"schedule_date": "column_break1",
+			"set_warehouse": "schedule_date",
+			"erp_ppn": "totals_section",
+			"grand_total": "column_break4",
+		},
+		"syarat": {
+			**dict.fromkeys(("taxes_section", "section_break_52", "totals"), ADA_PAJAK_LAIN),
+			**TANPA_SERI,
+			**SATU_TOTAL,
+		},
+		"saring": ("erp_nomor", "transaction_date", "status"),
 	},
+	# The item's own warehouse and the order's date fill these; both stay in the line's detail window.
+	"Purchase Order Item": {"lepas": ("schedule_date", "warehouse")},
 	"Purchase Receipt": {
 		"sembunyi": ("apply_putaway_rule", "is_subcontracted"),
+		"bawaan": {"naming_series": "MAT-PRE-.YYYY.-"},
 		"pindah": {"set_warehouse": "column_break_12"},
+		"syarat": {
+			# the PPN comes from the order
+			**dict.fromkeys(("taxes_charges_section", "taxes_section", "totals"), ADA_PAJAK),
+			**SERI_RETUR,
+			**SATU_TOTAL,
+			# ERPNext refuses a rejected quantity without its warehouse, so it shows as soon as there is one
+			"sec_warehouse": "eval:doc.items?.some((d) => d.rejected_qty)",
+		},
 		"saring": ("posting_date", "status"),
 	},
 	"Purchase Invoice": {
@@ -402,11 +483,13 @@ TATA_FORM = {
 	"Warehouse": {"saring": ()},
 	# The New Customer dialog asks which price list the customer buys at (harga_daerah.py).
 	"Customer": {
-		"sembunyi": ("default_currency",),
+		"sembunyi": ("default_currency", "customer_group"),
+		"pindah": {"disabled": "territory"},  # its own tab, Settings, is hidden (tampilan.SEMBUNYI)
 		"cepat": ("default_price_list",),
 		"saring": ("territory",),
 	},
-	"Supplier": {"sembunyi": ("default_currency",)},
+	"Supplier": {"sembunyi": ("default_currency",), "pindah": {"disabled": "country"}},  # as Customer
+	"Workstation": {"bawaan": {"production_capacity": "1"}, "sembunyi": ("production_capacity",)},
 	"Employee": {"sembunyi": ("middle_name", "salutation")},
 	# The New User dialog asks for the password (Abel 2026-11-27). The form keeps it in its hidden Change Password
 	# section; pengguna.cek_user still refuses it on a Super Admin's account.
@@ -523,6 +606,7 @@ def _field_aktif() -> None:
 			"Workstation": FIELD_MESIN,
 			"Work Order": [FIELD_WO_MESIN],
 			"Sales Order Item": [FIELD_SO_MESIN],
+			"Purchase Order": FIELD_PO,
 			"BOM": FIELD_BOM,
 			"Item": [FIELD_PIGMEN, FIELD_KEMASAN],
 			"Brand": [FIELD_MEREK],
@@ -664,6 +748,14 @@ def _tata_form() -> None:
 
 	for doctype, tata in TATA_FORM.items():
 		meta = frappe.get_meta(doctype)
+		isi = [(f, "label", n, "Data") for f, n in tata.get("nama", {}).items()]
+		isi += [(f, "in_list_view", 1, "Check") for f in tata.get("daftar", ())]
+		isi += [(f, "in_list_view", 0, "Check") for f in tata.get("lepas", ())]
+		isi += [(f, "default", n, "Text") for f, n in tata.get("bawaan", {}).items()]
+		isi += [(f, "depends_on", n, "Code") for f, n in tata.get("syarat", {}).items()]
+		for field, prop, nilai, jenis in isi:
+			if meta.get_field(field).get(prop) != nilai:
+				make_property_setter(doctype, field, prop, nilai, jenis, validate_fields_for_doctype=False)
 		for field in tata.get("sembunyi", ()):
 			if not meta.get_field(field).hidden:
 				make_property_setter(doctype, field, "hidden", 1, "Check", validate_fields_for_doctype=False)
