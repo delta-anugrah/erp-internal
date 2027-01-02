@@ -96,6 +96,7 @@ on_logout = "erp_internal.latihan.keluar"
 auth_hooks = ["erp_internal.latihan.tiket"]
 
 doctype_list_js = {
+	"Delivery Note": "public/js/delivery_note_list.js",  # one invoice for the ticked notes
 	"Stock Entry": "public/js/stock_entry_list.js",  # "Send to Gudang Pluit"
 	"Sales Invoice": "public/js/sales_invoice_list.js",  # "Tanda Terima" for the ticked invoices
 }

@@ -195,7 +195,7 @@ Klik nama kelompok untuk membuka isinya.
 | Kelompok | Isinya |
 |---|---|
 | **Setiap Hari** | Lantai Produksi, Input Harian, Siap Order |
-| **Penjualan** | Pesanan Penjualan (SO), Surat Jalan (DO), Invoice Penjualan, Pembayaran, Daftar Penjualan, Pelanggan |
+| **Penjualan** | Pesanan Penjualan (SO), Surat Jalan (DO), Invoice Penjualan, Pembayaran, Laporan per PO, Daftar Penjualan, Pelanggan |
 | **Pembelian** | Pesanan Pembelian (PO), Penerimaan Barang, Pemasok |
 | **Produksi** | Perintah Produksi (WO), Rencana vs Aktual, Kalender Shift (tidak ada di lini Pola Plastik) |
 | **Stok** | Barang, Saldo Stok, Kartu Stok, Mutasi Stok |
@@ -903,6 +903,28 @@ benar.
 
 > **Tips.** Mau menagih? Buka daftar **Invoice Penjualan** dan saring statusnya: **Belum Dibayar**, **Dibayar Sebagian**,
 > atau **Lewat Jatuh Tempo**.
+
+### 11.10 Laporan per PO dan satu invoice untuk beberapa surat jalan
+
+**Penjualan > Laporan per PO** menjawab: PO ini dipesan berapa, sudah dikirim berapa, sisanya berapa, dan sudah ditagih
+atau belum. Satu baris untuk setiap barang di setiap surat jalan; barang yang belum dikirim tetap tampil. Jumlah **Dipesan** dan **Belum dikirim** ditulis di baris pertama saja, supaya
+totalnya benar. Bawaannya pesanan tiga bulan terakhir.
+
+Kotak **Status** di atas menyaring pesanannya:
+
+| Status | Artinya |
+| --- | --- |
+| **Belum Selesai** | Masih ada barang yang harus dikirim |
+| **Selesai** | Semua barang sudah dikirim |
+| **Ditutup** | Pesanan ditutup, sisanya tidak dikirim lagi |
+
+Status dihitung sendiri dari surat jalan yang sudah dikonfirmasi. **Ditutup** muncul kalau pesanannya ditutup lewat
+**Status > Tutup** (Bab 11.6).
+
+Cara kirim sebagian ada di Bab 11.6.
+
+**Satu invoice untuk beberapa surat jalan:** buka daftar **Surat Jalan**, centang surat jalan dari satu pelanggan, lalu
+klik **Tindakan > Satu Invoice untuk Semua**. Periksa isinya, simpan, lalu konfirmasi.
 
 ---
 

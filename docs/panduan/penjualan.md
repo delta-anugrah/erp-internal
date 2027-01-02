@@ -4,7 +4,7 @@
 > tetap langsung tanpa Sales Order (`gudang.md`). Cuma **Admin** yang bisa membuka menu Selling.
 
 Untuk **Admin**. Urutannya: **Sales Order → Delivery Note → Sales Invoice → Payment Entry**. Menu **Selling** berisi
-keempatnya, Sales List dan Customer. Sales History tidak ada di menu (`/desk/sales-history`).
+keempatnya, Order Progress, Sales List dan Customer. Sales History tidak ada di menu (`/desk/sales-history`).
 
 Tampilan aslinya bahasa Inggris. Mau bahasa Indonesia: klik **Delta Anugrah** di pojok kiri atas menu samping,
 pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampilan bahasa Inggris.
@@ -69,7 +69,9 @@ Stok tidak cukup? Sistem menolak Submit. Cek stoknya dulu; stok tidak boleh minu
 
 1. Di Sales Invoice: **Create → Payment**.
 2. Isi tanggal dan jumlah yang diterima, pilih rekening atau kas. **Save**, **Attach** bukti pembayarannya (foto atau scan), lalu **Submit**.
-3. Siapa yang belum lunas: **Selling → Sales List**. Bayar sebagian dan satu transfer untuk beberapa invoice:
+3. Sisa kirim per PO: **Selling → Order Progress**. Satu invoice untuk beberapa Delivery Note: centang di daftarnya,
+   **Actions → One Invoice for All**. Cara lengkap: `../manual/admin.md` Bab 11.10.
+4. Siapa yang belum lunas: **Selling → Sales List**. Bayar sebagian dan satu transfer untuk beberapa invoice:
    `../manual/admin.md` Bab 11.8.
 
 ## Kalau salah

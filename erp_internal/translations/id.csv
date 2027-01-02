@@ -2455,3 +2455,17 @@ Print Tanda Terima,Cetak Tanda Terima
 Pick the invoices first.,Pilih dulu invoice-nya.
 {0} is not confirmed yet.,{0} belum dikonfirmasi.
 Pick invoices of one customer.,Pilih invoice dari satu pelanggan.
+Order Progress,Laporan per PO
+"Sent, billed and left per PO","Terkirim, ditagih, dan sisa per PO"
+Order Date,Tanggal Pesanan
+Ordered,Dipesan
+Sent On,Tanggal Kirim
+Sent,Dikirim
+Not sent yet,Belum dikirim
+Invoice Date,Tanggal Invoice
+Outstanding,Belum Selesai,Order Progress
+Complete,Selesai,Order Progress
+Closed,Ditutup,Order Progress
+One Invoice for All,Satu Invoice untuk Semua
+Submit the delivery notes first.,Konfirmasi dulu surat jalannya.
+Pick delivery notes of one customer.,Pilih surat jalan dari satu pelanggan.

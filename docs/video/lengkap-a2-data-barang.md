@@ -4,7 +4,7 @@
 - **Durasi target:** sekitar 6 menit.
 - **Login:** `admin@example.com` (Ayu Lestari, peran Admin), sandi akun contoh.
 - **Data yang harus ada sebelum rekam:**
-  - Data contoh (`buat_contoh`) dan data barang asli (`master.muat`, `penjualan.muat`, `mesin_barang.muat`) sudah dimuat, sehingga tersedia template `GAYUNG-LUMBA`, `SEAL-CAP` dengan 17 varian (misalnya `SEAL-CAP-MHG-CKM` "Seal Cap MHG Coklat Muda"), barang kemasan `Plastik 35x50` dan `Karung`, template `PIGMEN`, daftar harga `Harga Pola 2026` dan `Harga Bahan Baku`, serta Merek MHG, APP, BEN.
+  - Data contoh (`buat_contoh`) dan data barang asli (`master.muat`, `penjualan.muat`, `mesin_barang.muat`) sudah dimuat, sehingga tersedia template `GAYUNG-LUMBA`, `SEAL-CAP` dengan 23 varian (misalnya `SEAL-CAP-MHG-CKM` "Seal Cap MHG Coklat Muda"), barang kemasan `Plastik 35x50` dan `Karung`, template `PIGMEN`, daftar harga `Harga Pola 2026` dan `Harga Bahan Baku`, serta Merek MHG, APP, BEN.
   - Satu barang produk yang memiliki catatan oranye di formnya (laporan Data Belum Lengkap menyebut sekitar 23 barang tanpa kemasan dan 20 tanpa harga; pilih salah satunya).
   - Satu warna produk yang belum memiliki pigmen (laporan Data Belum Lengkap, baris "Pigmen warna ini belum ada").
 - **Bahasa tampilan:** Indonesia.

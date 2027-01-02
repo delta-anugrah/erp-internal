@@ -106,6 +106,9 @@ Surat Jalan: difoto sesudah ditandatangani pelanggan, boleh sesudah Konfirmasi.
 2. Pelanggan bayar: buka invoice itu, Buat > Pembayaran ([[Payment Entry]]). Isi tanggal, Jumlah Dibayar, dan Akun Dibayar Ke (rekening bank atau kas). Simpan, foto bukti transfer, Konfirmasi.
 
 - Bayar sebagian: isi jumlah yang dibayar saja, sisanya tetap tercatat belum dibayar.
+- Kirim sebagian: dari pesanan yang sama buat Surat Jalan lagi, jumlahnya terisi sisa yang belum dikirim.
+- [[Order Progress]]: per nomor PO, dipesan berapa, sudah dikirim berapa, sisanya, dan invoice-nya. Status Belum Selesai berarti masih ada yang harus dikirim.
+- Satu invoice untuk beberapa Surat Jalan: di daftar [[Delivery Note]] centang surat jalan satu pelanggan, Tindakan > Satu Invoice untuk Semua.
 - [[Sales List]]: daftar semua penjualan dan sisa yang belum dibayar per invoice.
 
 # Harga (Admin)

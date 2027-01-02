@@ -307,7 +307,7 @@ Yang dibuat:
 | Satuan | stok dalam `Pcs`; `Lusin` = 12, `Gross` = 144; `Ball`/`Dus`/`Ikat` per varian dari teks kemasan, misalnya "1 Ball (20 Lusin)" = 240 Pcs |
 | Daftar harga | `Harga Pola 2026` (jual, IDR), satu Item Price per varian per satuan yang ada harganya; jadi daftar harga bawaan Sales Order dan Delivery Note selama Selling Settings masih "Standard Selling" |
 | Mesin | Workstation `Mesin 01`..`Mesin 14`, tipe `Injection Moulding`; nomor urut lantai (`Machine No.`), merek, model, tonase, tahun, negara. Mesin dengan `"aktif": false` di `mesin.json` (1, 7, 9-13, Samuel 2026-11-02; Mesin 14 aktif lagi 2026-11-24 untuk Seal Cap) jadi `Disabled` dan status `Off`: tidak bisa dipilih untuk Work Order baru |
-| Seal Cap (`seal_cap.py`) | atribut `Merk` (kode merk), template `SEAL-CAP` "Seal Cap" (Barang Jadi, Pcs, atribut Merk + Warna) dengan 23 varian, misalnya `SEAL-CAP-MHG-CKM` "Seal Cap MHG Coklat Muda" (kode merk ada di atribut `Merk`; kolom Brand varian sengaja kosong, karena ERPNext menimpa Brand varian dengan Brand template setiap template disimpan); Brand baru MHG, SE, RPE, CN; barang kemasan `Plastik 35x50`, `Plastik 30x45`, `Karung` (grup Kemasan, satuan Buah; harga beli per pcs dari Samuel 2026-11-25: plastik 500 untuk kedua ukuran, karung 3.500, diisi sebagai nilai stok dan di `Harga Bahan Baku` hanya kalau masih kosong) dan dua baris Packing per varian (plastik + isinya, karung + isi per karung); varian `PIGMEN` rasio 1 g/kg untuk Coklat Muda, Hijau, Biru, Pink, Putih, Coklat (Neutral tanpa pigmen); harga 350.000 per Kg di `Harga Bahan Baku` untuk setiap pigmen yang belum punya harga di sana; pelanggan "PT. Empat Putra Pangestu". Yang sudah ada tidak diubah (Admin yang merawat sesudahnya). Bahan: `BB-SEAL-CAP` "Bahan Seal Cap" (grup Bahan Baku, Kg, harga 13.500/kg di `Harga Bahan Baku`; Samuel: "category sendiri", dibaca item bahan sendiri, bukan grup baru), dibuat kalau belum ada. Kapasitas: `kapasitas` di `seal_cap.json` berisi cavities 20, cycle time 14 detik (Samuel: 13-14 detik), berat 0,88 gram per pcs (aslinya 0,8, lebihnya untuk bahan jelek), runner 0 dan bahan BB-SEAL-CAP untuk Mesin 04 dan 14; `muat` membuat baris Machine Capacity di dua mesin itu dan BOM-nya (hanya kalau berat dan bahan terisi; baris yang sudah ada tidak diubah) |
+| Seal Cap (`seal_cap.py`) | atribut `Merk` (kode merk), template `SEAL-CAP` "Seal Cap" (Barang Jadi, Pcs, atribut Merk + Warna) dengan 23 varian, misalnya `SEAL-CAP-MHG-CKM` "Seal Cap MHG Coklat Muda" (kode merk ada di atribut `Merk`; kolom Brand varian sengaja kosong, karena ERPNext menimpa Brand varian dengan Brand template setiap template disimpan); Brand baru MHG, SE, RPE, CN, LMU; barang kemasan `Plastik 35x50`, `Plastik 30x45`, `Karung` (grup Kemasan, satuan Buah; harga beli per pcs dari Samuel 2026-11-25: plastik 500 untuk kedua ukuran, karung 3.500, diisi sebagai nilai stok dan di `Harga Bahan Baku` hanya kalau masih kosong) dan dua baris Packing per varian (plastik + isinya, karung + isi per karung); varian `PIGMEN` rasio 1 g/kg untuk Coklat Muda, Hijau, Biru, Pink, Putih, Coklat (Neutral tanpa pigmen); harga 350.000 per Kg di `Harga Bahan Baku` untuk setiap pigmen yang belum punya harga di sana; pelanggan "PT. Empat Putra Pangestu". Yang sudah ada tidak diubah (Admin yang merawat sesudahnya). Bahan: `BB-SEAL-CAP` "Bahan Seal Cap" (grup Bahan Baku, Kg, harga 13.500/kg di `Harga Bahan Baku`; Samuel: "category sendiri", dibaca item bahan sendiri, bukan grup baru), dibuat kalau belum ada. Kapasitas: `kapasitas` di `seal_cap.json` berisi cavities 20, cycle time 14 detik (Samuel: 13-14 detik), berat 0,88 gram per pcs (aslinya 0,8, lebihnya untuk bahan jelek), runner 0 dan bahan BB-SEAL-CAP untuk Mesin 04 dan 14; `muat` membuat baris Machine Capacity di dua mesin itu dan BOM-nya (hanya kalau berat dan bahan terisi; baris yang sudah ada tidak diubah) |
 
 Pilihan model:
 
@@ -321,6 +321,10 @@ Pilihan model:
   Seal Cap tidak ikut digabung.
 - **Piring Rotan** jadi empat: Super, Super Coklat, DX, DX Gold. Harga DX (warna) tidak diisi: daftar harga menulis 14.250 per
   lusin, faktur Admin 19.750.
+- Kemasan tanpa isi ("per ball", "Perball") diambil dari perbandingan harga kalau hasilnya bulat (misalnya Baskom
+  Dinda 303 DX: 544.500 / 30.250 = 18 Lusin), dan dicatat di `catatan` supaya dicek Samuel.
+- Varian boleh punya kemasan sendiri (`setup.PENGATURAN_VARIAN`, Item Variant Settings `allow_different_uom`):
+  Gantungan Dinda Super 1 Dus = 3 Gross, DX 1 Dus = 5 Gross.
 
 ### Situs yang sudah berisi barang per warna
 
@@ -328,10 +332,6 @@ Jalankan `master.muat`, `penjualan.muat`, lalu `mesin_barang.muat` (cadangkan du
 dihapus**, harganya di `Harga Pola 2026` dilepas, dan riwayat penjualan dari Excel pindah ke barang gabungan. Yang masih punya
 stok, pesanan terbuka, draf, atau tagihan yang belum dibuat dibiarkan aktif dan disebut di `catatan`: habiskan dulu, lalu jalankan
 lagi. Harga di daftar **Harga per Daerah** tidak ikut pindah: isi lagi untuk barang gabungannya. Retur barang lama: aktifkan dulu barangnya.
-- Kemasan tanpa isi ("per ball", "Perball") diambil dari perbandingan harga kalau hasilnya bulat (misalnya Baskom
-  Dinda 303 DX: 544.500 / 30.250 = 18 Lusin), dan dicatat di `catatan` supaya dicek Samuel.
-- Varian boleh punya kemasan sendiri (`setup.PENGATURAN_VARIAN`, Item Variant Settings `allow_different_uom`):
-  Gantungan Dinda Super 1 Dus = 3 Gross, DX 1 Dus = 5 Gross.
 
 ### Kalau Samuel kirim file baru
 

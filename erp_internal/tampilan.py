@@ -66,7 +66,10 @@ MENU = (
 		"kunci": "penjualan",
 		"label": "Selling",
 		"ikon": "receipt",
-		"link": ("Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Sales List", "Customer"),
+		"link": (
+			*("Sales Order", "Delivery Note", "Sales Invoice", "Payment Entry", "Order Progress"),
+			*("Sales List", "Customer"),
+		),
 	},
 	{
 		"kunci": "pembelian",
@@ -132,7 +135,7 @@ ALUR = (
 		"Run the machines, record the output.",
 		("daily-input", "production-floor", "Work Order", "Plan vs Actual", "shift-calendar"),
 	),
-	("Ship", "The finished goods go to the customer.", ("Delivery Note",)),
+	("Ship", "The finished goods go to the customer.", ("Delivery Note", "Order Progress")),
 	(
 		"Bill the Customer",
 		"Send the invoice, record the payment.",
@@ -192,6 +195,7 @@ SIDEBAR = {
 		"Sales History",
 		"Item Price",
 		"region-prices",  # one price list per region or special customer (Abel 2026-12-29)
+		"Order Progress",  # ordered, delivered, billed and left per PO (the Admin 2026-12-30)
 		"Sales List",
 		"Sales Invoice",  # invoices are made in the app (Abel 2026-12-29)
 		"Payment Entry",
@@ -287,6 +291,7 @@ IKON_LINK = {
 	"Item Price": "tag",
 	"region-prices": "map-pin",
 	"import-excel": "file-up",
+	"Order Progress": "package-check",
 	"Sales List": "scroll-text",
 	"Stock Entry": "arrow-left-right",
 	"Delivery Note": "truck",
@@ -516,6 +521,7 @@ PINTASAN = {
 		_p("Sales History"),
 		_p("Item Price"),
 		_p("region-prices", "Prices per Region", "Page"),
+		_p("Order Progress", jenis="Report"),
 		_p("Sales List", jenis="Report"),
 		_p(
 			"Sales Invoice",
@@ -670,6 +676,7 @@ KETERANGAN = {
 	"Item Price": "Selling and buying prices",
 	"region-prices": "Own prices for a region or customer",
 	"import-excel": "Customers, items, prices, stock counts",
+	"Order Progress": "Sent, billed and left per PO",
 	"Sales List": "Every sale of a month, paid or not",
 	"Warehouse": "The factory and Pluit warehouses",
 	"Stock Balance": "Stock per item and warehouse",

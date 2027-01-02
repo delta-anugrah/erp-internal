@@ -44,6 +44,7 @@ MENU_LINI = {"shift-calendar": EPP, "region-prices": POLA}  # a link of one line
 # Reports with a Line filter. ERPNext's two get it as a list of items (`run`, `export_query`).
 LAPORAN_STOK = ("Stock Balance", "Stock Ledger")
 LAPORAN = (
+	"Order Progress",
 	"Sales List",
 	"Order Readiness",
 	"Plan vs Actual",

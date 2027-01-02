@@ -1,4 +1,5 @@
-// Browser check of the Admin's prints: delivery note, invoice and the receipt for ticked invoices (Tanda Terima).
+// Browser check of the Admin's prints: delivery note, invoice and the receipt for ticked invoices (Tanda Terima); also one
+// invoice for ticked delivery notes and the report per PO.
 //
 //   ERP_SANDI=<password> node tools/cetakan.mjs    # ERP_URL defaults to http://erp.localhost:8002; under a minute
 //
@@ -28,7 +29,7 @@ const masuk = await context.request.post(`${URL}/api/method/login`, { form: { us
 if (!masuk.ok()) throw new Error(`login failed (${masuk.status()})`);
 const page = await context.newPage();
 page.setDefaultTimeout(40000);
-await page.goto(`${URL}/desk/beranda`);
+await page.goto(`${URL}/desk/beranda`, { timeout: 120000 }); // the first page after a build is slow
 await page.waitForFunction(() => window.frappe?.csrf_token && frappe.boot);
 const token = await page.evaluate(() => frappe.csrf_token);
 const panggil = async (metode, params) => {
@@ -85,6 +86,29 @@ try {
 	cek((teks.match(/TANDA TERIMA/g) || []).length === 2, "the receipt is not printed twice on the page");
 	cek(teks.includes(TOKO) && teks.includes("Grand Total"), `receipt text: ${teks.slice(0, 300)}`);
 	await kertas.screenshot({ path: join(HASIL, "cetakan-tanda-terima.png"), fullPage: true });
+
+	// Delivery notes ticked in the list: one draft invoice for all (not saved), then the report per PO.
+	const surat = await panggil("frappe.client.get_list", { doctype: "Delivery Note", filters: { docstatus: 1, status: "To Bill", is_return: 0 }, fields: ["name", "customer"], limit_page_length: 0 });
+	const pelanggan = surat.map((d) => d.customer).sort((a, b) => surat.filter((d) => d.customer === b).length - surat.filter((d) => d.customer === a).length)[0];
+	cek(!!pelanggan, "no confirmed, unbilled delivery note on this site to try One Invoice for All with");
+	if (pelanggan) {
+		await page.goto(`${URL}/desk/delivery-note?customer=${encodeURIComponent(pelanggan)}&status=To Bill`);
+		const kotak = page.locator(".list-row-checkbox");
+		await kotak.first().waitFor();
+		const n = Math.min(await kotak.count(), 2);
+		for (let i = 0; i < n; i++) await kotak.nth(i).check();
+		await page.locator(".actions-btn-group button").first().click();
+		await page.getByText(/^(Satu Invoice untuk Semua|One Invoice for All)$/).last().click();
+		await page.waitForFunction(() => window.cur_frm?.doctype === "Sales Invoice" && cur_frm.doc.items?.length);
+		const isi = await page.evaluate(() => [...new Set(cur_frm.doc.items.map((i) => i.delivery_note))].length);
+		cek(isi === n, `one invoice holds ${isi} delivery notes, not ${n}`);
+		console.log(`one invoice for ${n} delivery note(s)`);
+	}
+	await page.goto(`${URL}/desk/selling/query-report/Order Progress?dari=2026-01-01`);
+	await page.locator(".dt-row .indicator-pill").first().waitFor();
+	const kepala = await page.locator(".dt-header").first().innerText();
+	for (const k of [/Nomor PO|PO Number/, /Dipesan|Ordered/, /Belum dikirim|Not sent yet/]) cek(k.test(kepala), `report per PO: no column "${k}" in ${kepala}`);
+	await page.screenshot({ path: join(HASIL, "cetakan-laporan-per-po.png") });
 } finally {
 	for (const [doctype, name] of buat.reverse()) await panggil("frappe.client.delete", { doctype, name }).catch((e) => cek(false, `left behind ${doctype} ${name}: ${e.message}`));
 	await browser.close();

@@ -11,6 +11,7 @@ from erp_internal import beranda, lini
 from erp_internal.kelengkapan import periksa
 from erp_internal.lini import EPP, POLA, SEMUA
 from erp_internal.planning.report.missing_documents.missing_documents import data as tanpa_berkas
+from erp_internal.planning.report.order_progress.order_progress import execute as per_po
 from erp_internal.planning.report.order_readiness.order_readiness import execute as siap_order
 from erp_internal.planning.report.sales_list.sales_list import execute as daftar_jual
 from erp_internal.setup import gudang
@@ -237,5 +238,6 @@ class TestLini(IntegrationTestCase):
 		self.assertNotIn(P, kurang)
 		f = {"company": self.pabrik, "dari": today(), "sampai": today(), "lini": EPP}
 		self.assertNotIn(P, {r.get("item_name") for r in daftar_jual(f)[1]})
+		self.assertEqual({r.get("item_name") for r in per_po(f)[1] if not r.get("total")}, {E})
 		with self.assertRaises(frappe.ValidationError):
 			daftar_jual(f | {"lini": "Lain"})
