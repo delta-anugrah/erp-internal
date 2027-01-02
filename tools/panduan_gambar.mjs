@@ -84,7 +84,7 @@ const GAMBAR_LIST = {
 			p
 				.evaluate(() => frappe.set_route("daily-input"))
 				.then(() => p.waitForSelector("section[data-wo]"))
-				.then(() => p.getByRole("button", { name: "Previous week" }).click())
+				.then(() => p.getByRole("button", { name: /Previous week|Minggu sebelumnya/ }).click())
 				.then(() => p.waitForTimeout(2500)),
 		"operator@example.com",
 	],

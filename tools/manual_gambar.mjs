@@ -983,6 +983,10 @@ const RESEP = {
 		},
 	},
 	"adm-109-daftar-penjualan": { lebar: 1920, tinggi: 700, ke: (h) => h.laporan("Sales List") },
+	"adm-116-laporan-po": { lebar: 1920, tinggi: 700, ke: (h) => h.laporan("Order Progress", { dari: "2026-01-01" }) },
+	"adm-117-buku-stok": {
+		ke: async (h) => h.laporan("Stock Sheet", { dari: "2026-10-01", gudang: await h.satu("Warehouse", { warehouse_name: "Gudang Barang Jadi" }), item_code: ["CTH-BASKOM-40"] }),
+	},
 	"adm-55-wo-dari-so": {
 		ke: async (h) => {
 			// A sample order that still has something to make.

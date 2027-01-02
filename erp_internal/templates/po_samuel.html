@@ -17,7 +17,8 @@
 	.po-samuel .kepala { margin-bottom: 18px; }
 	.po-samuel .kepala td { vertical-align: top; padding: 2px 0; }
 	.po-samuel .perusahaan { font-size: 18px; font-weight: 700; color: #0d47a1; }
-	.po-samuel .perusahaan img { max-height: 56px; max-width: 120px; margin-right: 10px; vertical-align: middle; }
+	/* Frappe prints every image in a table cell at width 100%, which flattened the logo. */
+	.po-samuel .kepala .perusahaan img { width: auto !important; max-height: 56px; max-width: 120px; margin-right: 10px; vertical-align: middle; }
 	.po-samuel .judul { font-size: 22px; font-weight: 700; text-align: right; color: #0d47a1; }
 	.po-samuel .meta { text-align: right; }
 	.po-samuel .meta b { color: #1f2430; }
@@ -35,7 +36,7 @@
 	@media (max-width: 600px) {
 		.po-samuel { font-size: 11px; }
 		.po-samuel .barang th, .po-samuel .barang td { padding: 6px 3px !important; }
-		.po-samuel .perusahaan img { max-height: 36px; }
+		.po-samuel .kepala .perusahaan img { max-height: 36px; }
 	}
 </style>
 <div class="po-samuel">

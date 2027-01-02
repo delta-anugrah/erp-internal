@@ -687,6 +687,8 @@ Satu dokumen boleh berisi banyak barang dan gudang.
   Pluit untuk barang jadi dan Gudang Bahan Baku untuk yang lain; untuk stok Dadap pilih Gudang Barang Jadi.
 - **Stok > Kartu Stok**: riwayat keluar masuk satu barang, dengan **Qty Masuk**, **Qty Keluar**, dan saldonya.
 
+![Buku Stok: masuk, keluar, dan sisa satu barang](gambar/adm-117-buku-stok.png)
+
 ![Saldo Stok untuk satu gudang](gambar/adm-35-saldo-stok.png)
 
 > **Tips.** Dari dokumen yang sudah dikonfirmasi, klik **Tampilan**, lalu **Kartu Stok** untuk melihat stok yang berubah
@@ -921,6 +923,8 @@ Kotak **Status** di atas menyaring pesanannya:
 | **Belum Selesai** | Masih ada barang yang harus dikirim |
 | **Selesai** | Semua barang sudah dikirim |
 | **Ditutup** | Pesanan ditutup, sisanya tidak dikirim lagi |
+
+![Laporan per PO](gambar/adm-116-laporan-po.png)
 
 Status dihitung sendiri dari surat jalan yang sudah dikonfirmasi. **Ditutup** muncul kalau pesanannya ditutup lewat
 **Status > Tutup** (Bab 11.6).
