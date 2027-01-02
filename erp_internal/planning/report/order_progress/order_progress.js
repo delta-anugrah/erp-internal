@@ -37,4 +37,12 @@ frappe.query_reports["Order Progress"] = {
 		if (column.fieldname !== "status" || !data || data.total) return isi;
 		return `<span class="indicator-pill ${data.selesai ? "green" : "orange"}">${frappe.utils.escape_html(value)}</span>`;
 	},
+	// The Admin's own Excel layout (excel_admin.py); Frappe's plain export stays in the menu.
+	onload: (laporan) =>
+		laporan.page.add_inner_button(__("Download Excel"), () =>
+			open_url_post("/api/method/erp_internal.excel_admin.unduh", {
+				laporan: "Order Progress",
+				filters: JSON.stringify(laporan.get_filter_values(true)),
+			})
+		),
 };

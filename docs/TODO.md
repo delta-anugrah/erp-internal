@@ -15,7 +15,7 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
 - [ ] Ask the Admin: does any supplier charge PPN; is any finished good bought; is material ordered first or only recorded when it arrives.
       Then maybe: "copy the last purchase", and order plus receipt in one step.
 - [ ] Before the release, on the server (read only): which finished goods are on a purchase order (they stay buyable, `patches/barang_jadi_tidak_dibeli.py`).
-- [ ] (2027-01-02: the manual's and the guides' pictures and the PDFs are retaken, but `adm-108` needs an unpaid sample invoice; `ringkas/`, `latihan/` and
+- [ ] (2027-01-02: the manual's and the guides' pictures and the PDFs are retaken, but `adm-108` needs an unpaid sample invoice, `op-38` shows Daily Input's old landscape print, `adm-43` and `adm-52` the old wide logo; `ringkas/`, `latihan/` and
       `latihan-lengkap/` still show the old forms, the last needs `tools/latihan_lengkap.mjs` on a training site) With the release of step 1: retake the pictures of the Sales Order, Delivery Note, Sales Invoice, Purchase Order, Purchase Receipt, Customer and Supplier forms (`adm-39` to `-42`,
       `-44`, `-48` to `-50`, `-53`, `-67`, `-68`, `-95`, `-107`, `ringkas/dn-isi`, `si-isi`, `latihan/pesanan`, `latihan-lengkap/2-*`, `penjualan-2`, `pembelian-2`, `-3`, `gudang-3`,
       `ringkas/so-isi.jpg`, `latihan-lengkap/3-14-seal-cap.png`, `panduan/gambar/penjualan-1`, `-3`), then the PDFs. On the server the first
@@ -27,7 +27,7 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
       add the seal caps LMU Putih, TSE Pink, SAS, RPE Coklat/Pink/Putih. Pola: ordinary colours in one item, Hitam/Coklat/Gold apart
       (so no pigment per colour for Pola). Old items are disabled, never deleted or merged.
 - [x] 4. (built 2027-01-02, branch `feat/cetakan`) Prints like the Admin's Excel: delivery note, invoice, Tanda Terima, PT Empat Putra Pangestu prefilled for EPP. Left: a test print on
-      their paper (EPP's looks pre-printed), and a Super Admin types the bank account in Company, Payment Text on Invoices.
+      their paper (pre-printed: the sheets hold only loose text), and a Super Admin types the bank account in Company, Payment Text on Invoices.
 - [x] 5. (built 2027-01-02, branch `feat/po-epp`: report Order Progress, "One Invoice for All"; the unit was pcs already. Left: the resin bill, until the
       Admin says who bills whom; the use in kg is in Stock Ledger, item BB-SEAL-CAP) EPP: unit always pcs, partial deliveries with what is left per PO, status Outstanding/Done computed from it (ERPNext's Hold blocks
       delivery notes, so it is not used for this), one invoice for several delivery notes, report per PO, resin use and its bill to EPP
@@ -38,7 +38,10 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
       Excel), stock card like "stok jembatan 3", finished goods and material stock apart. Units stay Lusin/Gross.
 
 Next, in this order:
-- [ ] Every print and report that has an Excel of the Admin: the same layout, positions and sizes as that sheet (Abel 2027-01-02).
+- [x] Every print and report that has an Excel of the Admin: the same layout, positions and sizes as that sheet (Abel 2027-01-02, branch
+      `feat/cetakan-sama-excel`: `kertas.py`, `excel_admin.py`, `daily_input.buku`).
+- [ ] Sheets that have no place in the app yet: "Penj & Retur" (returns, see below), "Inv Bahan" (the resin bill, see below), "Pemakaian" and
+      "Pembelian Bahan Baku", and the cards per material in "Rincian" (today: Stock Sheet with Item Group Bahan Baku).
 - [ ] Abel tries everything on the dev site, then the release: bump `__version__`, tag, deploy, the three loaders (`docs/impor.md`), the bank
       account in Company, a test print on their paper.
 - [ ] Playwright in `tools/` below 1.55.1 (Dependabot alert 1; development only, not on the server).

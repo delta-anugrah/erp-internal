@@ -1,5 +1,6 @@
 """Print helpers: Samuel's PO layout for Sales Order and Purchase Order (templates/po_samuel.html); the Admin's delivery note and
-invoice (templates/surat_faktur.html) and the receipt for a batch of invoices, Tanda Terima (templates/tanda_terima.html)."""
+invoice (templates/surat_faktur.html) and the receipt for a batch of invoices, Tanda Terima (templates/tanda_terima.html). Delivery note and invoice on the
+factory's own paper: kertas.py; surat_faktur.html is the version for plain paper."""
 
 from datetime import date
 
@@ -38,6 +39,12 @@ def tanggal_panjang(tanggal: date | str | None) -> str:
 		return ""
 	d = getdate(tanggal)
 	return f"{d.day} {BULAN[d.month - 1]} {d.year}"
+
+
+def tanggal_pendek(tanggal: date | str) -> str:
+	"""`30-Des-2026`, as on the Admin's receipt."""
+	d = getdate(tanggal)
+	return f"{d.day}-{BULAN[d.month - 1][:3]}-{d.year}"
 
 
 def angka_cetak(n: float) -> str:
@@ -103,14 +110,16 @@ def tanda_terima(faktur: str) -> str:
 	if len({(d.customer, d.company) for d in baris}) > 1:
 		frappe.throw(_("Pick invoices of one customer."))
 	baris.sort(key=lambda d: (d.posting_date, d.name))
+	tanggal = [d.posting_date for d in baris]
 	isi = [
 		{
 			"name": d.name,
 			"posting_date": d.posting_date,
 			"jumlah": d.rounded_total or d.grand_total,
-			"keterangan": nomor_pesanan(d),
+			# One merged cell for invoices of the same day: its height on the first of them, 0 on the others.
+			"sama_tanggal": 0 if i and tanggal[i - 1] == d.posting_date else tanggal.count(d.posting_date),
 		}
-		for d in baris
+		for i, d in enumerate(baris)
 	]
 	return frappe.render_template(
 		"erp_internal/templates/tanda_terima.html",
@@ -120,5 +129,6 @@ def tanda_terima(faktur: str) -> str:
 			"perusahaan": baris[0].company,
 			"pelanggan": baris[0].customer_name or baris[0].customer,
 			"salinan": SALINAN_TANDA_TERIMA,
+			"tanggal_pendek": tanggal_pendek,
 		},
 	)

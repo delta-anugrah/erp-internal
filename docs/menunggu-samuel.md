@@ -96,11 +96,11 @@ What the Excel files (November and December 2026: seal caps for one customer, ho
 
 | In the Excel | In the app now | Suggested |
 |---|---|---|
-| Delivery note and invoice share one running number; both go on what looks like pre-printed paper; a receipt ("Tanda Terima") lists several invoices handed over at once | invoice number follows the Delivery Note (since 2026-12-29), print formats Surat Jalan and Faktur, Print Tanda Terima in the Sales Invoice list (2027-01-02) | 1: done. Open: a test print on their paper, the bank account typed in Company |
+| Delivery note and invoice share one running number; both go on what looks like pre-printed paper; a receipt ("Tanda Terima") lists several invoices handed over at once | invoice number follows the Delivery Note (since 2026-12-29), print formats Surat Jalan and Faktur (only the texts, for their pre-printed paper; "Kertas Polos" formats for plain paper), Print Tanda Terima in the Sales Invoice list (2027-01-02) | 1: done. Open: a test print on their paper, the bank account typed in Company |
 | Prices differ per region (Jakarta, Tangerang, Bandung), per customer and for cash; some discounts and shipping costs | a price list per region or customer (Prices per Region) | 2: done: page Prices per Region. Open: cash price, discounts, shipping costs |
 | Returns on about a third of the household invoices, taken off the same invoice at a lower price | no return step (Samuel said no customer returns: this contradicts it) | 3: ask Samuel and the Admin, then a return step |
 | Goods move Dadap to Jembatan 3 every 2 or 3 days under a numbered note; material use is booked at that moment | Stock Entry from the "Send to Gudang Pluit" button; material use booked at Daily Input | 4: done: button "Send to Gudang Pluit"; material use stays at Daily Input |
-| Monthly sales list; for seal caps also per customer order with deliveries and invoices | reports Sales List and Order Progress | 5: done; per customer order since 2027-01-02 |
+| Monthly sales list; for seal caps also per customer order with deliveries and invoices | reports Sales List and Order Progress, each with "Download Excel" in the Admin's own layout | 5: done; per customer order since 2027-01-02 |
 | Rejects come back as material | stay in Gudang Reject | 6: a step back to material |
 | The seal cap customer supplies the resin and bills it weekly by usage (pieces x weight) | resin is bought and received like any other | 7: decide after asking whose the resin is until used |
 | Supplier bills are marked paid | Purchase Invoice is in no menu (by URL, Super Admin) | 8: ask whether the Admin tracks it here |

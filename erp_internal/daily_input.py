@@ -14,6 +14,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
+from erp_internal.planning import kapasitas
 from erp_internal.planning.doctype.production_entry.production_entry import STATUS_TERBUKA
 from erp_internal.setup import JAM_SHIFT, SHIFT_PABRIK, jam_shift
 
@@ -99,6 +100,7 @@ def _blok(wo, boleh_isi: bool) -> dict:
 		fields=["uom", "conversion_factor"],
 		order_by="conversion_factor asc",
 	)
+	isi_kemasan = sorted(kapasitas.kemasan(wo.production_item), key=lambda k: k[1])
 	terbuka = wo.status in STATUS_TERBUKA
 
 	per_tanggal: dict[date, list] = {}
@@ -143,6 +145,7 @@ def _blok(wo, boleh_isi: bool) -> dict:
 			"Item Variant Attribute", {"parent": wo.production_item, "attribute": "Warna"}, "attribute_value"
 		),
 		"kemasan": [{"uom": k.uom, "isi": flt(k.conversion_factor)} for k in kemasan],
+		"isi_kemasan": isi_kemasan,
 		"mesin": wo.erp_mesin,
 		"nomor_mesin": wo.erp_mesin and frappe.db.get_value("Workstation", wo.erp_mesin, "erp_nomor"),
 		"status": wo.status,
@@ -357,19 +360,25 @@ def save_note(work_order: str, tanggal: str, catatan: str) -> dict:
 	return _blok_order(work_order)
 
 
-# Fills read off Samuel's sheet (input-harian.jpeg); CLOSE/DONE and the machine are written in red.
+# Fills of the Admin's sheet "Laporan Hasil Harian"; the machine is written in red, CLOSE/DONE in magenta.
 WARNA_EXCEL = {
 	"no_po": "FCE4D6",
-	"kepala": "9DC3E6",
-	"total": "A9D08E",
-	"mesin": "F2CEEF",
+	"kepala": "CDD4DE",
+	"total": "C6E0B4",
+	"mesin": "DDEBF7",
 	"selesai": "FFFF00",
 }
 MERAH = "FF0000"
 FORMAT_ANGKA = "#,##0"
 FORMAT_TANGGAL = "dd-mmm-yy"
-LEBAR_KOLOM = {1: 6, 2: 13, 3: 10, 4: 14}  # No, Tanggal, Merk, Warna; the shifts, Keterangan, machine follow
-LEBAR_SHIFT, LEBAR_KETERANGAN, LEBAR_MESIN = 16, 24, 12
+LEBAR_KOLOM = {
+	1: 7.3,
+	2: 14.7,
+	3: 13,
+	4: 24.7,
+}  # No, Tanggal, Merk, Warna; the shifts, Keterangan, machine follow
+LEBAR_SHIFT, LEBAR_KETERANGAN, LEBAR_MESIN = 16.3, 27.6, 14.7
+TINGGI, TINGGI_KEPALA = 16.5, 30  # points
 LABEL_TEKNISI = ("Teknisi Pagi", "Teknisi Malam")  # Shift 1, Shift 2 (other shifts: their own name)
 TEMPLATE_CETAK = "erp_internal/templates/input_harian_cetak.html"
 
@@ -390,7 +399,17 @@ def _label_teknisi(i: int, x: dict) -> str:
 
 
 def _packing(b: dict) -> list[str]:
-	"""One text per packing UOM: "Karton of 24 Nos"."""
+	"""The two texts beside the PO as the Admin writes them, from the item's Packing rows (a bag, a sack); else one per packing UOM."""
+	if b.get("isi_kemasan"):
+		uom = (b["uom"] or "").lower()
+		return [
+			f"Isi Perkarung : {angka_teks(isi)} {uom}"
+			if nama == "Karung"
+			else f"Packing plastik isi :{angka_teks(isi)} {uom}"
+			if nama.startswith("Plastik")
+			else _("{0} of {1} {2}").format(nama, angka_teks(isi), uom)
+			for nama, isi in b["isi_kemasan"]
+		]
 	return [_("{0} of {1} {2}").format(k["uom"], angka_teks(k["isi"]), b["uom"]) for k in b["kemasan"]]
 
 
@@ -436,7 +455,12 @@ def buku(data: dict) -> Workbook:
 			if kotak:
 				sel.border = batas
 		sel = ws.cell(baris, k1, nilai)
-		sel.font = Font(bold=merah or gaya.get("tebal", False), color=MERAH if merah else None)
+		sel.font = Font(
+			name="Calibri",
+			size=11,
+			bold=merah or gaya.get("tebal", False),
+			color=gaya.get("huruf") or (MERAH if merah else None),
+		)
 		if isinstance(nilai, str):
 			sel.data_type = "s"  # typed text such as "=1+1" must stay text, never a formula
 		if format:
@@ -445,7 +469,7 @@ def buku(data: dict) -> Workbook:
 	tulis(1, 1, 2, _("Tanggal"), rata="left", tebal=True)
 	tulis(1, 3, 3, ":")
 	periode = f"{getdate(data['dari']):%d.%m.%Y} - {getdate(data['sampai']):%d.%m.%Y}"
-	tulis(1, 4, 4, periode, rata="left", bungkus=False)
+	tulis(1, 4, 4, periode, rata="left", bungkus=False, tebal=True)
 	for i, x in enumerate(data["shift"]):
 		tulis(2 + i, 1, 2, _label_teknisi(i, x), rata="left", tebal=True)
 		tulis(2 + i, 3, 3, ":")
@@ -455,12 +479,12 @@ def buku(data: dict) -> Workbook:
 
 	baris = 3 + n + 1  # one blank row after the header rows
 	for b in data["blok"]:
-		tulis(baris, 1, 3, f"{_('No.Po.')} {b['po_no']}", warna=WARNA_EXCEL["no_po"], rata="left", tebal=True)
+		tulis(baris, 1, 3, f"{_('No.Po.')} {b['po_no']}", warna=WARNA_EXCEL["no_po"], tebal=True)
 		baris += 1
 		packing = _packing(b)
-		tulis(baris, 1, 2, f"{_('PO')} : {angka_teks(b['qty'])} {b['uom']}", rata="left", tebal=True)
-		tulis(baris, 3, 4 + n // 2, f"{_('Packing')}: {packing[0]}" if packing else None, tebal=True)
-		tulis(baris, 5 + n // 2, k_ket, " · ".join(packing[1:]) or None, rata="right", tebal=True)
+		tulis(baris, 1, 3, f"{_('PO')} : {angka_teks(b['qty'])} {b['uom']}", rata="left", tebal=True)
+		tulis(baris, 4, 5, packing[0] if packing else None, tebal=True)
+		tulis(baris, 6, k_ket, " · ".join(packing[1:]) or None, rata="right", tebal=True)
 		baris += 1
 		kepala = [
 			_("No", context="Daily Input"),
@@ -472,9 +496,17 @@ def buku(data: dict) -> Workbook:
 		]
 		for k, teks in enumerate(kepala, 1):
 			tulis(baris, k, k, teks, warna=WARNA_EXCEL["kepala"], kotak=True, tebal=True)
-		ws.row_dimensions[baris].height = 32
+		ws.row_dimensions[baris].height = TINGGI_KEPALA
 		if b["selesai"]:
-			tulis(baris, k_mesin, k_mesin, _("CLOSE/DONE"), warna=WARNA_EXCEL["selesai"], merah=True)
+			tulis(
+				baris,
+				k_mesin,
+				k_mesin,
+				_("CLOSE/DONE"),
+				warna=WARNA_EXCEL["selesai"],
+				tebal=True,
+				huruf="FF00FF",
+			)
 		baris += 1
 		awal = baris
 		for i, r in enumerate(b["baris"], 1):
@@ -517,7 +549,23 @@ def buku(data: dict) -> Workbook:
 		sel.data_type = "s"
 		sel.font = Font(bold=True, color=MERAH)
 		sel.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+		# What is left of the order, beside the machine.
+		tulis(awal, k_mesin + 1, k_mesin + 1, "sisa", warna=WARNA_EXCEL["selesai"], tebal=True)
+		sisa = max(b["qty"] - b["total"]["semua"], 0)
+		tulis(
+			awal + 1,
+			k_mesin + 1,
+			k_mesin + 1,
+			sisa,
+			warna=WARNA_EXCEL["selesai"],
+			format=FORMAT_ANGKA,
+			tebal=True,
+		)
 		baris += 2  # a blank row between blocks
+	for r in range(1, baris):
+		if not ws.row_dimensions[r].height:
+			ws.row_dimensions[r].height = TINGGI
+	ws.page_setup.scale = 75
 	return wb
 
 

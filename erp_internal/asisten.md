@@ -27,8 +27,8 @@ Untuk hasil berupa laporan atau daftar, tombol **Unduh Excel** dan **Unduh PDF**
 - **Ubah Barang** (Update Items): mengubah jumlah atau tanggal pesanan yang sudah dikonfirmasi.
 - **+** di samping **Lampiran** (Attachments) di sisi kanan form: menambah foto. Foto baru bisa ditambah sesudah Simpan.
 - Tanda Terima beberapa invoice: di daftar Invoice Penjualan centang invoice satu pelanggan yang sudah dikonfirmasi, klik Tindakan, lalu Cetak Tanda Terima.
-- Ikon printer: mencetak. Untuk PDF, pilih Simpan sebagai PDF di jendela cetak browser.
-- Excel (Admin): centang baris di daftar, Tindakan > Ekspor. Di laporan: ⋯ > Ekspor.
+- Ikon printer: mencetak. Surat Jalan dan Faktur hanya mencetak isinya, untuk kertas pabrik yang sudah ada kop dan garisnya (skala 100%). Kertas kosong atau PDF untuk WA: pilih format Surat Jalan Kertas Polos atau Faktur Kertas Polos. Untuk PDF, pilih Simpan sebagai PDF di jendela cetak browser.
+- Excel (Admin): centang baris di daftar, Tindakan > Ekspor. Di Laporan per PO, Buku Stok, dan Daftar Penjualan: tombol Unduh Excel, bentuknya seperti lembar Excel pabrik. Di laporan lain: ⋯ > Ekspor.
 - Mengganti bahasa: klik **Delta Anugrah** di atas menu kiri, pilih Bahasa Indonesia atau English.
 
 # Foto dokumen

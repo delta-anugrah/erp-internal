@@ -1,6 +1,7 @@
 """The factory's sales and purchasing flow: order first, PPN templates, stock without journal entries."""
 
 import frappe
+from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
 from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
 from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
 from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_invoice
@@ -8,6 +9,7 @@ from frappe.model.mapper import map_docs
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, getdate, today
 
+from erp_internal import excel_admin
 from erp_internal.setup import PAJAK, PENGATURAN_ALUR, TARIF_PPN, TEMPLATE_PAJAK, gudang
 from erp_internal.tests.utils import (
 	buat_barang,
@@ -139,6 +141,43 @@ class TestAlurJualBeli(IntegrationTestCase):
 		self.assertEqual(baris[-1]["amount"], sum(r["amount"] for r in baris[:-1]))
 		self.assertEqual(execute({**f, "dari": "2020-01-01", "sampai": "2020-01-31"})[1], [])
 		self.assertRaises(frappe.ValidationError, execute, {**f, "dari": today(), "sampai": "2020-01-31"})
+
+	def test_excel_penjualan(self):
+		# One payment for two invoices is one cell beside both, as in the Admin's sheet "Pejualan".
+		stok_awal(self.pabrik, self.ember, 500, "Gudang Barang Jadi")
+		faktur = []
+		for qty in (10, 20, 5):
+			si = make_sales_invoice(self.surat_jalan(self.pesanan_jual(qty, 10000)).name).insert()
+			si.submit()
+			faktur.append(si)
+		pe = get_payment_entry("Sales Invoice", faktur[0].name)
+		pe.append(
+			"references",
+			{
+				"reference_doctype": "Sales Invoice",
+				"reference_name": faktur[1].name,
+				"allocated_amount": 200000,
+			},
+		)
+		pe.paid_amount = pe.received_amount = 300000
+		pe.reference_no, pe.reference_date = "1", today()
+		pe.insert()
+		lampirkan("Payment Entry", pe.name)
+		pe.submit()
+		f = frappe._dict(company=self.pabrik, dari=today(), sampai=today(), customer=self.pelanggan)
+		ws = excel_admin.penjualan(f).active
+		lebar = [d.width for _k, d in sorted(ws.column_dimensions.items())]
+		self.assertEqual(lebar, excel_admin.LEBAR_JUAL)
+		self.assertEqual(ws.row_dimensions[3].height, 27.75)
+		judul = [ws.cell(5, k).value for k in (1, 2, 7, 8)]
+		self.assertEqual(judul, ["Tgl", "Fkt/Sj", "Nett Tagihan", "Bayar"])
+		baris = {ws.cell(b, 2).value: b for b in range(7, ws.max_row + 1)}
+		a, b, c = (baris[si.name] for si in faktur)
+		self.assertEqual(b, a + 1)
+		self.assertEqual((ws.cell(a, 10).value, ws.cell(c, 10).value), (300000, None))
+		self.assertIn(f"J{a}:J{b}", {str(r) for r in ws.merged_cells.ranges})
+		self.assertEqual([ws.cell(a, k).value for k in (4, 5, 7)], [10000, 10, 100000])
+		self.assertTrue(ws.cell(a, 2).alignment.shrink_to_fit)  # a long number stays whole in a narrow column
 
 	def test_laporan_per_po(self):
 		from erp_internal.planning.report.order_progress.order_progress import execute

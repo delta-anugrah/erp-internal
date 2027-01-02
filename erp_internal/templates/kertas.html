@@ -1,0 +1,17 @@
+{#- Loose texts at fixed millimetres for the factory's pre-printed paper (`erp_internal/kertas.py`). Record values are escaped one by one:
+	Frappe's Jinja has autoescape off. -#}
+{%- set k = halaman_kertas(doc) -%}
+<style>
+	@page { margin: 0; {% if k.ukuran %}size: {{ k.ukuran }};{% endif %} }
+	.print-format { margin-top: 0mm; margin-bottom: 0mm; margin-left: 0mm; margin-right: 0mm; }
+	.print-format-gutter .print-format { padding: 0 !important; width: 210mm; max-width: none; min-height: 0; }
+	@media print { .print-format-gutter .print-format { margin: 0 !important; } }
+	.kertas { position: relative; width: 210mm; height: {{ k.tinggi }}mm; overflow: hidden; color: #000; font-family: {{ k.huruf }}; font-weight: {{ k.tebal }}; }
+	.kertas + .kertas { page-break-before: always; }
+	.kertas div { position: absolute; width: 200mm; height: 10mm; line-height: 10mm; white-space: pre; }
+</style>
+{% for lembar in k.lembar %}
+<div class="kertas">
+	{%- for t in lembar %}<div style="left:{{ t.x }}mm;top:{{ t.y }}mm;font-size:{{ t.pt }}pt;text-align:{{ t.rata }}">{{ t.teks | e }}</div>{% endfor -%}
+</div>
+{% endfor %}

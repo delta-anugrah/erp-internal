@@ -53,4 +53,12 @@ frappe.query_reports["Stock Sheet"] = {
 		const isi = asli(aman, row, column, data);
 		return /^s\d+$/.test(column.fieldname) ? `<b>${isi}</b>` : isi;
 	},
+	// The Admin's own Excel layout (excel_admin.py); Frappe's plain export stays in the menu.
+	onload: (laporan) =>
+		laporan.page.add_inner_button(__("Download Excel"), () =>
+			open_url_post("/api/method/erp_internal.excel_admin.unduh", {
+				laporan: "Stock Sheet",
+				filters: JSON.stringify(laporan.get_filter_values(true)),
+			})
+		),
 };

@@ -1,12 +1,12 @@
 // Browser check of the Admin's prints: delivery note, invoice and the receipt for ticked invoices (Tanda Terima); also one
-// invoice for ticked delivery notes the report per PO and the stock sheet.
+// invoice for ticked delivery notes, the report per PO, the stock sheet and the three reports' Excel files.
 //
 //   ERP_SANDI=<password> node tools/cetakan.mjs    # ERP_URL defaults to http://erp.localhost:8002; under a minute
 //
 // Needs Samuel's data (master.muat) and two confirmed invoices of one sample customer (contoh.buat_contoh). It makes two draft
 // delivery notes and two draft invoices and deletes them. Look at tools/hasil/cetakan-*.png.
 
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -64,6 +64,30 @@ async function cetak(doctype, nama, format, gambar, kata) {
 	await page.screenshot({ path: join(HASIL, `cetakan-${gambar}.png`), fullPage: true });
 }
 
+// Where a text stands on the paper: its left edge, middle or right edge by its alignment, and its middle from the top.
+async function kertas(doctype, nama, gambar, letak) {
+	const format = doctype === "Sales Invoice" ? "Faktur" : "Surat Jalan";
+	await page.goto(`${URL}/printview?doctype=${encodeURIComponent(doctype)}&name=${encodeURIComponent(nama)}&format=${encodeURIComponent(format)}&no_letterhead=1`);
+	await page.locator(".kertas").first().waitFor();
+	await page.emulateMedia({ media: "print" });
+	const ada = await page.evaluate(() => {
+		const mm = 25.4 / 96;
+		return [...document.querySelectorAll(".kertas div")].map((d) => {
+			const r = document.createRange();
+			r.selectNodeContents(d);
+			const k = r.getBoundingClientRect();
+			const x = { left: k.left, center: (k.left + k.right) / 2, right: k.right }[d.style.textAlign];
+			return [d.textContent, x * mm, ((k.top + k.bottom) / 2) * mm];
+		});
+	});
+	for (const [teks, [x, y]] of Object.entries(letak)) {
+		const t = ada.filter((a) => a[0] === teks);
+		cek(t.some((a) => Math.abs(a[1] - x) < 0.5 && Math.abs(a[2] - y) < 0.5), `${gambar}: "${teks}" is at ${JSON.stringify(t)}, not ${x}, ${y} mm`);
+	}
+	await page.pdf({ path: join(HASIL, `cetakan-${gambar}.pdf`), preferCSSPageSize: true });
+	await page.emulateMedia({ media: "screen" });
+}
+
 try {
 	const pola = [
 		{ item_code: "GAYUNG-LUMBA-SPR-CMP", qty: 10, uom: "Ball", rate: 410000 },
@@ -72,11 +96,18 @@ try {
 		{ item_code: "EMBER-VINCENT-3G-SPR-CMP", qty: 6, uom: "Lusin", rate: 100500 },
 	];
 	const seal = [{ item_code: "SEAL-CAP-GJP-HJU", qty: 300000, uom: "Pcs", rate: 23 }];
-	const kirim = (customer, items) => dok({ doctype: "Delivery Note", customer, set_warehouse: gudang, items: items.map((i) => ({ ...i, warehouse: gudang })) });
-	await cetak("Delivery Note", await kirim(TOKO, pola), "Surat Jalan", "surat-pola", ["SURAT JALAN", "10 BALL", "@ 20 LUSIN", "200 LUSIN", "@ 3 GROSS", "12 GROSS", "120 LUSIN", "6 LUSIN"]);
-	await cetak("Delivery Note", await kirim(EPP, seal), "Surat Jalan", "surat-epp", ["300.000 PCS", "Seal Cap GJP Hijau", "Sunter Jaya", "Jakarta Utara"]);
-	await cetak("Sales Invoice", await dok({ doctype: "Sales Invoice", customer: TOKO, items: pola }), "Faktur", "faktur-pola", ["FAKTUR", "410.000", "4.100.000", "Rupiah"]);
-	await cetak("Sales Invoice", await dok({ doctype: "Sales Invoice", customer: EPP, items: seal }), "Faktur", "faktur-epp", ["6.900.000", "Enam Juta Sembilan Ratus Ribu Rupiah"]);
+	const kirim = (customer, items, lain) => dok({ doctype: "Delivery Note", customer, ...lain, set_warehouse: gudang, items: items.map((i) => ({ ...i, warehouse: gudang })) });
+	const suratPola = await kirim(TOKO, pola);
+	const suratEpp = await kirim(EPP, seal, { po_no: "062-GJP/EPP/DA/2026-12" });
+	const fakturPola = await dok({ doctype: "Sales Invoice", customer: TOKO, items: pola });
+	const fakturEpp = await dok({ doctype: "Sales Invoice", customer: EPP, items: seal, po_no: "062-GJP/EPP/DA/2026-12" });
+	// On the factory's own paper: each text at the millimetres of the Admin's Excel (kertas.py).
+	await kertas("Delivery Note", suratEpp, "surat-epp", { "300.000": [32.7, 64.55], "Seal Cap GJP ( Hijau )": [53.7, 64.55], "PO. NO. 062-GJP/EPP/DA/2026-12": [128.7, 102.65] });
+	await kertas("Sales Invoice", fakturEpp, "faktur-epp", { "Seal Cap GJP ( Hijau )": [46.3, 93.05], "Total Harga Jual": [111.6, 192], "Enam Juta Sembilan Ratus Ribu Rupiah": [42.1, 236.45] });
+	await kertas("Delivery Note", suratPola, "surat-pola", { "@": [129.95, 70.55], "20": [142.7, 70.55], "200": [167.25, 70.55] });
+	await kertas("Sales Invoice", fakturPola, "faktur-pola", { "200": [8.5, 58.3], "4.100.000": [200.1, 57.55] });
+	await cetak("Delivery Note", suratPola, "Surat Jalan Kertas Polos", "surat-polos", ["SURAT JALAN", "10 BALL", "@ 20 LUSIN", "200 LUSIN", "@ 3 GROSS", "12 GROSS", "120 LUSIN", "6 LUSIN"]);
+	await cetak("Sales Invoice", fakturEpp, "Faktur Kertas Polos", "faktur-polos", ["FAKTUR", "6.900.000", "Enam Juta Sembilan Ratus Ribu Rupiah"]);
 
 	for (const [doctype, format] of [["Sales Order", "PO Samuel"], ["Purchase Order", "PO Samuel Beli"]]) {
 		const [d] = await panggil("frappe.client.get_list", { doctype, fields: ["name"], limit_page_length: 1 });
@@ -96,12 +127,14 @@ try {
 	await page.locator(".actions-btn-group button").first().click();
 	const buka = context.waitForEvent("page");
 	await page.getByText(/^(Cetak|Print) Tanda Terima$/).last().click();
-	const kertas = await buka;
-	await kertas.locator("h1").nth(1).waitFor();
-	const teks = await kertas.locator("body").innerText();
+	const halamanTerima = await buka;
+	await halamanTerima.locator("h1").nth(1).waitFor();
+	const teks = await halamanTerima.locator("body").innerText();
 	cek((teks.match(/TANDA TERIMA/g) || []).length === 2, "the receipt is not printed twice on the page");
+	const kolom = await halamanTerima.locator("thead").first().locator("th").evaluateAll((s) => s.map((e) => (e.getBoundingClientRect().left * 25.4) / 96));
+	cek(kolom.every((x, i) => Math.abs(x - [12.7, 20.8, 56.7, 94.5, 130.6][i]) < 0.5), `receipt columns at ${kolom} mm`);
 	cek(teks.includes(TOKO) && teks.includes("Grand Total"), `receipt text: ${teks.slice(0, 300)}`);
-	await kertas.screenshot({ path: join(HASIL, "cetakan-tanda-terima.png"), fullPage: true });
+	await halamanTerima.pdf({ path: join(HASIL, "cetakan-tanda-terima.pdf"), preferCSSPageSize: true });
 
 	// Delivery notes ticked in the list: one draft invoice for all (not saved), then the report per PO.
 	const surat = await panggil("frappe.client.get_list", { doctype: "Delivery Note", filters: { docstatus: 1, status: "To Bill", is_return: 0 }, fields: ["name", "customer"], limit_page_length: 0 });
@@ -132,6 +165,19 @@ try {
 	const buku = await page.locator(".datatable").first().innerText();
 	for (const k of [/Stok Awal Gudang Barang Jadi|Opening Stock Gudang Barang Jadi/, /Masuk|Goods In/, /Sisa|Left/]) cek(k.test(buku), `stock sheet: no ${k} in ${buku.slice(0, 400)}`);
 	await page.screenshot({ path: join(HASIL, "cetakan-buku-stok.png") });
+	// Download Excel: the report's own file, a real workbook, for the filters on screen.
+	for (const [shell, laporan] of [["selling", "Order Progress"], ["selling", "Sales List"], ["stock", "Stock Sheet"]]) {
+		const saring = laporan === "Stock Sheet" ? `&gudang=${encodeURIComponent(gudang)}` : "";
+		await page.goto(`${URL}/desk/${shell}/query-report/${laporan}?dari=2026-01-01${saring}`);
+		await page.locator(".dt-row-1 .dt-cell").first().waitFor();
+		const tunggu = page.waitForEvent("download", { timeout: 20000 });
+		await page.getByRole("button", { name: /^(Unduh Excel|Download Excel)$/ }).click();
+		const berkas = await tunggu;
+		const ke = join(HASIL, `cetakan-${laporan.toLowerCase().replace(" ", "-")}.xlsx`);
+		await berkas.saveAs(ke);
+		const isi = readFileSync(ke);
+		cek(berkas.suggestedFilename().includes("2026-01-01") && isi.subarray(0, 2).toString() === "PK", `${laporan}: ${berkas.suggestedFilename()} is no workbook`);
+	}
 	// A name that holds HTML stays text in a cell, in the three reports that show names.
 	const html = await page.evaluate(async () => {
 		const jahat = "<img src=x onerror=window.kena=1>";

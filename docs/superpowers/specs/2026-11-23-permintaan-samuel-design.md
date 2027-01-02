@@ -250,7 +250,7 @@ No  Tanggal    Merk  Warna    Shift 1        Shift 2        Keterangan
 - **Print and Excel** (goal 6): the chosen week's blocks, in the same layout. Print opens the page's blocks as a
   printable page (A4 landscape) and the browser's print; Excel downloads an `.xlsx` with his sheet's header rows,
   colours (blue column header, green TOTAL, pink machine cell, yellow CLOSE/DONE) and number format, one sheet,
-  blocks one under another.
+  blocks one under another. (2027-01-02: A4 portrait, widths and colours of the Admin's "Laporan Hasil Harian"; see `daily_input.WARNA_EXCEL`.)
 
 ### 5. Monthly expenses
 

@@ -2,6 +2,16 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2027-01-02, prints and Excel files the same as the Admin's sheets
+
+- **Branch `feat/cetakan-sama-excel`** (Abel: "sama persis"). Surat Jalan and Faktur print only loose texts at the measured places, for pre-printed
+  paper (`kertas.py`; four layouts, EPP and Pola); the titled layouts stay as "... Kertas Polos". Tanda Terima and Daily Input's print and file follow
+  their sheets. New `excel_admin.py`: "Download Excel" on Order Progress, Stock Sheet and Sales List.
+- Places come from LibreOffice's rendering of his files, not from a printer: a test print on their paper is still needed.
+- Tests: `test_cetak` 11, `test_excel_admin` 3, `test_alur_jual_beli` 11, `test_input_harian` 30, `test_stock_sheet` 4, `test_bahasa` 11, `test_lini` 13, `test_peran` 8,
+  `test_tampilan` 32 OK; browser: `cetakan` 43, `beranda` 227, `admin_mudah` 247, `cek_layar` 3 users OK. The whole server suite runs in CI.
+- PR #38 merged. Next: Abel tries everything, then the release.
+
 ## 2027-01-02, pictures and PDFs
 
 - **Pictures and PDFs retaken, in part** (branch `docs/gambar-manual`): 139 of 140 listed pictures plus two new ones, 12 guide pictures, six PDFs. The manual's pictures and

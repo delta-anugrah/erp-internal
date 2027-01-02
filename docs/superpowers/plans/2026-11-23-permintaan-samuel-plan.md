@@ -659,7 +659,8 @@ the savepoint and re-raise. A cell whose value and note are unchanged writes not
 **Interfaces:**
 - Consumes: Task 6's `get_data` dict.
 - Produces: `WARNA_EXCEL = {"no_po": "FCE4D6", "kepala": "9DC3E6", "total": "A9D08E", "mesin": "F2CEEF", "selesai":
-  "FFFF00"}` (fills read off `input-harian.jpeg`; CLOSE/DONE text red `FF0000`, machine text red);
+  "FFFF00"}` (fills read off `input-harian.jpeg`; CLOSE/DONE text red `FF0000`, machine text red;
+  2027-01-02: A4 portrait, widths and colours of the Admin's "Laporan Hasil Harian"; see `daily_input.WARNA_EXCEL`.);
   `buku(data: dict) -> openpyxl.Workbook`; `export_excel(dari: str, sampai: str) -> None` (whitelisted; sets
   `frappe.response` filename `input-harian-<dari>-<sampai>.xlsx`, `filecontent`, `type` "binary");
   `print_html(dari: str, sampai: str) -> str` (whitelisted).

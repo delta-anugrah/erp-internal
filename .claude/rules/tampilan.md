@@ -225,3 +225,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   `get_assignable_masters` for Salary Structure (Payroll, locked), which raised a Permission Error popup:
   `hooks.override_whitelisted_methods` routes it to `tampilan.master_karyawan` (same filters, an unreadable master is
   False; `test_master_karyawan`). `test_modul_mati`; `cek_layar` checks the boot, the menu, `/desk/lead`, `/api/resource/Lead` and `/api/resource/Expense Claim` (403), and Attendance still 200 where the profile has HR.
+- Prints: Frappe stretches an image in a table cell to 100% (`.print-format td img`), so a logo there needs `width: auto !important` (2027-01-02: it
+  printed 2.3 times too wide; `cetakan.mjs` measures it). A report `.js` with its own formatter escapes the value itself: names are HTML to the datatable.
+- Where the Admin has an Excel for a print or report, ours has the same columns, places, sizes and colours (Abel 2027-01-02, "sama persis"): measure his
+  file, never guess; `kertas.py`, `excel_admin.py`, `daily_input.buku`.

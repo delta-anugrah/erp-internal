@@ -1,42 +1,52 @@
+{#- The Admin's sheet "Tanda Terima" (Tutup Tabung Gas.xlsx), at the sizes it prints (measured 2027-01-02): two copies on an A4 page,
+	at least five lines each. Values are escaped one by one. -#}
+{%- set kosong = [5 - faktur | length, 0] | max -%}
 <!doctype html>
 <html lang="id">
 <head>
 	<meta charset="utf-8">
 	<title>Tanda Terima {{ pelanggan | e }}</title>
 	<style>
-		@page { size: A4 portrait; margin: 12mm; }
-		body { font: 14px/1.4 Arial, Helvetica, sans-serif; color: #000; margin: 0; }
-		.lembar { min-height: 125mm; break-inside: avoid; }
-		.lembar + .lembar { border-top: 1px dashed #888; padding-top: 8mm; }
-		h1 { font-size: 20px; text-align: center; margin: 0 0 12px; }
-		table { border-collapse: collapse; width: 100%; margin-top: 10px; }
-		th, td { border: 1px solid #000; padding: 5px 8px; text-align: left; }
-		.kanan { text-align: right; white-space: nowrap; }
-		.ttd td { border: 0; width: 50%; height: 80px; vertical-align: top; }
+		@page { size: A4 portrait; margin: 0; }
+		body { font: 9.79pt/4.95mm Arial, "Liberation Sans", Helvetica, sans-serif; color: #000; margin: 0; }
+		.lembar { position: relative; box-sizing: border-box; width: 210mm; min-height: 134.9mm; padding: 9mm 0 0 12.7mm; break-inside: avoid; }
+		h1 { font-size: inherit; line-height: 4.95mm; text-align: center; width: 191.6mm; margin: 0 0 4.95mm; }
+		.vendor { padding-left: 0.5mm; height: 9.65mm; font-weight: 700; white-space: pre; }
+		table { border-collapse: collapse; table-layout: fixed; width: 191.6mm; }
+		th, td { border: 0.25mm solid #000; padding: 0 0.6mm; height: 4.95mm; box-sizing: border-box; text-align: center; white-space: nowrap; }
+		thead th { border-bottom-width: 0.5mm; }
+		.rp { display: flex; justify-content: space-between; padding-right: 1.2mm; }
+		.ttd { position: relative; height: 9.9mm; margin-top: 4.95mm; }
+		.ttd span { position: absolute; white-space: pre; }
 	</style>
 </head>
 <body>
 	{% for _salinan in range(salinan) %}
 	<div class="lembar">
 		<h1>TANDA TERIMA</h1>
-		<div>Nama Supplier (Vendor): <b>{{ perusahaan | e }}</b></div>
-		<div>Kepada: <b>{{ pelanggan | e }}</b></div>
+		<div class="vendor">NAMA SUPPLIER ( VENDOR )     : {{ perusahaan | upper | replace("PT ", "PT. ", 1) | e }}</div>
 		<table>
-			<tr><th>No.</th><th>Tanggal</th><th>No Faktur</th><th>Jumlah</th><th>Keterangan</th></tr>
-			{% for f in faktur %}
-			<tr>
-				<td>{{ loop.index }}.</td>
-				<td>{{ tanggal_panjang(f.posting_date) | e }}</td>
-				<td>{{ f.name | e }}</td>
-				<td class="kanan">{{ angka_cetak(f.jumlah) | e }}</td>
-				<td>{{ f.keterangan | e }}</td>
-			</tr>
-			{% endfor %}
-			<tr><td colspan="3" class="kanan"><b>Grand Total</b></td><td class="kanan"><b>{{ angka_cetak(total) | e }}</b></td><td></td></tr>
+			<colgroup><col style="width:8.1mm"><col style="width:35.9mm"><col style="width:37.8mm"><col style="width:36.1mm"><col style="width:73.7mm"></colgroup>
+			<thead><tr><th>No.</th><th>Tanggal</th><th>No Faktur</th><th>Jumlah</th><th>Keterangan</th></tr></thead>
+			<tbody>
+				{% for f in faktur %}
+				<tr>
+					<td>{{ loop.index }}.</td>
+					{% if f.sama_tanggal %}<td rowspan="{{ f.sama_tanggal }}">{{ tanggal_pendek(f.posting_date) | e }}</td>{% endif %}
+					<td>{{ f.name | e }}</td>
+					<td><div class="rp"><span>Rp</span><span>{{ angka_cetak(f.jumlah) | e }}</span></div></td>
+					{% if loop.first %}<td rowspan="{{ faktur | length }}">{{ pelanggan | e }}</td>{% endif %}
+				</tr>
+				{% endfor %}
+				{% for _baris in range(kosong) %}<tr><td></td><td></td><td></td><td></td><td></td></tr>{% endfor %}
+				<tr><td></td><td></td><th>Grand Total</th><th><div class="rp"><span>Rp</span><span>{{ angka_cetak(total) | e }}</span></div></th><td></td></tr>
+			</tbody>
 		</table>
-		<table class="ttd">
-			<tr><td>Ditransfer Tanggal:</td><td>Jakarta,<br>Diterima Oleh:</td></tr>
-		</table>
+		<div class="ttd">
+			<span style="left:82.1mm;top:0">Jakarta,</span>
+			<span style="left:8.4mm;top:4.95mm">Ditransfer Tanggal :</span>
+			<span style="left:82.1mm;top:4.95mm">Diterima Oleh :</span>
+		</div>
 	</div>
 	{% endfor %}
 </body>
