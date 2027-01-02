@@ -1,5 +1,5 @@
 {
-	"catatan": "Merk Segel Gas PT. Empat Putra Pangestu (Samuel, WhatsApp 2026-11-24 15:09, seal-cap-epp.png). Harga per pcs ikut mesin: erp_internal/seal_cap.py HARGA_MESIN. Pigmen 350.000/kg.",
+	"catatan": "Merk Segel Gas PT. Empat Putra Pangestu (Samuel, WhatsApp 2026-11-24 15:09, seal-cap-epp.png). Harga per pcs ikut mesin: erp_internal/seal_cap.py HARGA_MESIN. Pigmen 350.000/kg. Enam baris terakhir dari Excel Admin Tutup Tabung Gas (PO dan Laporan Hasil Harian Desember 2026).",
 	"pelanggan": "PT. Empat Putra Pangestu",
 	"harga_pigmen_kg": 350000,
 	"karung": "Karung",
@@ -37,6 +37,12 @@
 		{"merk": "CN", "warna": "Neutral", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000},
 		{"merk": "GIL", "warna": "Coklat", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000},
 		{"merk": "PWP", "warna": "Biru", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000},
-		{"merk": "SKI", "warna": "Biru", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000}
+		{"merk": "SKI", "warna": "Biru", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000},
+		{"merk": "RPE", "warna": "Coklat", "plastik": "Plastik 30x45", "isi_plastik": 560, "per_karung": 19600},
+		{"merk": "RPE", "warna": "Pink", "plastik": "Plastik 30x45", "isi_plastik": 560, "per_karung": 19600},
+		{"merk": "RPE", "warna": "Putih", "plastik": "Plastik 30x45", "isi_plastik": 560, "per_karung": 19600},
+		{"merk": "LMU", "warna": "Putih", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000},
+		{"merk": "TSE", "warna": "Pink", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000},
+		{"merk": "SAS", "warna": "Hijau", "plastik": "Plastik 35x50", "isi_plastik": 1000, "per_karung": 20000}
 	]
 }

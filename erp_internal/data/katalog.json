@@ -34,7 +34,9 @@
       {"type": "Super", "colors": ["Hijau", "Merah", "Biru"], "price_per_lusin": 124550, "price_per_ball": 498200, "packaging": "Perball (isi 4 lusin)"}]},
     {"name": "Piring Rotan", "dimensions": {"T": 30, "Q": 240}, "variants": [
       {"type": "DX", "colors": ["Gold"], "price_per_lusin": 24500, "price_per_dus": 490000, "packaging": "per Dus (isi 20 lusin)"},
-      {"type": "Super & Dx warna", "colors": ["Merah", "Biru", "Coklat", "Hijau"], "price_per_lusin": 14250, "price_per_dus": 285000, "packaging": "per Dus (isi 20 lusin)"}]},
+      {"type": "Super", "colors": ["Merah", "Biru", "Hijau"], "price_per_lusin": 14250, "price_per_dus": 285000, "packaging": "per Dus (isi 20 lusin)"},
+      {"type": "Super", "colors": ["Coklat"], "price_per_lusin": 14250, "price_per_dus": 285000, "packaging": "per Dus (isi 20 lusin)"},
+      {"type": "DX", "colors": ["Merah", "Biru", "Hijau"], "packaging": "per Dus (isi 20 lusin)"}]},
     {"name": "Toples (UK: 1 1/2 KG)", "dimensions": {"T": 60, "Q": 140}, "variants": [
       {"type": "Bening", "colors": ["Bening Transparan"], "price_per_lusin": 35000, "packaging": "Per Ikat (6 lusin)"}]},
     {"name": "Garpu Makan", "dimensions": {}, "variants": [

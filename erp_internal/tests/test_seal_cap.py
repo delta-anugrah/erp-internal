@@ -72,7 +72,7 @@ class TestSealCap(IntegrationTestCase):
 		return so
 
 	def test_varian(self):
-		self.assertEqual(frappe.db.count("Item", {"variant_of": seal_cap.TEMPLATE}), 17)
+		self.assertEqual(frappe.db.count("Item", {"variant_of": seal_cap.TEMPLATE}), 23)
 		self.assertEqual(
 			frappe.db.get_value("Item", seal_cap.TEMPLATE, ["item_name", "stock_uom"]), ("Seal Cap", "Pcs")
 		)

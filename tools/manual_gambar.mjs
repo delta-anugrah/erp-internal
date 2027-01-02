@@ -910,7 +910,7 @@ const RESEP = {
 		ke: async (h) => {
 			await h.baru("Sales Order", { customer: "Toko Contoh Sejahtera", delivery_date: iso(14) }, "items", [
 				{ item_code: "CTH-GAYUNG", qty: 500 },
-				{ item_code: "GAYUNG-LUMBA-SFT-ORG", qty: 100 }, // no price in any list
+				{ item_code: "GAYUNG-LUMBA-SFT-CMP", qty: 100 }, // no price in any list
 			]);
 			await tidur(2000);
 		},

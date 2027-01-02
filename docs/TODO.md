@@ -22,7 +22,7 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
       Give the sample supplier an address first, or the orange address note is in the purchase pictures.
 - [x] 2. (built 2027-01-02, branch `feat/dua-lini`, not released; spec `docs/superpowers/specs/2027-01-02-dua-lini-design.md`, whose "Decisions to check" wait on Abel) The line itself: every item belongs to EPP or Pola Plastik, documents take it from their items, a Sales Order, Delivery Note or Sales Invoice never mixes both (purchases and stock entries may).
       Beranda opens with two cards; menu, lists, stock and reports then show that line only. Largest step; 3 to 6 build on it.
-- [ ] 3. Items: fill the packing from the table (34 products); Piring Rotan becomes 4 items (Super Warna, Super Coklat, DX Warna, DX Gold);
+- [x] 3. (built 2027-01-02, branch `feat/data-barang`; on the server only after the three loaders are run again, `docs/impor.md`) Items: fill the packing from the table (34 products); Piring Rotan becomes 4 items (Super Warna, Super Coklat, DX Warna, DX Gold);
       add the seal caps LMU Putih, TSE Pink, SAS, RPE Coklat/Pink/Putih. Pola: ordinary colours in one item, Hitam/Coklat/Gold apart
       (so no pigment per colour for Pola). Old items are disabled, never deleted or merged.
 - [ ] 4. Prints like the Admin's Excel: delivery note, invoice, Tanda Terima, PT Empat Putra Pangestu prefilled for EPP. Then a test print on
@@ -38,6 +38,9 @@ Waiting on Abel:
       Readiness was Samuel's request: tell him first.
 
 Waiting on the Admin (each holds up only what it names):
+- [ ] Packing that differs between his table and the price list, left as the price list has it: Baskom 303 Super (dus of 3 gross, list: ball of 18 lusin),
+      Toples 1½ kg (7 lusin, list: 10), Sendok JSW (120 packs a dus, list: 250). And the price of Piring Rotan DX warna: 14.250 (list) or 19.750 (his invoices)?
+- [ ] Which box or plastic bag a ball or dus uses, and its price: until then the packing cost of Pola Plastik is not counted (Missing Data).
 - [ ] Machine numbers of the codes M1G, M1H, M1U, M2U: seal cap price by machine (M1G 24, the others 23 in 13 of 13 December POs; the app
       knows two seal cap machines).
 - [ ] EPP's PO number in January 2027: does it go on (069, 070) or start again at 001?

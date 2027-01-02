@@ -238,9 +238,9 @@ Yang dibuat (dijalankan dua kali = sama saja, `ditulis` 0):
 
 | Apa | Isi |
 |---|---|
-| Tipe dan barang baru | yang dijual di Excel tapi tidak ada di daftar harga (`produk_baru`): Gayung Lumba Soft, Gayung Bajigur DX Soft, Gantungan Folding Soft, Gantungan Dinda Hitam, Toples Nastar 1/2 Kg (`TOPLES-NASTAR`), Sendok Bebek Catering (`SENDOK-BEBEK`, stok dalam `Ball Kecil`). Warnanya tebakan, belum ada harga (`docs/menunggu-samuel.md` baris 14) |
+| Tipe dan barang baru | yang dijual di Excel tapi tidak ada di daftar harga (`produk_baru`): Gayung Lumba Soft, Gayung Bajigur DX Soft, Gantungan Folding Soft, Gantungan Dinda Hitam, Toples Nastar 1/2 Kg (`TOPLES-NASTAR`), Sendok Bebek Catering (`SENDOK-BEBEK`, stok dalam `Ball Kecil`), Ember Vincent 3 Galon DX. Isi dus dan ball-nya dari tabel kemasan Admin (2026-12-30). Warnanya tebakan, belum ada harga (`docs/menunggu-samuel.md` baris 14) |
 | Bahan baku | 7 barang di grup `Bahan Baku`, stok dalam Kg (`BB-PP-WARNA`, `BB-PP-HITAM`, ...), harga per kg sebagai valuation rate dan di daftar harga beli `Harga Bahan Baku` (jadi daftar harga bawaan Purchase Order selama Buying Settings masih "Standard Buying") |
-| Riwayat penjualan | Sales History per varian per bulan, dalam satuan stok (Lusin x 12, Gross x 144). Excel tidak memisah warna, jadi angkanya dibagi rata ke warna-warna tipe itu (sisa pembagian ke varian pertama menurut kode). Sendok Panjang JSW = Sendok Makan Pack |
+| Riwayat penjualan | Sales History per varian per bulan, dalam satuan stok (Lusin x 12, Gross x 144). Excel tidak memisah warna, jadi angkanya dibagi rata ke barang-barang tipe itu (sisa pembagian ke varian pertama menurut kode). Sendok Panjang JSW = Sendok Makan Pack |
 | Pigmen | barang template `PIGMEN` (grup `Pigmen`, stok dalam `Gram`, beli per `Kg` = 1000 g, varian per `Warna`). `penjualan.muat` tidak membuat varian; `seal_cap.muat` (lewat `master.muat`) membuat warna Seal Cap (Coklat Muda, Hijau, Biru, Pink, Putih, Coklat, 1 g/kg, 350.000/Kg). Warna lain menunggu daftar pigmen Samuel (`docs/menunggu-samuel.md`), sampai itu Admin menambahkannya (`panduan/produksi.md` "Resep produk") |
 | Stok minimum | `safety_stock` tiap varian = setengah rata-rata penjualan sebulan, dibulatkan ke atas (`STOK_MIN_BULAN`); dipakai Order Readiness |
 
@@ -287,7 +287,7 @@ yang membaca file dari Samuel apa adanya:
   ZPU) dengan kolom `Inserts (pcs)` dan KET sebagai Description. Dua nilai itu hanya diisi saat Brand baru dibuat:
   jumlah yang sudah diubah Admin (Merek, `/desk/brand`, tidak ada di menu) tidak ditimpa `muat` berikutnya.
 - `erp_internal/data/seal_cap.json`: tabel Seal Cap EPP dari Samuel 2026-11-24 ("Merk Segel Gas PT. Empat Putra
-  Pangestu"): 17 baris merk, warna, plastik, isi plastik, isi per karung; harga pigmen 350.000/kg; nama pelanggan.
+  Pangestu") dan 6 baris dari Excel Admin Desember 2026 (RPE Coklat/Pink/Putih, LMU, TSE, SAS): 23 baris merk, warna, plastik, isi plastik, isi per karung; harga pigmen 350.000/kg; nama pelanggan.
   Harga Seal Cap per mesin ada di kode (`seal_cap.HARGA_MESIN`: Mesin 04 Rp24, Mesin 14 Rp23 per pcs).
   `seal_cap.muat` dipanggil oleh `master.muat`; tidak ada perintah terpisah.
 
@@ -303,11 +303,11 @@ Yang dibuat:
 
 | Apa | Isi |
 |---|---|
-| Barang (template + varian) | satu template per produk di grup `Barang Jadi`, merek `Dinda House Ware`; varian **hanya** kombinasi yang ada di daftar (atribut `Jenis`, `Warna`, dan `Ukuran` untuk Toples Dinda). Kode: `GAYUNG-LUMBA` → `GAYUNG-LUMBA-SPR-MRH` |
+| Barang (template + varian) | satu template per produk di grup `Barang Jadi`, merek `Dinda House Ware`; varian **hanya** kombinasi yang ada di daftar (atribut `Jenis`, `Warna`, dan `Ukuran` untuk Toples Dinda). Kode: `GAYUNG-LUMBA` → `GAYUNG-LUMBA-SPR-CMP`. Warna biasa jadi satu barang, lihat "Warna digabung" di bawah |
 | Satuan | stok dalam `Pcs`; `Lusin` = 12, `Gross` = 144; `Ball`/`Dus`/`Ikat` per varian dari teks kemasan, misalnya "1 Ball (20 Lusin)" = 240 Pcs |
 | Daftar harga | `Harga Pola 2026` (jual, IDR), satu Item Price per varian per satuan yang ada harganya; jadi daftar harga bawaan Sales Order dan Delivery Note selama Selling Settings masih "Standard Selling" |
 | Mesin | Workstation `Mesin 01`..`Mesin 14`, tipe `Injection Moulding`; nomor urut lantai (`Machine No.`), merek, model, tonase, tahun, negara. Mesin dengan `"aktif": false` di `mesin.json` (1, 7, 9-13, Samuel 2026-11-02; Mesin 14 aktif lagi 2026-11-24 untuk Seal Cap) jadi `Disabled` dan status `Off`: tidak bisa dipilih untuk Work Order baru |
-| Seal Cap (`seal_cap.py`) | atribut `Merk` (kode merk), template `SEAL-CAP` "Seal Cap" (Barang Jadi, Pcs, atribut Merk + Warna) dengan 17 varian, misalnya `SEAL-CAP-MHG-CKM` "Seal Cap MHG Coklat Muda" (kode merk ada di atribut `Merk`; kolom Brand varian sengaja kosong, karena ERPNext menimpa Brand varian dengan Brand template setiap template disimpan); Brand baru MHG, SE, RPE, CN; barang kemasan `Plastik 35x50`, `Plastik 30x45`, `Karung` (grup Kemasan, satuan Buah; harga beli per pcs dari Samuel 2026-11-25: plastik 500 untuk kedua ukuran, karung 3.500, diisi sebagai nilai stok dan di `Harga Bahan Baku` hanya kalau masih kosong) dan dua baris Packing per varian (plastik + isinya, karung + isi per karung); varian `PIGMEN` rasio 1 g/kg untuk Coklat Muda, Hijau, Biru, Pink, Putih, Coklat (Neutral tanpa pigmen); harga 350.000 per Kg di `Harga Bahan Baku` untuk setiap pigmen yang belum punya harga di sana; pelanggan "PT. Empat Putra Pangestu". Yang sudah ada tidak diubah (Admin yang merawat sesudahnya). Bahan: `BB-SEAL-CAP` "Bahan Seal Cap" (grup Bahan Baku, Kg, harga 13.500/kg di `Harga Bahan Baku`; Samuel: "category sendiri", dibaca item bahan sendiri, bukan grup baru), dibuat kalau belum ada. Kapasitas: `kapasitas` di `seal_cap.json` berisi cavities 20, cycle time 14 detik (Samuel: 13-14 detik), berat 0,88 gram per pcs (aslinya 0,8, lebihnya untuk bahan jelek), runner 0 dan bahan BB-SEAL-CAP untuk Mesin 04 dan 14; `muat` membuat baris Machine Capacity di dua mesin itu dan BOM-nya (hanya kalau berat dan bahan terisi; baris yang sudah ada tidak diubah) |
+| Seal Cap (`seal_cap.py`) | atribut `Merk` (kode merk), template `SEAL-CAP` "Seal Cap" (Barang Jadi, Pcs, atribut Merk + Warna) dengan 23 varian, misalnya `SEAL-CAP-MHG-CKM` "Seal Cap MHG Coklat Muda" (kode merk ada di atribut `Merk`; kolom Brand varian sengaja kosong, karena ERPNext menimpa Brand varian dengan Brand template setiap template disimpan); Brand baru MHG, SE, RPE, CN; barang kemasan `Plastik 35x50`, `Plastik 30x45`, `Karung` (grup Kemasan, satuan Buah; harga beli per pcs dari Samuel 2026-11-25: plastik 500 untuk kedua ukuran, karung 3.500, diisi sebagai nilai stok dan di `Harga Bahan Baku` hanya kalau masih kosong) dan dua baris Packing per varian (plastik + isinya, karung + isi per karung); varian `PIGMEN` rasio 1 g/kg untuk Coklat Muda, Hijau, Biru, Pink, Putih, Coklat (Neutral tanpa pigmen); harga 350.000 per Kg di `Harga Bahan Baku` untuk setiap pigmen yang belum punya harga di sana; pelanggan "PT. Empat Putra Pangestu". Yang sudah ada tidak diubah (Admin yang merawat sesudahnya). Bahan: `BB-SEAL-CAP` "Bahan Seal Cap" (grup Bahan Baku, Kg, harga 13.500/kg di `Harga Bahan Baku`; Samuel: "category sendiri", dibaca item bahan sendiri, bukan grup baru), dibuat kalau belum ada. Kapasitas: `kapasitas` di `seal_cap.json` berisi cavities 20, cycle time 14 detik (Samuel: 13-14 detik), berat 0,88 gram per pcs (aslinya 0,8, lebihnya untuk bahan jelek), runner 0 dan bahan BB-SEAL-CAP untuk Mesin 04 dan 14; `muat` membuat baris Machine Capacity di dua mesin itu dan BOM-nya (hanya kalau berat dan bahan terisi; baris yang sudah ada tidak diubah) |
 
 Pilihan model:
 
@@ -315,7 +315,19 @@ Pilihan model:
   `SENDOK-MAKAN` (curah, stok `Pcs`, 1 Ball = 20 Gross). Isi sendok per pack tidak ada di daftar.
 - **Toples Dinda** satu template dengan atribut `Ukuran` (1 KG, 1,5 KG). "Toples (UK: 1 1/2 KG)" produk sendiri
   (`TOPLES-1.5KG`).
-- Ejaan disamakan (`master.SAMA`): "Orens" → Orange, "Warna DX" → DX, "Super & Dx warna" → Super & DX.
+- Ejaan disamakan (`master.SAMA`): "Orens" → Orange, "Warna DX" → DX.
+- **Warna digabung** (Admin, 2026-12-30): Merah, Biru, Hijau, Ungu, Orange, Kuning, dan Pink jadi satu barang per tipe, warna
+  `Campur` ("Gayung Lumba-Lumba Super", kode `...-CMP`), tanpa pigmen. Hitam, Coklat, Gold, Bening, dan Putih Susu tetap sendiri.
+  Seal Cap tidak ikut digabung.
+- **Piring Rotan** jadi empat: Super, Super Coklat, DX, DX Gold. Harga DX (warna) tidak diisi: daftar harga menulis 14.250 per
+  lusin, faktur Admin 19.750.
+
+### Situs yang sudah berisi barang per warna
+
+Jalankan `master.muat`, `penjualan.muat`, lalu `mesin_barang.muat` (cadangkan dulu). Barang per warna yang lama **dinonaktifkan, tidak
+dihapus**, harganya di `Harga Pola 2026` dilepas, dan riwayat penjualan dari Excel pindah ke barang gabungan. Yang masih punya
+stok, pesanan terbuka, draf, atau tagihan yang belum dibuat dibiarkan aktif dan disebut di `catatan`: habiskan dulu, lalu jalankan
+lagi. Harga di daftar **Harga per Daerah** tidak ikut pindah: isi lagi untuk barang gabungannya. Retur barang lama: aktifkan dulu barangnya.
 - Kemasan tanpa isi ("per ball", "Perball") diambil dari perbandingan harga kalau hasilnya bulat (misalnya Baskom
   Dinda 303 DX: 544.500 / 30.250 = 18 Lusin), dan dicatat di `catatan` supaya dicek Samuel.
 - Varian boleh punya kemasan sendiri (`setup.PENGATURAN_VARIAN`, Item Variant Settings `allow_different_uom`):

@@ -42,6 +42,11 @@ def muat(company: str | None = None) -> dict:
 		)
 		bom = buat_bom_kapasitas(nama, company)
 		hasil.ditulis += len(bom["dibuat"]) + len(bom["nonaktif"])
+	for nama in frappe.get_all(  # Piring Rotan "Super & DX" until 2027-01-02
+		"Machine Capacity", {"item": "PIRING-ROTAN", "jenis": "Super & DX", "disabled": 0}, pluck="name"
+	):
+		if not penjualan.varian("PIRING-ROTAN", "Super & DX"):
+			hasil.simpan("Machine Capacity", nama, {"disabled": 1})
 	return {
 		"pasangan": sum(len(m["barang"]) for m in master.berkas(BERKAS)["mesin"]),
 		"kapasitas": len(baris),

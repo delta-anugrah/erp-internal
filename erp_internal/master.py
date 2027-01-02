@@ -67,10 +67,14 @@ PISAH = {
 }
 # The list's spellings of one value (Baby Love's "Orens", Keranjang Sampah's "Warna DX").
 SAMA = {
-	"Jenis": {"Warna DX": "DX", "Super & Dx warna": "Super & DX"},
+	"Jenis": {"Warna DX": "DX"},
 	"Warna": {"Orens": "Orange"},
 }
-# Abbreviations in the variant codes (GAYUNG-LUMBA-SPR-MRH). A value missing here gets its own letters (`_singkat`).
+# Ordinary colours are one item (the factory's Admin, 2026-12-30: a ball or dus holds them mixed and nobody counts
+# them apart); Hitam, Coklat, Gold and the clear ones stay items of their own.
+CAMPUR = "Campur"
+WARNA_BIASA = ("Merah", "Biru", "Hijau", "Ungu", "Orange", "Kuning", "Pink")
+# Abbreviations in the variant codes (GAYUNG-LUMBA-SPR-CMP). A value missing here gets its own letters (`_singkat`).
 SINGKATAN = {
 	"Jenis": {
 		"Super": "SPR",
@@ -144,7 +148,7 @@ def muat() -> dict:
 		_template(p, hasil)
 		for v in p["varian"]:
 			_varian(p, v, hasil, harga)
-	_harga(daftar, harga, hasil)
+	_harga(daftar, harga, hasil, gabung_warna(hasil))
 
 	hasil.simpan("Workstation Type", JENIS_MESIN, {"workstation_type": JENIS_MESIN})
 	mesin = berkas("mesin.json")["machines"]
@@ -281,8 +285,8 @@ def produk_katalog(katalog: dict) -> list[dict]:
 				dasar["Jenis"] = SAMA["Jenis"].get(jenis, jenis)
 			if v.get("size"):
 				dasar["Ukuran"] = v["size"]
-			for warna in v["colors"]:
-				nilai = {**dasar, "Warna": SAMA["Warna"].get(warna, warna)}
+			for warna in dict.fromkeys(_warna(w) for w in v["colors"]):
+				nilai = {**dasar, "Warna": warna}
 				for a in nilai:
 					if a not in t["atribut"]:
 						t["atribut"].append(a)
@@ -298,6 +302,74 @@ def produk_katalog(katalog: dict) -> list[dict]:
 		# Jenis first, Warna last, as the codes read: TOPLES-DINDA-1KG-BNG.
 		t["atribut"].sort(key=["Jenis", "Ukuran", "Warna"].index)
 	return hasil
+
+
+def _warna(nama: str) -> str:
+	"""A colour as the file writes it -> the attribute value: one spelling, the ordinary ones together."""
+	nama = SAMA["Warna"].get(nama, nama)
+	return CAMPUR if nama in WARNA_BIASA else nama
+
+
+def gabung_warna(hasil: "Hasil") -> list[str]:
+	"""Switch off the old one-colour variants (until 2027-01-02) whose mixed item exists. One with stock or an open
+	document stays as it is and is named in the notes: sell it out, then run this again. Nothing is
+	deleted. Returns those left on."""
+	tetap = []
+	for v in frappe.get_all(
+		"Item", {"brand": MEREK, "variant_of": ("is", "set"), "disabled": 0}, ["name", "variant_of"]
+	):
+		nilai = {
+			d.attribute: d.attribute_value
+			for d in frappe.get_all(
+				"Item Variant Attribute", {"parent": v.name}, ["attribute", "attribute_value"]
+			)
+		}
+		baru = {**nilai, "Warna": _warna(nilai.get("Warna"))}
+		if baru.get("Jenis") == "Super & DX":  # Piring Rotan, now Super and DX apart
+			baru["Jenis"] = "Super"
+		pengganti = baru != nilai and get_variant(v.variant_of, baru)
+		if not pengganti:
+			continue
+		if _dipakai(v.name):
+			hasil.catat(f"{v.name}: still has stock or an open document, left on beside {pengganti}")
+			tetap.append(v.name)
+			continue
+		doc = frappe.get_doc("Item", v.name)
+		doc.disabled = 1
+		doc.save(ignore_permissions=True)
+		hasil.ditulis += 1
+	return tetap
+
+
+def _dipakai(kode: str) -> bool:
+	"""Stock, or an order, delivery or production not finished yet: ERPNext refuses every next step of a document
+	with a disabled item."""
+	angka = ("actual_qty", "reserved_qty", "ordered_qty", "planned_qty", "reserved_qty_for_production")
+	if any(flt(n) for b in frappe.get_all("Bin", {"item_code": kode}, angka) for n in b.values()):
+		return True
+	if frappe.db.exists("Work Order", {"production_item": kode, "docstatus": 0}):
+		return True
+	for dt in ("Sales Order", "Delivery Note", "Purchase Order", "Purchase Receipt"):
+		belum = [
+			[f"{dt} Item", "item_code", "=", kode],
+			[dt, "docstatus", "=", 1],
+			[dt, "status", "like", "%Bill%"],
+		]
+		if frappe.get_all(dt, belum, limit=1):  # delivered or received, not invoiced yet
+			return True
+	return any(
+		frappe.db.exists(
+			f"{dt} Item" if dt != "Stock Entry" else "Stock Entry Detail", {"item_code": kode, "docstatus": 0}
+		)
+		for dt in (
+			"Sales Order",
+			"Delivery Note",
+			"Sales Invoice",
+			"Purchase Order",
+			"Purchase Receipt",
+			"Stock Entry",
+		)
+	)
 
 
 def _kode(nama: str) -> str:
@@ -326,7 +398,7 @@ def isi_kemasan(varian: dict, satuan: str) -> tuple[dict[str, float], list[str]]
 	wadah = next((w for w in WADAH if w.lower() in teks), None)
 	if not wadah:
 		return uom, catatan
-	isi = re.search(r"(\d+)\s*(lusin|gross|pack)", teks)
+	isi = re.search(r"(\d+)\s*(lusin|gross|pack|ball kecil)", teks)
 	if isi:
 		n, unit = int(isi.group(1)), isi.group(2).title()
 		faktor = 1 if unit == satuan else ISI.get(unit)
@@ -461,13 +533,14 @@ def nama_varian(nama: str, nilai: dict) -> str:
 	"""Template name and values, a repeated word once: "Pot UK 25 CM Hitam", not "... Hitam Hitam"."""
 	kata = [nama]
 	for n in nilai.values():
-		if n != kata[-1]:
+		if n not in (kata[-1], CAMPUR):  # the ordinary colours need no word: "Gayung Lumba-Lumba Super"
 			kata.append(n)
 	return " ".join(kata)
 
 
-def _harga(daftar: str, harga: dict, hasil: Hasil) -> None:
-	"""One Item Price per (variant, UOM); this list's prices the file no longer has are deleted."""
+def _harga(daftar: str, harga: dict, hasil: Hasil, tetap: list[str]) -> None:
+	"""One Item Price per (variant, UOM); this list's prices the file no longer has are deleted, except those of
+	the old variants still sold (`tetap`)."""
 	for (kode, uom), rate in harga.items():
 		hasil.simpan(
 			"Item Price",
@@ -476,7 +549,7 @@ def _harga(daftar: str, harga: dict, hasil: Hasil) -> None:
 			{"item_code": kode, "price_list": daftar, "uom": uom},
 		)
 	for d in frappe.get_all("Item Price", {"price_list": daftar}, ["name", "item_code", "uom"]):
-		if (d.item_code, d.uom) not in harga:
+		if (d.item_code, d.uom) not in harga and d.item_code not in tetap:
 			frappe.delete_doc("Item Price", d.name, ignore_permissions=True)
 			hasil.ditulis += 1
 

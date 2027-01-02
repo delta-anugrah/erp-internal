@@ -51,6 +51,7 @@ def muat(company: str | None = None) -> dict:
 			master._template(p, hasil)
 		for v in p["varian"]:
 			master._varian(p, v, hasil, {})
+	master.gabung_warna(hasil)
 
 	_bahan(data["bahan_baku"], hasil)
 	_pigmen(hasil)
@@ -129,6 +130,19 @@ def _riwayat(company: str, per_varian: dict[str, dict[str, int]], hasil: master.
 			if not qty and not frappe.db.exists("Sales History", kunci):
 				continue
 			hasil.simpan("Sales History", kunci, {"qty": qty}, kunci)
+	# The same months of a colour switched off by `master.gabung_warna` now stand on its mixed item.
+	lama = frappe.get_all(
+		"Item", {"brand": master.MEREK, "variant_of": ("is", "set"), "disabled": 1}, pluck="name"
+	)
+	bulan = sorted({b for q in per_varian.values() for b in q})
+	if not lama or not bulan:
+		return
+	rentang = ("between", [getdate(f"{bulan[0]}-01"), getdate(f"{bulan[-1]}-01")])
+	for nama in frappe.get_all(
+		"Sales History", {"company": company, "item_code": ("in", lama), "bulan": rentang}, pluck="name"
+	):
+		frappe.delete_doc("Sales History", nama, ignore_permissions=True)
+		hasil.ditulis += 1
 
 
 def _stok_minimum(per_varian: dict[str, dict[str, int]], bulan: int, hasil: master.Hasil) -> None:
