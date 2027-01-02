@@ -25,8 +25,8 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
 - [x] 3. (built 2027-01-02, branch `feat/data-barang`; on the server only after the three loaders are run again, `docs/impor.md`) Items: fill the packing from the table (34 products); Piring Rotan becomes 4 items (Super Warna, Super Coklat, DX Warna, DX Gold);
       add the seal caps LMU Putih, TSE Pink, SAS, RPE Coklat/Pink/Putih. Pola: ordinary colours in one item, Hitam/Coklat/Gold apart
       (so no pigment per colour for Pola). Old items are disabled, never deleted or merged.
-- [ ] 4. Prints like the Admin's Excel: delivery note, invoice, Tanda Terima, PT Empat Putra Pangestu prefilled for EPP. Then a test print on
-      their paper (EPP's looks pre-printed).
+- [x] 4. (built 2027-01-02, branch `feat/cetakan`) Prints like the Admin's Excel: delivery note, invoice, Tanda Terima, PT Empat Putra Pangestu prefilled for EPP. Left: a test print on
+      their paper (EPP's looks pre-printed), and a Super Admin types the bank account in Company, Payment Text on Invoices.
 - [ ] 5. EPP: unit always pcs, partial deliveries with what is left per PO, status Outstanding/Done computed from it (ERPNext's Hold blocks
       delivery notes, so it is not used for this), one invoice for several delivery notes, report per PO, resin use and its bill to EPP
       (Rp13.500/kg, by use).

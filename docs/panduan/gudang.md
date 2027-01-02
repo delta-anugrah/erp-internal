@@ -43,7 +43,7 @@ jalan boleh tetap langsung tanpa Sales Order:
 3. **Set Source Warehouse** (wajib): pilih `Gudang Barang Jadi` atau `Gudang Pluit`, sesuai tempat barangnya
    diambil. Semua baris barang ikut gudang itu. Kosong berarti tidak bisa di-Save.
 4. Di **Items**: barang dan jumlah. **Save**, lalu **Submit** sebelum truk berangkat: stok langsung berkurang.
-   Cetak: **Print**.
+   Cetak: **Print**. Hasilnya format Surat Jalan: isi per ball/dus dan totalnya dihitung sendiri (10 BALL, @ 20 LUSIN, 200 LUSIN).
 
 ![Delivery Note](gambar/gudang-3.png)
 

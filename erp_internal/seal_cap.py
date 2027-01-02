@@ -104,8 +104,30 @@ def muat(hasil: master.Hasil) -> None:
 			{"doctype": "Customer", "customer_name": data["pelanggan"], "customer_type": "Company"}
 		).insert(ignore_permissions=True)
 		hasil.ditulis += 1
+	_alamat(data["pelanggan"], data["alamat"], hasil)
 	_bahan(data["bahan"], hasil)
 	_kapasitas(data["kapasitas"], hasil)
+
+
+def _alamat(pelanggan: str, alamat: dict, hasil: master.Hasil) -> None:
+	"""The customer's address as on the Admin's delivery notes, only while it has none."""
+	if frappe.db.exists(
+		"Dynamic Link", {"link_doctype": "Customer", "link_name": pelanggan, "parenttype": "Address"}
+	):
+		return
+	frappe.get_doc(
+		{
+			"doctype": "Address",
+			"address_title": pelanggan,
+			"address_type": "Billing",
+			"country": "Indonesia",
+			"is_primary_address": 1,
+			"is_shipping_address": 1,
+			"links": [{"link_doctype": "Customer", "link_name": pelanggan}],
+			**alamat,
+		}
+	).insert(ignore_permissions=True)
+	hasil.ditulis += 1
 
 
 def _bahan(b: dict, hasil: master.Hasil) -> None:

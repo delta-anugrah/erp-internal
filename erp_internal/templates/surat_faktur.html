@@ -1,0 +1,85 @@
+{#- The factory's delivery note and sales invoice (print formats "Surat Jalan" and "Faktur"), after the Admin's Excel sheets of the same
+	names (2026-12-30). Always Indonesian: it goes to the customer. Record values are escaped one by one: Frappe's Jinja
+	has autoescape off. -#}
+{%- set faktur = doc.doctype == "Sales Invoice" -%}
+{%- set logo = frappe.db.get_value("Company", doc.company, "company_logo") -%}
+{%- set pesanan = nomor_pesanan(doc) -%}
+{%- set ns = namespace(kemasan=False) -%}
+{%- for row in doc.items if isi_kemasan_cetak(row) %}{% set ns.kemasan = not faktur %}{% endfor -%}
+<style>
+	.surat { font-family: Arial, "Helvetica Neue", sans-serif; color: #000; font-size: 14px; line-height: 1.4; }
+	.surat table { border-collapse: collapse; width: 100%; }
+	.surat .kepala td { vertical-align: top; padding: 0; width: 50%; }
+	.surat .perusahaan { font-size: 17px; font-weight: 700; }
+	.surat .perusahaan img { max-height: 48px; max-width: 110px; margin-right: 8px; vertical-align: middle; }
+	.surat h1 { font-size: 20px; font-weight: 700; text-align: center; margin: 16px 0 0; color: #000; }
+	.surat .nomor { text-align: center; margin-bottom: 12px; }
+	.surat .barang th, .surat .barang td { border: 1px solid #000 !important; padding: 6px 8px !important; color: #000; }
+	.surat .barang th { text-align: center; font-weight: 700; }
+	.surat .kanan { text-align: right; white-space: nowrap; }
+	.surat .tengah { text-align: center; white-space: nowrap; }
+	.surat tr { break-inside: avoid; }
+	.surat .bawah { margin-top: 12px; break-inside: avoid; }
+	.surat .bayar { white-space: pre-line; }
+	.surat .ttd { margin-top: 24px; break-inside: avoid; }
+	.surat .ttd td { text-align: center; width: 50%; height: 96px; vertical-align: top; }
+</style>
+<div class="surat">
+	<table class="kepala">
+		<tr>
+			<td class="perusahaan">{% if logo %}<img src="{{ logo | e }}" alt="">{% endif %}{{ doc.company | e }}</td>
+			<td>
+				{{ tanggal_panjang(doc.posting_date) | e }}<br>
+				Kepada Yth.<br>
+				<b>{{ (doc.customer_name or doc.customer) | e }}</b>
+				{% for baris in baris_alamat((doc.shipping_address or doc.address_display) if not faktur else doc.address_display) %}<br>{{ baris | e }}{% endfor %}
+			</td>
+		</tr>
+	</table>
+	<h1>{{ ("NOTA RETUR" if doc.is_return else "FAKTUR") if faktur else ("RETUR BARANG" if doc.is_return else "SURAT JALAN") }}</h1>
+	<div class="nomor">No. {{ doc.name | e }}{% if pesanan %}<br>PO. NO. {{ pesanan | e }}{% endif %}</div>
+	<table class="barang">
+		<thead>
+			<tr>
+				<th>No.</th><th>Qty</th><th>Nama Barang</th>
+				{% if faktur %}<th>Harga</th><th>Jumlah</th>{% elif ns.kemasan %}<th>Isi</th><th>Total</th>{% endif %}
+			</tr>
+		</thead>
+		<tbody>
+			{% for row in doc.items %}
+			<tr>
+				<td class="tengah">{{ loop.index }}.</td>
+				<td class="kanan">{{ angka_cetak(row.qty) | e }} {{ (row.uom or "") | upper | e }}</td>
+				<td>{{ (row.item_name or row.item_code) | e }}</td>
+				{% if faktur %}
+				<td class="kanan">{{ angka_cetak(row.rate) | e }}</td>
+				<td class="kanan">{{ angka_cetak(row.amount) | e }}</td>
+				{% elif ns.kemasan %}
+				{% set isi = isi_kemasan_cetak(row) %}
+				<td class="tengah">{% if isi %}@ {{ angka_cetak(isi.isi) | e }} {{ isi.satuan | upper | e }}{% endif %}</td>
+				<td class="kanan">{% if isi %}{{ angka_cetak(isi.total) | e }} {{ isi.satuan | upper | e }}{% endif %}</td>
+				{% endif %}
+			</tr>
+			{% endfor %}
+			{% if faktur %}
+			{% if doc.grand_total != doc.total %}
+			<tr><td colspan="4" class="kanan">Total Harga Jual</td><td class="kanan">{{ angka_cetak(doc.total) | e }}</td></tr>
+			{% if doc.discount_amount %}<tr><td colspan="4" class="kanan">Potongan</td><td class="kanan">{{ angka_cetak(-doc.discount_amount) | e }}</td></tr>{% endif %}
+			{% for t in doc.taxes if t.tax_amount %}
+			<tr><td colspan="4" class="kanan">{{ t.description | striptags | e }}</td><td class="kanan">{{ angka_cetak(t.tax_amount) | e }}</td></tr>
+			{% endfor %}
+			{% endif %}
+			<tr><td colspan="4" class="kanan"><b>Total</b></td><td class="kanan"><b>Rp {{ angka_cetak(doc.rounded_total or doc.grand_total) | e }}</b></td></tr>
+			{% endif %}
+		</tbody>
+	</table>
+	{% if faktur %}
+	<div class="bawah">Terbilang: <b>{{ terbilang(doc.rounded_total or doc.grand_total) | e }}</b></div>
+	{% set bayar = frappe.db.get_value("Company", doc.company, "erp_pembayaran") %}
+	{% if bayar and not doc.is_return %}<div class="bawah bayar">Pembayaran:
+{{ bayar | e }}</div>{% endif %}
+	{% endif %}
+	<table class="ttd">
+		<tr><td>{{ "Penerima," if faktur else "Diterima oleh," }}</td><td>Hormat kami,</td></tr>
+	</table>
+</div>

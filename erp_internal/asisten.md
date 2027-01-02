@@ -26,6 +26,7 @@ Untuk hasil berupa laporan atau daftar, tombol **Unduh Excel** dan **Unduh PDF**
 - **Buat** (Create): membuat dokumen berikutnya dari dokumen yang terbuka, isinya ikut terbawa.
 - **Ubah Barang** (Update Items): mengubah jumlah atau tanggal pesanan yang sudah dikonfirmasi.
 - **+** di samping **Lampiran** (Attachments) di sisi kanan form: menambah foto. Foto baru bisa ditambah sesudah Simpan.
+- Tanda Terima beberapa invoice: di daftar Invoice Penjualan centang invoice satu pelanggan yang sudah dikonfirmasi, klik Tindakan, lalu Cetak Tanda Terima.
 - Ikon printer: mencetak. Untuk PDF, pilih Simpan sebagai PDF di jendela cetak browser.
 - Excel (Admin): centang baris di daftar, Tindakan > Ekspor. Di laporan: ⋯ > Ekspor.
 - Mengganti bahasa: klik **Delta Anugrah** di atas menu kiri, pilih Bahasa Indonesia atau English.

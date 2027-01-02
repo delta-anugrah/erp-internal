@@ -46,7 +46,7 @@ pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampil
 2. Cek jumlah yang benar-benar dikirim hari ini (boleh sebagian; sisanya tetap di pesanan).
 3. Cek **Set Source Warehouse** (wajib): `Gudang Barang Jadi` atau `Gudang Pluit`, sesuai tempat barangnya diambil.
    **Save**, lalu **Submit**: stok langsung berkurang.
-4. Cetak surat jalan: **Print**.
+4. Cetak surat jalan: **Print** (format Surat Jalan, tanpa harga; nomor PO pelanggan ikut tercetak).
 5. Surat jalan boleh di-Submit tanpa lampiran. Setelah pelanggan menandatangani, lampirkan fotonya lewat **Attach**
    (bisa setelah Submit). Yang belum dilampiri muncul di laporan **Data & Settings → Missing Documents**.
 
@@ -58,7 +58,10 @@ Stok tidak cukup? Sistem menolak Submit. Cek stoknya dulu; stok tidak boleh minu
 
 1. Di Delivery Note yang sudah Submit: **Create → Sales Invoice**.
 2. Perusahaan tidak PKP: kolom pajak hanya tampil di dokumen yang memang berisi pajak. Nomornya mengikuti nomor Delivery Note.
-3. **Save**, cek totalnya, lalu **Submit**. Tidak perlu foto. Cetak dengan **Print**.
+3. **Save**, cek totalnya, lalu **Submit**. Tidak perlu foto. Cetak dengan **Print** (format Faktur, dengan terbilang).
+   Rekening pembayaran di faktur: diisi sekali oleh Super Admin di form Company, kolom **Payment Text on Invoices**.
+   **Tanda Terima** untuk beberapa invoice: di daftar Sales Invoice centang invoice satu pelanggan yang sudah Submit, lalu
+   **Actions** → **Print Tanda Terima**. Satu halaman berisi dua salinan.
 
 ![Sales Invoice](gambar/penjualan-3.png)
 

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<title>Tanda Terima {{ pelanggan | e }}</title>
+	<style>
+		@page { size: A4 portrait; margin: 12mm; }
+		body { font: 14px/1.4 Arial, Helvetica, sans-serif; color: #000; margin: 0; }
+		.lembar { min-height: 125mm; break-inside: avoid; }
+		.lembar + .lembar { border-top: 1px dashed #888; padding-top: 8mm; }
+		h1 { font-size: 20px; text-align: center; margin: 0 0 12px; }
+		table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+		th, td { border: 1px solid #000; padding: 5px 8px; text-align: left; }
+		.kanan { text-align: right; white-space: nowrap; }
+		.ttd td { border: 0; width: 50%; height: 80px; vertical-align: top; }
+	</style>
+</head>
+<body>
+	{% for _salinan in range(salinan) %}
+	<div class="lembar">
+		<h1>TANDA TERIMA</h1>
+		<div>Nama Supplier (Vendor): <b>{{ perusahaan | e }}</b></div>
+		<div>Kepada: <b>{{ pelanggan | e }}</b></div>
+		<table>
+			<tr><th>No.</th><th>Tanggal</th><th>No Faktur</th><th>Jumlah</th><th>Keterangan</th></tr>
+			{% for f in faktur %}
+			<tr>
+				<td>{{ loop.index }}.</td>
+				<td>{{ tanggal_panjang(f.posting_date) | e }}</td>
+				<td>{{ f.name | e }}</td>
+				<td class="kanan">{{ angka_cetak(f.jumlah) | e }}</td>
+				<td>{{ f.keterangan | e }}</td>
+			</tr>
+			{% endfor %}
+			<tr><td colspan="3" class="kanan"><b>Grand Total</b></td><td class="kanan"><b>{{ angka_cetak(total) | e }}</b></td><td></td></tr>
+		</table>
+		<table class="ttd">
+			<tr><td>Ditransfer Tanggal:</td><td>Jakarta,<br>Diterima Oleh:</td></tr>
+		</table>
+	</div>
+	{% endfor %}
+</body>
+</html>
