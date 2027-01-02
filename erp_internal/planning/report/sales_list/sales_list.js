@@ -14,5 +14,10 @@ frappe.query_reports["Sales List"] = {
 		{ fieldname: "customer", label: __("Customer"), fieldtype: "Link", options: "Customer" },
 	],
 	// Nothing to say (the total's quantity, a second line's open amount) is an empty cell, not a zero.
-	formatter: (value, row, column, data, asli) => (value == null ? "" : asli(value, row, column, data)),
+	formatter: (value, row, column, data, asli) => {
+		if (value == null) return "";
+		// Names typed by people are escaped: Frappe puts a cell in as HTML.
+		const aman = column.fieldtype === "Data" && typeof value === "string" ? frappe.utils.escape_html(value) : value;
+		return asli(aman, row, column, data);
+	},
 };

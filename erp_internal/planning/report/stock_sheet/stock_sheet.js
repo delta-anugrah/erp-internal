@@ -48,7 +48,9 @@ frappe.query_reports["Stock Sheet"] = {
 	],
 	formatter: (value, row, column, data, asli) => {
 		if (value == null) return ""; // nothing in or out: an empty cell, not a zero
-		const isi = asli(value, row, column, data);
+		// Names typed by people are escaped: Frappe puts a cell in as HTML.
+		const aman = column.fieldtype === "Data" && typeof value === "string" ? frappe.utils.escape_html(value) : value;
+		const isi = asli(aman, row, column, data);
 		return /^s\d+$/.test(column.fieldname) ? `<b>${isi}</b>` : isi;
 	},
 };

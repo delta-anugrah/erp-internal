@@ -5,6 +5,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, getdate, today
 
 from erp_internal.planning.report.stock_sheet.stock_sheet import execute
+from erp_internal.planning.report.stock_sheet.stock_sheet import kolom as judul
 from erp_internal.setup import gudang
 from erp_internal.tests.utils import (
 	buat_barang,
@@ -118,6 +119,11 @@ class TestStockSheet(IntegrationTestCase):
 		self.assertIn("(Kg)", kolom[4]["label"])
 		self.assertEqual(baris[-1].s0, 150.5)
 		self.assertEqual(self.laporan(item_code=[BAHAN])[1], [])  # no finished good
+
+	def test_judul_kolom_bukan_html(self):
+		kolom = judul([frappe._dict(item_name="<img src=x onerror=alert(1)> & Co", satuan="Pcs")])
+		self.assertNotIn("<", kolom[4]["label"])
+		self.assertIn("& Co", kolom[4]["label"])
 
 	def test_ditolak(self):
 		lain = gudang(buat_perusahaan("_Uji Pabrik 2", "_UP2"), "Gudang Pluit")

@@ -31,7 +31,9 @@ frappe.query_reports["Order Progress"] = {
 	],
 	formatter: (value, row, column, data, asli) => {
 		if (value == null) return ""; // a second delivery's ordered quantity is an empty cell, not a zero
-		const isi = asli(value, row, column, data);
+		// Names typed by people are escaped: Frappe puts a cell in as HTML.
+		const aman = column.fieldtype === "Data" && typeof value === "string" ? frappe.utils.escape_html(value) : value;
+		const isi = asli(aman, row, column, data);
 		if (column.fieldname !== "status" || !data || data.total) return isi;
 		return `<span class="indicator-pill ${data.selesai ? "green" : "orange"}">${frappe.utils.escape_html(value)}</span>`;
 	},

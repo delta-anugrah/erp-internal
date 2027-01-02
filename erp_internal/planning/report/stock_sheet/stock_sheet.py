@@ -66,6 +66,8 @@ def kolom(barang: list[dict]) -> list[dict]:
 		},
 	]
 	for n, b in enumerate(barang):
+		# The report table puts a title in as HTML, the Excel file as it is: no tag either way.
+		nama = b.item_name.replace("<", "(").replace(">", ")")
 		for kunci, kata in (
 			("m", _("Goods In")),
 			("k", _("Goods Out")),
@@ -73,7 +75,7 @@ def kolom(barang: list[dict]) -> list[dict]:
 		):
 			hasil.append(
 				{
-					"label": f"{kata}: {b.item_name} ({_(b.satuan)})",
+					"label": f"{kata}: {nama} ({_(b.satuan)})",
 					"fieldname": f"{kunci}{n}",
 					"fieldtype": "Float",
 					"precision": 2,  # 44,50 and not 44,500, which reads as thousands

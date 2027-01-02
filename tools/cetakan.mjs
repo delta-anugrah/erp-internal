@@ -116,6 +116,23 @@ try {
 	const buku = await page.locator(".datatable").first().innerText();
 	for (const k of [/Stok Awal Gudang Barang Jadi|Opening Stock Gudang Barang Jadi/, /Masuk|Goods In/, /Sisa|Left/]) cek(k.test(buku), `stock sheet: no ${k} in ${buku.slice(0, 400)}`);
 	await page.screenshot({ path: join(HASIL, "cetakan-buku-stok.png") });
+	// A name that holds HTML stays text in a cell, in the three reports that show names.
+	const html = await page.evaluate(async () => {
+		const jahat = "<img src=x onerror=window.kena=1>";
+		const asli = frappe.query_report;
+		asli.data[1].keterangan = jahat;
+		asli.render_datatable();
+		await new Promise((r) => setTimeout(r, 1500));
+		const tabel = document.querySelectorAll(".datatable img").length;
+		const sel = [];
+		for (const n of ["Sales List", "Order Progress"]) {
+			await new Promise((r) => frappe.model.with_doc("Report", n, r));
+			await new Promise((r) => frappe.call({ method: "frappe.desk.query_report.get_script", args: { report_name: n }, callback: ({ message }) => (frappe.dom.eval(message.script), r()) }));
+			sel.push(frappe.query_reports[n].formatter(jahat, [], { fieldtype: "Data", fieldname: "item_name" }, {}, (v) => v));
+		}
+		return { tabel, kena: !!window.kena, teks: document.querySelector(".datatable").textContent.includes(jahat), sel };
+	});
+	cek(html.tabel === 0 && !html.kena && html.teks && html.sel.every((t) => !t.includes("<img")), `a name with HTML is not shown as text: ${JSON.stringify(html)}`);
 } finally {
 	for (const [doctype, name] of buat.reverse()) await panggil("frappe.client.delete", { doctype, name }).catch((e) => cek(false, `left behind ${doctype} ${name}: ${e.message}`));
 	await browser.close();
