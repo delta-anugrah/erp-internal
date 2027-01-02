@@ -285,7 +285,7 @@ Enter lagi. Arti tiap pesan ada di Bab 13.
 
 ### 4.10 Cetak dan Excel
 
-- **Cetak** membuka lembar satu minggu di jendela baru, lalu jendela cetak muncul. Kertasnya A4 mendatar.
+- **Cetak** membuka lembar satu minggu di jendela baru, lalu jendela cetak muncul. Kertasnya A4 tegak.
 - **Excel** mengunduh lembar yang sama sebagai file Excel.
 
 ![Tombol Cetak dan Excel.](gambar/op-37-cetak-excel.png)

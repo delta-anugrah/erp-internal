@@ -4,6 +4,7 @@ from datetime import date
 
 import frappe
 from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
+from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice as make_sales_invoice_so
 from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_invoice
 from frappe.tests import IntegrationTestCase
 from frappe.utils import fmt_money
@@ -17,6 +18,7 @@ from erp_internal.cetak import (
 	tanggal_panjang,
 	terbilang,
 )
+from erp_internal.kertas import halaman_kertas
 from erp_internal.setup import gudang
 from erp_internal.tests.utils import (
 	buat_barang,
@@ -182,7 +184,7 @@ class TestCetak(IntegrationTestCase):
 		# A partial delivery of 400.000: the note and its invoice show what was sent and the customer's PO number.
 		so = self.pesanan_jual(400_000, 23, date(2026, 11, 27), po_no="062-GJP/<i>EPP</i>")
 		dn = self.surat_jalan(so, 300_000)
-		html = frappe.get_print("Delivery Note", dn.name, print_format="Surat Jalan")
+		html = frappe.get_print("Delivery Note", dn.name, print_format="Surat Jalan Kertas Polos")
 		for teks in (
 			"SURAT JALAN",
 			dn.name,
@@ -194,7 +196,7 @@ class TestCetak(IntegrationTestCase):
 		self.assertNotIn("<i>EPP</i>", html)
 		self.assertNotIn("6.900.000", html)  # no prices on a delivery note
 		frappe.db.set_value("Company", self.pabrik, "erp_pembayaran", "_UJI BANK\n123 <b>4</b>")
-		html = frappe.get_print("Sales Invoice", self.faktur(dn).name, print_format="Faktur")
+		html = frappe.get_print("Sales Invoice", self.faktur(dn).name, print_format="Faktur Kertas Polos")
 		for teks in (
 			"FAKTUR",
 			"062-GJP/",
@@ -205,18 +207,52 @@ class TestCetak(IntegrationTestCase):
 			self.assertIn(teks, html)
 		frappe.db.set_value("Company", self.pabrik, "erp_pembayaran", "")
 		html = frappe.get_print(
-			"Sales Invoice", frappe.get_last_doc("Sales Invoice").name, print_format="Faktur"
+			"Sales Invoice", frappe.get_last_doc("Sales Invoice").name, print_format="Faktur Kertas Polos"
 		)
 		self.assertNotIn("Pembayaran:", html)
+
+	def letak(self, doc) -> list[dict]:
+		"""The texts on each page of the factory's own paper: {text: (x, y)}."""
+		return [{t["teks"]: (t["x"], t["y"]) for t in lembar} for lembar in halaman_kertas(doc)["lembar"]]
+
+	def test_kertas_pabrik(self):
+		so = self.pesanan_jual(400_000, 23, date(2026, 11, 27), po_no="064-GJP/<i>EPP</i>")
+		dn = self.surat_jalan(so, 300_000)
+		si = self.faktur(dn)
+		html = frappe.get_print("Delivery Note", dn.name, print_format="Surat Jalan")
+		self.assertNotIn("SURAT JALAN", html)  # the paper has its title already
+		for lini, nomor_po in (("EPP", True), ("Pola Plastik", False)):
+			dn.erp_lini = si.erp_lini = lini
+			surat, faktur = self.letak(dn), self.letak(si)
+			self.assertEqual((len(surat), len(faktur)), (1, 1))
+			self.assertIn("300.000", surat[0])
+			self.assertNotIn("6.900.000", surat[0])  # no prices on a delivery note
+			self.assertIn("6.900.000", faktur[0])
+			self.assertIn(si.name, faktur[0])
+			self.assertEqual("PO. NO. 064-GJP/<i>EPP</i>" in surat[0], nomor_po)
+		html = frappe.render_template(
+			"erp_internal/templates/kertas.html", {"doc": si.update({"erp_lini": "EPP"})}
+		)
+		self.assertIn("064-GJP/&lt;i&gt;EPP&lt;/i&gt;", html)
+
+	def test_kertas_pabrik_banyak_baris(self):
+		# More lines than the paper holds go on a second sheet; the totals stand on the last one, the lines count on.
+		so = self.pesanan_jual(10, 1000, date(2026, 11, 27), baris=18, discount_amount=500)
+		si = make_sales_invoice_so(so.name)
+		for lini, lembar in (("EPP", 2), ("Pola Plastik", 2)):
+			si.erp_lini = lini
+			semua = self.letak(si)
+			self.assertEqual(len(semua), lembar)
+			self.assertNotIn(angka_cetak(si.grand_total), semua[0])
+			self.assertIn(angka_cetak(si.grand_total), semua[1])
+			self.assertIn("Potongan", semua[1])
 
 	def test_tanda_terima(self):
 		so = self.pesanan_jual(1000, 23, date(2026, 11, 27), po_no="063-SAS")
 		satu, dua = self.faktur(self.surat_jalan(so, 400)), self.faktur(self.surat_jalan(so, 600))
 		html = tanda_terima(frappe.as_json([dua.name, satu.name]))
-		for teks in (satu.name, dua.name, "9.200", "13.800", "23.000", "063-SAS"):
-			self.assertEqual(
-				html.count(teks), html.count("TANDA TERIMA</h1>") * (1 if teks != "063-SAS" else 2), teks
-			)
+		for teks in (satu.name, dua.name, "9.200", "13.800", "23.000", 'rowspan="2">_Uji Pelanggan'):
+			self.assertEqual(html.count(teks), 2, teks)  # once on each copy
 		self.assertEqual(html.count("TANDA TERIMA</h1>"), 2)  # two copies on a page
 		self.assertRaises(frappe.ValidationError, tanda_terima, "[]")
 		draf = make_sales_invoice(self.surat_jalan(self.pesanan_jual(5, 23, date(2026, 11, 27)), 5).name)

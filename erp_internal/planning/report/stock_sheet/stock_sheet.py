@@ -79,6 +79,8 @@ def kolom(barang: list[dict]) -> list[dict]:
 					"label": f"{kata}: {nama} ({_(b.satuan)})",
 					"fieldname": f"{kunci}{n}",
 					"fieldtype": "Float",
+					# The Excel file's headers (excel_admin.py), once per item.
+					"item_name": b.item_name if kunci == "m" else None,
 					"precision": 2,  # 44,50 and not 44,500, which reads as thousands
 					"width": 170,
 				}

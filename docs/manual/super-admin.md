@@ -29,7 +29,8 @@ Peran ini untuk tim IT. Isinya semua akses Admin, ditambah kelompok menu **Super
 **Perusahaan** berisi nama, singkatan, dan mata uang. Jarang diubah.
 
 Yang perlu diisi sekali: **Teks Pembayaran di Invoice** (nama, bank, nomor rekening, satu per baris). Kalau kosong, rekening
-tidak tercetak di invoice.
+tidak tercetak di invoice. Rekening tercetak di invoice EPP dan di format Faktur Kertas Polos, tidak di invoice Pola Plastik untuk
+kertas pabrik (di Excel pabrik juga tidak ada).
 
 **Gudang** berisi empat gudang pabrik yang dibuat oleh aplikasi. Gudang Produksi yang lama sudah tidak dipakai. Jangan
 mengganti nama gudang, karena aplikasi mencarinya lewat nama itu. Klik **All Warehouses** untuk membuka daftarnya.

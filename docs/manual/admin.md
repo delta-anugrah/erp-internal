@@ -359,11 +359,17 @@ Tanpa foto, Konfirmasi ditolak dengan tulisan "Lampirkan foto atau hasil scan do
 
 ### 5.4 Mencetak
 
-Surat Jalan, Invoice Penjualan, dan pesanan langsung memakai format pabrik. Di **Surat Jalan**, isi per ball atau dus dan totalnya
-dihitung sendiri. Di **invoice** ada terbilang.
+Surat Jalan dan Invoice Penjualan tercetak untuk **kertas pabrik yang sudah ada kop dan garisnya**: yang keluar hanya isinya, di posisi
+yang sama seperti di Excel. Di Surat Jalan Pola Plastik, isi per ball atau dus dan totalnya dihitung sendiri; di invoice ada terbilang. Barang yang tidak muat lanjut ke
+halaman berikutnya.
+
+Untuk kertas kosong atau PDF yang dikirim lewat WA, pilih format **Surat Jalan Kertas Polos** atau **Faktur Kertas Polos** di halaman
+cetak. Format ini lengkap dengan logo, judul, dan garis.
+
+> **Penting.** Di jendela cetak browser, pilih ukuran kertas yang benar dan skala **100%**. Kalau tidak, posisinya bergeser.
 
 **Tanda Terima** untuk beberapa invoice: di daftar Invoice Penjualan, centang invoice dari satu pelanggan yang sudah dikonfirmasi,
-klik **Tindakan**, lalu **Cetak Tanda Terima**. Satu halaman berisi dua salinan.
+klik **Tindakan**, lalu **Cetak Tanda Terima**. Satu halaman berisi dua salinan, seukuran lembar Excel-nya.
 
 1. Buka dokumennya, klik **ikon printer**.
 2. Periksa tampilannya, lalu klik **Cetak**.
@@ -382,7 +388,10 @@ surat jalan dan invoice yang sudah dibuat. Klik namanya untuk membuka.
 
 - **Excel dari daftar** (Pesanan Penjualan, Pesanan Pembelian, Invoice Penjualan, Surat Jalan): centang barisnya, klik
   **Tindakan > Ekspor**, pilih Excel.
-- **Excel dari laporan** (misalnya Daftar Penjualan): klik **⋯** di kanan atas, lalu **Ekspor**.
+- **Excel dengan bentuk lembar pabrik** (Laporan per PO, Buku Stok, Daftar Penjualan): buka laporannya, klik **Unduh Excel**. Kolom,
+  ukuran, dan warnanya sama seperti file Excel yang biasa dipakai. Di Daftar Penjualan, satu pembayaran untuk beberapa invoice
+  menjadi satu kotak di samping invoice-invoice itu.
+- **Excel dari laporan lain**: klik **⋯** di kanan atas, lalu **Ekspor**.
 - **PDF**: buka dokumennya, klik **ikon printer**, cetak, lalu pilih **Simpan sebagai PDF** di jendela cetak browser.
 
 ![Ekspor dari daftar lewat tombol Tindakan](gambar/adm-97-ekspor-daftar.png)
@@ -1009,7 +1018,8 @@ hanya melihat.
 - **CLOSE/DONE** kuning berarti perintahnya sudah selesai.
 - Angka bergaris bawah bisa diklik untuk membuka **Hasil Produksi**, termasuk jumlah reject dan alasannya.
 - **Cetak** dan **Excel** mengeluarkan semua mesin untuk minggu yang tampil. Kalau jendela cetak tidak muncul, izinkan
-  pop-up di browser.
+  pop-up di browser. Bentuknya sama seperti lembar "Laporan Hasil Harian", A4 tegak. Di file Excel
+  ada juga sisa pesanannya.
 
 ![Input Harian dari akun Admin](gambar/adm-60-input-harian-admin.png)
 

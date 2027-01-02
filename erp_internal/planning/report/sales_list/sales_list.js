@@ -20,4 +20,12 @@ frappe.query_reports["Sales List"] = {
 		const aman = column.fieldtype === "Data" && typeof value === "string" ? frappe.utils.escape_html(value) : value;
 		return asli(aman, row, column, data);
 	},
+	// The Admin's own Excel layout (excel_admin.py); Frappe's plain export stays in the menu.
+	onload: (laporan) =>
+		laporan.page.add_inner_button(__("Download Excel"), () =>
+			open_url_post("/api/method/erp_internal.excel_admin.unduh", {
+				laporan: "Sales List",
+				filters: JSON.stringify(laporan.get_filter_values(true)),
+			})
+		),
 };

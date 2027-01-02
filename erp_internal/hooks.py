@@ -237,6 +237,7 @@ jinja = {
 			"isi_kemasan_cetak",
 		)
 	]
+	+ ["erp_internal.kertas.halaman_kertas"],
 }
 
 # Sidebar header menu (Navbar Settings rows)

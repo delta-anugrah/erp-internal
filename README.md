@@ -251,7 +251,7 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 `redis-server` processes, start again.
 
 `tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/admin_mudah.mjs` checks Prices per
-Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/rapikan_form.mjs` checks the short selling, buying, customer and machine forms, `tools/beli.mjs` the short Purchase Order and the windows for missing data (about 1 min each). `tools/cetakan.mjs` checks the delivery note, invoice and Tanda Terima prints, One Invoice for All, the reports Order Progress and Stock Sheet, and that a name with HTML stays text in them and in Sales List. `tools/dua_lini.mjs` checks the two lines: cards, menu, lists, dropdowns and reports (about 1 min); it leaves the sample Admin on "Show everything". `tools/teks_penuh.mjs` checks the hover box of cut-off texts and the message
+Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/rapikan_form.mjs` checks the short selling, buying, customer and machine forms, `tools/beli.mjs` the short Purchase Order and the windows for missing data (about 1 min each). `tools/cetakan.mjs` checks the delivery note, invoice and Tanda Terima prints (the texts for the factory's paper and the receipt's columns to 0.5 mm), One Invoice for All, the reports Order Progress and Stock Sheet, the Download Excel files of those two and of Sales List, and that a name with HTML stays text in them and in Sales List. `tools/dua_lini.mjs` checks the two lines: cards, menu, lists, dropdowns and reports (about 1 min); it leaves the sample Admin on "Show everything". `tools/teks_penuh.mjs` checks the hover box of cut-off texts and the message
 after Submit (reads only), `tools/mode_latihan.mjs` Training Mode from tick to sign-out (its head says what it needs). `ERP_USER=admin@example.com` opens the pages as the Admin, `ERP_BROWSER=webkit` in Safari's engine. `tools/asisten.mjs` checks the
 assistant's chat with faked answers (no API key, no cost). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
@@ -316,9 +316,12 @@ tools/manual_pdf.mjs [operator|admin|super-admin]` then builds `docs/manual/pdf/
   `PO Samuel` / `PO Samuel Beli`; pigment per colour (`PIGMEN`, grams) and packing per product (Item Packing) in the
   capacity BOMs; the Seal Cap brand codes with their mould inserts. Guides: `docs/panduan/admin.md`, `produksi.md`.
   Browser run of each profile's flow: `ERP_SANDI=… node tools/e2e_samuel.mjs` (see Tests).
-- From the Admin's Excel (2027-01-02, not released): default print formats Surat Jalan and Faktur (the bank account is typed once
+- From the Admin's Excel (2027-01-02, not released): default print formats Surat Jalan and Faktur, only the texts at the places of his sheets, for
+  the factory's pre-printed paper ("Kertas Polos" formats: logo, title and lines, for plain paper and PDF; the bank account is typed once
   in Company, "Payment Text on Invoices"), "Print Tanda Terima" for ticked invoices, the report Order Progress (ordered, sent,
   billed and left per PO) and "One Invoice for All" for ticked delivery notes, and the report Stock Sheet (one warehouse: in, out and left per item).
+  "Download Excel" on those two and on Sales List, and Daily Input's Excel and Print, have the layout of his own sheets (`erp_internal/excel_admin.py`; Daily Input: `daily_input.buku` and
+  `templates/input_harian_cetak.html`).
 - Missing data notices (Abel 2026-11-24, `erp_internal/kelengkapan.py`): products without packing, colours without a
   pigment, products without a selling price or machine capacity, no running Gaji Operator expense, pigment or packing
   without stock. Orange notes on the Item, Sales Order and Work Order forms and in Monthly Expenses, each with a link
