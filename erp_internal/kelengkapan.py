@@ -22,6 +22,7 @@ from frappe import _
 from frappe.utils import escape_html, getdate, today
 from frappe.utils.translations import _lt
 
+from erp_internal.lini import saring as saring_lini
 from erp_internal.master import GRUP as GRUP_PRODUK
 from erp_internal.planning.doctype.expense_entry.expense_entry import PER_SHIFT
 from erp_internal.planning.kapasitas import ATRIBUT_JENIS, ATRIBUT_WARNA, GRUP_KEMASAN, TEMPLATE_PIGMEN
@@ -171,7 +172,7 @@ def _kapasitas(k) -> list[tuple]:
 
 
 def _stok(k) -> list[tuple]:
-	filters = {"item_group": ("in", GRUP_STOK), "disabled": 0, "has_variants": 0}
+	filters = {"item_group": ("in", GRUP_STOK), "disabled": 0, "has_variants": 0} | saring_lini(k.lini)
 	if k.item:
 		filters["name"] = k.item
 	kode = frappe.get_all("Item", filters, pluck="name", order_by="name")
@@ -244,25 +245,27 @@ CEK_ITEM = ("kemasan", "pigmen", "harga", "kapasitas", "stok")  # the Item form'
 CEK_PRODUKSI = ("kemasan", "pigmen")  # the Work Order form's
 
 
-def _produk(item: str | None = None) -> list:
-	"""The enabled finished goods that are made and sold (no templates); with `item`, only it or its variants."""
+def _produk(item: str | None = None, lini: str | None = None) -> list:
+	"""The enabled finished goods that are made and sold (no templates), of one line when given; with `item`, only it
+	or its variants."""
 	return frappe.get_all(
 		"Item",
-		filters={"item_group": GRUP_PRODUK, "disabled": 0, "has_variants": 0},
+		filters={"item_group": GRUP_PRODUK, "disabled": 0, "has_variants": 0} | saring_lini(lini),
 		or_filters={"name": item, "variant_of": item} if item else None,
 		fields=["name", "variant_of"],
 		order_by="name",
 	)
 
 
-def periksa(company=None, hari_ini=None, item: str | None = None, kunci=None) -> list[dict]:
-	"""Every row of the checks in `CEK` (or only those in `kunci`), for every product or only `item` (and its
-	variants)."""
-	produk = _produk(item)
+def periksa(company=None, hari_ini=None, item: str | None = None, kunci=None, lini=None) -> list[dict]:
+	"""Every row of the checks in `CEK` (or only those in `kunci`), for every product, those of `lini`, or only `item`
+	(and its variants)."""
+	produk = _produk(item, lini)
 	k = frappe._dict(
 		produk=produk,
 		template={p.variant_of for p in produk if p.variant_of},
 		item=item,
+		lini=lini,
 		company=company,
 		hari_ini=getdate(hari_ini or today()),
 	)

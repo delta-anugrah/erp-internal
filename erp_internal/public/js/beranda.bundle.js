@@ -30,6 +30,12 @@ const KALIMAT = {
 	"Order Readiness": (a) => __("{0} ready, {1} short", [a.siap, a.kurang]),
 };
 
+// The two cards (lini.py): line → icon and sentence.
+const KARTU_LINI = {
+	EPP: { ikon: "disc", ket: () => __("Seal caps for PT. Empat Putra Pangestu.") },
+	"Pola Plastik": { ikon: "shopping-basket", ket: () => __("Pails, hangers, jars and other household goods.") },
+};
+
 const ikon = (nama) => {
 	const s = el("span", "erp-b-ikon");
 	s.setAttribute("aria-hidden", "true");
@@ -60,6 +66,7 @@ erp.beranda.pasang = function (wrapper) {
 	const semua = grup.flatMap((m) => m.items);
 	const per_link = Object.fromEntries(semua.map((i) => [i.link_to, i]));
 	const pilihan = frappe.boot.erp_beranda || {};
+	const lini = frappe.boot.erp_lini || {};
 	const produksi = !!grup.length && !grup[0].label; // tampilan.MENU_PRODUKSI: one plain list
 	let nomor = 0;
 	let data = {}; // the last numbers, shown at once on every redraw
@@ -227,7 +234,13 @@ erp.beranda.pasang = function (wrapper) {
 		logo.src = frappe.boot.app_logo_url;
 		logo.alt = "";
 		merek.append(el("span", null, "Delta Anugrah"));
-		if (!produksi) h.append(cari());
+		if (lini.pilihan && !memilih()) {
+			const a = h.appendChild(el("a", "erp-b-lini"));
+			a.href = "/desk/beranda/lini";
+			a.setAttribute("aria-label", __("Change line, now {0}", [lini.aktif || __("Everything")]));
+			a.append(el("span", null, lini.aktif || __("Everything")), ikon("chevrons-up-down"));
+		}
+		if (!produksi && !memilih()) h.append(cari());
 		const akun = h.appendChild(el("button", "erp-b-akun"));
 		akun.type = "button";
 		akun.setAttribute("aria-label", __("Account menu"));
@@ -273,11 +286,50 @@ erp.beranda.pasang = function (wrapper) {
 		];
 	}
 
+	// The two cards: until a line is picked, and whenever the button beside the logo is used.
+	const memilih = () => {
+		const jalan = frappe.get_route()[1];
+		return !!lini.bisa && (jalan === "lini" || (!jalan && !lini.pilihan));
+	};
+
+	function pilih_lini() {
+		const isi = el("div", "erp-b-isi erp-b-isi-besar");
+		const tombol = (nilai, nama, ket, gambar_ikon) => {
+			const t = el("button", "erp-b-kartu erp-b-besar erp-b-pilih");
+			t.type = "button";
+			t.dataset.lini = nilai;
+			if (lini.pilihan === nilai) t.setAttribute("aria-current", "true");
+			const teks = el("span", "erp-b-teks");
+			teks.append(el("span", "erp-b-nama", nama), el("span", "erp-b-ket", ket));
+			t.append(ikon(gambar_ikon), teks);
+			t.addEventListener("click", async () => {
+				const semua_tombol = akar.querySelectorAll("button[data-lini]");
+				for (const b of semua_tombol) b.disabled = true;
+				try {
+					await erp_internal.lini.pilih(nilai);
+				} catch (e) {
+					for (const b of semua_tombol) b.disabled = false;
+					frappe.show_alert({ message: __("The line could not be saved."), indicator: "red" });
+				}
+			});
+			return t;
+		};
+		isi.append(...lini.semua.map((n) => tombol(n, n, KARTU_LINI[n].ket(), KARTU_LINI[n].ikon)));
+		const semua_lini = tombol("semua", __("Show everything"), __("Both lines together."), "layers");
+		semua_lini.classList.add("erp-b-lain");
+		return [
+			judul(salam(), __("Which line do you want to work on? You can change it at any time.")),
+			isi,
+			semua_lini,
+		];
+	}
+
 	function gambar(muat = true) {
 		const jalan = frappe.get_route()[1];
 		const m = grup.find((m) => SENDIRI[m.kunci] && SENDIRI[m.kunci].jalan === jalan);
 		let isi;
-		if (m) isi = halaman_sendiri(m);
+		if (memilih()) isi = pilih_lini();
+		else if (m) isi = halaman_sendiri(m);
 		else if (produksi) {
 			const d = el("div", "erp-b-isi erp-b-isi-operator");
 			d.append(...semua.map((i, n) => kartu(i, "besar", n === 0)));
@@ -299,7 +351,7 @@ erp.beranda.pasang = function (wrapper) {
 		akar.replaceChildren(kepala(), ...isi);
 		frappe.utils.set_title(m ? __(m.label) : __("Home"));
 		isi_angka();
-		if (muat) angka();
+		if (muat && !memilih()) angka();
 	}
 
 	// Numbers after the page; without them (no connection, no right) the cards stay as they are.

@@ -100,6 +100,11 @@ doctype_list_js = {"Stock Entry": "public/js/stock_entry_list.js"}  # "Send to G
 # proyek.py: an employee submits only their own timesheet (IZIN_TAMBAHAN gives the Employee role submit).
 # pengguna.py: an Admin hands out only Admin and Produksi roles and leaves Super Admin accounts alone.
 doc_events = {
+	# lini.py: the line (EPP or Pola Plastik) of a record; runs after the DocType's own handlers, returns at once on others.
+	"*": {
+		"before_validate": "erp_internal.lini.isi",
+		"before_update_after_submit": "erp_internal.lini.isi",
+	},
 	"Timesheet": {"before_submit": "erp_internal.proyek.cek_pemilik_timesheet"},
 	# forecast.py: the hidden Parent Warehouse is always the company's top group.
 	"Sales Forecast": {"before_validate": "erp_internal.planning.forecast.isi_gudang"},
@@ -120,7 +125,7 @@ doc_events = {
 			"erp_internal.planning.kapasitas.cek_pigmen",
 			"erp_internal.planning.kapasitas.cek_kemasan",
 		],
-		"on_update": "erp_internal.planning.kapasitas.item_berubah",
+		"on_update": ["erp_internal.planning.kapasitas.item_berubah", "erp_internal.lini.barang_berubah"],
 	},
 	"Work Order": {
 		"on_change": "erp_internal.production_floor.siarkan",
@@ -253,6 +258,7 @@ extend_bootinfo = [
 	"erp_internal.tampilan.merek_aplikasi",
 	"erp_internal.tampilan.menu_samping",
 	"erp_internal.beranda.boot",
+	"erp_internal.lini.boot",  # erp_lini: the line worked in, and its menu (public/js/lini.js)
 	"erp_internal.tampilan.saring_modul_mati",
 	"erp_internal.lampiran.boot",
 	"erp_internal.asisten.boot",  # erp_asisten: the chat bubble (public/js/asisten.js)
@@ -274,6 +280,9 @@ override_whitelisted_methods = {
 	"erpnext.stock.get_item_details.get_item_details": "erp_internal.beli.get_item_details",
 	"erpnext.stock.get_item_details.apply_price_list": "erp_internal.harga_daerah.apply_price_list",
 	# The Employee form asks for Salary Structure, which the Payroll lock refuses.
+	# lini.py: the Line filter of ERPNext's stock reports.
+	"frappe.desk.query_report.run": "erp_internal.lini.run",
+	"frappe.desk.query_report.export_query": "erp_internal.lini.export_query",
 	"hrms.overrides.employee_master.get_assignable_masters": "erp_internal.tampilan.master_karyawan",
 }
 

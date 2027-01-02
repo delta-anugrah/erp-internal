@@ -743,6 +743,7 @@ a.erp-perbaiki {
 	background: var(--b-kartu);
 	box-shadow: 0 12px 32px rgba(16, 24, 40, 0.18);
 }
+.erp-b-lini,
 .erp-b-akun {
 	display: flex;
 	align-items: center;
@@ -872,6 +873,28 @@ a.erp-perbaiki {
 .erp-b-balik { display: inline-flex; align-items: center; gap: 10px; align-self: start; min-height: 44px; color: var(--b-aksen) !important; font-weight: 600; }
 .erp-b-polos ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .erp-b-polos li a { display: flex; align-items: center; min-height: 44px; color: var(--b-aksen); text-decoration: underline; }
+
+/* The line worked in (lini.js): the two cards, the button beside the logo, the chip beside a list's title. */
+.erp-b-pilih { width: 100%; text-align: left; }
+.erp-b-pilih:not(.erp-b-lain) { min-height: 200px; }
+.erp-b-pilih:not(.erp-b-lain) .erp-b-nama { font-size: 28px; }
+.erp-b-pilih[aria-current] { border: 2px solid var(--b-aksen); }
+.erp-b-pilih:disabled { opacity: 0.6; cursor: progress; }
+a.erp-lini-tanda {
+	flex: none;
+	align-self: center;
+	margin-left: 8px;
+	padding: 2px 10px;
+	border: 1px solid #1f4782;
+	border-radius: 999px;
+	color: #1f4782;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	white-space: nowrap;
+	text-decoration: none;
+}
+[data-theme="dark"] a.erp-lini-tanda { border-color: #9cc1ff; color: #9cc1ff; }
 
 @media (max-width: 767px) {
 	.erp-b { gap: 20px; padding-bottom: 96px; } /* room for the phone's tab bar */

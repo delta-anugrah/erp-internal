@@ -1,5 +1,5 @@
 ---
-paths: ["erp_internal/tampilan.py", "erp_internal/beranda.py", "erp_internal/public/js/beranda.bundle.js", "erp_internal/public/js/menu_samping.js", "erp_internal/public/js/memuat.js", "erp_internal/public/js/isian.js", "erp_internal/public/js/daftar.js", "erp_internal/translations/id.csv", "erp_internal/setup.py", "erp_internal/pengguna.py", "erp_internal/tests/test_tampilan.py", "tools/cek_layar.mjs", "erp_internal/contoh.py", "erp_internal/planning/**", "erp_internal/daily_input.py", "erp_internal/lampiran.py", "erp_internal/kelengkapan.py"]
+paths: ["erp_internal/tampilan.py", "erp_internal/beranda.py", "erp_internal/lini.py", "erp_internal/public/js/lini.js", "tools/dua_lini.mjs", "erp_internal/public/js/beranda.bundle.js", "erp_internal/public/js/menu_samping.js", "erp_internal/public/js/memuat.js", "erp_internal/public/js/isian.js", "erp_internal/public/js/daftar.js", "erp_internal/translations/id.csv", "erp_internal/setup.py", "erp_internal/pengguna.py", "erp_internal/tests/test_tampilan.py", "tools/cek_layar.mjs", "erp_internal/contoh.py", "erp_internal/planning/**", "erp_internal/daily_input.py", "erp_internal/lampiran.py", "erp_internal/kelengkapan.py"]
 ---
 # Navigation in Frappe v16 (what `tampilan.py` changes; built on v16.53, pinned v16.61 since 2026-11-30)
 
@@ -136,7 +136,7 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
   list keeps the last group. `public/js/memuat.js` (same bundle) wraps `frappe.router.route`: a "Loading..." sign when a move
   takes over 0.4 s, until the new page holds something; Daily Input and the Shift Calendar call `erp_internal.memuat` too,
   with `aria-busy` on their root. `cek_layar` checks both. Produksi's list has no groups. `Sidebar.dock_enabled` returns false there, so Frappe
-  runs dock-less: search, notifications and the user menu sit in the sidebar, the header reads "Delta Anugrah" and offers
+  runs dock-less: search, notifications and the user menu sit in the sidebar, the header reads "Delta Anugrah", plus " · EPP" or " · Pola Plastik" while a line is picked, and offers
   no app or module switch, and folding leaves a rail of group icons (our CSS hides the links). Every patch falls back to
   Frappe's own code on an error. Frappe's System app (Build) keeps its rail. Every icon we name must exist in the sprite
   (`test_ikon_ada`). The old module homes still open by URL; nothing links to them (the floor's back button leads to
@@ -173,6 +173,10 @@ Icon rows. What a user sees, and the site layer we write for each (never the app
 - `public/js/menu_buat.js` (Abel 2026-12-29) cuts the Create menus of Sales Order, Delivery Note and Sales Invoice to the steps in
   use (it wraps `Form.add_custom_button`): a new ERPNext entry stays away until it is added there.
 - `public/js/harga_barang.js` fills the unit in the New Item Price dialog, where ERPNext's own `add_fetch` does not work.
+- The line worked in (`lini.py`, `public/js/lini.js`, 2027-01-02): Beranda shows two cards until one is picked; the button beside the logo and the
+  chip beside a list's title (`.erp-lini-tanda`) lead back. The line is a hidden filter: it is never saved with a list's own filters nor put in its
+  address (`get_search_params`), or it would stay after a change of line. Changing it reloads the page. A link search through a query of
+  ERPNext's gets the filter only when it passes filters on (`BISA_SARING`). `tools/dua_lini.mjs`.
 - `public/js/asisten.js` (`.erp-as*`, Abel 2026-12-29): the assistant's bubble sits 68 px above the bottom, clear of a list's
   "Load More"; not on the Production Floor, not in print. Its text, tables included, goes in through `textContent` only. The panel is 560 px wide and up to
   860 px high, full screen under 768 px; both sides of the chat are bubbles; an offered document shows Unduh Excel and Unduh PDF.

@@ -8,7 +8,9 @@ Readiness does.
 
 import frappe
 from frappe import _
+from frappe.query_builder.functions import IfNull
 
+from erp_internal import lini
 from erp_internal.lampiran import LAMPIRAN_NANTI, TANGGAL_DOK, WAJIB_LAMPIRAN
 
 
@@ -17,7 +19,7 @@ def execute(filters=None):
 	if not filters.company:
 		frappe.throw(_("Select a company."))
 	frappe.has_permission("Company", "read", doc=filters.company, throw=True)
-	return kolom(), data(filters.company)
+	return kolom(), data(filters.company, filters.lini)
 
 
 def kolom() -> list[dict]:
@@ -40,8 +42,9 @@ def kolom() -> list[dict]:
 	]
 
 
-def data(company: str) -> list[dict]:
-	"""Submitted documents of `company` with no File attached, newest first."""
+def data(company: str, nama_lini: str | None = None) -> list[dict]:
+	"""Submitted documents of `company` (and line) with no File attached, newest first."""
+	saring = lini.saring(nama_lini)
 	baris = []
 	for doctype, syarat in [*WAJIB_LAMPIRAN.items(), *((dt, None) for dt in LAMPIRAN_NANTI)]:
 		tabel = frappe.qb.DocType(doctype)
@@ -59,5 +62,7 @@ def data(company: str) -> list[dict]:
 		)
 		if syarat:
 			q = q.where(tabel[syarat[0]].isin(list(syarat[1])))
+		if saring and frappe.get_meta(doctype).has_field(lini.KUNCI):  # an Expense Entry has no line
+			q = q.where(IfNull(tabel[lini.KUNCI], "").isin(saring[lini.KUNCI][1]))
 		baris += [{"doctype": doctype, **r} for r in q.run(as_dict=True)]
 	return sorted(baris, key=lambda r: (r["tanggal"], r["name"]), reverse=True)

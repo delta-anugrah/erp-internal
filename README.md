@@ -251,7 +251,7 @@ dropped frames, long tasks, draw calls) in a visible browser; the header of `too
 `redis-server` processes, start again.
 
 `tools/jadwal_shift.mjs` checks the Shift Calendar page the same way (about 40 s). `tools/admin_mudah.mjs` checks Prices per
-Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/rapikan_form.mjs` checks the short selling, buying, customer and machine forms, `tools/beli.mjs` the short Purchase Order and the windows for missing data (about 1 min each). `tools/teks_penuh.mjs` checks the hover box of cut-off texts and the message
+Region, Import from Excel, Sales List and Send to Gudang Pluit, and deletes its `_Uji` records. `tools/rapikan_form.mjs` checks the short selling, buying, customer and machine forms, `tools/beli.mjs` the short Purchase Order and the windows for missing data (about 1 min each). `tools/dua_lini.mjs` checks the two lines: cards, menu, lists, dropdowns and reports (about 1 min); it leaves the sample Admin on "Show everything". `tools/teks_penuh.mjs` checks the hover box of cut-off texts and the message
 after Submit (reads only), `tools/mode_latihan.mjs` Training Mode from tick to sign-out (its head says what it needs). `ERP_USER=admin@example.com` opens the pages as the Admin, `ERP_BROWSER=webkit` in Safari's engine. `tools/asisten.mjs` checks the
 assistant's chat with faked answers (no API key, no cost). `tools/e2e_samuel.mjs` runs each profile's main flow for Samuel's 2026-11-23 requests in the browser (Produksi's
 Daily Input, Admin's Work Order, Sales Order, Delivery Note from Gudang Pluit, expenses and reports, Super Admin's
@@ -326,6 +326,11 @@ tools/manual_pdf.mjs [operator|admin|super-admin]` then builds `docs/manual/pdf/
 Everyone lands on Beranda after login (`/desk/beranda`, also a bare `/desk`): the daily links as cards, by group or as the
 steps of the work (each user's choice is kept), with Data & Settings and Super Admin as views of the same page. Produksi
 gets six big buttons. The Apps screen is `/desk/desktop`.
+
+An Admin or Super Admin first picks a line there, EPP or Pola Plastik, or "Show everything" (kept per user; the button beside
+the logo changes it). Lists, dropdowns, Beranda's numbers and the reports with a Line filter then show that line and what both
+share (`erp_internal/lini.py`). It is a view, not a permission. Shift Calendar is only in EPP's menu, Prices per Region only in
+Pola Plastik's.
 
 On ERP and HR pages the left side is one labelled menu instead of Frappe's icon rail (`erp_internal/public/js/menu_samping.js`,
 `tampilan.menu_samping`): Beranda, then the groups of `tampilan.MENU`, the same table Beranda draws. Only the lit link's

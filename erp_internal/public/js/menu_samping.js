@@ -130,10 +130,11 @@ tambal(frappe.ui.sidebar_item.TypeSectionBreak, "make", function (asli, args) {
 		);
 });
 
-// The header names the company, not a module, and its menu offers no module or app to switch to: that is the menu's
+// The header names the company and the line worked in (lini.py), not a module, and its menu offers no module or app to switch to: that is the menu's
 // (and Beranda's) work now.
 tambal(frappe.ui.SidebarHeader, "get_display_title", function (asli, args) {
-	return pakai_menu(this.sidebar.current_module) ? "Delta Anugrah" : asli.apply(this, args);
+	if (!pakai_menu(this.sidebar.current_module)) return asli.apply(this, args);
+	return ["Delta Anugrah", frappe.boot.erp_lini?.aktif].filter(Boolean).join(" · ");
 });
 tambal(frappe.ui.SidebarHeader, "switcher_items", function (asli, args) {
 	return pakai_menu(this.sidebar.current_module) ? [] : asli.apply(this, args);

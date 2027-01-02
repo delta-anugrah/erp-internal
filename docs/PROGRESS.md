@@ -2,6 +2,17 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2027-01-02 night, the two lines EPP and Pola Plastik
+
+- **Step 2 built** (spec `2027-01-02-dua-lini-design.md`; Abel asleep, so its "Decisions to check" are mine): field Line on items, customers and
+  suppliers, worked out by itself on their documents; two cards on Beranda; lists, dropdowns, numbers, menu and reports follow the line picked.
+- Existing records on `erp.localhost` got their line at migrate: items 22 EPP, 137 Pola, 18 shared; Sales Orders 41 and 18.
+- Found in the browser: the customer dropdown takes another road than the item one and was not filtered; the stock reports hid the Line filter.
+- CI of PR #32 failed on six untranslated texts the local test never saw: it dropped doubles, and a built bundle came first. Test and texts fixed.
+- Checks: `test_lini` 13, `test_bahasa` 11, `test_beranda` 8, `test_tampilan` 32, `test_kelengkapan` 15, `test_asisten` 21, `test_input_harian` 30 OK;
+  `beranda` 223, `dua_lini` 56, `admin_mudah`, `e2e_samuel` 15/15, `jadwal_shift`, `asisten` OK. The full server run was stopped at 366 passed, 0 failed (the
+  laptop was overloaded by other work): CI runs all of them on the pull request. Not run: `lantai.mjs` (untouched), `latihan_lengkap`.
+
 ## 2026-12-31 afternoon, the short Purchase Order
 
 - `beli.py`, `purchase_order.js`: PO number proposed in the shape of the last one and editable, one field PPN (%), the last price paid when the list

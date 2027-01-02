@@ -21,7 +21,8 @@ tinggi_gambar: 70mm
 
 1. Buka alamat aplikasi di browser: `https://erp-delta.usaha.ai`. Waktu latihan, pakai laptop pelatih.
 2. Masuk dengan email dan password Anda.
-3. Halaman pertama adalah **Beranda**. Klik kotaknya untuk membuka menu. Angka di kotak adalah jumlah dokumen.
+3. Waktu pertama masuk, pilih lini: **EPP**, **Pola Plastik**, atau **Tampilkan semua**. Pilihan ini diingat. Ganti lini: klik namanya di sebelah logo di Beranda. **Kalender Shift** tidak ada di lini Pola Plastik, **Harga per Daerah** tidak ada di lini EPP.
+4. Halaman pertama adalah **Beranda**. Klik kotaknya untuk membuka menu. Angka di kotak adalah jumlah dokumen.
 
 ![Beranda. Kotak "Cari menu" menemukan menu yang tidak terlihat di sini.](ringkas/beranda.jpg)
 

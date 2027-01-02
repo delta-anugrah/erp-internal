@@ -16,6 +16,10 @@ jual, dan hitungan stok:
 Batas satu file: 2 MB, 500 baris untuk pelanggan atau pemasok, 2000 baris untuk yang lain. Lebih dari itu, pecah jadi
 beberapa file.
 
+Pelanggan, barang jadi, dan bahan baku baru masuk lini yang sedang dibuka (EPP atau Pola Plastik; kalau "Tampilkan semua":
+Pola Plastik). Cek nama lini di Beranda sebelum klik **Simpan**. Filenya tidak punya kolom Lini; membetulkannya lewat kolom
+**Lini** di form masing-masing.
+
 Hitungan stok menjadi draf Stok Opname: stok baru berubah sesudah draf itu dikonfirmasi. Sisa halaman ini untuk cara
 lain: Data Import bawaan Frappe (hanya Super Admin), impor Kapasitas Mesin (bagian 6, Admin bisa), dan skrip untuk data Samuel.
 

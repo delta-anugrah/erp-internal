@@ -14,6 +14,9 @@ from frappe import _
 from frappe.permissions import can_export
 from frappe.utils import cint, escape_html, flt, fmt_money, formatdate, getdate, now_datetime, strip_html
 
+from erp_internal import lini
+from erp_internal.lini import LINI
+
 MAKS_BARIS = 50  # rows Claude sees of one search
 MAKS_KARAKTER = 12000  # characters Claude sees of one result
 MAKS_DOKUMEN = 5000  # rows of an Excel file, and rows read for a grouped total
@@ -23,46 +26,46 @@ UMUR_TOKEN = 3600  # seconds a download button works
 
 # Document type → its columns. `items.x` is a column of its table, `item_code.x` one of the linked item.
 KOLOM = {
-	"Sales Order": """name customer customer_name transaction_date delivery_date status docstatus company po_no
+	"Sales Order": """name erp_lini customer customer_name transaction_date delivery_date status docstatus company po_no
 		selling_price_list total_qty grand_total per_delivered per_billed items.item_code items.item_name items.erp_mesin
 		items.qty items.uom items.rate items.amount items.delivered_qty items.delivery_date""",
-	"Delivery Note": """name customer customer_name posting_date status docstatus company po_no total_qty grand_total
+	"Delivery Note": """name erp_lini customer customer_name posting_date status docstatus company po_no total_qty grand_total
 		per_billed is_return items.item_code items.item_name items.qty items.uom items.warehouse
 		items.against_sales_order""",
-	"Sales Invoice": """name customer customer_name posting_date due_date status docstatus company po_no total_qty
+	"Sales Invoice": """name erp_lini customer customer_name posting_date due_date status docstatus company po_no total_qty
 		grand_total outstanding_amount is_return items.item_code items.item_name items.qty items.uom items.rate
 		items.amount items.delivery_note items.sales_order""",
-	"Payment Entry": """name payment_type party_type party party_name posting_date status docstatus company paid_amount
+	"Payment Entry": """name erp_lini payment_type party_type party party_name posting_date status docstatus company paid_amount
 		unallocated_amount mode_of_payment reference_no reference_date""",
-	"Purchase Order": """name supplier supplier_name transaction_date schedule_date status docstatus company total_qty
+	"Purchase Order": """name erp_lini supplier supplier_name transaction_date schedule_date status docstatus company total_qty
 		grand_total per_received per_billed items.item_code items.item_name items.qty items.uom items.rate items.amount
 		items.received_qty items.schedule_date""",
-	"Purchase Receipt": """name supplier supplier_name posting_date status docstatus company supplier_delivery_note
+	"Purchase Receipt": """name erp_lini supplier supplier_name posting_date status docstatus company supplier_delivery_note
 		total_qty grand_total items.item_code items.item_name items.qty items.uom items.warehouse items.purchase_order""",
-	"Purchase Invoice": """name supplier supplier_name posting_date due_date status docstatus company bill_no grand_total
+	"Purchase Invoice": """name erp_lini supplier supplier_name posting_date due_date status docstatus company bill_no grand_total
 		outstanding_amount items.item_code items.item_name items.qty items.uom items.rate items.amount""",
-	"Stock Entry": """name stock_entry_type posting_date docstatus company work_order from_warehouse to_warehouse
+	"Stock Entry": """name erp_lini stock_entry_type posting_date docstatus company work_order from_warehouse to_warehouse
 		items.item_code items.item_name items.qty items.uom items.s_warehouse items.t_warehouse""",
-	"Stock Reconciliation": """name purpose posting_date docstatus company items.item_code items.item_name
+	"Stock Reconciliation": """name erp_lini purpose posting_date docstatus company items.item_code items.item_name
 		items.warehouse items.qty items.current_qty""",
 	"Bin": """item_code item_code.item_name item_code.item_group warehouse actual_qty reserved_qty ordered_qty planned_qty
 		projected_qty stock_uom stock_value company""",
-	"Work Order": """name production_item item_name erp_mesin bom_no qty produced_qty sales_order status docstatus company
+	"Work Order": """name erp_lini production_item item_name erp_mesin bom_no qty produced_qty sales_order status docstatus company
 		planned_start_date planned_end_date expected_delivery_date stock_uom""",
-	"Production Entry": """name posting_date shift workstation work_order item technician hours good_qty reject_qty
+	"Production Entry": """name erp_lini posting_date shift workstation work_order item technician hours good_qty reject_qty
 		notes docstatus company rejects.reason rejects.qty""",
 	"Workstation": "name workstation_name status disabled erp_nomor erp_merek erp_model erp_tonase erp_tahun",
-	"Machine Capacity": """name item item_name jenis workstation disabled cycle_time cavities part_weight runner_weight
+	"Machine Capacity": """name erp_lini item item_name jenis workstation disabled cycle_time cavities part_weight runner_weight
 		material masterbatch pcs_per_hour material_per_pcs""",
 	"Reject Reason": "name",
-	"Item": """name item_code item_name item_group stock_uom disabled has_variants variant_of brand safety_stock
+	"Item": """name erp_lini item_code item_name item_group stock_uom disabled has_variants variant_of brand safety_stock
 		is_stock_item""",
 	"Item Price": "item_code item_name price_list uom price_list_rate currency customer valid_from valid_upto",
 	"Item Lead Time": "item_code item_name capacity_per_day manufacturing_time_in_mins purchase_time buffer_time",
-	"BOM": """name item item_name erp_mesin quantity uom is_active is_default docstatus company total_cost
+	"BOM": """name erp_lini item item_name erp_mesin quantity uom is_active is_default docstatus company total_cost
 		items.item_code items.item_name items.qty items.uom items.rate items.amount""",
-	"Customer": "name customer_name customer_group territory default_price_list disabled",
-	"Supplier": "name supplier_name supplier_group disabled",
+	"Customer": "name erp_lini customer_name customer_group territory default_price_list disabled",
+	"Supplier": "name erp_lini supplier_name supplier_group disabled",
 	"Price List": "name currency enabled buying selling",
 	"Warehouse": "name warehouse_name company disabled is_group",
 	"Brand": "name erp_jumlah_insert description",
@@ -74,6 +77,7 @@ TANGGAL, BULAN, TEKS, CENTANG = "date YYYY-MM-DD", "first day of the month YYYY-
 # Report → its filters: a tuple is a choice, "Link X" the name of one X, "Links X" one or more. `company` is filled in.
 LAPORAN = {
 	"Stock Balance": {
+		"lini": LINI,
 		"from_date": TANGGAL,
 		"to_date": TANGGAL,
 		"item_group": "Link Item Group",
@@ -82,6 +86,7 @@ LAPORAN = {
 		"include_zero_stock_items": CENTANG,
 	},
 	"Stock Ledger": {
+		"lini": LINI,
 		"from_date": TANGGAL,
 		"to_date": TANGGAL,
 		"item_code": "Links Item",
@@ -89,9 +94,15 @@ LAPORAN = {
 		"item_group": "Link Item Group",
 		"voucher_no": TEKS,
 	},
-	"Sales List": {"dari": TANGGAL, "sampai": TANGGAL, "customer": "Link Customer"},
-	"Order Readiness": {"bulan": BULAN, "gudang": "Link Warehouse", "item_group": "Link Item Group"},
+	"Sales List": {"lini": LINI, "dari": TANGGAL, "sampai": TANGGAL, "customer": "Link Customer"},
+	"Order Readiness": {
+		"lini": LINI,
+		"bulan": BULAN,
+		"gudang": "Link Warehouse",
+		"item_group": "Link Item Group",
+	},
 	"Plan vs Actual": {
+		"lini": LINI,
 		"from_date": TANGGAL,
 		"to_date": TANGGAL,
 		"group_by": ("Machine", "Machine + Day", "Day", "Item", "Work Order", "Shift"),
@@ -102,8 +113,8 @@ LAPORAN = {
 		"shift": TEKS,
 	},
 	"Monthly Expenses": {"bulan": BULAN},
-	"Missing Data": {"item": "Link Item"},
-	"Missing Documents": {},
+	"Missing Data": {"lini": LINI, "item": "Link Item"},
+	"Missing Documents": {"lini": LINI},
 }
 # Columns of ERPNext's reports that say nothing here.
 KOLOM_BUANG = {"company", "description", "brand", "project", "reserved_stock", "serial_no", "batch_no"}
@@ -442,8 +453,6 @@ def perusahaan() -> str | None:
 
 def laporan(isi: dict, penuh: bool = False) -> dict:
 	"""`run_report`: Frappe's report runner checks the report's roles and the asker's rights on its document type."""
-	from frappe.desk.query_report import run
-
 	nama, minta = str(isi.get("report")), isi.get("filters") or {}
 	if nama not in LAPORAN:
 		raise Tolak(f"That report cannot be run. Allowed: {', '.join(LAPORAN)}")
@@ -470,7 +479,7 @@ def laporan(isi: dict, penuh: bool = False) -> dict:
 			)
 		if v not in (None, "", []):
 			saring[k] = _nilai_laporan(k, LAPORAN[nama][k], v)
-	hasil = run(nama, saring, ignore_prepared_report=True, are_default_filters=False)
+	hasil = lini.run(nama, saring, ignore_prepared_report=True, are_default_filters=False)
 	semua = [frappe._dict(k) for k in hasil.get("columns") or []]
 	data = hasil.get("result") or []
 	baris = [r if isinstance(r, list | tuple) else [r.get(k.fieldname) for k in semua] for r in data]

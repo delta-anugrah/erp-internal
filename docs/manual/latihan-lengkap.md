@@ -63,7 +63,8 @@ Ceritanya: Toko Latihan memesan 20 ember. Stok ember dan bahannya kosong, jadi b
 2. Buka `https://erp-delta.usaha.ai`. Masuk dengan akun **ADMIN** dan password Anda yang biasa. Pastikan ada tulisan oranye **MODE LATIHAN** di bawah layar.
 3. Buka **jendela penyamaran** (atau browser kedua), buka alamat yang sama. Masuk dengan akun **OPERATOR**. Pastikan tulisan **MODE LATIHAN** juga ada di sana.
 4. Kalau tulisannya bahasa Inggris: di **Beranda** (Home), klik nama Anda di kanan atas, pilih **Bahasa Indonesia**.
-5. Siapkan satu foto apa saja di laptop, sebagai pengganti foto dokumen. Pastikan juga laptopnya punya Excel.
+5. Di jendela **ADMIN**, Beranda menampilkan kartu **EPP** dan **Pola Plastik**. Klik **Tampilkan semua**, karena latihan ini memakai barang dari kedua lini. Kalau kartunya tidak muncul, klik nama lini di sebelah logo dulu.
+6. Siapkan satu foto apa saja di laptop, sebagai pengganti foto dokumen. Pastikan juga laptopnya punya Excel.
 
 > **Peringatan.** Tidak ada tulisan **MODE LATIHAN**? Berhenti, itu data asli. Keluar, lalu hubungi developer.
 

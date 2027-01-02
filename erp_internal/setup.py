@@ -599,6 +599,8 @@ def _impor_boleh() -> None:
 
 
 def _field_aktif() -> None:
+	from erp_internal import lini  # imports this module
+
 	# create_custom_fields saves only a field that is missing or differs.
 	create_custom_fields(
 		{
@@ -614,6 +616,8 @@ def _field_aktif() -> None:
 		},
 		update=True,
 	)
+	create_custom_fields(lini.field(), update=True)
+	lini.lengkapi()
 
 
 def _grup_barang() -> None:

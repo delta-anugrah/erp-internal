@@ -4,7 +4,10 @@ The report reads with the query builder, so it checks the caller's Company and S
 
 import frappe
 from frappe import _
+from frappe.query_builder.functions import IfNull
 from frappe.utils import flt, getdate
+
+from erp_internal import lini
 
 
 def execute(filters=None):
@@ -83,6 +86,8 @@ def data(f) -> list[dict]:
 	)
 	if f.customer:
 		query = query.where(si.customer == f.customer)
+	if f.lini:
+		query = query.where(IfNull(si.erp_lini, "").isin(lini.saring(f.lini)[lini.KUNCI][1]))
 	baris = query.run(as_dict=True)
 	# What is still owed belongs to the invoice: on its first line only, so the column adds up.
 	lewat = set()

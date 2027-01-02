@@ -30,6 +30,8 @@ pilih **Bahasa Indonesia**. Nama tombol di panduan ini ditulis seperti di tampil
    Seal Cap (ditolak "on Mesin 04 the price is 24"); jumlahnya boleh diubah. Work Order yang
    dibuat dari Sales Order ini ikut memakai mesin baris itu, dan cetakan PO menulis mesinnya dengan merah setelah
    nama barang (" - Mesin 04").
+   Satu Sales Order, Delivery Note, atau Sales Invoice hanya untuk satu lini: barang EPP dan Pola Plastik yang dicampur
+   ditolak saat Save ("One document holds one line"). Buat dokumen sendiri untuk masing-masing.
 4. Klik **Save**, cek lagi. **Lampirkan foto atau scan dokumen aslinya** (pesanan dari pelanggan) lewat
    **Attach** di kanan form; selama belum ada lampiran, form menampilkan catatan oranye dan **Submit** ditolak.
 5. Klik **Submit**. Pesanan yang belum di-Submit belum dihitung.
