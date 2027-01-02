@@ -85,6 +85,14 @@ LAPORAN = {
 		"warehouse": "Links Warehouse",
 		"include_zero_stock_items": CENTANG,
 	},
+	"Stock Sheet": {
+		"lini": LINI,
+		"dari": TANGGAL,
+		"sampai": TANGGAL,
+		"item_group": ("Barang Jadi", "Bahan Baku", "Bahan Penolong", "Kemasan", "Pigmen"),
+		"gudang": "Link Warehouse",
+		"item_code": "Links Item",
+	},
 	"Stock Ledger": {
 		"lini": LINI,
 		"from_date": TANGGAL,

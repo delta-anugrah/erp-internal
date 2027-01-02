@@ -2469,3 +2469,13 @@ Closed,Ditutup,Order Progress
 One Invoice for All,Satu Invoice untuk Semua
 Submit the delivery notes first.,Konfirmasi dulu surat jalannya.
 Pick delivery notes of one customer.,Pilih surat jalan dari satu pelanggan.
+Stock Sheet,Buku Stok
+"In, out and left per item","Masuk, keluar, dan sisa per barang"
+Goods In,Masuk
+Goods Out,Keluar
+Left,Sisa,Stock Sheet
+Select an item group.,Pilih grup barangnya.
+Description,Keterangan,Stock Sheet
+Return,Retur,Stock Sheet
+Only the first {0} of {1} items are shown. Pick a line or items.,"Hanya {0} dari {1} barang yang tampil. Pilih lini atau barangnya."
+"Empty: Gudang Pluit for finished goods, Gudang Bahan Baku for the rest.","Kosong: Gudang Pluit untuk barang jadi, Gudang Bahan Baku untuk yang lain."

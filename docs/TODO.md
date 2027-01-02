@@ -3,7 +3,7 @@
 ## Next: EPP and Pola Plastik apart (Abel's meeting with the factory's Admin, 2026-12-30)
 
 Sources: the meeting notes, two pictures (Dadap stock 28 Dec, packing table) and three Excel files in Abel's `~/Downloads/ERP Plastik/`.
-Steps 1 to 5 are built (dev sites), none released; the server's data was not checked. Decided (Abel): one company, two product lines, each with its own data; unused
+Steps 1 to 6 are built (dev sites), none released; the server's data was not checked. Decided (Abel): one company, two product lines, each with its own data; unused
 features are switched off.
 
 Ready to start, in this order (short design first, Abel approves it, then the plan):
@@ -31,7 +31,9 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
       Admin says who bills whom; the use in kg is in Stock Ledger, item BB-SEAL-CAP) EPP: unit always pcs, partial deliveries with what is left per PO, status Outstanding/Done computed from it (ERPNext's Hold blocks
       delivery notes, so it is not used for this), one invoice for several delivery notes, report per PO, resin use and its bill to EPP
       (Rp13.500/kg, by use).
-- [ ] 6. Pola: Dadap stock each Monday, transfer Dadap to Pluit that also books the material (pieces x weight; dates match 11 of 11 in the
+- [x] 6. (built 2027-01-02, branch `feat/buku-stok`: report Stock Sheet, goods and materials apart, Dadap = warehouse Gudang Barang Jadi; the Monday
+      count goes in as a Stock Reconciliation or by Import from Excel. Left, for the Admin: booking material at the transfer. Daily Input books it
+      already; both would count it twice, so it waits on whether Pola's daily output will be typed) Pola: Dadap stock each Monday, transfer Dadap to Pluit that also books the material (pieces x weight; dates match 11 of 11 in the
       Excel), stock card like "stok jembatan 3", finished goods and material stock apart. Units stay Lusin/Gross.
 
 Waiting on Abel:

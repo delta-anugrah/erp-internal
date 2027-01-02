@@ -318,7 +318,7 @@ tools/manual_pdf.mjs [operator|admin|super-admin]` then builds `docs/manual/pdf/
   Browser run of each profile's flow: `ERP_SANDI=… node tools/e2e_samuel.mjs` (see Tests).
 - From the Admin's Excel (2027-01-02, not released): default print formats Surat Jalan and Faktur (the bank account is typed once
   in Company, "Payment Text on Invoices"), "Print Tanda Terima" for ticked invoices, the report Order Progress (ordered, sent,
-  billed and left per PO) and "One Invoice for All" for ticked delivery notes.
+  billed and left per PO) and "One Invoice for All" for ticked delivery notes, and the report Stock Sheet (one warehouse: in, out and left per item).
 - Missing data notices (Abel 2026-11-24, `erp_internal/kelengkapan.py`): products without packing, colours without a
   pigment, products without a selling price or machine capacity, no running Gaji Operator expense, pigment or packing
   without stock. Orange notes on the Item, Sales Order and Work Order forms and in Monthly Expenses, each with a link
@@ -346,7 +346,7 @@ group is open; one opened by hand stays until another link lights up. A page tha
 | Selling | Sales Order (SO), Delivery Note (DO), Sales Invoice, Payment Entry, Order Progress, Sales List, Customer |
 | Buying | Purchase Order (PO), Purchase Receipt, Supplier |
 | Manufacturing | Work Order (WO), Plan vs Actual, Shift Calendar |
-| Stock | Item, Stock Balance, Stock Ledger, Stock Entry |
+| Stock | Item, Stock Sheet, Stock Balance, Stock Ledger, Stock Entry |
 | Costs | Expense Entry, Monthly Expenses |
 | Data & Settings (folded) | Item Price, Prices per Region, BOM, Machine Capacity, Workstation ("Mesin"); Stock Reconciliation, Import from Excel, Sales Forecast, Item Lead Time; Missing Data, Missing Documents, User |
 | Super Admin (folded, Super Admin only) | Company, Warehouse, Download Backups (`docs/cadangan-pc.md`), All apps, System |

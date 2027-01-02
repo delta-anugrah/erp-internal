@@ -45,6 +45,7 @@ MENU_LINI = {"shift-calendar": EPP, "region-prices": POLA}  # a link of one line
 LAPORAN_STOK = ("Stock Balance", "Stock Ledger")
 LAPORAN = (
 	"Order Progress",
+	"Stock Sheet",
 	"Sales List",
 	"Order Readiness",
 	"Plan vs Actual",

@@ -87,7 +87,7 @@ MENU = (
 		"kunci": "stok",
 		"label": "Stock",
 		"ikon": "warehouse",
-		"link": ("Item", "Stock Balance", "Stock Ledger", "Stock Entry"),
+		"link": ("Item", "Stock Sheet", "Stock Balance", "Stock Ledger", "Stock Entry"),
 	},
 	{"kunci": "biaya", "label": "Costs", "ikon": "coins", "link": ("Expense Entry", "Monthly Expenses")},
 	{
@@ -182,6 +182,7 @@ SIDEBAR = {
 		"Delivery Note",
 		"Item",
 		"Brand",  # Seal Cap brand codes with their mould inserts (Admin keeps the count)
+		"Stock Sheet",  # one warehouse, in / out / left per item (the Admin 2026-12-30)
 		"Stock Balance",
 		"Stock Ledger",
 		"Missing Documents",  # Admin and Super Admin only (the report's roles)
@@ -298,6 +299,7 @@ IKON_LINK = {
 	"Purchase Order": "clipboard-list",  # its base icon is Buying's own header icon
 	"Work Order": "wrench",  # same: its base factory is Manufacturing's header icon
 	"Warehouse": "building-2",
+	"Stock Sheet": "table-2",
 	"Stock Balance": "boxes",
 	"Stock Ledger": "book-open",
 	"Payment Entry": "banknote",
@@ -501,6 +503,7 @@ PINTASAN = {
 		_p("Delivery Note"),
 		_p("Item"),
 		_p("Brand"),
+		_p("Stock Sheet", jenis="Report"),
 		_p("Stock Balance", jenis="Report"),
 		_p("Stock Ledger", jenis="Report"),
 		_p("Missing Documents", jenis="Report"),
@@ -679,6 +682,7 @@ KETERANGAN = {
 	"Order Progress": "Sent, billed and left per PO",
 	"Sales List": "Every sale of a month, paid or not",
 	"Warehouse": "The factory and Pluit warehouses",
+	"Stock Sheet": "In, out and left per item",
 	"Stock Balance": "Stock per item and warehouse",
 	"Stock Ledger": "Every stock movement",
 	"Missing Documents": "Documents without a photo yet",

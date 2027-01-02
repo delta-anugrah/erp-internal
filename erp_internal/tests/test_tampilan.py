@@ -358,7 +358,7 @@ class TestTampilan(IntegrationTestCase):
 			],
 			"pembelian": ["Purchase Order", "Purchase Receipt", "Supplier"],
 			"produksi": ["Work Order", "Plan vs Actual", "shift-calendar"],
-			"stok": ["Item", "Stock Balance", "Stock Ledger", "Stock Entry"],
+			"stok": ["Item", "Stock Sheet", "Stock Balance", "Stock Ledger", "Stock Entry"],
 			"biaya": ["Expense Entry", "Monthly Expenses"],
 			"data": [
 				*("Item Price", "region-prices", "BOM", "Machine Capacity", "Workstation"),
