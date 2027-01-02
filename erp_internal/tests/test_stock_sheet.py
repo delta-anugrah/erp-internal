@@ -121,8 +121,11 @@ class TestStockSheet(IntegrationTestCase):
 		self.assertEqual(self.laporan(item_code=[BAHAN])[1], [])  # no finished good
 
 	def test_judul_kolom_bukan_html(self):
-		kolom = judul([frappe._dict(item_name="<img src=x onerror=alert(1)> & Co", satuan="Pcs")])
-		self.assertNotIn("<", kolom[4]["label"])
+		kolom = judul(
+			[frappe._dict(item_name='Ember 10" onmouseover=alert(1) <img src=x> & Co', satuan="Pcs")]
+		)
+		for tanda in '<>"':
+			self.assertNotIn(tanda, kolom[4]["label"])
 		self.assertIn("& Co", kolom[4]["label"])
 
 	def test_ditolak(self):

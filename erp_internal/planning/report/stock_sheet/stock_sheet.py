@@ -17,6 +17,7 @@ from erp_internal.setup import GRUP_PRODUK, GUDANG_GRUP, gudang
 MAKS_BARANG = 60  # three columns each: more than this no browser table shows smoothly
 # The warehouse of each item group when none is picked: finished goods are followed in Pluit (Jembatan 3).
 GUDANG_BAWAAN = GUDANG_GRUP | {GRUP_PRODUK: "Gudang Pluit"}
+BUKAN_HTML = str.maketrans({"<": "(", ">": ")", '"': "''", "`": ""})
 SATUAN_ECER = ("Lusin", "Gross")  # a quantity word, not a packing
 
 
@@ -66,8 +67,8 @@ def kolom(barang: list[dict]) -> list[dict]:
 		},
 	]
 	for n, b in enumerate(barang):
-		# The report table puts a title in as HTML, the Excel file as it is: no tag either way.
-		nama = b.item_name.replace("<", "(").replace(">", ")")
+		# The report table puts a title in as HTML, the Excel file as it is: no tag or attribute either way.
+		nama = b.item_name.translate(BUKAN_HTML)
 		for kunci, kata in (
 			("m", _("Goods In")),
 			("k", _("Goods Out")),
