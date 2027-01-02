@@ -51,10 +51,16 @@ const dok = async (doc) => {
 	buat.push([d.doctype, d.name]);
 	return d.name;
 };
+// Frappe stretches every image in a table cell to 100%: the logo must keep its own proportions.
+async function logoUtuh(format) {
+	const melar = await page.evaluate(() => [...document.querySelectorAll(".perusahaan img")].map((i) => i.width / i.height / (i.naturalWidth / i.naturalHeight)));
+	cek(melar.every((m) => Math.abs(m - 1) < 0.05), `${format}: the logo is stretched ${melar}`);
+}
 async function cetak(doctype, nama, format, gambar, kata) {
 	await page.goto(`${URL}/printview?doctype=${encodeURIComponent(doctype)}&name=${encodeURIComponent(nama)}&format=${encodeURIComponent(format)}&no_letterhead=1`);
 	const teks = await page.locator(".surat").innerText();
 	for (const k of kata) cek(teks.includes(k), `${format} ${gambar}: no "${k}" in ${JSON.stringify(teks.slice(0, 600))}`);
+	await logoUtuh(format);
 	await page.screenshot({ path: join(HASIL, `cetakan-${gambar}.png`), fullPage: true });
 }
 
@@ -71,6 +77,16 @@ try {
 	await cetak("Delivery Note", await kirim(EPP, seal), "Surat Jalan", "surat-epp", ["300.000 PCS", "Seal Cap GJP Hijau", "Sunter Jaya", "Jakarta Utara"]);
 	await cetak("Sales Invoice", await dok({ doctype: "Sales Invoice", customer: TOKO, items: pola }), "Faktur", "faktur-pola", ["FAKTUR", "410.000", "4.100.000", "Rupiah"]);
 	await cetak("Sales Invoice", await dok({ doctype: "Sales Invoice", customer: EPP, items: seal }), "Faktur", "faktur-epp", ["6.900.000", "Enam Juta Sembilan Ratus Ribu Rupiah"]);
+
+	for (const [doctype, format] of [["Sales Order", "PO Samuel"], ["Purchase Order", "PO Samuel Beli"]]) {
+		const [d] = await panggil("frappe.client.get_list", { doctype, fields: ["name"], limit_page_length: 1 });
+		cek(!!d, `no ${doctype} on this site to print`);
+		if (!d) continue;
+		await page.goto(`${URL}/printview?doctype=${encodeURIComponent(doctype)}&name=${encodeURIComponent(d.name)}&format=${encodeURIComponent(format)}&no_letterhead=1`);
+		await page.locator(".po-samuel").waitFor();
+		await logoUtuh(format);
+		await page.screenshot({ path: join(HASIL, `cetakan-${format.replaceAll(" ", "-")}.png`) });
+	}
 
 	// Two invoices ticked in the list: one receipt, two copies, in a window of its own.
 	await page.goto(`${URL}/desk/sales-invoice?customer=${encodeURIComponent(TOKO)}&docstatus=1`);

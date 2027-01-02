@@ -94,7 +94,7 @@ Purchase forms: see "Purchase Order" below; the receipt shows its tax sections o
 - "Harga" to hide is the section Currency and Price List, not the price column: the Admin also asked to pick 23 or 24, which needs the column.
 - Delivery Note and Sales Invoice are cleaned the same way as the Sales Order, though the Admin named only the Sales Order.
 - **Stock Balance stays for now.** The Admin does not use it, but it is the only page with stock per warehouse until the stock card of step 6
-  exists. It is hidden then. (2027-01-02: Stock Sheet is built; Stock Balance is still shown, waiting on Abel.)
+  exists. It is hidden then. (2027-01-02: Stock Sheet is built; Abel keeps Stock Balance shown for now.)
 
 ## Open
 

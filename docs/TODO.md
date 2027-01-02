@@ -3,13 +3,13 @@
 ## Next: EPP and Pola Plastik apart (Abel's meeting with the factory's Admin, 2026-12-30)
 
 Sources: the meeting notes, two pictures (Dadap stock 28 Dec, packing table) and three Excel files in Abel's `~/Downloads/ERP Plastik/`.
-Steps 1 to 6 are built (dev sites), none released; the server's data was not checked. Decided (Abel): one company, two product lines, each with its own data; unused
+Steps 1 to 6 are built and merged to `main` (PR #32 to #37, 2027-01-02), none released; the server's data was not checked. Decided (Abel): one company, two product lines, each with its own data; unused
 features are switched off.
 
 Ready to start, in this order (short design first, Abel approves it, then the plan):
 - [x] 1. Forms made simple (approved and built on the dev sites 2026-12-30, PR #32, not released): spec
-      `docs/superpowers/specs/2026-12-30-rapikan-form-design.md`. The PO number is proposed by the app and stays editable; Stock Balance was to be
-      hidden with the stock card of step 6; that is built (Stock Sheet), Stock Balance is still in the menu: Abel decides. Added 2026-12-31 after Abel tried it: one total, no Terms and More Info tabs, no series, the two
+      `docs/superpowers/specs/2026-12-30-rapikan-form-design.md`. The PO number is proposed by the app and stays editable; Stock Balance
+      stays in the menu for now (Abel 2027-01-02), until the Admin has used Stock Sheet. Added 2026-12-31 after Abel tried it: one total, no Terms and More Info tabs, no series, the two
       purchase forms too, no further row beside an empty one, and the first PO number proposed as 001.
       The purchase order the same day (`beli.py`, spec "Purchase Order"): number proposed, PPN %, last price, address window.
 - [ ] Ask the Admin: does any supplier charge PPN; is any finished good bought; is material ordered first or only recorded when it arrives.
@@ -37,11 +37,20 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
       already; both would count it twice, so it waits on whether Pola's daily output will be typed) Pola: Dadap stock each Monday, transfer Dadap to Pluit that also books the material (pieces x weight; dates match 11 of 11 in the
       Excel), stock card like "stok jembatan 3", finished goods and material stock apart. Units stay Lusin/Gross.
 
+Next, in this order:
+- [ ] Every print and report that has an Excel of the Admin: the same layout, positions and sizes as that sheet (Abel 2027-01-02).
+- [ ] Abel tries everything on the dev site, then the release: bump `__version__`, tag, deploy, the three loaders (`docs/impor.md`), the bank
+      account in Company, a test print on their paper.
+- [ ] Playwright in `tools/` below 1.55.1 (Dependabot alert 1; development only, not on the server).
+
 Waiting on Abel:
+- [ ] The 8 "Decisions to check" in `docs/superpowers/specs/2027-01-02-dua-lini-design.md`.
 - [ ] The rest of the menu per line (done: Shift Calendar only in EPP, Prices per Region only in Pola Plastik), and hiding four more pages from Admin: Sales Forecast, Item Lead Time, Order Readiness, Plan vs Actual. Order
       Readiness was Samuel's request: tell him first.
 
 Waiting on the Admin (each holds up only what it names):
+- [ ] The seal cap resin: who bills whom? The bill is not built until then.
+- [ ] Will Pola's daily output be typed? If so, material is not booked again at the Dadap transfer.
 - [ ] Packing that differs between his table and the price list, left as the price list has it: Baskom 303 Super (dus of 3 gross, list: ball of 18 lusin),
       Toples 1½ kg (7 lusin, list: 10), Sendok JSW (120 packs a dus, list: 250). And the price of Piring Rotan DX warna: 14.250 (list) or 19.750 (his invoices)?
 - [ ] Which box or plastic bag a ball or dus uses, and its price: until then the packing cost of Pola Plastik is not counted (Missing Data).

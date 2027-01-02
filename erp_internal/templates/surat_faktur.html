@@ -11,7 +11,8 @@
 	.surat table { border-collapse: collapse; width: 100%; }
 	.surat .kepala td { vertical-align: top; padding: 0; width: 50%; }
 	.surat .perusahaan { font-size: 17px; font-weight: 700; }
-	.surat .perusahaan img { max-height: 48px; max-width: 110px; margin-right: 8px; vertical-align: middle; }
+	/* Frappe prints every image in a table cell at width 100%, which flattened the logo. */
+	.surat .kepala .perusahaan img { width: auto !important; max-height: 48px; max-width: 110px; margin-right: 8px; vertical-align: middle; }
 	.surat h1 { font-size: 20px; font-weight: 700; text-align: center; margin: 16px 0 0; color: #000; }
 	.surat .nomor { text-align: center; margin-bottom: 12px; }
 	.surat .barang th, .surat .barang td { border: 1px solid #000 !important; padding: 6px 8px !important; color: #000; }
