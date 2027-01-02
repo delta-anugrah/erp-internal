@@ -88,7 +88,7 @@ Works in Excel today. Built 2026-12-29: the invoice step, and points 1 (number o
 
 | What the Admin does or said | In the app now | Gap |
 |---|---|---|
-| Inventory: material stock, material use, material purchases | Stock Balance, Daily Input (uses material by the recipe), Purchase Order, Purchase Receipt | compare columns with the Excel |
+| Inventory: material stock, material use, material purchases | Stock Sheet (in, out and left per item, since 2027-01-02), Stock Balance, Daily Input (uses material by the recipe), Purchase Order, Purchase Receipt | compare columns with the Excel |
 | Sales: delivery note, invoice/faktur, sales list | Delivery Note, Sales Invoice and Payment Entry in the Admin's menu; Sales List since 2026-12-29 | **Abel 2026-12-29: invoices are made in the app**, which replaces Samuel's "no invoices for now" (above); done the same day: step "Tagih" |
 | Goods are made in Dadap and carried to Jembatan 3, where sales go out; two stocks, the main one in Dadap | Gudang Barang Jadi and Gudang Pluit; moving is a Stock Entry, with a "Send to Gudang Pluit" button | Jembatan 3 = Gudang Pluit (Abel 2026-12-29); who records the move and when; do sales ever leave Dadap directly |
 

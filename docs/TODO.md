@@ -8,8 +8,8 @@ features are switched off.
 
 Ready to start, in this order (short design first, Abel approves it, then the plan):
 - [x] 1. Forms made simple (approved and built on the dev sites 2026-12-30, PR #32, not released): spec
-      `docs/superpowers/specs/2026-12-30-rapikan-form-design.md`. The PO number is proposed by the app and stays editable; Stock Balance is
-      hidden only with the stock card of step 6. Added 2026-12-31 after Abel tried it: one total, no Terms and More Info tabs, no series, the two
+      `docs/superpowers/specs/2026-12-30-rapikan-form-design.md`. The PO number is proposed by the app and stays editable; Stock Balance was to be
+      hidden with the stock card of step 6; that is built (Stock Sheet), Stock Balance is still in the menu: Abel decides. Added 2026-12-31 after Abel tried it: one total, no Terms and More Info tabs, no series, the two
       purchase forms too, no further row beside an empty one, and the first PO number proposed as 001.
       The purchase order the same day (`beli.py`, spec "Purchase Order"): number proposed, PPN %, last price, address window.
 - [ ] Ask the Admin: does any supplier charge PPN; is any finished good bought; is material ordered first or only recorded when it arrives.

@@ -70,6 +70,7 @@ Ke Pluit: **Stock → Stock Entry**, tombol **Send to Gudang Pluit** di atas daf
 ### Lihat stok
 - Stok sekarang per gudang: **Stock → Stock Balance**.
 - Riwayat keluar masuk satu barang: **Stock → Stock Ledger**, saring **Item**.
+- Masuk, keluar, dan sisa per barang di satu gudang, seperti tabel Excel: **Stock → Stock Sheet**. **Warehouse** kosong = Gudang Pluit untuk barang jadi, Gudang Bahan Baku untuk yang lain; stok Dadap: pilih Gudang Barang Jadi.
 
 ## Bulanan: stok opname
 
