@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2027-01-02, pictures and PDFs
+
+- **Step 7 in part** (branch `docs/gambar-manual`): 139 of 140 listed pictures plus two new ones, 12 guide pictures, six PDFs. The manual's pictures and
+  PDFs are not in git. Left: see `docs/TODO.md`.
+- A security review of the commits found names with HTML running in Sales List, Order Progress and Stock Sheet; fixed in PR #37, checked in `cetakan.mjs`.
+
 ## 2027-01-02, Pola Plastik: the stock sheet
 
 - **Step 6 built** (branch `feat/buku-stok`): report Stock Sheet ("Buku Stok") like the Excel "stok jembatan 3". Material booked at the transfer is

@@ -60,7 +60,7 @@ def kolom() -> list[dict]:
 		k(_("Delivery Note"), "delivery_note", "Link", 170, "Delivery Note"),
 		k(_("Sent"), "dikirim", "Float", 95),
 		k(_("Not sent yet"), "sisa", "Float", 115),
-		k(_("Status"), "status", width=115),
+		k(_("Status"), "status", width=140),
 		k(_("Invoice Date"), "tanggal_invoice", "Date", 115),
 		k(_("Invoice"), "invoice", "Link", 150, "Sales Invoice"),
 		k(_("Amount"), "amount", "Currency", 125),

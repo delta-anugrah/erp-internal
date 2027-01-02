@@ -15,7 +15,8 @@ Ready to start, in this order (short design first, Abel approves it, then the pl
 - [ ] Ask the Admin: does any supplier charge PPN; is any finished good bought; is material ordered first or only recorded when it arrives.
       Then maybe: "copy the last purchase", and order plus receipt in one step.
 - [ ] Before the release, on the server (read only): which finished goods are on a purchase order (they stay buyable, `patches/barang_jadi_tidak_dibeli.py`).
-- [ ] With the release of step 1: retake the pictures of the Sales Order, Delivery Note, Sales Invoice, Purchase Order, Purchase Receipt, Customer and Supplier forms (`adm-39` to `-42`,
+- [ ] (2027-01-02: the manual's and the guides' pictures and the PDFs are retaken, but `adm-108` needs an unpaid sample invoice; `ringkas/`, `latihan/` and
+      `latihan-lengkap/` still show the old forms, the last needs `tools/latihan_lengkap.mjs` on a training site) With the release of step 1: retake the pictures of the Sales Order, Delivery Note, Sales Invoice, Purchase Order, Purchase Receipt, Customer and Supplier forms (`adm-39` to `-42`,
       `-44`, `-48` to `-50`, `-53`, `-67`, `-68`, `-95`, `-107`, `ringkas/dn-isi`, `si-isi`, `latihan/pesanan`, `latihan-lengkap/2-*`, `penjualan-2`, `pembelian-2`, `-3`, `gudang-3`,
       `ringkas/so-isi.jpg`, `latihan-lengkap/3-14-seal-cap.png`, `panduan/gambar/penjualan-1`, `-3`), then the PDFs. On the server the first
       Seal Cap order is proposed as 001: type the real number over it; the proposals count on from that.
