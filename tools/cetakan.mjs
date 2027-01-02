@@ -1,5 +1,5 @@
 // Browser check of the Admin's prints: delivery note, invoice and the receipt for ticked invoices (Tanda Terima); also one
-// invoice for ticked delivery notes and the report per PO.
+// invoice for ticked delivery notes the report per PO and the stock sheet.
 //
 //   ERP_SANDI=<password> node tools/cetakan.mjs    # ERP_URL defaults to http://erp.localhost:8002; under a minute
 //
@@ -109,6 +109,13 @@ try {
 	const kepala = await page.locator(".dt-header").first().innerText();
 	for (const k of [/Nomor PO|PO Number/, /Dipesan|Ordered/, /Belum dikirim|Not sent yet/]) cek(k.test(kepala), `report per PO: no column "${k}" in ${kepala}`);
 	await page.screenshot({ path: join(HASIL, "cetakan-laporan-per-po.png") });
+
+	// The stock sheet of the sample data's whole time, in the warehouse the goods are made in.
+	await page.goto(`${URL}/desk/stock/query-report/Stock Sheet?dari=2026-01-01&gudang=${encodeURIComponent(gudang)}`);
+	await page.locator(".dt-row-1 .dt-cell").first().waitFor();
+	const buku = await page.locator(".datatable").first().innerText();
+	for (const k of [/Stok Awal Gudang Barang Jadi|Opening Stock Gudang Barang Jadi/, /Masuk|Goods In/, /Sisa|Left/]) cek(k.test(buku), `stock sheet: no ${k} in ${buku.slice(0, 400)}`);
+	await page.screenshot({ path: join(HASIL, "cetakan-buku-stok.png") });
 } finally {
 	for (const [doctype, name] of buat.reverse()) await panggil("frappe.client.delete", { doctype, name }).catch((e) => cek(false, `left behind ${doctype} ${name}: ${e.message}`));
 	await browser.close();

@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session: what changed, test results as run, what is next.
 
+## 2027-01-02, Pola Plastik: the stock sheet
+
+- **Step 6 built** (branch `feat/buku-stok`): report Stock Sheet ("Buku Stok") like the Excel "stok jembatan 3". Material booked at the transfer is
+  not built: it would count twice beside Daily Input (`docs/TODO.md`).
+- Tests: `test_stock_sheet` 3, `test_bahasa` 11, `test_tampilan` 32, `test_beranda` 8 OK; browser: `cetakan` 28, `beranda` 227, `dua_lini` 56, `cek_layar`
+  3 users OK.
+
 ## 2027-01-02 night, EPP: what is left per PO
 
 - **Step 5 built** (branch `feat/po-epp`): report Order Progress ("Laporan per PO"), status computed from the deliveries, and "One Invoice for All"

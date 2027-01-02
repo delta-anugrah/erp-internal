@@ -198,7 +198,7 @@ Klik nama kelompok untuk membuka isinya.
 | **Penjualan** | Pesanan Penjualan (SO), Surat Jalan (DO), Invoice Penjualan, Pembayaran, Laporan per PO, Daftar Penjualan, Pelanggan |
 | **Pembelian** | Pesanan Pembelian (PO), Penerimaan Barang, Pemasok |
 | **Produksi** | Perintah Produksi (WO), Rencana vs Aktual, Kalender Shift (tidak ada di lini Pola Plastik) |
-| **Stok** | Barang, Saldo Stok, Kartu Stok, Mutasi Stok |
+| **Stok** | Barang, Buku Stok, Saldo Stok, Kartu Stok, Mutasi Stok |
 | **Biaya** | Catatan Biaya, Biaya Bulanan |
 | **Data & Pengaturan** | Lihat Bab 3.5 |
 
@@ -681,6 +681,10 @@ Satu dokumen boleh berisi banyak barang dan gudang.
 ### 9.3 Melihat stok
 
 - **Stok > Saldo Stok**: sisa barang sekarang. Saring menurut barang atau gudang.
+- **Stok > Buku Stok**: seperti tabel stok di Excel. Satu gudang, satu baris untuk setiap dokumen, dan setiap barang punya
+  kolom **Masuk**, **Keluar**, dan **Sisa**. Barang jadi dihitung per ball atau dus. Baris pertama stok awal, baris terakhir
+  jumlahnya. Pilih **Grup Barang** untuk pindah dari barang jadi ke bahan baku. Kotak **Gudang** yang kosong berarti Gudang
+  Pluit untuk barang jadi dan Gudang Bahan Baku untuk yang lain; untuk stok Dadap pilih Gudang Barang Jadi.
 - **Stok > Kartu Stok**: riwayat keluar masuk satu barang, dengan **Qty Masuk**, **Qty Keluar**, dan saldonya.
 
 ![Saldo Stok untuk satu gudang](gambar/adm-35-saldo-stok.png)
